@@ -106,7 +106,9 @@
   with the expected healing, and waits with a cancel button. When the character refreshes without
   the pending request and with other hit points, hit dice or exhaustion, the rest was approved and
   the campfire or the moon plays. `SlotRecovery` offers Arcane or Natural Recovery after an
-  approved short rest.
+  approved short rest. The short rest dialog, the rest request sheet and the recovery dialog watch
+  the character while open (hit dice, healing, slots); the hit dice already picked shrink to what
+  is left.
 
 ## Companions
 - `CompanionSection` shows the statblock of each companion with hit point controls, AC, saves,

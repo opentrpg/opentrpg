@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:opentrpg_core/core/ui/app_message.dart';
+import 'package:opentrpg_core/features/characters/data/characters_controller.dart';
 
 import '../../../i18n/glossary.dart';
 import '../../../l10n/dnd5e_l10n.dart';
@@ -77,11 +78,18 @@ bool showRecoveryReminder(BuildContext context, WidgetRef ref, CharacterDetail c
         onPressed: () async {
           final levels = await showDialog<List<int>>(
             context: context,
-            builder: (_) => ArcaneRecoveryDialog(
-              slots: regularSlots(character),
-              budget: plan.budget,
-              maxLevel: plan.maxLevel,
-              title: label,
+            builder: (_) => Consumer(
+              builder: (context, ref, _) {
+                final current =
+                    ref.watch(characterControllerProvider(character.id)).value ?? character;
+                final now = slotRecoveryPlan(current, recovery) ?? plan;
+                return ArcaneRecoveryDialog(
+                  slots: regularSlots(current),
+                  budget: now.budget,
+                  maxLevel: now.maxLevel,
+                  title: label,
+                );
+              },
             ),
           );
           if (levels == null || levels.isEmpty || !context.mounted) return;

@@ -81,6 +81,14 @@ class HitDicePicker extends StatelessWidget {
   }
 }
 
+void fitHitDice(CharacterDetail character, Map<String, int> spent, Map<String, int> reserved) {
+  for (final d in character.sheet.hitDice) {
+    final mine = spent[d.classIndex] ?? 0;
+    final over = mine + (reserved[d.classIndex] ?? 0) - d.remaining;
+    if (over > 0 && mine > 0) spent[d.classIndex] = over >= mine ? 0 : mine - over;
+  }
+}
+
 String? expectedShortRestHealing(CharacterDetail character, Map<String, int> spent) {
   final parts = <String>[];
   var total = 0;

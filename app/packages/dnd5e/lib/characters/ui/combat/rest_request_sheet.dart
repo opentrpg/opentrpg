@@ -1,4 +1,6 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:opentrpg_core/features/characters/data/characters_controller.dart';
 
 import '../../../l10n/dnd5e_l10n.dart';
 import '../../domain/rest_descriptions.dart';
@@ -13,7 +15,7 @@ typedef RestRequestAnswer = ({
   Map<String, Object>? entityHitDice,
 });
 
-class RestRequestSheet extends StatefulWidget {
+class RestRequestSheet extends ConsumerStatefulWidget {
   const RestRequestSheet({
     super.key,
     required this.character,
@@ -28,12 +30,20 @@ class RestRequestSheet extends StatefulWidget {
   final List<LevelUpChoice> choices;
 
   @override
-  State<RestRequestSheet> createState() => _RestRequestSheetState();
+  ConsumerState<RestRequestSheet> createState() => _RestRequestSheetState();
 }
 
-class _RestRequestSheetState extends State<RestRequestSheet> {
+class _RestRequestSheetState extends ConsumerState<RestRequestSheet> {
   final Map<String, int> _spent = {};
   final Map<String, int> _entitySpent = {};
+  late CharacterDetail _character = widget.character;
+
+  void _follow() {
+    _character = ref.watch(characterControllerProvider(widget.character.id)).value ?? _character;
+    fitHitDice(_character, _spent, _entitySpent);
+    fitHitDice(_character, _entitySpent, _spent);
+  }
+
   final Map<RestReplacementSlot, String> _replaced = {};
   final Map<RestReplacementSlot, String> _selected = {};
 
@@ -55,7 +65,7 @@ class _RestRequestSheetState extends State<RestRequestSheet> {
     ],
     entityHitDice: _long
         ? null
-        : entityHitDicePayload(hitDiceRepairTarget(widget.character), _entitySpent),
+        : entityHitDicePayload(hitDiceRepairTarget(_character), _entitySpent),
   );
 
   List<({String replaced, String selected})> _pairs(LevelUpChoice choice) => [
@@ -84,9 +94,10 @@ class _RestRequestSheetState extends State<RestRequestSheet> {
 
   @override
   Widget build(BuildContext context) {
+    _follow();
     final theme = Theme.of(context);
     final l = context.l5e;
-    final healing = expectedShortRestHealing(widget.character, _spent);
+    final healing = expectedShortRestHealing(_character, _spent);
     return SafeArea(
       child: SingleChildScrollView(
         key: const Key('rest-request-sheet'),
@@ -101,23 +112,19 @@ class _RestRequestSheetState extends State<RestRequestSheet> {
             ),
             const SizedBox(height: 8),
             if (_long)
-              Text(
-                l.restRequestLongMessage(
-                  widget.character.sheet.recoversAllHitDice ? 'all' : 'half',
-                ),
-              )
+              Text(l.restRequestLongMessage(_character.sheet.recoversAllHitDice ? 'all' : 'half'))
             else ...[
               Text(l.restRequestSheetPrompt),
               const SizedBox(height: 8),
               HitDicePicker(
-                character: widget.character,
+                character: _character,
                 spent: _spent,
                 reserved: _entitySpent,
                 onChanged: (classIndex, count) => setState(() => _spent[classIndex] = count),
               ),
-              if (hitDiceRepairTarget(widget.character) case final entity?)
+              if (hitDiceRepairTarget(_character) case final entity?)
                 RestEntityRepair(
-                  character: widget.character,
+                  character: _character,
                   entity: entity,
                   spent: _entitySpent,
                   reserved: _spent,
