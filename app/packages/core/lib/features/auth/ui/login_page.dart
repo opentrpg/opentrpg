@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -49,6 +50,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
       await ref
           .read(authControllerProvider.notifier)
           .login(_emailController.text.trim(), _passwordController.text);
+      TextInput.finishAutofillContext();
     } catch (error) {
       if (!mounted) return;
       setState(() {
@@ -71,79 +73,81 @@ class _LoginPageState extends ConsumerState<LoginPage> {
               constraints: const BoxConstraints(maxWidth: 400),
               child: Form(
                 key: _formKey,
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    const Center(child: BrandLockup(size: 34)),
-                    const SizedBox(height: 32),
-                    TextFormField(
-                      key: const Key('login-email'),
-                      controller: _emailController,
-                      keyboardType: TextInputType.emailAddress,
-                      textInputAction: TextInputAction.next,
-                      autofillHints: const [AutofillHints.email],
-                      decoration: InputDecoration(
-                        labelText: l10n.loginEmailLabel,
-                        border: const OutlineInputBorder(),
+                child: AutofillGroup(
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      const Center(child: BrandLockup(size: 34)),
+                      const SizedBox(height: 32),
+                      TextFormField(
+                        key: const Key('login-email'),
+                        controller: _emailController,
+                        keyboardType: TextInputType.emailAddress,
+                        textInputAction: TextInputAction.next,
+                        autofillHints: const [AutofillHints.email],
+                        decoration: InputDecoration(
+                          labelText: l10n.loginEmailLabel,
+                          border: const OutlineInputBorder(),
+                        ),
+                        validator: emailValidator(l10n),
                       ),
-                      validator: emailValidator(l10n),
-                    ),
-                    const SizedBox(height: 16),
-                    TextFormField(
-                      key: const Key('login-password'),
-                      controller: _passwordController,
-                      obscureText: _obscure,
-                      textInputAction: TextInputAction.done,
-                      autofillHints: const [AutofillHints.password],
-                      onFieldSubmitted: (_) => _submitting ? null : _submit(),
-                      decoration: InputDecoration(
-                        labelText: l10n.loginPasswordLabel,
-                        border: const OutlineInputBorder(),
-                        suffixIcon: IconButton(
-                          tooltip: _obscure ? l10n.loginShowPassword : l10n.loginHidePassword,
-                          icon: Icon(_obscure ? Icons.visibility : Icons.visibility_off),
-                          onPressed: () => setState(() => _obscure = !_obscure),
+                      const SizedBox(height: 16),
+                      TextFormField(
+                        key: const Key('login-password'),
+                        controller: _passwordController,
+                        obscureText: _obscure,
+                        textInputAction: TextInputAction.done,
+                        autofillHints: const [AutofillHints.password],
+                        onFieldSubmitted: (_) => _submitting ? null : _submit(),
+                        decoration: InputDecoration(
+                          labelText: l10n.loginPasswordLabel,
+                          border: const OutlineInputBorder(),
+                          suffixIcon: IconButton(
+                            tooltip: _obscure ? l10n.loginShowPassword : l10n.loginHidePassword,
+                            icon: Icon(_obscure ? Icons.visibility : Icons.visibility_off),
+                            onPressed: () => setState(() => _obscure = !_obscure),
+                          ),
+                        ),
+                        validator: (value) =>
+                            (value == null || value.isEmpty) ? l10n.loginPasswordRequired : null,
+                      ),
+                      if (_error != null) ...[
+                        const SizedBox(height: 16),
+                        Text(
+                          _error!,
+                          key: const Key('login-error'),
+                          style: TextStyle(color: theme.colorScheme.error),
+                          textAlign: TextAlign.center,
+                        ),
+                      ],
+                      const SizedBox(height: 24),
+                      FilledButton(
+                        key: const Key('login-submit'),
+                        onPressed: _submitting ? null : _submit,
+                        child: _submitting
+                            ? const SizedBox(
+                                height: 20,
+                                width: 20,
+                                child: CircularProgressIndicator(strokeWidth: 2),
+                              )
+                            : Text(l10n.loginSubmit),
+                      ),
+                      const SizedBox(height: 8),
+                      TextButton(
+                        onPressed: () => context.push(AppRoutes.forgotPassword),
+                        child: Text(l10n.loginForgotPassword),
+                      ),
+                      TextButton(
+                        key: const Key('login-change-server'),
+                        onPressed: () => context.push(AppRoutes.server),
+                        child: Text(
+                          l10n.loginChangeServer(ref.watch(serverConfigProvider).baseUrl),
+                          textAlign: TextAlign.center,
                         ),
                       ),
-                      validator: (value) =>
-                          (value == null || value.isEmpty) ? l10n.loginPasswordRequired : null,
-                    ),
-                    if (_error != null) ...[
-                      const SizedBox(height: 16),
-                      Text(
-                        _error!,
-                        key: const Key('login-error'),
-                        style: TextStyle(color: theme.colorScheme.error),
-                        textAlign: TextAlign.center,
-                      ),
                     ],
-                    const SizedBox(height: 24),
-                    FilledButton(
-                      key: const Key('login-submit'),
-                      onPressed: _submitting ? null : _submit,
-                      child: _submitting
-                          ? const SizedBox(
-                              height: 20,
-                              width: 20,
-                              child: CircularProgressIndicator(strokeWidth: 2),
-                            )
-                          : Text(l10n.loginSubmit),
-                    ),
-                    const SizedBox(height: 8),
-                    TextButton(
-                      onPressed: () => context.push(AppRoutes.forgotPassword),
-                      child: Text(l10n.loginForgotPassword),
-                    ),
-                    TextButton(
-                      key: const Key('login-change-server'),
-                      onPressed: () => context.push(AppRoutes.server),
-                      child: Text(
-                        l10n.loginChangeServer(ref.watch(serverConfigProvider).baseUrl),
-                        textAlign: TextAlign.center,
-                      ),
-                    ),
-                  ],
+                  ),
                 ),
               ),
             ),

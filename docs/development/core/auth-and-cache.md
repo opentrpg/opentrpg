@@ -34,6 +34,9 @@
   the server rejects them.
 - `CachedUserStore` keeps the last known user (saved on login, refresh and `/auth/me`); it is null
   without persistence (most tests).
+- Sign-in form: email and password sit in one `AutofillGroup`, so a password manager fills both
+  as one login; a successful sign-in calls `TextInput.finishAutofillContext` so it can offer to
+  save them.
 - Logout revokes the refresh token best effort and always clears the local session. A server
   switch ends the session locally without a request (the tokens belong to the previous server).
   Closing a session also drops the cached user and the offline data.
