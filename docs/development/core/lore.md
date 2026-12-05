@@ -14,3 +14,5 @@
 - Images are attached from the editor; one of them can be the cover. New files attach when the
   entry is saved, removed ones are detached then.
 - Only DMs reach the editor; other roles see a notice.
+- `lore.updated` reloads the list and the open entry. An open entry that comes back 404 (deleted or
+  now DM-only) closes back to where it was opened with "This entry is no longer available".

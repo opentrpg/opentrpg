@@ -44,19 +44,29 @@ class LoreEntryPage extends ConsumerWidget {
       confirmLabel: l10n.loreEntryDeleteConfirm,
     );
     if (!confirmed || !context.mounted) return;
-    final router = GoRouter.of(context);
     final done = await runAction(
       context,
       () => ref.read(loreControllerProvider(campaignId).notifier).delete(entry.id),
       success: context.l10n.loreEntryDeleted,
       describe: describeContentError,
     );
-    if (!done) return;
+    if (done && context.mounted) _leave(context);
+  }
+
+  void _leave(BuildContext context) {
+    if (ModalRoute.of(context)?.isCurrent != true) return;
+    final router = GoRouter.of(context);
     if (router.canPop()) {
       router.pop();
     } else {
       router.go(AppRoutes.campaignSection(campaignId, CampaignSection.lore));
     }
+  }
+
+  void _onGone(BuildContext context) {
+    if (ModalRoute.of(context)?.isCurrent != true) return;
+    showAppMessage(context, context.l10n.loreEntryGone);
+    _leave(context);
   }
 
   void _openSlug(BuildContext context, List<LoreSummary> entries, String slug) {
@@ -71,6 +81,9 @@ class LoreEntryPage extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
+    ref.listen(loreEntryControllerProvider(entryId), (previous, next) {
+      if (previous?.hasValue == true && isNotFound(next.error)) _onGone(context);
+    });
     final entry = ref.watch(loreEntryControllerProvider(entryId));
     final role = ref.watch(campaignDetailControllerProvider(campaignId)).value?.myRole;
     final isDm = role?.isAtLeastDm ?? false;

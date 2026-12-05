@@ -14,11 +14,16 @@ phone without the player having to refresh. Dice, on the other hand, are private
   external dependencies). Authentication is the same JWT as the API, passed as `access_token` in
   the query string for that route only.
 - The hub only **notifies**: each event carries a type and identifiers (`character.updated`,
-  `party.rest`, `message.received`, `shop.updated`, `changeRequest.updated`, `session.updated`). It
+  `party.rest`, `message.received`, `shop.updated`, `changeRequest.updated`, `session.updated`,
+  `lore.updated`). It
   carries no sheet data beyond the tracking delta below: the client asks again over HTTP for what it
   is allowed to see, so the visibility rules keep living in the endpoints.
 - Recipients: the members whose connection called `JoinCampaign` (membership checked), specific
   users (directed messages, DM-only events), or both; each connection receives an event once.
+- Every write that another member can see publishes one event once saved, so no screen depends on
+  being reopened. Its audience follows what each member may read: something players cannot see
+  reaches only the DMs, and a change that hides it from players (made DM-only, deleted) still
+  reaches them, so their screens drop it.
 - Tracking delta: a `character.updated` whose save changed only hit points, temporary hit points and
   resource uses carries `delta`: the character's `version` after the change, the `base` it followed,
   and the new values. The owner and the DMs get the values; other players get only `version` and

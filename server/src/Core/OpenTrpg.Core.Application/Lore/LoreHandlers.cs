@@ -27,7 +27,7 @@ public sealed class ListLoreHandler(ICampaignAccess access, ILoreRepository lore
     }
 }
 
-public sealed class CreateLoreHandler(ICampaignAccess access, ILoreRepository lore, LoreLoader loader, IUnitOfWork unitOfWork, IDateTimeProvider clock)
+public sealed class CreateLoreHandler(ICampaignAccess access, ILoreRepository lore, LoreLoader loader, LoreEventPublisher events, IUnitOfWork unitOfWork, IDateTimeProvider clock)
 {
     public async Task<LoreEntryDto> HandleAsync(Guid currentUserId, Guid campaignId, CreateLoreRequest request, CancellationToken cancellationToken = default)
     {
@@ -57,6 +57,7 @@ public sealed class CreateLoreHandler(ICampaignAccess access, ILoreRepository lo
             clock.UtcNow);
         lore.Add(entry);
         await unitOfWork.SaveChangesAsync(cancellationToken);
+        await events.UpdatedAsync(entry, cancellationToken);
         return await loader.ToDtoAsync(entry, cancellationToken);
     }
 
@@ -83,7 +84,7 @@ public sealed class GetLoreHandler(LoreLoader loader)
     }
 }
 
-public sealed class UpdateLoreHandler(LoreLoader loader, ILoreRepository lore, FileCleanup cleanup, IUnitOfWork unitOfWork, IDateTimeProvider clock)
+public sealed class UpdateLoreHandler(LoreLoader loader, ILoreRepository lore, FileCleanup cleanup, LoreEventPublisher events, IUnitOfWork unitOfWork, IDateTimeProvider clock)
 {
     public async Task<LoreEntryDto> HandleAsync(Guid currentUserId, Guid entryId, UpdateLoreRequest request, CancellationToken cancellationToken = default)
     {
@@ -102,6 +103,7 @@ public sealed class UpdateLoreHandler(LoreLoader loader, ILoreRepository lore, F
         }
 
         var previousCover = entry.CoverFileId;
+        var playersSaw = entry.Visibility == ContentVisibility.Players;
         entry.Update(
             request.Title,
             request.Category is null ? null : EnumNames.Parse<LoreCategory>(request.Category),
@@ -120,6 +122,7 @@ public sealed class UpdateLoreHandler(LoreLoader loader, ILoreRepository lore, F
         }
 
         await unitOfWork.SaveChangesAsync(cancellationToken);
+        await events.UpdatedAsync(entry, cancellationToken, playersSaw);
         if (previousCover != entry.CoverFileId)
         {
             await cleanup.ReleaseAsync([previousCover], cancellationToken);
@@ -145,7 +148,7 @@ public sealed class UpdateLoreHandler(LoreLoader loader, ILoreRepository lore, F
     }
 }
 
-public sealed class DeleteLoreHandler(LoreLoader loader, ILoreRepository lore, FileCleanup cleanup, IUnitOfWork unitOfWork)
+public sealed class DeleteLoreHandler(LoreLoader loader, ILoreRepository lore, FileCleanup cleanup, LoreEventPublisher events, IUnitOfWork unitOfWork)
 {
     public async Task HandleAsync(Guid currentUserId, Guid entryId, CancellationToken cancellationToken = default)
     {
@@ -154,32 +157,7 @@ public sealed class DeleteLoreHandler(LoreLoader loader, ILoreRepository lore, F
 
         lore.Remove(entry);
         await unitOfWork.SaveChangesAsync(cancellationToken);
+        await events.UpdatedAsync(entry, cancellationToken);
         await cleanup.ReleaseAsync(fileIds, cancellationToken);
-    }
-}
-
-public sealed class AddLoreAttachmentHandler(LoreLoader loader, CampaignFileGuard fileGuard, IUnitOfWork unitOfWork, IDateTimeProvider clock)
-{
-    public async Task<LoreAttachmentDto> HandleAsync(Guid currentUserId, Guid entryId, AddLoreAttachmentRequest request, CancellationToken cancellationToken = default)
-    {
-        var entry = await loader.LoadForDmAsync(entryId, currentUserId, cancellationToken);
-        var file = await fileGuard.RequireAsync(
-            entry.CampaignId, request.FileId, FileKind.LoreAttachment, "fileId", Strings.LoreAttachmentInvalidFile, imageOnly: false, cancellationToken);
-
-        var attachment = entry.AddAttachment(file.Id, request.Caption, clock.UtcNow);
-        await unitOfWork.SaveChangesAsync(cancellationToken);
-        return LoreAttachmentDto.From(attachment, file);
-    }
-}
-
-public sealed class DeleteLoreAttachmentHandler(LoreLoader loader, FileCleanup cleanup, IUnitOfWork unitOfWork, IDateTimeProvider clock)
-{
-    public async Task HandleAsync(Guid currentUserId, Guid entryId, Guid attachmentId, CancellationToken cancellationToken = default)
-    {
-        var entry = await loader.LoadForDmAsync(entryId, currentUserId, cancellationToken);
-        var fileId = entry.FindAttachment(attachmentId).FileId;
-        entry.RemoveAttachment(attachmentId, clock.UtcNow);
-        await unitOfWork.SaveChangesAsync(cancellationToken);
-        await cleanup.ReleaseAsync([fileId], cancellationToken);
     }
 }

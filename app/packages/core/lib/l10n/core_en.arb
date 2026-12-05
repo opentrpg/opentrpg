@@ -880,6 +880,7 @@
   },
   "loreEntryDeleteConfirm": "Delete",
   "loreEntryDeleted": "Entry deleted.",
+  "loreEntryGone": "This entry is no longer available.",
   "loreEntryMissing": "There is no entry \"{slug}\".",
   "@loreEntryMissing": {
     "placeholders": {

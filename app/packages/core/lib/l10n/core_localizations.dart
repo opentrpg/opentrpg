@@ -2763,6 +2763,12 @@ abstract class CoreLocalizations {
   /// **'Entry deleted.'**
   String get loreEntryDeleted;
 
+  /// No description provided for @loreEntryGone.
+  ///
+  /// In en, this message translates to:
+  /// **'This entry is no longer available.'**
+  String get loreEntryGone;
+
   /// No description provided for @loreEntryMissing.
   ///
   /// In en, this message translates to:

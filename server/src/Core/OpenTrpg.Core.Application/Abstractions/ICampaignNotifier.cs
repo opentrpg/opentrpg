@@ -40,6 +40,8 @@ public static class CampaignEventTypes
     public const string MapFogUpdated = "map.fog.updated";
 
     public const string ActivityLogged = "activity.logged";
+
+    public const string LoreUpdated = "lore.updated";
 }
 
 public interface ICampaignNotifier

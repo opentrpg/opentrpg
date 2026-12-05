@@ -61,7 +61,9 @@ as `?access_token=`, accepted only on the hub paths.
   event belongs to a campaign, including `invitation.received` and `membership.removed`.
 - Every write another member can see publishes one event after it is saved. Members: an
   invitation sent, accepted, declined or cancelled, a role change and an ownership transfer publish
-  `members.updated` to the campaign.
+  `members.updated` to the campaign. Content that players may not see publishes only to the DMs
+  (`NotifyVisibleAsync`), and a change that hides it from players still reaches them so their
+  screens drop it: `lore.updated` (see maps-lore-library.md), `map.updated`.
 - `message.read` (the first read of a secret message, `entityId` the message) goes to its sender and
   its reader only (the reader's other devices clear the unread badge);
   `levelUp.seen` to the campaign's DMs and Owner only (`NotifyDmsAsync`).

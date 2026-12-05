@@ -25,6 +25,8 @@ const _networkTypes = {
 bool isNetworkFailure(Object error) =>
     error is DioException && (_networkTypes.contains(error.type) || error.error is SocketException);
 
+bool isNotFound(Object? error) => error is DioException && error.response?.statusCode == 404;
+
 bool isSessionEnded(Object error) =>
     error is DioException && error.error is SessionExpiredException;
 

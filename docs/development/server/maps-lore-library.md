@@ -11,6 +11,7 @@
 - Flat list; the client builds the tree from `ParentId`. A new parent cannot be the entry itself or a descendant (400). Deleting an entry deletes its attachments; children become root entries.
 - Slugs come from the title; a suffix (-2, -3...) is added when taken.
 - Update semantics: absent fields are unchanged; `parentId: null` moves to the root, `coverFileId: null` removes the cover.
+- Every write (create, update, delete, attachment added or removed) publishes `lore.updated` (`entityId` the entry) through `LoreEventPublisher`: to the whole campaign when players see the entry or saw it before the change (a switch to DM-only or a deletion must reach them), otherwise to the DMs only.
 
 ## Maps and pins
 

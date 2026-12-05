@@ -1517,6 +1517,9 @@ class CoreLocalizationsEs extends CoreLocalizations {
   String get loreEntryDeleted => 'Entrada eliminada.';
 
   @override
+  String get loreEntryGone => 'Esta entrada ya no está disponible.';
+
+  @override
   String loreEntryMissing(String slug) {
     return 'No existe la entrada \"$slug\".';
   }

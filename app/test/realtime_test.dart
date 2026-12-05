@@ -32,6 +32,7 @@ void main() {
         'levelUp.completed': LevelUpCompleted,
         'levelUp.seen': LevelUpSeen,
         'membership.removed': MembershipRemoved,
+        'lore.updated': LoreUpdated,
       };
       for (final MapEntry(key: type, value: expected) in types.entries) {
         final parsed = dnd5eEventOf(CampaignEvent.fromJson({'type': type, 'campaignId': 'c1'}));

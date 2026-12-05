@@ -23,7 +23,9 @@ Rules for anyone changing this repository. How a change reaches `master` is in
 - **Real time only for campaign events** ([ADR 0006](ADR/0006-signalr-real-time.md)): SignalR hub
   at `/hubs/campaign` that notifies ids (`character.updated`, `party.rest`, `message.received`...),
   plus a small versioned delta for HP, temporary HP and resource uses that the client patches in place;
-  anything else, and any version gap, is fetched again over HTTP. Private dice with local history.
+  anything else, and any version gap, is fetched again over HTTP. Every write another member can
+  see publishes one event, only to who may see it (`lore.updated` reaches players only for lore they
+  see or saw). Private dice with local history.
 - **Offline is read-only**: the app caches the last state; writes are disabled without network.
   The cache is per user and the app shows it only when the server cannot be reached; signing
   out drops it and every in-memory state, so the next user (or the same one) starts from the

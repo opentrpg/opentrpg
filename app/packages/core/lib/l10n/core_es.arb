@@ -445,6 +445,7 @@
   "loreEntryDeleteMessage": "¿Seguro que quieres eliminar \"{title}\"? Sus subentradas pasarán al nivel raíz.",
   "loreEntryDeleteConfirm": "Eliminar",
   "loreEntryDeleted": "Entrada eliminada.",
+  "loreEntryGone": "Esta entrada ya no está disponible.",
   "loreEntryMissing": "No existe la entrada \"{slug}\".",
   "loreEntryEmpty": "Esta entrada no tiene contenido.",
   "loreEntryChildren": "Subentradas",

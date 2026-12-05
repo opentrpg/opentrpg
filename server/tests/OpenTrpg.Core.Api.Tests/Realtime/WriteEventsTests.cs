@@ -22,4 +22,23 @@ public sealed partial class WriteEventsTests(MapEventsApiFactory factory) : ICla
         Assert.Equal(HttpStatusCode.OK, transfer.StatusCode);
         Assert.Null(Assert.Single(factory.Notifier.Of(s.CampaignId, CampaignEventTypes.MembersUpdated)).UserId);
     }
+
+    private IReadOnlyList<RecordedEvent> Take(Guid campaignId, string type)
+    {
+        var events = factory.Notifier.Of(campaignId, type);
+        factory.Notifier.Clear(campaignId);
+        return events;
+    }
+
+    private static void AssertCampaignWide(IReadOnlyList<RecordedEvent> events, Guid entityId)
+    {
+        var e = Assert.Single(events);
+        Assert.Equal((null, (Guid?)entityId), (e.UserId, e.Event.EntityId));
+    }
+
+    private static void AssertDmsOnly(CampaignScenario s, IReadOnlyList<RecordedEvent> events, Guid entityId)
+    {
+        Assert.Equal(new[] { s.Owner.Id, s.Dm.Id }.Order(), events.Select(e => e.UserId!.Value).Order());
+        Assert.All(events, e => Assert.Equal(entityId, e.Event.EntityId));
+    }
 }

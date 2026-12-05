@@ -43,6 +43,7 @@ public static partial class DependencyInjection
         services.AddScoped<SetPortraitHandler>();
 
         services.AddScoped<LoreLoader>();
+        services.AddScoped<LoreEventPublisher>();
         services.AddScoped<ListLoreHandler>();
         services.AddScoped<CreateLoreHandler>();
         services.AddScoped<GetLoreHandler>();

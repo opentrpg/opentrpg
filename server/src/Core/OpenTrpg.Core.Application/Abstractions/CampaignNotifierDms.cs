@@ -13,4 +13,7 @@ public static class CampaignNotifierDms
             .ToList();
         await notifier.NotifyUsersAsync(dms, e, cancellationToken);
     }
+
+    public static Task NotifyVisibleAsync(this ICampaignNotifier notifier, ICampaignRepository campaigns, CampaignEvent e, bool playersSee, CancellationToken cancellationToken = default) =>
+        playersSee ? notifier.NotifyAsync(e, cancellationToken) : notifier.NotifyDmsAsync(campaigns, e, cancellationToken);
 }
