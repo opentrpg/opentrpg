@@ -18,10 +18,15 @@ String choiceItemName(
     'Tool' || 'Weapon' || 'Expertise' => itemTerm(name, index: index),
     'Language' => localizedTerm(GlossaryGroup.languages, name, index: index, capitalize: true),
     'Subclass' => localizedTerm(GlossaryGroup.subclasses, name, index: index),
-    'OptionSet' => featureName(name),
+    'OptionSet' => _optionName(index, name),
     _ => name,
   };
   return shown == index && _id.hasMatch(index) ? _titleOf(index) : shown;
+}
+
+String _optionName(String index, String name) {
+  final term = glossaryTerm(GlossaryGroup.classOptions, index: index);
+  return term == null ? featureName(name) : capitalizeFirst(term);
 }
 
 final _id = RegExp(r'^[a-z0-9]+(-[a-z0-9]+)+$');

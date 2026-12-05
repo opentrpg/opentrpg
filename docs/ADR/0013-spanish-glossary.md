@@ -40,7 +40,11 @@ books. And nothing copyrighted can enter the repository.
   creature list the app already has, so the server does not need them. A combatant renamed by the
   DM keeps its name.
 - **Rules texts** (descriptions of spells, features, feats, items, creatures) and **the proper
-  names of spells, features and feats** stay as they come from the SRD or the pack.
+  names of spells, features and feats** stay as they come from the SRD or the pack. Class options
+  that are proper names (fighting styles, eldritch invocations, metamagic, pact boons) count as
+  such; the class options that are plain vocabulary (favored enemies, favored terrains, dragon
+  ancestors: "Aberraciones", "Ártico", "Negro (ácido)") are glossary terms
+  (`glossaryClassOptions`, by SRD index).
 - **The original is never lost**: the compendium and item detail show it dimmed next to the
   translated name, and the compendium search finds by both names.
 - **An index without a translation shows the original name**, never a blank or the key. It is

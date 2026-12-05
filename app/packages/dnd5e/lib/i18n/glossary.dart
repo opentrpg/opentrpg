@@ -1,5 +1,6 @@
 import 'package:opentrpg_core/core/catalog/content_original.dart';
 
+import 'glossary_es/class_options.dart';
 import 'glossary_es/coins.dart';
 import 'glossary_es/items.dart';
 import 'glossary_es/people.dart';
@@ -8,6 +9,7 @@ import 'glossary_es/world.dart';
 import 'glossary_language.dart';
 import 'magic_items_glossary.dart';
 
+export 'glossary_es/class_options.dart';
 export 'glossary_es/coins.dart';
 export 'glossary_es/features.dart';
 export 'glossary_es/items.dart';
@@ -41,6 +43,7 @@ enum GlossaryGroup {
   languages,
   coins,
   hitPointModes,
+  classOptions,
 }
 
 Map<String, String> glossaryOf(GlossaryGroup group) => switch (group) {
@@ -62,6 +65,7 @@ Map<String, String> glossaryOf(GlossaryGroup group) => switch (group) {
   GlossaryGroup.languages => glossaryLanguages,
   GlossaryGroup.coins => glossaryCoins,
   GlossaryGroup.hitPointModes => glossaryHitPointModes,
+  GlossaryGroup.classOptions => glossaryClassOptions,
 };
 
 String glossaryIndexOf(String name) => name
