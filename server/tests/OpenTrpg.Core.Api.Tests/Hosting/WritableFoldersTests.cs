@@ -50,7 +50,9 @@ public sealed class WritableFoldersTests
             var body = await response.Content.ReadAsStringAsync();
             Assert.Equal(HttpStatusCode.ServiceUnavailable, response.StatusCode);
             Assert.StartsWith("Unhealthy", body);
-            Assert.Contains($"{FilesCheck}: The server cannot write to {root}", body);
+            Assert.Contains($"{FilesCheck}: files folder not writable; key folder not writable", body);
+            Assert.DoesNotContain(root, body);
+            Assert.DoesNotContain("UID", body);
             Assert.DoesNotContain(" at ", body);
             Assert.Equal(HttpStatusCode.OK, (await client.GetAsync("/health")).StatusCode);
         }

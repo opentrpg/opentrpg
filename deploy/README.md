@@ -247,8 +247,8 @@ scope.
 - `GET /health`: the API responds (liveness). `GET /health/ready`: PostgreSQL also responds and the
   API can write to its files folder and its key folder (readiness); it is the `healthcheck` of the
   `api` service in the compose file. When a folder is not writable, the API still starts, logs one
-  error naming the folder and the process UID, and `/health/ready` answers `Unhealthy` with that
-  reason (see [Bind-mounting a host folder](#bind-mounting-a-host-folder)).
+  error naming the folder and the process UID, and `/health/ready` answers `Unhealthy` with a short
+  reason such as «files folder not writable» (see [Bind-mounting a host folder](#bind-mounting-a-host-folder)).
 - Statistics for the administrator: `GET /api/v1/admin/stats` returns the API version, number of
   users (active and total), campaigns, characters, scheduled sessions, files (count and bytes) and
   the latest APK release:
@@ -327,7 +327,7 @@ The Compose file keeps the uploaded files in the `files` named volume. If you re
 folder, for example `- /srv/opentrpg/files:/data/files`, Docker creates a missing host folder as
 `root`, while the API runs as UID `1654` and cannot write there: uploads and campaign imports fail
 with «The server cannot write its files», the API logs one error naming the folder and its UID, and
-`/health/ready` answers `Unhealthy` with the same reason. Give the folder to that user and restart
+`/health/ready` answers `Unhealthy` («files folder not writable»). Give the folder to that user and restart
 the API:
 
 ```bash

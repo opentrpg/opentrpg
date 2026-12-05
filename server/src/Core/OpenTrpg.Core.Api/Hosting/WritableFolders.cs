@@ -8,6 +8,17 @@ public sealed class WritableFolders(IOptions<FileStorageOptions> files, ILogger<
     public IReadOnlyList<string> Folders { get; } =
         [Path.GetFullPath(files.Value.RootPath), DataProtectionSetup.KeysFolder(files.Value)];
 
+    public string? Summary()
+    {
+        var blocked = Folders.Where(folder => !CanWrite(folder)).ToList();
+        if (blocked.Count == 0)
+        {
+            return null;
+        }
+
+        return string.Join("; ", blocked.Select(folder => folder == Folders[0] ? "files folder not writable" : "key folder not writable"));
+    }
+
     public string? Problem()
     {
         var blocked = Folders.Where(folder => !CanWrite(folder)).ToList();
