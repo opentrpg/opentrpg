@@ -59,7 +59,8 @@
   while the hub was down) it runs `refreshAll` too: a character sent for approval meanwhile
   reaches the DM table's "To approve".
 - `CampaignRefresher` maps each event to the providers it invalidates. Notes: the pending counter of
-  the app bar derives from the change request lists; a map update refreshes every map (deleting one
+  the app bar derives from the change request lists; shop and stash events, and `refreshAll`, reload
+  the transactions ledger (trades and stash moves write it); a map update refreshes every map (deleting one
   unlinks pins of others); the fog event refetches the map (new mask revision) and the players'
   pins depend on it; events of the campaign's game system arrive as `UnknownCampaignEvent` and go
   to `GameSystemUi.onRealtimeEvent`, ignored when the system does not know them.

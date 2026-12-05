@@ -36,8 +36,10 @@ class CampaignRefresher {
         entityId == null
             ? ref.invalidate(shopControllerProvider)
             : ref.invalidate(shopControllerProvider(entityId));
+        ref.invalidate(transactionsControllerProvider(campaignId));
       case PartyStashUpdated():
         ref.invalidate(stashControllerProvider(campaignId));
+        ref.invalidate(transactionsControllerProvider(campaignId));
       case ChangeRequestUpdated(:final characterId):
         ref.invalidate(changeRequestsControllerProvider);
         _refreshCharacters(characterId);
@@ -111,6 +113,7 @@ class CampaignRefresher {
     ref.invalidate(shopsControllerProvider(campaignId));
     ref.invalidate(shopControllerProvider);
     ref.invalidate(stashControllerProvider(campaignId));
+    ref.invalidate(transactionsControllerProvider(campaignId));
     ref.invalidate(changeRequestsControllerProvider);
     ref.invalidate(messagesControllerProvider(campaignId));
     ref.invalidate(unreadMessagesCountProvider(campaignId));

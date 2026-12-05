@@ -29,30 +29,34 @@ class _CountingShops extends FakeShopsRepository {
   }
 }
 
+Future<(FakeRealtimeHub, _CountingShops, int)> _pumpLedger(WidgetTester tester) async {
+  final hub = FakeRealtimeHub();
+  final inventory = FakeInventoryRepository();
+  final shops = _CountingShops(inventory: inventory);
+  final router = await pumpRealApp(
+    tester,
+    location: '/campaigns/c1/dm',
+    realtime: hub,
+    fakes: AppFakes(
+      campaigns: FakeCampaignsRepository(campaigns: [makeCampaign(myRole: CampaignRole.dm)]),
+      characters: FakeCharactersRepository(
+        characters: [makeCharacterJson(status: 'Active')],
+        isDm: true,
+      ),
+      inventory: inventory,
+      shops: shops,
+    ),
+  );
+  unawaited(router.push('/campaigns/c1/transactions'));
+  await tester.pumpAndSettle();
+  expect(shops.transactionReads, greaterThan(0));
+  return (hub, shops, shops.transactionReads);
+}
+
 void main() {
   group('stale screens', () {
     testWidgets('a trade by a player reloads the open ledger of the DM', (tester) async {
-      final hub = FakeRealtimeHub();
-      final inventory = FakeInventoryRepository();
-      final shops = _CountingShops(inventory: inventory);
-      final router = await pumpRealApp(
-        tester,
-        location: '/campaigns/c1/dm',
-        realtime: hub,
-        fakes: AppFakes(
-          campaigns: FakeCampaignsRepository(campaigns: [makeCampaign(myRole: CampaignRole.dm)]),
-          characters: FakeCharactersRepository(
-            characters: [makeCharacterJson(status: 'Active')],
-            isDm: true,
-          ),
-          inventory: inventory,
-          shops: shops,
-        ),
-      );
-      unawaited(router.push('/campaigns/c1/transactions'));
-      await tester.pumpAndSettle();
-      final reads = shops.transactionReads;
-      expect(reads, greaterThan(0));
+      final (hub, shops, reads) = await _pumpLedger(tester);
 
       hub.emit(const CharacterUpdated(campaignId: 'c1', characterId: 'ch1'));
       hub.emit(const ShopUpdated(campaignId: 'c1', entityId: 's1'));
@@ -60,5 +64,14 @@ void main() {
 
       expect(shops.transactionReads, reads + 1);
     });
-  }, skip: 'stale-screens audit: CORE-S3-02');
+
+    testWidgets('a stash move reloads the open ledger of the DM', (tester) async {
+      final (hub, shops, reads) = await _pumpLedger(tester);
+
+      hub.emit(const PartyStashUpdated(campaignId: 'c1'));
+      await tester.pumpAndSettle();
+
+      expect(shops.transactionReads, reads + 1);
+    });
+  });
 }
