@@ -115,12 +115,12 @@ public sealed record PlannedOriginChoice(
     {
         ArgumentNullException.ThrowIfNull(item);
         return Class is { } planned ? planned.ItemDto(item, texts)
-            : Option(item.Index) is { } option ? new(item.Index, option.TextsIn(texts).Text("name", item.Name))
-            : new(item.Index, FixedName(item, texts));
+            : Option(item.Index) is { } option ? ChoiceItemDto.Of(item.Index, option.TextsIn(texts).Named("name", item.Name))
+            : ChoiceItemDto.Of(item.Index, FixedName(item, texts));
     }
 
-    public string FixedName(ChoiceItem item, ContentTexts texts) =>
-        FixedTexts.TryGetValue(item.Index, out var t) ? texts.Name(t.Source, t.LocalizedJson, item.Name) : item.Name;
+    public ResolvedName FixedName(ChoiceItem item, ContentTexts texts) =>
+        FixedTexts.TryGetValue(item.Index, out var t) ? texts.For(t.Source, t.LocalizedJson).Named("name", item.Name) : new(item.Name, null);
 
     public string? TextSource { get; init; }
 }

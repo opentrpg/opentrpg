@@ -105,7 +105,7 @@ void main() {
             'name': 'Habilidades (raza)',
             'kind': 'Skill',
             'selected': [
-              {'index': 'insight', 'name': 'Perspicacia'},
+              {'index': 'insight', 'name': 'Perspicacia', 'originalName': 'Insight'},
             ],
           },
         ];

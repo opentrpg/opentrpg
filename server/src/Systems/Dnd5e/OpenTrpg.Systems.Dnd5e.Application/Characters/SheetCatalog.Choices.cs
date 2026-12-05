@@ -25,23 +25,23 @@ public sealed partial class SheetCatalog
         return shown ?? selection.Name;
     }
 
-    public string ChoiceItemName(CharacterChoice choice, ChoiceItem item)
+    public ResolvedName ChoiceItemName(CharacterChoice choice, ChoiceItem item)
     {
         ArgumentNullException.ThrowIfNull(choice);
         ArgumentNullException.ThrowIfNull(item);
         if (Option(item.Index) is { } option)
         {
-            return Texts.Name(option.Source, option.LocalizedJson, option.Name);
+            return Texts.For(option.Source, option.LocalizedJson).Named("name", option.Name);
         }
 
         return choice.Selection.Kind switch
         {
-            nameof(LevelChoiceKind.Resistance) => DamageTypes.Label(item.Index),
-            nameof(LevelChoiceKind.SavingThrow) or OriginChoiceKeys.SavingThrowKind => BreakdownLabels.Ability(item.Index),
+            nameof(LevelChoiceKind.Resistance) => ResolvedName.Of(DamageTypes.Label(item.Index), item.Name),
+            nameof(LevelChoiceKind.SavingThrow) or OriginChoiceKeys.SavingThrowKind => ResolvedName.Of(BreakdownLabels.Ability(item.Index), item.Name),
             nameof(LevelChoiceKind.Skill) or nameof(LevelChoiceKind.Expertise) or OriginChoiceKeys.SkillKind
-                when _skillTexts.GetValueOrDefault(item.Index) is { } skill => Texts.Name(Dnd5eCatalogSources.Srd, skill.LocalizedJson, skill.Name),
-            _ when Spell(item.Index) is { } spell => Texts.Name(spell.Source, spell.LocalizedJson, spell.Name),
-            _ => item.Name,
+                when _skillTexts.GetValueOrDefault(item.Index) is { } skill => Texts.For(Dnd5eCatalogSources.Srd, skill.LocalizedJson).Named("name", skill.Name),
+            _ when Spell(item.Index) is { } spell => Texts.For(spell.Source, spell.LocalizedJson).Named("name", spell.Name),
+            _ => new ResolvedName(item.Name, null),
         };
     }
 

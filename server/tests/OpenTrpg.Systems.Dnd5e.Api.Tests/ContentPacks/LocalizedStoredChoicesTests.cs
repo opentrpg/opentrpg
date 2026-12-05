@@ -12,7 +12,8 @@ public class LocalizedStoredChoicesTests(CatalogApiFactory factory) : IClassFixt
     private const string Pack = """
         {"formatVersion":1,"system":"dnd5e","id":"example-stored","name":"Example Stored","version":"1.0.0",
          "classes":[{"extends":"fighter","levelChoices":[{"level":3,"key":"example-stored-ward","name":"Ward Pick","kind":"Skill","choose":1,
-           "from":["athletics","acrobatics"],"localized":{"es":{"name":"Elección de guarda"}}}]}],
+           "from":["athletics","acrobatics"],"localized":{"es":{"name":"Elección de guarda"}}},
+           {"level":3,"key":"example-stored-tongue","name":"Tongue Pick","kind":"Language","choose":1,"from":["dwarvish","elvish"]}]}],
          "races":[{"index":"example-stored-folk","name":"Stored Folk","speed":30,"size":"Medium","languages":["Common"],
            "choices":{"skills":[{"key":"keen","choose":1,"from":["athletics"]}]}}]}
         """;
@@ -29,13 +30,21 @@ public class LocalizedStoredChoicesTests(CatalogApiFactory factory) : IClassFixt
         var hero = await ContentPackCreationTests.DraftAsync(s, "fighter", 2, new { str = 14, dex = 12, con = 14, @int = 10, wis = 10, cha = 8 });
         await ContentPackCreationTests.GrantAsync(s, hero.Id);
         var plan = await ContentPackCreationTests.PlanAsync(s.Player, hero.Id);
-        var answers = ContentPackCreationTests.Answers(plan, hero, c => c.Key == "example-stored-ward" ? new { key = c.Key, selected = new[] { "athletics" } } : null);
+        var answers = ContentPackCreationTests.Answers(plan, hero, c => c.Key switch
+        {
+            "example-stored-ward" => new { key = c.Key, selected = new[] { "athletics" } },
+            "example-stored-tongue" => new { key = c.Key, selected = new[] { "dwarvish" } },
+            _ => null,
+        });
         await ContentPackCreationTests.ApplyAsync(s.Player, hero.Id, new { classIndex = "fighter", hitPointsRolled = 6, subclassIndex = "champion", choices = answers });
 
         var es = await LocalizedPrerequisiteReasonsTests.GetAsync(s.Player, ItemTestHelpers.CharacterUrl(hero.Id), "es");
         var ward = Choice(es, "example-stored-ward");
         Assert.Equal("Elección de guarda", ward.GetProperty("name").GetString());
-        Assert.Equal("Atletismo", ward.GetProperty("selected")[0].GetProperty("name").GetString());
+        Assert.Equal(("Atletismo", "Athletics"), Named(ward.GetProperty("selected")[0]));
+        Assert.Null(Named(Choice(es, "example-stored-tongue").GetProperty("selected")[0]).Item2);
+        var english = await LocalizedPrerequisiteReasonsTests.GetAsync(s.Player, ItemTestHelpers.CharacterUrl(hero.Id), null);
+        Assert.Equal(("Athletics", null), Named(Choice(english, "example-stored-ward").GetProperty("selected")[0]));
 
         var folk = await ContentPackCreationTests.OriginDraftAsync(s, "example-stored-folk", null, "fighter", 1);
         using var save = new HttpRequestMessage(HttpMethod.Put, $"{ItemTestHelpers.Dnd5eCharacterUrl(folk.Id)}/origin-choices")
@@ -53,7 +62,7 @@ public class LocalizedStoredChoicesTests(CatalogApiFactory factory) : IClassFixt
         var race = await LocalizedPrerequisiteReasonsTests.GetAsync(s.Player, "/api/v1/systems/dnd5e/catalog/races/example-stored-folk", "es");
         Assert.Equal("Atletismo", race.GetProperty("choices").GetProperty("skills")[0].GetProperty("from")[0].GetProperty("name").GetString());
         var originPlan = await LocalizedPrerequisiteReasonsTests.GetAsync(s.Player, $"{ItemTestHelpers.Dnd5eCharacterUrl(folk.Id)}/origin-choices", "es");
-        Assert.Equal("Atletismo", Choice(originPlan, "race.skills.keen").GetProperty("selected")[0].GetProperty("name").GetString());
+        Assert.Equal(("Atletismo", "Athletics"), Named(Choice(originPlan, "race.skills.keen").GetProperty("selected")[0]));
     }
 
     [Fact]
@@ -66,6 +75,9 @@ public class LocalizedStoredChoicesTests(CatalogApiFactory factory) : IClassFixt
         Assert.Equal("Atletismo", Athletics(await LocalizedPrerequisiteReasonsTests.GetAsync(s.Player, ItemTestHelpers.CharacterUrl(hero.Id), "es")));
         Assert.Equal("Athletics", Athletics(await LocalizedPrerequisiteReasonsTests.GetAsync(s.Player, ItemTestHelpers.CharacterUrl(hero.Id), null)));
     }
+
+    private static (string?, string?) Named(JsonElement item) =>
+        (item.GetProperty("name").GetString(), item.TryGetProperty("originalName", out var original) ? original.GetString() : null);
 
     private static JsonElement Choice(JsonElement detail, string key) =>
         detail.GetProperty("choices").EnumerateArray().Single(c => c.GetProperty("key").GetString() == key);

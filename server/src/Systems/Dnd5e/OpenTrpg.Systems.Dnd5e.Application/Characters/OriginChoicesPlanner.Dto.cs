@@ -94,7 +94,7 @@ public sealed partial class OriginChoicesPlanner
                     answer?.Ability)
                 {
                     RemovedSavingThrows = answer?.RemovedSavingThrows ?? [],
-                    Fixed = c.Fixed.Select(f => new ChoiceItemDto(f.Index, c.FixedName(f, texts))).ToList(),
+                    Fixed = c.Fixed.Select(f => ChoiceItemDto.Of(f.Index, c.FixedName(f, texts))).ToList(),
                     Label = c.Label is { } label ? texts.For(c.TextSource, c.LabelLocalized).Text("label", label) : null,
                 };
             })

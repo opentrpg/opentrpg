@@ -6794,11 +6794,13 @@
           "fixed": [
             {
               "index": "insight",
-              "name": "Perspicacia"
+              "name": "Perspicacia",
+              "originalName": "Insight"
             },
             {
               "index": "religion",
-              "name": "Religión"
+              "name": "Religión",
+              "originalName": "Religion"
             }
           ],
           "label": null,
@@ -7355,7 +7357,8 @@
           "selected": [
             {
               "index": "smiths-tools",
-              "name": "Herramientas de herrero"
+              "name": "Herramientas de herrero",
+              "originalName": "Smith's Tools"
             }
           ],
           "feat": null,
@@ -7393,11 +7396,13 @@
           "fixed": [
             {
               "index": "insight",
-              "name": "Perspicacia"
+              "name": "Perspicacia",
+              "originalName": "Insight"
             },
             {
               "index": "religion",
-              "name": "Religión"
+              "name": "Religión",
+              "originalName": "Religion"
             }
           ],
           "label": null,
@@ -9313,7 +9318,8 @@
           "selected": [
             {
               "index": "smiths-tools",
-              "name": "Smith's Tools"
+              "name": "Smith's Tools",
+              "originalName": null
             }
           ],
           "replaced": [],
@@ -11220,7 +11226,8 @@
           "selected": [
             {
               "index": "smiths-tools",
-              "name": "Smith's Tools"
+              "name": "Smith's Tools",
+              "originalName": null
             }
           ],
           "replaced": [],
@@ -13116,7 +13123,8 @@
           "selected": [
             {
               "index": "smiths-tools",
-              "name": "Smith's Tools"
+              "name": "Smith's Tools",
+              "originalName": null
             }
           ],
           "replaced": [],
@@ -14835,7 +14843,8 @@
           "selected": [
             {
               "index": "smiths-tools",
-              "name": "Smith's Tools"
+              "name": "Smith's Tools",
+              "originalName": null
             }
           ],
           "replaced": [],
@@ -16554,7 +16563,8 @@
           "selected": [
             {
               "index": "smiths-tools",
-              "name": "Smith's Tools"
+              "name": "Smith's Tools",
+              "originalName": null
             }
           ],
           "replaced": [],
@@ -18274,7 +18284,8 @@
             "selected": [
               {
                 "index": "smiths-tools",
-                "name": "Smith's Tools"
+                "name": "Smith's Tools",
+                "originalName": null
               }
             ],
             "replaced": [],
@@ -20002,7 +20013,8 @@
           "selected": [
             {
               "index": "smiths-tools",
-              "name": "Smith's Tools"
+              "name": "Smith's Tools",
+              "originalName": null
             }
           ],
           "replaced": [],
@@ -21721,7 +21733,8 @@
           "selected": [
             {
               "index": "smiths-tools",
-              "name": "Smith's Tools"
+              "name": "Smith's Tools",
+              "originalName": null
             }
           ],
           "replaced": [],
@@ -23440,7 +23453,8 @@
           "selected": [
             {
               "index": "smiths-tools",
-              "name": "Smith's Tools"
+              "name": "Smith's Tools",
+              "originalName": null
             }
           ],
           "replaced": [],
@@ -25159,7 +25173,8 @@
           "selected": [
             {
               "index": "smiths-tools",
-              "name": "Smith's Tools"
+              "name": "Smith's Tools",
+              "originalName": null
             }
           ],
           "replaced": [],
@@ -26879,7 +26894,8 @@
             "selected": [
               {
                 "index": "smiths-tools",
-                "name": "Smith's Tools"
+                "name": "Smith's Tools",
+                "originalName": null
               }
             ],
             "replaced": [],
@@ -28740,7 +28756,8 @@
           "selected": [
             {
               "index": "smiths-tools",
-              "name": "Smith's Tools"
+              "name": "Smith's Tools",
+              "originalName": null
             }
           ],
           "replaced": [],
@@ -30517,7 +30534,8 @@
           "selected": [
             {
               "index": "smiths-tools",
-              "name": "Smith's Tools"
+              "name": "Smith's Tools",
+              "originalName": null
             }
           ],
           "replaced": [],
@@ -32266,7 +32284,8 @@
           "selected": [
             {
               "index": "smiths-tools",
-              "name": "Smith's Tools"
+              "name": "Smith's Tools",
+              "originalName": null
             }
           ],
           "replaced": [],
@@ -33985,7 +34004,8 @@
           "selected": [
             {
               "index": "smiths-tools",
-              "name": "Smith's Tools"
+              "name": "Smith's Tools",
+              "originalName": null
             }
           ],
           "replaced": [],
@@ -35828,7 +35848,8 @@
           "selected": [
             {
               "index": "smiths-tools",
-              "name": "Smith's Tools"
+              "name": "Smith's Tools",
+              "originalName": null
             }
           ],
           "replaced": [],
@@ -37547,7 +37568,8 @@
           "selected": [
             {
               "index": "smiths-tools",
-              "name": "Smith's Tools"
+              "name": "Smith's Tools",
+              "originalName": null
             }
           ],
           "replaced": [],
@@ -39266,7 +39288,8 @@
           "selected": [
             {
               "index": "smiths-tools",
-              "name": "Smith's Tools"
+              "name": "Smith's Tools",
+              "originalName": null
             }
           ],
           "replaced": [],
@@ -43329,7 +43352,8 @@
           "selected": [
             {
               "index": "smiths-tools",
-              "name": "Smith's Tools"
+              "name": "Smith's Tools",
+              "originalName": null
             }
           ],
           "replaced": [],
@@ -43348,7 +43372,8 @@
           "selected": [
             {
               "index": "evocation",
-              "name": "Evocation"
+              "name": "Evocation",
+              "originalName": null
             }
           ],
           "replaced": [],
@@ -43367,11 +43392,13 @@
           "selected": [
             {
               "index": "alarm",
-              "name": "Alarm"
+              "name": "Alarm",
+              "originalName": null
             },
             {
               "index": "burning-hands",
-              "name": "Burning Hands"
+              "name": "Burning Hands",
+              "originalName": null
             }
           ],
           "replaced": [],
@@ -45257,7 +45284,8 @@
           "selected": [
             {
               "index": "smiths-tools",
-              "name": "Smith's Tools"
+              "name": "Smith's Tools",
+              "originalName": null
             }
           ],
           "replaced": [],
@@ -45276,11 +45304,13 @@
           "selected": [
             {
               "index": "alarm",
-              "name": "Alarm"
+              "name": "Alarm",
+              "originalName": null
             },
             {
               "index": "burning-hands",
-              "name": "Burning Hands"
+              "name": "Burning Hands",
+              "originalName": null
             }
           ],
           "replaced": [],
@@ -45299,7 +45329,8 @@
           "selected": [
             {
               "index": "evocation",
-              "name": "Evocation"
+              "name": "Evocation",
+              "originalName": null
             }
           ],
           "replaced": [],
@@ -48181,7 +48212,8 @@
           "selected": [
             {
               "index": "smiths-tools",
-              "name": "Smith's Tools"
+              "name": "Smith's Tools",
+              "originalName": null
             }
           ],
           "replaced": [],
@@ -48200,11 +48232,13 @@
           "selected": [
             {
               "index": "alarm",
-              "name": "Alarm"
+              "name": "Alarm",
+              "originalName": null
             },
             {
               "index": "burning-hands",
-              "name": "Burning Hands"
+              "name": "Burning Hands",
+              "originalName": null
             }
           ],
           "replaced": [],
@@ -48223,7 +48257,8 @@
           "selected": [
             {
               "index": "evocation",
-              "name": "Evocation"
+              "name": "Evocation",
+              "originalName": null
             }
           ],
           "replaced": [],
@@ -50482,7 +50517,8 @@
           "selected": [
             {
               "index": "smiths-tools",
-              "name": "Smith's Tools"
+              "name": "Smith's Tools",
+              "originalName": null
             }
           ],
           "replaced": [],
@@ -50501,11 +50537,13 @@
           "selected": [
             {
               "index": "alarm",
-              "name": "Alarm"
+              "name": "Alarm",
+              "originalName": null
             },
             {
               "index": "burning-hands",
-              "name": "Burning Hands"
+              "name": "Burning Hands",
+              "originalName": null
             }
           ],
           "replaced": [],
@@ -50524,7 +50562,8 @@
           "selected": [
             {
               "index": "evocation",
-              "name": "Evocation"
+              "name": "Evocation",
+              "originalName": null
             }
           ],
           "replaced": [],
@@ -54475,7 +54514,8 @@
           "selected": [
             {
               "index": "smiths-tools",
-              "name": "Smith's Tools"
+              "name": "Smith's Tools",
+              "originalName": null
             }
           ],
           "replaced": [],
@@ -54494,11 +54534,13 @@
           "selected": [
             {
               "index": "alarm",
-              "name": "Alarm"
+              "name": "Alarm",
+              "originalName": null
             },
             {
               "index": "burning-hands",
-              "name": "Burning Hands"
+              "name": "Burning Hands",
+              "originalName": null
             }
           ],
           "replaced": [],
@@ -54517,7 +54559,8 @@
           "selected": [
             {
               "index": "evocation",
-              "name": "Evocation"
+              "name": "Evocation",
+              "originalName": null
             }
           ],
           "replaced": [],
@@ -57384,7 +57427,8 @@
           "selected": [
             {
               "index": "smiths-tools",
-              "name": "Smith's Tools"
+              "name": "Smith's Tools",
+              "originalName": null
             }
           ],
           "replaced": [],
@@ -57403,11 +57447,13 @@
           "selected": [
             {
               "index": "alarm",
-              "name": "Alarm"
+              "name": "Alarm",
+              "originalName": null
             },
             {
               "index": "burning-hands",
-              "name": "Burning Hands"
+              "name": "Burning Hands",
+              "originalName": null
             }
           ],
           "replaced": [],
@@ -57426,7 +57472,8 @@
           "selected": [
             {
               "index": "evocation",
-              "name": "Evocation"
+              "name": "Evocation",
+              "originalName": null
             }
           ],
           "replaced": [],
@@ -59581,7 +59628,8 @@
           "selected": [
             {
               "index": "smiths-tools",
-              "name": "Smith's Tools"
+              "name": "Smith's Tools",
+              "originalName": null
             }
           ],
           "replaced": [],
@@ -59600,11 +59648,13 @@
           "selected": [
             {
               "index": "alarm",
-              "name": "Alarm"
+              "name": "Alarm",
+              "originalName": null
             },
             {
               "index": "burning-hands",
-              "name": "Burning Hands"
+              "name": "Burning Hands",
+              "originalName": null
             }
           ],
           "replaced": [],
@@ -59623,7 +59673,8 @@
           "selected": [
             {
               "index": "evocation",
-              "name": "Evocation"
+              "name": "Evocation",
+              "originalName": null
             }
           ],
           "replaced": [],
@@ -61778,7 +61829,8 @@
           "selected": [
             {
               "index": "smiths-tools",
-              "name": "Smith's Tools"
+              "name": "Smith's Tools",
+              "originalName": null
             }
           ],
           "replaced": [],
@@ -61797,11 +61849,13 @@
           "selected": [
             {
               "index": "alarm",
-              "name": "Alarm"
+              "name": "Alarm",
+              "originalName": null
             },
             {
               "index": "burning-hands",
-              "name": "Burning Hands"
+              "name": "Burning Hands",
+              "originalName": null
             }
           ],
           "replaced": [],
@@ -61820,7 +61874,8 @@
           "selected": [
             {
               "index": "evocation",
-              "name": "Evocation"
+              "name": "Evocation",
+              "originalName": null
             }
           ],
           "replaced": [],
@@ -64004,7 +64059,8 @@
           "selected": [
             {
               "index": "smiths-tools",
-              "name": "Smith's Tools"
+              "name": "Smith's Tools",
+              "originalName": null
             }
           ],
           "replaced": [],
@@ -64023,11 +64079,13 @@
           "selected": [
             {
               "index": "alarm",
-              "name": "Alarm"
+              "name": "Alarm",
+              "originalName": null
             },
             {
               "index": "burning-hands",
-              "name": "Burning Hands"
+              "name": "Burning Hands",
+              "originalName": null
             }
           ],
           "replaced": [],
@@ -64046,7 +64104,8 @@
           "selected": [
             {
               "index": "evocation",
-              "name": "Evocation"
+              "name": "Evocation",
+              "originalName": null
             }
           ],
           "replaced": [],

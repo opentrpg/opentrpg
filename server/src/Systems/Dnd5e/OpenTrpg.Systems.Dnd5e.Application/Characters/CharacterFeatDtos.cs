@@ -71,7 +71,11 @@ public sealed record CharacterFeatureDto(
 
 public sealed record ChoiceItemDto(string Index, string Name)
 {
+    public string? OriginalName { get; init; }
+
     public static ChoiceItemDto From(ChoiceItem item) => new(item.Index, item.Name);
+
+    public static ChoiceItemDto Of(string index, ResolvedName name) => new(index, name.Name) { OriginalName = name.OriginalName };
 }
 
 public sealed record CharacterChoiceDto(
@@ -88,11 +92,11 @@ public sealed record CharacterChoiceDto(
     string? Ability,
     DateTimeOffset CreatedAt)
 {
-    public static CharacterChoiceDto From(CharacterChoice choice, string name, Func<ChoiceItem, string> nameOf)
+    public static CharacterChoiceDto From(CharacterChoice choice, string name, Func<ChoiceItem, ResolvedName> nameOf)
     {
         ArgumentNullException.ThrowIfNull(choice);
         ArgumentNullException.ThrowIfNull(nameOf);
-        ChoiceItemDto Item(ChoiceItem item) => new(item.Index, nameOf(item));
+        ChoiceItemDto Item(ChoiceItem item) => ChoiceItemDto.Of(item.Index, nameOf(item));
         var selection = choice.Selection;
         return new CharacterChoiceDto(
             choice.Id,

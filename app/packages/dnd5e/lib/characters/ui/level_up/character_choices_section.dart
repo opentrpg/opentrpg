@@ -3,6 +3,7 @@ import 'package:opentrpg_core/core/theme/components.dart' show SectionHeader;
 
 import '../../../l10n/dnd5e_l10n.dart';
 import '../../domain/character_format.dart' show abilityAbbreviation;
+import '../../domain/choice_item_names.dart';
 import '../../domain/class_theme.dart';
 import '../../models.dart';
 
@@ -11,14 +12,15 @@ String describeCharacterChoice(
   CharacterChoice choice, {
   CharacterOptionCost? Function(String index)? costOf,
 }) {
-  String withCost(String index, String name) {
-    final cost = costOf?.call(index);
-    return cost == null ? name : '$name (${cost.label})';
+  String shown(ChoiceItem item) => choiceItemShown(l, choice.kind, item);
+  String withCost(ChoiceItem item) {
+    final cost = costOf?.call(item.index);
+    return cost == null ? shown(item) : '${shown(item)} (${cost.label})';
   }
 
   if (choice.feat != null) {
     final ability = choice.ability;
-    final name = withCost(choice.feat!.index, choice.feat!.name);
+    final name = withCost(choice.feat!);
     return ability == null ? name : '$name (+1 ${abilityAbbreviation(l, ability)})';
   }
   if (choice.asi.isNotEmpty) {
@@ -27,8 +29,8 @@ String describeCharacterChoice(
         if ((choice.asi[key] ?? 0) > 0) '+${choice.asi[key]} ${abilityAbbreviation(l, key)}',
     ].join(', ');
   }
-  final names = choice.selected.map((s) => withCost(s.index, s.name)).join(', ');
-  final replaced = choice.replaced.map((r) => r.name).join(', ');
+  final names = choice.selected.map(withCost).join(', ');
+  final replaced = choice.replaced.map(shown).join(', ');
   if (replaced.isEmpty) return names.isEmpty ? '—' : names;
   return names.isEmpty
       ? l.levelUpChoicesReplaces(replaced)

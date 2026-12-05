@@ -40,4 +40,7 @@ LevelUpOption choiceOptionForDisplay(Dnd5eLocalizations l, String? kind, LevelUp
 }
 
 String choiceItemsText(Dnd5eLocalizations l, String? kind, Iterable<ChoiceItem> items) =>
-    items.map((i) => choiceItemName(l, kind, i.index, i.name)).join(', ');
+    items.map((i) => choiceItemShown(l, kind, i)).join(', ');
+
+String choiceItemShown(Dnd5eLocalizations l, String? kind, ChoiceItem item) =>
+    choiceItemName(l, kind, item.index, item.name, originalName: item.originalName);

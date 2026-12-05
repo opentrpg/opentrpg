@@ -90,7 +90,8 @@
   matches the rule's original, origin choices rebuild their generated name ("Skills (race)", the trait
   name) from the key, granted options read "Granted option", and a replacement stores an empty name that
   reads "Replacement". The picked items (`CharacterChoiceDto.selected`, `feat`) name options, skills,
-  damage types, abilities and loaded spells through the request texts (`SheetCatalog.ChoiceItemName`).
+  damage types, abilities and loaded spells through the request texts (`SheetCatalog.ChoiceItemName`)
+  and carry `originalName` when the name was translated, so the app relabels only the others.
   The stored name stays only as the fallback when the rule is gone or renamed. The sheet catalog loads
   the level choice rules of the character's classes for this.
 - Validation messages of level-up, origin, invalid-choice and rest answers name the choice and the
@@ -109,7 +110,7 @@
 - The fixed and known items of a level-up choice and the answers shown in the origin plan (`selected`,
   `feat`) keep their stored originals (they are written back as picks) and get their names in the
   request language only in the DTO (`PlannedChoice.ItemTexts`, `PlannedChoice.ItemDto`,
-  `PlannedOriginChoice.ItemDto`).
+  `PlannedOriginChoice.ItemDto`), with `originalName` when translated (`ChoiceItemDto.Of`).
 - Companion stat parts that name the owner's class ("<class> level") use the class name in the request
   language (`CompanionOwner.ClassName`), never a pack class index.
 - The origin cantrip choice names its spell list class in the request language ("From the <class>

@@ -4,13 +4,18 @@ import '../../i18n/glossary.dart';
 import 'json_support.dart';
 
 class ChoiceItem {
-  const ChoiceItem({required this.index, required this.name});
+  const ChoiceItem({required this.index, required this.name, this.originalName});
   factory ChoiceItem.fromJson(Map<String, dynamic> json) {
     final index = jsonStr(json['index']);
-    return ChoiceItem(index: index, name: jsonStr(json['name'], index));
+    return ChoiceItem(
+      index: index,
+      name: jsonStr(json['name'], index),
+      originalName: jsonStrOrNull(json['originalName']),
+    );
   }
   final String index;
   final String name;
+  final String? originalName;
 }
 
 class CharacterChoice {

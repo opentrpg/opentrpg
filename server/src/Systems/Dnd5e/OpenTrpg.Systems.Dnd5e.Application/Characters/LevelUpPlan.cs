@@ -77,8 +77,8 @@ public sealed partial record PlannedChoice(LevelChoiceRule Rule, int Required, b
     {
         ArgumentNullException.ThrowIfNull(item);
         ArgumentNullException.ThrowIfNull(texts);
-        return Option(item.Index) is { } option ? new(item.Index, option.TextsIn(texts).Text("name", item.Name))
-            : ItemTexts.TryGetValue(item.Index, out var t) ? new(item.Index, texts.Name(t.Source, t.LocalizedJson, item.Name))
+        return Option(item.Index) is { } option ? ChoiceItemDto.Of(item.Index, option.TextsIn(texts).Named("name", item.Name))
+            : ItemTexts.TryGetValue(item.Index, out var t) ? ChoiceItemDto.Of(item.Index, texts.For(t.Source, t.LocalizedJson).Named("name", item.Name))
             : ChoiceItemDto.From(item);
     }
 
