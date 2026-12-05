@@ -15,7 +15,7 @@ public static class LocalizationSetup
             SupportedCultures = [CultureInfo.CurrentCulture],
             SupportedUICultures = [.. SupportedUiCultures.Select(c => new CultureInfo(c))],
             FallBackToParentUICultures = true,
-            RequestCultureProviders = [new AcceptLanguageHeaderRequestCultureProvider()],
+            RequestCultureProviders = [new AcceptLanguageHeaderRequestCultureProvider { MaximumAcceptLanguageHeaderValuesToTry = 0 }],
         };
         return app.UseRequestLocalization(options);
     }

@@ -8,7 +8,9 @@
   `string.Format(Strings.Key, args)` for templates. The Domain uses the same mechanism without any
   package dependency.
 - The UI culture comes only from `Accept-Language` (`en` or `es`, parent cultures accepted),
-  falling back to English. The formatting culture is not changed, so numbers keep the format they
+  falling back to English. Every language of the header is tried in order of preference, not
+  only the first three, so a device that lists unsupported languages before Spanish gets the
+  Spanish texts its app shows. The formatting culture is not changed, so numbers keep the format they
   had.
 - Text read per request must be read when the message is built: FluentValidation messages use the
   `WithMessage(_ => ...)` overload, never a string fixed when the validator is created, and no

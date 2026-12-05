@@ -12,6 +12,7 @@ public sealed class LocalizationTests(ApiFactory factory) : IClassFixture<ApiFac
     [InlineData("fr", "Unauthorized.")]
     [InlineData("es", "No autorizado.")]
     [InlineData("es-AR,en;q=0.5", "No autorizado.")]
+    [InlineData("fr-FR, fr;q=0.9, de-DE;q=0.8, de;q=0.7, es-ES;q=0.6, es;q=0.5", "No autorizado.")]
     public async Task Problem_titles_follow_the_accept_language_header(string? acceptLanguage, string title)
     {
         var client = factory.CreateClient();
