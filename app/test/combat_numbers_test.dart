@@ -20,6 +20,7 @@ Future<void> _pumpStatus(
   List<Map<String, dynamic>> resistances = const [],
   Map<String, dynamic> sheetExtra = const {},
   Map<String, dynamic> breakdowns = const {},
+  List<Map<String, dynamic>> counters = const [],
 }) async {
   tester.view.physicalSize = const Size(412, 2400);
   tester.view.devicePixelRatio = 1;
@@ -28,7 +29,7 @@ Future<void> _pumpStatus(
     characters: [
       makeCharacterJson(
         status: 'Active',
-        combat: makeCombatJson(),
+        combat: {...makeCombatJson(), 'counters': counters},
         classes: classes,
         spellcasting: spellcasting,
         resistances: resistances,
@@ -103,6 +104,23 @@ void main() {
       expect(find.byKey(const Key('combat-numbers')), findsOneWidget);
       expect(find.textContaining('Spell save DC'), findsNothing);
       expect(find.textContaining('Spell attack'), findsNothing);
+    });
+
+    testWidgets('Status reads numbers, defenses, conditions and then counters', (tester) async {
+      await _pumpStatus(
+        tester,
+        resistances: [
+          {'damageType': 'poison', 'source': 'race', 'label': 'Dwarven Resilience'},
+        ],
+        counters: [
+          {'key': 'tally', 'name': 'Tally', 'value': 2, 'max': 10},
+        ],
+      );
+      final order = ['combat-numbers', 'defenses', 'combat-conditions', 'combat-counters'];
+      double top(String key) => tester.getTopLeft(find.byKey(Key(key))).dy;
+      for (var i = 1; i < order.length; i++) {
+        expect(top(order[i]), greaterThan(top(order[i - 1])), reason: order[i]);
+      }
     });
 
     testWidgets('the defenses show their chips and hide when empty', (tester) async {

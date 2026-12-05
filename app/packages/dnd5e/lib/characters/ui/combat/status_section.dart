@@ -30,6 +30,8 @@ class CombatStatusSection extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
+        CombatNumbersGroup(character: character, canEdit: canEdit, isDm: isDm),
+        CombatDefensesGroup(sheet: character.sheet),
         if (conditions)
           CombatGroup(
             key: const Key('combat-conditions'),
@@ -42,8 +44,6 @@ class CombatStatusSection extends StatelessWidget {
             ],
           ),
         CountersGroup(character: character, canEdit: canEdit),
-        CombatNumbersGroup(character: character, canEdit: canEdit, isDm: isDm),
-        CombatDefensesGroup(sheet: character.sheet),
       ],
     );
   }

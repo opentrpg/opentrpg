@@ -23,7 +23,8 @@
   a dark vignette at 0 hit points.
 
 ## Status tab
-- Order: conditions, counters, combat numbers, defenses.
+- Order: combat numbers, defenses, conditions (with concentration; wide layouts keep them in the
+  side panel), counters. Death saves stay in the hit points header.
 - `CombatNumbersGroup`: a `NumberTileGrid` of AC, initiative (its corner rolls it), speed and every
   extra speed in the units setting, one spell save DC and one spell attack per spellcasting entry
   (with several, the class is the tile's `qualifier`, a smaller line under the label; none without
