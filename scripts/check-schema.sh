@@ -9,6 +9,7 @@ export App__PublicUrl=https://opentrpg.example.com
 dotnet tool restore >/dev/null
 (
   cd server
+  dotnet restore src/Core/OpenTrpg.Core.Api >/dev/null
   dotnet ef database update -c CoreSchemaContext -p src/Core/OpenTrpg.Core.Infrastructure -s src/Core/OpenTrpg.Core.Api >/dev/null
   dotnet ef database update -c Dnd5eSchemaContext -p src/Systems/Dnd5e/OpenTrpg.Systems.Dnd5e.Infrastructure -s src/Core/OpenTrpg.Core.Api >/dev/null
 )
