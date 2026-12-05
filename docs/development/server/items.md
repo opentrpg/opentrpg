@@ -63,7 +63,9 @@
   be given back; money is never withdrawn below 0; splitting money leaves the remainder in the stash.
   Money movements are `StashMoneyAdd` and `StashMoneySplit` transactions; their names and the stash money
   messages quote the system's money noun (`ICurrencySystem.Noun`), checked before the unit-less domain guards.
-- Shops: players only see open shops (404 otherwise). Buying and selling are atomic (one
+- Shops: players only see open shops (404 otherwise). Every shop write (create, edit, open or close,
+  delete, an item added, edited or removed, a trade) publishes `shop.updated` with the shop id
+  (`ShopEventPublisher`): to the campaign when the shop is or was open, otherwise to the DMs only. Buying and selling are atomic (one
   `SaveChanges`); the versions of the character and the shop item make concurrent trades fail with
   409. Selling pays the shop's buyback percentage of the matching shop item's price or the template
   cost; attuned items cannot be sold. Bulk adds are all or nothing.

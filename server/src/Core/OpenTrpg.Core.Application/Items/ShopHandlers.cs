@@ -19,7 +19,7 @@ public sealed class ListShopsHandler(ICampaignAccess access, IShopRepository sho
     }
 }
 
-public sealed class CreateShopHandler(ICampaignAccess access, IShopRepository shops, ShopLoader loader, IUnitOfWork unitOfWork, IDateTimeProvider clock)
+public sealed class CreateShopHandler(ICampaignAccess access, IShopRepository shops, ShopLoader loader, ShopEventPublisher events, IUnitOfWork unitOfWork, IDateTimeProvider clock)
 {
     public async Task<ShopDto> HandleAsync(Guid currentUserId, Guid campaignId, CreateShopRequest request, CancellationToken cancellationToken = default)
     {
@@ -27,6 +27,7 @@ public sealed class CreateShopHandler(ICampaignAccess access, IShopRepository sh
         var shop = Shop.Create(campaignId, request.Name, request.Description, request.BuybackPercent, clock.UtcNow);
         shops.Add(shop);
         await unitOfWork.SaveChangesAsync(cancellationToken);
+        await events.UpdatedAsync(shop, cancellationToken);
         return await loader.ToDtoAsync(shop, cancellationToken);
     }
 }
@@ -40,29 +41,31 @@ public sealed class GetShopHandler(ShopLoader loader)
     }
 }
 
-public sealed class UpdateShopHandler(ShopLoader loader, IUnitOfWork unitOfWork, ICampaignNotifier notifier, IDateTimeProvider clock)
+public sealed class UpdateShopHandler(ShopLoader loader, ShopEventPublisher events, IUnitOfWork unitOfWork, IDateTimeProvider clock)
 {
     public async Task<ShopDto> HandleAsync(Guid currentUserId, Guid shopId, UpdateShopRequest request, CancellationToken cancellationToken = default)
     {
         var shop = await loader.LoadForDmAsync(shopId, currentUserId, cancellationToken);
+        var wasOpen = shop.IsOpen;
         shop.Update(request.Name, request.Description, request.IsOpen, request.BuybackPercent, clock.UtcNow);
         await unitOfWork.SaveChangesAsync(cancellationToken);
-        await notifier.NotifyAsync(new CampaignEvent(CampaignEventTypes.ShopUpdated, shop.CampaignId, null, shop.Id, clock.UtcNow), cancellationToken);
+        await events.UpdatedAsync(shop, cancellationToken, wasOpen);
         return await loader.ToDtoAsync(shop, cancellationToken);
     }
 }
 
-public sealed class DeleteShopHandler(ShopLoader loader, IShopRepository shops, IUnitOfWork unitOfWork)
+public sealed class DeleteShopHandler(ShopLoader loader, IShopRepository shops, ShopEventPublisher events, IUnitOfWork unitOfWork)
 {
     public async Task HandleAsync(Guid currentUserId, Guid shopId, CancellationToken cancellationToken = default)
     {
         var shop = await loader.LoadForDmAsync(shopId, currentUserId, cancellationToken);
         shops.Remove(shop);
         await unitOfWork.SaveChangesAsync(cancellationToken);
+        await events.UpdatedAsync(shop, cancellationToken);
     }
 }
 
-public sealed class AddShopItemHandler(ShopLoader loader, IUnitOfWork unitOfWork, IDateTimeProvider clock)
+public sealed class AddShopItemHandler(ShopLoader loader, ShopEventPublisher events, IUnitOfWork unitOfWork, IDateTimeProvider clock)
 {
     public async Task<ShopItemDto> HandleAsync(Guid currentUserId, Guid shopId, AddShopItemRequest request, CancellationToken cancellationToken = default)
     {
@@ -71,11 +74,12 @@ public sealed class AddShopItemHandler(ShopLoader loader, IUnitOfWork unitOfWork
         var items = await loader.ItemsAsync(shop.CampaignId, cancellationToken);
         var item = shop.AddItem(template?.Id, request.Overrides?.ToDomain(items) ?? ItemOverrides.None(), request.Price, request.Stock, clock.UtcNow);
         await unitOfWork.SaveChangesAsync(cancellationToken);
+        await events.UpdatedAsync(shop, cancellationToken);
         return ShopItemDto.From(item, template, items);
     }
 }
 
-public sealed class AddShopItemsBulkHandler(ShopLoader loader, IItemTemplateRepository templates, IUnitOfWork unitOfWork, IDateTimeProvider clock)
+public sealed class AddShopItemsBulkHandler(ShopLoader loader, IItemTemplateRepository templates, ShopEventPublisher events, IUnitOfWork unitOfWork, IDateTimeProvider clock)
 {
     public async Task<ShopDto> HandleAsync(Guid currentUserId, Guid shopId, AddShopItemsBulkRequest request, CancellationToken cancellationToken = default)
     {
@@ -96,11 +100,12 @@ public sealed class AddShopItemsBulkHandler(ShopLoader loader, IItemTemplateRepo
         }
 
         await unitOfWork.SaveChangesAsync(cancellationToken);
+        await events.UpdatedAsync(shop, cancellationToken);
         return await loader.ToDtoAsync(shop, cancellationToken);
     }
 }
 
-public sealed class UpdateShopItemHandler(ShopLoader loader, IUnitOfWork unitOfWork)
+public sealed class UpdateShopItemHandler(ShopLoader loader, ShopEventPublisher events, IUnitOfWork unitOfWork)
 {
     public async Task<ShopItemDto> HandleAsync(Guid currentUserId, Guid shopId, Guid shopItemId, UpdateShopItemRequest request, CancellationToken cancellationToken = default)
     {
@@ -109,16 +114,18 @@ public sealed class UpdateShopItemHandler(ShopLoader loader, IUnitOfWork unitOfW
         var items = await loader.ItemsAsync(shop.CampaignId, cancellationToken);
         item.Update(request.Price, request.Stock.IsSet, request.Stock.Value, request.Overrides?.ToDomain(items), request.SortOrder);
         await unitOfWork.SaveChangesAsync(cancellationToken);
+        await events.UpdatedAsync(shop, cancellationToken);
         return await loader.ToDtoAsync(shop, item, cancellationToken);
     }
 }
 
-public sealed class DeleteShopItemHandler(ShopLoader loader, IUnitOfWork unitOfWork, IDateTimeProvider clock)
+public sealed class DeleteShopItemHandler(ShopLoader loader, ShopEventPublisher events, IUnitOfWork unitOfWork, IDateTimeProvider clock)
 {
     public async Task HandleAsync(Guid currentUserId, Guid shopId, Guid shopItemId, CancellationToken cancellationToken = default)
     {
         var shop = await loader.LoadForDmAsync(shopId, currentUserId, cancellationToken);
         shop.RemoveItem(shopItemId, clock.UtcNow);
         await unitOfWork.SaveChangesAsync(cancellationToken);
+        await events.UpdatedAsync(shop, cancellationToken);
     }
 }

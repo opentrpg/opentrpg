@@ -74,6 +74,7 @@ public static partial class DependencyInjection
         services.AddScoped<RemoveInventoryItemHandler>();
         services.AddScoped<AdjustMoneyHandler>();
         services.AddScoped<ShopLoader>();
+        services.AddScoped<ShopEventPublisher>();
         services.AddScoped<TradeLoader>();
         services.AddScoped<ListShopsHandler>();
         services.AddScoped<CreateShopHandler>();
