@@ -12,6 +12,7 @@ import '../../features/items/data/items_controllers.dart';
 import '../../features/maps/data/maps_controllers.dart';
 import '../../features/session/data/session_controllers.dart';
 import '../../features/sessions/data/sessions_controllers.dart';
+import '../cache/stale_data.dart';
 import '../catalog/catalog_sources.dart';
 import '../systems/system_registry.dart';
 import 'realtime_events.dart';
@@ -30,6 +31,11 @@ class CampaignRefresher {
 
   final Ref ref;
   final String campaignId;
+
+  bool servedOffline() => ref
+      .read(staleDataProvider)
+      .keys
+      .any((key) => '${key.split('?').first}/'.contains('/campaigns/$campaignId/'));
 
   void handle(CampaignEvent event) {
     switch (event) {

@@ -9,7 +9,6 @@ import 'app_visibility.dart';
 import '../auth/auth_controller.dart';
 import '../auth/auth_state.dart';
 import '../auth/session_end.dart';
-import '../cache/stale_data.dart';
 import '../network/connectivity.dart';
 import 'background_connection.dart';
 import '../../features/campaigns/data/campaigns_controller.dart';
@@ -160,7 +159,7 @@ class CampaignRealtime extends Notifier<RealtimeState> {
         link.attempt = 0;
         ref.read(connectivityProvider.notifier).reportRequestSucceeded();
         if (_joined) ref.read(sessionAlertsProvider).catchUp();
-        if ((!_joined && _missedBeforeJoin) || _servedFromCache()) _refresher.refreshAll();
+        if ((!_joined && _missedBeforeJoin) || _refresher.servedOffline()) _refresher.refreshAll();
         _joined = true;
         next = next.copyWith(nextRetryAt: () => null, lastConnectedAt: DateTime.now());
       case RealtimeStatus.disconnected:
@@ -173,11 +172,6 @@ class CampaignRealtime extends Notifier<RealtimeState> {
     }
     state = next;
   }
-
-  bool _servedFromCache() => ref
-      .read(staleDataProvider)
-      .keys
-      .any((key) => '${key.split('?').first}/'.contains('/campaigns/$campaignId/'));
 
   void _onEvent(RealtimeLink link, CampaignEvent event) {
     if (!link.alive) return;
