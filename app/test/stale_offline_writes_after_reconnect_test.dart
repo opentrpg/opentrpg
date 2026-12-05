@@ -8,7 +8,7 @@ import 'package:opentrpg_core/features/campaigns/ui/campaign_shell.dart';
 import 'realtime_fixtures.dart';
 
 void main() {
-  group('stale-screens audit', () {
+  group('stale screens', () {
     testWidgets('once the hub is back, writes are enabled again without any read', (tester) async {
       final (:hub, characters: _, stash: _, router: _) = await pumpRealtimeShell(tester);
       final container = ProviderScope.containerOf(tester.element(find.byType(CampaignShell)));
@@ -22,5 +22,5 @@ void main() {
       expect(find.byKey(const Key('connection-banner-offline')), findsNothing);
       expect(container.read(canWriteProvider), isTrue);
     });
-  }, skip: 'stale-screens audit: SH-writes-stuck');
+  });
 }

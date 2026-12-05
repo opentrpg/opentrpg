@@ -64,6 +64,8 @@
 - On desktop every tab keeps its campaign shell mounted, so a campaign open in a hidden tab keeps
   its link and its events invalidate as usual; the hidden screens are paused and fetch what was
   invalidated when their tab comes back. Closing a tab leaves only that campaign.
+- Every `connected` clears the failed-request mark of the connectivity controller: the server
+  answered, so writes are enabled again.
 - A reconnection refreshes nothing by itself: the join replays what was missed. `SyncGap` runs
   `CampaignRefresher.refreshAll`, which also reloads the DM activity history and calls
   `GameSystemUi.onRealtimeRefresh` (D&D 5e reloads the encounter).

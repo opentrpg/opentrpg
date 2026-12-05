@@ -156,6 +156,7 @@ class CampaignRealtime extends Notifier<RealtimeState> {
         link.retry?.cancel();
         link.retry = null;
         link.attempt = 0;
+        ref.read(connectivityProvider.notifier).reportRequestSucceeded();
         if (_joined) ref.read(sessionAlertsProvider).catchUp();
         if (!_joined && _missedBeforeJoin) _refresher.refreshAll();
         _joined = true;

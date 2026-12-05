@@ -56,3 +56,8 @@
   Connections opened before may be bound to an address that is gone, so the HTTP client and the
   realtime hub drop theirs when it moves.
 - `canWriteProvider`: writes need the server, so false while offline (ADR 0002).
+- A failed request marks the app offline until something proves the server answers again: a
+  successful request, a network change or resume, or the campaign hub connecting
+  (`CampaignRealtime` calls `reportRequestSucceeded`). Without the last one, a single blip while
+  the hub stayed live kept every write disabled with no band (the band hides while the hub is
+  connected) until some read happened to succeed.
