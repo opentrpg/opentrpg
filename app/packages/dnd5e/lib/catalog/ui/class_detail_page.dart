@@ -50,7 +50,7 @@ class ClassDetailPage extends ConsumerWidget {
               ),
               if (c.subclassLevel > 0)
                 (
-                  c.subclassFlavor ?? l.catalogSubclass,
+                  c.subclassFlavorName ?? l.catalogSubclass,
                   l.catalogClassChosenAtLevel(c.subclassLevel),
                 ),
               (l.catalogClassProficiencies, proficienciesLabel(c.proficiencies)),
@@ -74,11 +74,10 @@ class ClassDetailPage extends ConsumerWidget {
               ClassMulticlassingFacts(multiclassing: multiclassing),
             ],
             if (c.subclasses.isNotEmpty) ...[
-              SectionHeader.flush(
-                c.subclassFlavor == null
-                    ? l.catalogClassSubclasses
-                    : l.catalogClassSubclassesFlavored(c.subclassFlavor!),
-              ),
+              SectionHeader.flush(switch (c.subclassFlavorName) {
+                final flavor? => l.catalogClassSubclassesFlavored(flavor),
+                null => l.catalogClassSubclasses,
+              }),
               for (final sub in c.subclasses) ClassSubclassEntry(subclass: sub),
             ],
             if (c.levels.isNotEmpty) ...[

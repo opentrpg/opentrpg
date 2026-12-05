@@ -1,5 +1,6 @@
 import 'package:opentrpg_core/core/catalog/catalog_provenance.dart';
 
+import '../../i18n/glossary.dart' show featureName;
 import 'class_models.dart';
 import 'class_subclass_models.dart';
 import 'core_models.dart';
@@ -179,6 +180,12 @@ class ClassDetail extends ClassSummary {
   final List<ClassLevel> levels;
   final List<Subclass> subclasses;
   final List<Feature> features;
+
+  String? get subclassFlavorName {
+    final flavor = subclassFlavor;
+    if (flavor == null || flavor.isEmpty) return null;
+    return featureName(flavor, contentLanguage: language, translated: original != null);
+  }
 
   bool get hasSpellSlots => isSpellcaster || levels.any((l) => l.spellSlots.any((s) => s > 0));
 

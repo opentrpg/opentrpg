@@ -26,7 +26,8 @@ equipment, spells and a review). A DM can preselect the owner (`ownerUserId`).
   Auxiliary classes are never offered at creation. No icon on races: the same hood on every
   race said nothing. The class step asks for the subclass when the catalog gives the class a
   `subclassLevel` of 1, as level-up does at that level; no class index is special. Its heading
-  is the class's subclass flavor through `featureName` (Divine Domain reads as in the sheet). The
+  is the class's subclass flavor through `featureName` (`ClassDetail.subclassFlavorName`, which the
+  catalog class page also uses: Divine Domain reads as in the sheet). The
   subraces open indented right under the chosen race's card.
 - Abilities: method selector plus one row per ability. The standard array and rolled values
   are assigned through a dropdown that offers only the free slots (so equal rolls stay
