@@ -12,6 +12,7 @@ public static class StartupTasks
     {
         using var scope = app.Services.CreateScope();
         var services = scope.ServiceProvider;
+        services.GetRequiredService<WritableFolders>().ReportAtStart();
 
         if (app.Configuration.GetValue<bool>("Database:AutoMigrate"))
         {

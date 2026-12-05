@@ -244,8 +244,11 @@ scope.
   follow the logs with `docker compose logs -f api`. Headers are not logged (the `Authorization` token
   never appears in the logs). It is a diagnostic mode: it multiplies the log volume and leaves in
   them the data players send, so set it back to `false` as soon as you are done.
-- `GET /health`: the API responds (liveness). `GET /health/ready`: PostgreSQL also responds
-  (readiness); it is the `healthcheck` of the `api` service in the compose file.
+- `GET /health`: the API responds (liveness). `GET /health/ready`: PostgreSQL also responds and the
+  API can write to its files folder and its key folder (readiness); it is the `healthcheck` of the
+  `api` service in the compose file. When a folder is not writable, the API still starts, logs one
+  error naming the folder and the process UID, and `/health/ready` answers `Unhealthy` with that
+  reason.
 - Statistics for the administrator: `GET /api/v1/admin/stats` returns the API version, number of
   users (active and total), campaigns, characters, scheduled sessions, files (count and bytes) and
   the latest APK release:

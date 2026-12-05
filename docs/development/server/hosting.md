@@ -3,14 +3,20 @@
 Startup and middleware of `OpenTrpg.Core.Api` (`Program.cs`, `Hosting/`).
 
 ## Startup order
-- `InitializeAsync` runs first: migrations (`Database:AutoMigrate`), the base pack of every game
-  system (`Catalog:SeedOnStartup`, the SRD in D&D 5e).
+- `InitializeAsync` runs first: the writable folders check, migrations (`Database:AutoMigrate`),
+  the base pack of every game system (`Catalog:SeedOnStartup`, the SRD in D&D 5e).
 - `UseForwardedHeaders` goes before everything else so logging sees the client's scheme and host.
 - `UseAppLocalization` goes before the exception handler and the rate limiter, so their responses
   are already localized.
 - `UseRateLimiter` sits after authentication (the hub limit is per user) and before authorization
   (anonymous attempts count per IP).
-- `/health` is liveness (no checks); `/health/ready` checks PostgreSQL.
+- `/health` is liveness (no checks); `/health/ready` checks PostgreSQL and the writable folders
+  (`HealthSetup`). Its body is the overall status; checks tagged `reason` add a `name: description`
+  line when they fail, never an exception or stack trace.
+- `WritableFolders` creates and deletes a probe file in `FileStorage:RootPath` and in the Data
+  Protection keys folder. At start a failure is logged once as an error naming the folders and the
+  process UID (read from `/proc/self/status` on Linux, left out elsewhere); the API keeps running and
+  `/health/ready` is Unhealthy with the same text until the folders are writable again.
 - `Program` is `public partial` so integration tests can host it with `WebApplicationFactory`.
 
 ## Logging
@@ -39,7 +45,8 @@ Startup and middleware of `OpenTrpg.Core.Api` (`Program.cs`, `Hosting/`).
     cannot be dodged by changing IP or forging forwarded headers.
 - Upload limits of Kestrel and multipart follow `FileStorage:MaxUploadMegabytes` plus the
   multipart overhead.
-- Data Protection keys persist next to the uploaded files so they survive container restarts.
+- Data Protection keys persist next to the uploaded files, in `<FileStorage:RootPath>/.dataprotection`
+  (`DataProtectionSetup`, from the bound `FileStorageOptions`), so they survive container restarts.
 
 ## Compression
 - `ResponseCompressionSetup` turns on response compression, HTTPS included: gzip only (level

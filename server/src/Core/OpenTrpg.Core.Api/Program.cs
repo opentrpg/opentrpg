@@ -8,8 +8,6 @@ using OpenTrpg.Core.Application.Abstractions;
 using OpenTrpg.Core.Application.Systems;
 using OpenTrpg.Core.Infrastructure;
 using OpenTrpg.Core.Infrastructure.Files;
-using Microsoft.AspNetCore.DataProtection;
-using Microsoft.AspNetCore.Diagnostics.HealthChecks;
 using Microsoft.AspNetCore.Http.Features;
 using Microsoft.AspNetCore.Server.Kestrel.Core;
 using Microsoft.Extensions.DependencyInjection.Extensions;
@@ -75,10 +73,7 @@ builder.Services.AddOptions<KestrelServerOptions>().Configure<IOptions<FileStora
 builder.Services.AddOptions<FormOptions>().Configure<IOptions<FileStorageOptions>>((form, files) =>
     form.MultipartBodyLengthLimit = files.Value.MaxUploadMegabytes * 1024L * 1024L + FileEndpoints.MultipartOverheadBytes);
 
-builder.Services.AddDataProtection()
-    .SetApplicationName("opentrpg")
-    .PersistKeysToFileSystem(new DirectoryInfo(Path.Combine(
-        Path.GetFullPath(builder.Configuration["FileStorage:RootPath"] ?? "data/files"), ".dataprotection")));
+builder.Services.AddAppDataProtection();
 
 builder.Services.AddOptions<ReminderOptions>()
     .Bind(builder.Configuration.GetSection(ReminderOptions.SectionName))
@@ -93,12 +88,8 @@ builder.Services.AddJwtAuthentication();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddAppSwagger();
 
-builder.Services
-    .AddHealthChecks()
-    .AddNpgSql(
-        builder.Configuration.GetConnectionString(OpenTrpg.Core.Infrastructure.DependencyInjection.DefaultConnectionName)!,
-        name: "postgres",
-        tags: ["ready"]);
+builder.Services.AddAppHealthChecks(
+    builder.Configuration.GetConnectionString(OpenTrpg.Core.Infrastructure.DependencyInjection.DefaultConnectionName)!);
 
 var app = builder.Build();
 
@@ -127,8 +118,7 @@ app.UseAuthentication();
 app.UseRateLimiter();
 app.UseAuthorization();
 
-app.MapHealthChecks("/health", new HealthCheckOptions { Predicate = _ => false });
-app.MapHealthChecks("/health/ready", new HealthCheckOptions { Predicate = check => check.Tags.Contains("ready") });
+app.MapAppHealthChecks();
 
 app.MapAppEndpoints();
 app.MapAuthEndpoints();
