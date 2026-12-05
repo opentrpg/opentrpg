@@ -15,6 +15,9 @@
   (thrown by minimal API binding when `ThrowOnBadRequest` is on, as in Development; it wraps the
   `JsonException`). A bare `JsonException` stays a 500: it is a server-side failure. The rule covers
   every endpoint; none checks it alone.
+- `FileStorageWriteException` (the storage cannot create a folder or write a file: permissions, a
+  full disk) is a 500 ProblemDetails whose detail tells the user that the administrator must check
+  the folder permissions, instead of the generic 500 body.
 - Messages are user-facing and localized (see `localization.md`).
 
 ## Request fields

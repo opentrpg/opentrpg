@@ -67,5 +67,7 @@
 ## Files
 
 - `DiskFileStorage` stores under `FileStorageOptions.RootPath` as `yyyy/MM/<id><ext>`; stored paths
-  are relative and checked to stay inside the root.
+  are relative and checked to stay inside the root. A failure creating the folder, opening or
+  writing the file (`UnauthorizedAccessException`, `IOException`) is thrown as
+  `FileStorageWriteException`; reading the upload stream keeps its own errors.
 - Import limits come from the `Import` section (`Import__MaxCampaignArchiveMb` and related).

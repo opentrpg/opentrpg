@@ -19,20 +19,19 @@ internal sealed class DiskFileStorage(IOptions<FileStorageOptions> options) : IF
         var utc = now.UtcDateTime;
         var relative = string.Create(CultureInfo.InvariantCulture, $"{utc.Year:0000}/{utc.Month:00}/{fileId:D}{extension}");
         var path = Resolve(relative);
-        Directory.CreateDirectory(Path.GetDirectoryName(path)!);
 
         using var hash = IncrementalHash.CreateHash(HashAlgorithmName.SHA256);
         long size = 0;
         var buffer = ArrayPool<byte>.Shared.Rent(BufferSize);
         try
         {
-            await using (var output = new FileStream(path, FileMode.CreateNew, FileAccess.Write, FileShare.None, BufferSize, useAsync: true))
+            await using (var output = OpenForWrite(path))
             {
                 int read;
                 while ((read = await content.ReadAsync(buffer.AsMemory(0, BufferSize), cancellationToken)) > 0)
                 {
                     hash.AppendData(buffer, 0, read);
-                    await output.WriteAsync(buffer.AsMemory(0, read), cancellationToken);
+                    await WriteAsync(output, path, buffer.AsMemory(0, read), cancellationToken);
                     size += read;
                 }
             }
@@ -72,13 +71,38 @@ internal sealed class DiskFileStorage(IOptions<FileStorageOptions> options) : IF
             : throw new InvalidOperationException("The storage path is outside the storage root.");
     }
 
+    private static FileStream OpenForWrite(string path)
+    {
+        try
+        {
+            Directory.CreateDirectory(Path.GetDirectoryName(path)!);
+            return new FileStream(path, FileMode.CreateNew, FileAccess.Write, FileShare.None, BufferSize, useAsync: true);
+        }
+        catch (Exception exception) when (exception is UnauthorizedAccessException or IOException)
+        {
+            throw new FileStorageWriteException(path, exception);
+        }
+    }
+
+    private static async Task WriteAsync(FileStream output, string path, ReadOnlyMemory<byte> data, CancellationToken cancellationToken)
+    {
+        try
+        {
+            await output.WriteAsync(data, cancellationToken);
+        }
+        catch (IOException exception)
+        {
+            throw new FileStorageWriteException(path, exception);
+        }
+    }
+
     private static void TryDelete(string path)
     {
         try
         {
             File.Delete(path);
         }
-        catch (IOException)
+        catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
         {
         }
     }

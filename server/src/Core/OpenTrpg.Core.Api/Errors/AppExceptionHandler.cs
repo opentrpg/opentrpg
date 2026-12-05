@@ -1,3 +1,4 @@
+using OpenTrpg.Core.Application.Abstractions;
 using OpenTrpg.Core.Application.Common;
 using OpenTrpg.Core.Domain.Common;
 using OpenTrpg.Core.Api.Resources;
@@ -12,7 +13,7 @@ internal sealed class AppExceptionHandler(IProblemDetailsService problemDetailsS
 {
     public async ValueTask<bool> TryHandleAsync(HttpContext httpContext, Exception exception, CancellationToken cancellationToken)
     {
-        AppErrorKind kind;
+        AppErrorKind? kind;
         IReadOnlyDictionary<string, string[]>? errors = null;
         var detail = exception.Message;
         string? code = null;
@@ -38,6 +39,10 @@ internal sealed class AppExceptionHandler(IProblemDetailsService problemDetailsS
             case DbUpdateException update when IsUniqueViolation(update):
                 kind = AppErrorKind.Conflict;
                 detail = Strings.ProblemUniqueViolationDetail;
+                break;
+            case FileStorageWriteException:
+                kind = null;
+                detail = Strings.ProblemFilesNotWritableDetail;
                 break;
             default:
                 return false;
