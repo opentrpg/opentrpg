@@ -40,7 +40,7 @@ public sealed class ListLibraryHandler(ILibraryRepository library, LibraryDocume
     }
 }
 
-public sealed class CreateLibraryDocumentHandler(IFileRepository files, ILibraryRepository library, LibraryDocumentMapper mapper, IUnitOfWork unitOfWork, IDateTimeProvider clock)
+public sealed class CreateLibraryDocumentHandler(IFileRepository files, ILibraryRepository library, LibraryDocumentMapper mapper, LibraryEventPublisher events, IUnitOfWork unitOfWork, IDateTimeProvider clock)
 {
     public async Task<LibraryDocumentDto> HandleAsync(Guid currentUserId, CreateLibraryDocumentRequest request, CancellationToken cancellationToken = default)
     {
@@ -59,22 +59,24 @@ public sealed class CreateLibraryDocumentHandler(IFileRepository files, ILibrary
             clock.UtcNow);
         library.Add(document);
         await unitOfWork.SaveChangesAsync(cancellationToken);
+        await events.DocumentAsync(document.Id, cancellationToken);
         return await mapper.ToDtoAsync(document, null, cancellationToken);
     }
 }
 
-public sealed class UpdateLibraryDocumentHandler(ILibraryRepository library, LibraryDocumentMapper mapper, IUnitOfWork unitOfWork)
+public sealed class UpdateLibraryDocumentHandler(ILibraryRepository library, LibraryDocumentMapper mapper, LibraryEventPublisher events, IUnitOfWork unitOfWork)
 {
     public async Task<LibraryDocumentDto> HandleAsync(Guid documentId, UpdateLibraryDocumentRequest request, CancellationToken cancellationToken = default)
     {
         var document = await library.GetAsync(documentId, cancellationToken) ?? throw LibraryErrors.DocumentNotFound();
         document.Update(request.Title, request.Description, request.Category is null ? null : EnumNames.Parse<LibraryCategory>(request.Category));
         await unitOfWork.SaveChangesAsync(cancellationToken);
+        await events.DocumentAsync(document.Id, cancellationToken);
         return await mapper.ToDtoAsync(document, null, cancellationToken);
     }
 }
 
-public sealed class DeleteLibraryDocumentHandler(ILibraryRepository library, FileCleanup cleanup, IUnitOfWork unitOfWork)
+public sealed class DeleteLibraryDocumentHandler(ILibraryRepository library, FileCleanup cleanup, LibraryEventPublisher events, IUnitOfWork unitOfWork)
 {
     public async Task HandleAsync(Guid documentId, CancellationToken cancellationToken = default)
     {
@@ -82,6 +84,7 @@ public sealed class DeleteLibraryDocumentHandler(ILibraryRepository library, Fil
         var fileId = document.FileId;
         library.Remove(document);
         await unitOfWork.SaveChangesAsync(cancellationToken);
+        await events.DocumentAsync(documentId, cancellationToken);
         await cleanup.ReleaseAsync([fileId], cancellationToken);
     }
 }
@@ -96,7 +99,7 @@ public sealed class ListCampaignLibraryHandler(ICampaignAccess access, ILibraryR
     }
 }
 
-public sealed class RecommendDocumentHandler(ICampaignAccess access, ILibraryRepository library, IUnitOfWork unitOfWork, IDateTimeProvider clock)
+public sealed class RecommendDocumentHandler(ICampaignAccess access, ILibraryRepository library, LibraryEventPublisher events, IUnitOfWork unitOfWork, IDateTimeProvider clock)
 {
     public async Task HandleAsync(Guid currentUserId, Guid campaignId, Guid documentId, RecommendDocumentRequest request, CancellationToken cancellationToken = default)
     {
@@ -114,10 +117,11 @@ public sealed class RecommendDocumentHandler(ICampaignAccess access, ILibraryRep
         }
 
         await unitOfWork.SaveChangesAsync(cancellationToken);
+        await events.RecommendationAsync(campaignId, documentId, cancellationToken);
     }
 }
 
-public sealed class RemoveRecommendationHandler(ICampaignAccess access, ILibraryRepository library, IUnitOfWork unitOfWork)
+public sealed class RemoveRecommendationHandler(ICampaignAccess access, ILibraryRepository library, LibraryEventPublisher events, IUnitOfWork unitOfWork)
 {
     public async Task HandleAsync(Guid currentUserId, Guid campaignId, Guid documentId, CancellationToken cancellationToken = default)
     {
@@ -126,5 +130,6 @@ public sealed class RemoveRecommendationHandler(ICampaignAccess access, ILibrary
             ?? throw AppException.NotFound(Strings.LibraryDocumentNotRecommended);
         library.Remove(recommendation);
         await unitOfWork.SaveChangesAsync(cancellationToken);
+        await events.RecommendationAsync(campaignId, documentId, cancellationToken);
     }
 }

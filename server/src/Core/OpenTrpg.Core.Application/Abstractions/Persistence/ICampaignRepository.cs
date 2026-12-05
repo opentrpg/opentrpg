@@ -28,6 +28,8 @@ public interface ICampaignRepository
 
     Task<IReadOnlyList<Guid>> ListCampaignIdsOfUserAsync(Guid userId, CancellationToken cancellationToken = default);
 
+    Task<IReadOnlyList<Guid>> ListCampaignIdsAsync(string? systemId = null, CancellationToken cancellationToken = default);
+
     void Add(Campaign campaign);
 
     void Remove(Campaign campaign);

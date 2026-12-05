@@ -9,6 +9,7 @@ import '../../features/characters/data/character_refresh.dart';
 import '../../features/characters/data/characters_controller.dart';
 import '../../features/content_packs/data/campaign_content_packs_controller.dart';
 import '../../features/items/data/items_controllers.dart';
+import '../../features/library/data/library_controllers.dart';
 import '../../features/lore/data/lore_controllers.dart';
 import '../../features/maps/data/maps_controllers.dart';
 import '../../features/session/data/session_controllers.dart';
@@ -99,6 +100,9 @@ class CampaignRefresher {
         entityId == null
             ? ref.invalidate(loreEntryControllerProvider)
             : ref.invalidate(loreEntryControllerProvider(entityId));
+      case LibraryUpdated():
+        ref.invalidate(campaignLibraryControllerProvider(campaignId));
+        ref.invalidate(libraryControllerProvider);
       case SyncGap():
         refreshAll();
       case UnknownCampaignEvent():
@@ -161,6 +165,7 @@ class CampaignRefresher {
     refreshMaps();
     ref.invalidate(loreControllerProvider(campaignId));
     ref.invalidate(loreEntryControllerProvider);
+    ref.invalidate(campaignLibraryControllerProvider(campaignId));
     ref.invalidate(campaignContentPacksControllerProvider(campaignId));
     ref.read(campaignCatalogRevisionProvider(campaignId).notifier).bump();
     ref.invalidate(activityHistoryProvider(campaignId));

@@ -96,6 +96,9 @@ internal sealed class CampaignRepository(AppDbContext db) : ICampaignRepository
     public async Task<IReadOnlyList<Guid>> ListCampaignIdsOfUserAsync(Guid userId, CancellationToken cancellationToken = default) =>
         await db.CampaignMembers.AsNoTracking().Where(m => m.UserId == userId).Select(m => m.CampaignId).ToListAsync(cancellationToken);
 
+    public async Task<IReadOnlyList<Guid>> ListCampaignIdsAsync(string? systemId = null, CancellationToken cancellationToken = default) =>
+        await db.Campaigns.AsNoTracking().Where(c => systemId == null || c.SystemId == systemId).Select(c => c.Id).ToListAsync(cancellationToken);
+
     public void Add(Campaign campaign) => db.Campaigns.Add(campaign);
 
     public void Remove(Campaign campaign) => db.Campaigns.Remove(campaign);

@@ -23,7 +23,8 @@ phone without the player having to refresh. Dice, on the other hand, are private
 - Every write that another member can see publishes one event once saved, so no screen depends on
   being reopened. Its audience follows what each member may read: something players cannot see
   reaches only the DMs, and a change that hides it from players (made DM-only, deleted) still
-  reaches them, so their screens drop it.
+  reaches them, so their screens drop it. Instance-wide content (library documents, content packs)
+  is published to every campaign that can show it, since the hub only follows campaigns.
 - Tracking delta: a `character.updated` whose save changed only hit points, temporary hit points and
   resource uses carries `delta`: the character's `version` after the change, the `base` it followed,
   and the new values. The owner and the DMs get the values; other players get only `version` and

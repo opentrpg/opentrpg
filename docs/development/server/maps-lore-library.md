@@ -30,3 +30,4 @@
 
 - Any authenticated user lists the library by title. Admins publish an uploaded PDF. Deleting a document removes its recommendations and file.
 - A DM recommends a document in a campaign, or changes the note of an existing recommendation. Update semantics: absent fields unchanged; an empty description clears it.
+- Events (`LibraryEventPublisher`, `entityId` the document): a recommendation added, changed or removed publishes `library.updated` to its campaign. The library is instance-wide and every member of every campaign sees it, so a document published, edited or deleted by an admin publishes `library.updated` to every campaign (the simplest correct audience: the hub only follows campaigns, and campaigns on a home instance are few). A user with no campaign open gets nothing live and sees the change the next time the library loads.

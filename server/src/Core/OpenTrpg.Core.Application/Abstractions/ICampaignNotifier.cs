@@ -44,6 +44,8 @@ public static class CampaignEventTypes
     public const string LoreUpdated = "lore.updated";
 
     public const string CampaignDeleted = "campaign.deleted";
+
+    public const string LibraryUpdated = "library.updated";
 }
 
 public interface ICampaignNotifier

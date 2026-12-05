@@ -116,6 +116,12 @@ final class CampaignDeleted extends CampaignEvent {
   static const type = 'campaign.deleted';
 }
 
+final class LibraryUpdated extends CampaignEvent {
+  const LibraryUpdated({required super.campaignId, super.characterId, super.entityId, super.at});
+
+  static const type = 'library.updated';
+}
+
 final class SyncGap extends CampaignEvent {
   const SyncGap({required super.campaignId, super.characterId, super.entityId, super.at});
 

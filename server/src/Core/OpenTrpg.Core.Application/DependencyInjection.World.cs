@@ -67,6 +67,7 @@ public static partial class DependencyInjection
         services.AddScoped<DeletePinHandler>();
 
         services.AddScoped<LibraryDocumentMapper>();
+        services.AddScoped<LibraryEventPublisher>();
         services.AddScoped<ListLibraryHandler>();
         services.AddScoped<CreateLibraryDocumentHandler>();
         services.AddScoped<UpdateLibraryDocumentHandler>();

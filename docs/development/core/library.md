@@ -24,3 +24,6 @@
   window comes back to it. The reader bar keeps the zoom buttons for wide windows only; narrow,
   the zoom stays on the mouse wheel and the pinch.
 - The library page draws the ink of its tiles over a transparent `Material`.
+- `library.updated` reloads the campaign's recommended documents and the global library list
+  (`libraryControllerProvider`, kept alive with its tab), so both follow an admin's or another DM's
+  change while a campaign is open.

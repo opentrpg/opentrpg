@@ -70,6 +70,7 @@ sealed class CampaignEvent {
     ActivityLogged.type: ActivityLogged.new,
     LoreUpdated.type: LoreUpdated.new,
     CampaignDeleted.type: CampaignDeleted.new,
+    LibraryUpdated.type: LibraryUpdated.new,
     SyncGap.type: SyncGap.new,
   };
 
