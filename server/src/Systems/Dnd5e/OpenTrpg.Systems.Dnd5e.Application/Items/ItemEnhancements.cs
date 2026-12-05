@@ -123,7 +123,7 @@ public sealed class SetItemEnhancementsRequestValidator : AbstractValidator<SetI
 
 public sealed record ItemEnhancementResult(CharacterDetailDto? Character, ChangeRequestDto? ChangeRequest);
 
-public sealed record ItemEnhancementPayload(Guid ItemId, string ItemName, IReadOnlyList<string> Options)
+public sealed record ItemEnhancementPayload(Guid ItemId, string ItemName, IReadOnlyList<string> Options, Guid? TemplateId)
 {
     private static readonly JsonSerializerOptions Options_ = new(JsonSerializerDefaults.Web);
 

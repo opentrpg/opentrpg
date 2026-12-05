@@ -26,7 +26,9 @@ public sealed record ChangeRequestDto(
 {
     private static readonly JsonElement EmptyObject = JsonDocument.Parse("{}").RootElement.Clone();
 
-    public static ChangeRequestDto From(ChangeRequestView view, IGameSystem system)
+    public ChangeRequestItemDto? Item { get; init; }
+
+    public static ChangeRequestDto From(ChangeRequestView view, IGameSystem system, ChangeRequestItemDto? item)
     {
         var request = view.Request;
         return new ChangeRequestDto(
@@ -45,7 +47,10 @@ public sealed record ChangeRequestDto(
             request.ResolvedAt,
             request.Comment,
             request.CreatedAt,
-            request.BeforeJson is null ? null : ParsePayload(request.BeforeJson));
+            request.BeforeJson is null ? null : ParsePayload(request.BeforeJson))
+        {
+            Item = item,
+        };
     }
 
     public static string LabelOf(IGameSystem system, string type) => type switch

@@ -9762,7 +9762,8 @@
       "resolvedAt": null,
       "comment": null,
       "createdAt": "<time>",
-      "before": null
+      "before": null,
+      "item": null
     }
   },
   {
@@ -9786,7 +9787,8 @@
         "resolvedAt": null,
         "comment": null,
         "createdAt": "<time>",
-        "before": null
+        "before": null,
+        "item": null
       }
     ]
   },
@@ -9810,7 +9812,8 @@
       "resolvedAt": null,
       "comment": null,
       "createdAt": "<time>",
-      "before": null
+      "before": null,
+      "item": null
     }
   },
   {
@@ -9833,7 +9836,8 @@
       "resolvedAt": "<time>",
       "comment": "Adelante",
       "createdAt": "<time>",
-      "before": null
+      "before": null,
+      "item": null
     }
   },
   {
@@ -11564,7 +11568,8 @@
       "before": {
         "alignment": "Legal bueno",
         "notes": "Notas de prueba"
-      }
+      },
+      "item": null
     }
   },
   {
@@ -11593,7 +11598,8 @@
       "before": {
         "alignment": "Legal bueno",
         "notes": "Notas de prueba"
-      }
+      },
+      "item": null
     }
   },
   {
@@ -11620,7 +11626,8 @@
       "createdAt": "<time>",
       "before": {
         "backstory": "Historia"
-      }
+      },
+      "item": null
     }
   },
   {
@@ -11647,7 +11654,8 @@
       "createdAt": "<time>",
       "before": {
         "backstory": "Historia"
-      }
+      },
+      "item": null
     }
   },
   {
@@ -11682,7 +11690,8 @@
       "before": {
         "overrides": [],
         "name": "Regresión"
-      }
+      },
+      "item": null
     }
   },
   {
@@ -11717,7 +11726,8 @@
       "before": {
         "overrides": [],
         "name": "Regresión"
-      }
+      },
+      "item": null
     }
   },
   {
@@ -45912,6 +45922,11 @@
             "book": "System Reference Document 5.1"
           }
         }
+      },
+      "item": {
+        "name": "Potion of Healing",
+        "originalName": null,
+        "index": "potion-of-healing"
       }
     }
   },
@@ -45971,6 +45986,11 @@
             "book": "System Reference Document 5.1"
           }
         }
+      },
+      "item": {
+        "name": "Potion of Healing",
+        "originalName": null,
+        "index": "potion-of-healing"
       }
     }
   },
@@ -46199,7 +46219,8 @@
       "typeLabel": "Quitar objeto",
       "payload": {
         "itemId": "<id68>",
-        "itemName": "Longsword"
+        "itemName": "Longsword",
+        "templateId": "<id26>"
       },
       "status": "Pending",
       "resolvedByUserId": null,
@@ -46209,6 +46230,11 @@
       "createdAt": "<time>",
       "before": {
         "quantity": 1
+      },
+      "item": {
+        "name": "Longsword",
+        "originalName": null,
+        "index": "longsword"
       }
     }
   },
@@ -46342,7 +46368,8 @@
       "createdAt": "<time>",
       "before": {
         "money": 5000
-      }
+      },
+      "item": null
     }
   },
   {
@@ -46370,7 +46397,8 @@
       "createdAt": "<time>",
       "before": {
         "money": 5000
-      }
+      },
+      "item": null
     }
   },
   {
@@ -46399,7 +46427,8 @@
         "createdAt": "<time>",
         "before": {
           "money": 5000
-        }
+        },
+        "item": null
       },
       {
         "id": "<id71>",
@@ -46412,7 +46441,8 @@
         "typeLabel": "Quitar objeto",
         "payload": {
           "itemId": "<id68>",
-          "itemName": "Longsword"
+          "itemName": "Longsword",
+          "templateId": "<id26>"
         },
         "status": "Pending",
         "resolvedByUserId": null,
@@ -46422,6 +46452,11 @@
         "createdAt": "<time>",
         "before": {
           "quantity": 1
+        },
+        "item": {
+          "name": "Longsword",
+          "originalName": null,
+          "index": "longsword"
         }
       },
       {
@@ -46476,6 +46511,11 @@
               "book": "System Reference Document 5.1"
             }
           }
+        },
+        "item": {
+          "name": "Potion of Healing",
+          "originalName": null,
+          "index": "potion-of-healing"
         }
       },
       {
@@ -46506,7 +46546,8 @@
         "before": {
           "overrides": [],
           "name": "Regresión"
-        }
+        },
+        "item": null
       },
       {
         "id": "<id61>",
@@ -46528,7 +46569,8 @@
         "createdAt": "<time>",
         "before": {
           "backstory": "Historia"
-        }
+        },
+        "item": null
       },
       {
         "id": "<id60>",
@@ -46552,7 +46594,8 @@
         "before": {
           "alignment": "Legal bueno",
           "notes": "Notas de prueba"
-        }
+        },
+        "item": null
       },
       {
         "id": "<id59>",
@@ -46570,7 +46613,8 @@
         "resolvedAt": "<time>",
         "comment": "Adelante",
         "createdAt": "<time>",
-        "before": null
+        "before": null,
+        "item": null
       }
     ]
   },
@@ -46605,7 +46649,8 @@
           "typeLabel": "Quitar objeto",
           "payload": {
             "itemId": "<id68>",
-            "itemName": "Longsword"
+            "itemName": "Longsword",
+            "templateId": "<id26>"
           },
           "status": "Pending",
           "resolvedByUserId": null,
@@ -46615,6 +46660,11 @@
           "createdAt": "<time>",
           "before": {
             "quantity": 1
+          },
+          "item": {
+            "name": "Longsword",
+            "originalName": null,
+            "index": "longsword"
           }
         }
       ],
@@ -48910,7 +48960,8 @@
           "typeLabel": "Quitar objeto",
           "payload": {
             "itemId": "<id68>",
-            "itemName": "Longsword"
+            "itemName": "Longsword",
+            "templateId": "<id26>"
           },
           "status": "Pending",
           "resolvedByUserId": null,
@@ -48920,6 +48971,11 @@
           "createdAt": "<time>",
           "before": {
             "quantity": 1
+          },
+          "item": {
+            "name": "Longsword",
+            "originalName": null,
+            "index": "longsword"
           }
         }
       ],
@@ -52808,7 +52864,8 @@
           "typeLabel": "Quitar objeto",
           "payload": {
             "itemId": "<id68>",
-            "itemName": "Longsword"
+            "itemName": "Longsword",
+            "templateId": "<id26>"
           },
           "status": "Pending",
           "resolvedByUserId": null,
@@ -52818,6 +52875,11 @@
           "createdAt": "<time>",
           "before": {
             "quantity": 1
+          },
+          "item": {
+            "name": "Longsword",
+            "originalName": null,
+            "index": "longsword"
           }
         }
       ],
@@ -55723,7 +55785,8 @@
           "typeLabel": "Quitar objeto",
           "payload": {
             "itemId": "<id68>",
-            "itemName": "Longsword"
+            "itemName": "Longsword",
+            "templateId": "<id26>"
           },
           "status": "Pending",
           "resolvedByUserId": null,
@@ -55733,6 +55796,11 @@
           "createdAt": "<time>",
           "before": {
             "quantity": 1
+          },
+          "item": {
+            "name": "Longsword",
+            "originalName": null,
+            "index": "longsword"
           }
         }
       ],
@@ -57924,7 +57992,8 @@
           "typeLabel": "Quitar objeto",
           "payload": {
             "itemId": "<id68>",
-            "itemName": "Longsword"
+            "itemName": "Longsword",
+            "templateId": "<id26>"
           },
           "status": "Pending",
           "resolvedByUserId": null,
@@ -57934,6 +58003,11 @@
           "createdAt": "<time>",
           "before": {
             "quantity": 1
+          },
+          "item": {
+            "name": "Longsword",
+            "originalName": null,
+            "index": "longsword"
           }
         }
       ],
@@ -60125,7 +60199,8 @@
           "typeLabel": "Quitar objeto",
           "payload": {
             "itemId": "<id68>",
-            "itemName": "Longsword"
+            "itemName": "Longsword",
+            "templateId": "<id26>"
           },
           "status": "Pending",
           "resolvedByUserId": null,
@@ -60135,6 +60210,11 @@
           "createdAt": "<time>",
           "before": {
             "quantity": 1
+          },
+          "item": {
+            "name": "Longsword",
+            "originalName": null,
+            "index": "longsword"
           }
         }
       ],
@@ -62355,7 +62435,8 @@
           "typeLabel": "Quitar objeto",
           "payload": {
             "itemId": "<id68>",
-            "itemName": "Longsword"
+            "itemName": "Longsword",
+            "templateId": "<id26>"
           },
           "status": "Pending",
           "resolvedByUserId": null,
@@ -62365,6 +62446,11 @@
           "createdAt": "<time>",
           "before": {
             "quantity": 1
+          },
+          "item": {
+            "name": "Longsword",
+            "originalName": null,
+            "index": "longsword"
           }
         }
       ],

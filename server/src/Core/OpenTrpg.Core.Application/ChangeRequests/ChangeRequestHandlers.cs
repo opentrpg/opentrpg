@@ -12,7 +12,7 @@ using FluentValidation;
 
 namespace OpenTrpg.Core.Application.ChangeRequests;
 
-public sealed class ListChangeRequestsHandler(ICampaignAccess access, IChangeRequestRepository changeRequests, CampaignSystems systems)
+public sealed class ListChangeRequestsHandler(ICampaignAccess access, IChangeRequestRepository changeRequests, ChangeRequestLoader loader)
 {
     public async Task<IReadOnlyList<ChangeRequestDto>> HandleAsync(Guid currentUserId, Guid campaignId, string? status, CancellationToken cancellationToken = default)
     {
@@ -32,35 +32,8 @@ public sealed class ListChangeRequestsHandler(ICampaignAccess access, IChangeReq
                 RequestedByUserId: role.IsAtLeast(CampaignRole.DM) ? null : currentUserId,
                 Status: statusFilter),
             cancellationToken);
-        var system = await systems.ForCampaignAsync(campaignId, cancellationToken);
-        return views.Select(v => ChangeRequestDto.From(v, system)).ToList();
+        return await loader.ToDtosAsync(campaignId, views, cancellationToken);
     }
-}
-
-public sealed class ChangeRequestLoader(IChangeRequestRepository changeRequests, ICampaignAccess access, CampaignSystems systems)
-{
-    public async Task<(ChangeRequestView View, CampaignRole Role)> LoadViewAsync(Guid requestId, Guid actorUserId, CancellationToken cancellationToken)
-    {
-        var view = (await changeRequests.ListViewsAsync(new ChangeRequestQuery(Id: requestId), cancellationToken)).SingleOrDefault()
-            ?? throw CharacterErrors.ChangeRequestNotFound();
-        var role = await access.GetRoleAsync(view.Request.CampaignId, actorUserId, cancellationToken)
-            ?? throw CharacterErrors.ChangeRequestNotFound();
-        return (view, role);
-    }
-
-    public async Task<(ChangeRequest Request, CampaignRole Role)> LoadAsync(Guid requestId, Guid actorUserId, CancellationToken cancellationToken)
-    {
-        var request = await changeRequests.GetByIdAsync(requestId, cancellationToken) ?? throw CharacterErrors.ChangeRequestNotFound();
-        var role = await access.GetRoleAsync(request.CampaignId, actorUserId, cancellationToken)
-            ?? throw CharacterErrors.ChangeRequestNotFound();
-        return (request, role);
-    }
-
-    public async Task<ChangeRequestDto> ToDtoAsync(Guid requestId, CancellationToken cancellationToken) =>
-        await ToDtoAsync((await changeRequests.ListViewsAsync(new ChangeRequestQuery(Id: requestId), cancellationToken)).Single(), cancellationToken);
-
-    public async Task<ChangeRequestDto> ToDtoAsync(ChangeRequestView view, CancellationToken cancellationToken) =>
-        ChangeRequestDto.From(view, await systems.ForCampaignAsync(view.Request.CampaignId, cancellationToken));
 }
 
 public sealed class GetChangeRequestHandler(ChangeRequestLoader loader)

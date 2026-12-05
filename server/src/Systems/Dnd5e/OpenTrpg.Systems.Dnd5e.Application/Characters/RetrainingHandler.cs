@@ -20,7 +20,7 @@ public sealed class RetrainingHandler(
     RetrainingPlanner planner,
     ICharacterSheetService sheets,
     IChangeRequestRepository changeRequests,
-    CampaignSystems systems,
+    ChangeRequestLoader requests,
     IUnitOfWork unitOfWork,
     ICampaignNotifier notifier,
     IDateTimeProvider clock)
@@ -59,8 +59,7 @@ public sealed class RetrainingHandler(
         changeRequests.Add(changeRequest);
         await unitOfWork.SaveChangesAsync(cancellationToken);
         await notifier.ChangeRequestUpdatedAsync(character.CampaignId, character.Id, changeRequest.Id, now, cancellationToken);
-        var view = (await changeRequests.ListViewsAsync(new ChangeRequestQuery(Id: changeRequest.Id), cancellationToken)).Single();
-        return new RetrainResult(null, ChangeRequestDto.From(view, await systems.ForCampaignAsync(view.Request.CampaignId, cancellationToken)));
+        return new RetrainResult(null, await requests.ToDtoAsync(changeRequest.Id, cancellationToken));
     }
 
     public Task ApplyApprovedAsync(Dnd5eCharacter character, string payloadJson, DateTimeOffset now, CancellationToken cancellationToken)

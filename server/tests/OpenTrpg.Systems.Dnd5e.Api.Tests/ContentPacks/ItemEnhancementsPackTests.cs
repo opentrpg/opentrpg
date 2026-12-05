@@ -73,6 +73,7 @@ public partial class ItemEnhancementsPackTests(ItemEnhancementsPackApiFactory fa
         Assert.Equal(HttpStatusCode.Accepted, asked.StatusCode);
         var request = (await asked.Content.ReadFromJsonAsync<ChangeRequestDto>())!;
         Assert.Equal(("ItemEnhancement", "Longsword"), (request.Type, request.Payload.GetProperty("itemName").GetString()));
+        Assert.Equal(new ChangeRequestItemDto("Longsword", null, "longsword"), request.Item);
         Assert.Empty((await s.Player.GetCharacterAsync(hero.Id)).System().ItemEnhancements);
 
         await s.Dm.ApproveAsync(request.Id);

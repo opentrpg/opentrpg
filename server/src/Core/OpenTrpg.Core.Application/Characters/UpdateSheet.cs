@@ -14,6 +14,7 @@ public sealed class UpdateSheetHandler(
     CampaignSystems systems,
     CharacterViews views,
     IChangeRequestRepository changeRequests,
+    ChangeRequestLoader requests,
     IUnitOfWork unitOfWork,
     ICampaignNotifier notifier,
     IDateTimeProvider clock)
@@ -65,7 +66,6 @@ public sealed class UpdateSheetHandler(
 
         await notifier.ChangeRequestUpdatedAsync(character.CampaignId, character.Id, request.Id, clock.UtcNow, cancellationToken);
 
-        var view = (await changeRequests.ListViewsAsync(new ChangeRequestQuery(Id: request.Id), cancellationToken)).Single();
-        return new SheetPatchResult(null, ChangeRequestDto.From(view, system));
+        return new SheetPatchResult(null, await requests.ToDtoAsync(request.Id, cancellationToken));
     }
 }

@@ -17,6 +17,7 @@ public sealed class InventoryOperations(
     IItemTemplateRepository templates,
     CampaignSystems systems,
     IChangeRequestRepository changeRequests,
+    ChangeRequestLoader requests,
     IValidator<AddInventoryItemRequest> addValidator,
     IValidator<AdjustMoneyRequest> moneyValidator,
     IUnitOfWork unitOfWork,
@@ -77,8 +78,7 @@ public sealed class InventoryOperations(
         changeRequests.Add(request);
         await unitOfWork.SaveChangesAsync(cancellationToken);
         await notifier.ChangeRequestUpdatedAsync(character.CampaignId, character.Id, request.Id, clock.UtcNow, cancellationToken);
-        var view = (await changeRequests.ListViewsAsync(new ChangeRequestQuery(Id: request.Id), cancellationToken)).Single();
-        return ChangeRequestDto.From(view, await systems.ForCampaignAsync(view.Request.CampaignId, cancellationToken));
+        return await requests.ToDtoAsync(request.Id, cancellationToken);
     }
 
     public async Task ApplyApprovedAsync(Character character, ChangeRequest request, DateTimeOffset now, CancellationToken cancellationToken)

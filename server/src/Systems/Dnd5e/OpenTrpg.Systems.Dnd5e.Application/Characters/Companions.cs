@@ -15,7 +15,7 @@ public sealed class SetCompanionHandler(
     ICharacterCompanionRepository companions,
     ICharacterSheetService sheets,
     IChangeRequestRepository changeRequests,
-    CampaignSystems systems,
+    ChangeRequestLoader requests,
     IUnitOfWork unitOfWork,
     ICampaignNotifier notifier,
     IDateTimeProvider clock)
@@ -67,7 +67,6 @@ public sealed class SetCompanionHandler(
         await unitOfWork.SaveChangesAsync(cancellationToken);
         await notifier.ChangeRequestUpdatedAsync(character.CampaignId, character.Id, changeRequest.Id, now, cancellationToken);
 
-        var view = (await changeRequests.ListViewsAsync(new ChangeRequestQuery(Id: changeRequest.Id), cancellationToken)).Single();
-        return new CompanionResult(null, ChangeRequestDto.From(view, await systems.ForCampaignAsync(view.Request.CampaignId, cancellationToken)));
+        return new CompanionResult(null, await requests.ToDtoAsync(changeRequest.Id, cancellationToken));
     }
 }

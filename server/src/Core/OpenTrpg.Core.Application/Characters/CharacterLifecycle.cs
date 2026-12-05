@@ -26,6 +26,7 @@ public sealed class SubmitCharacterHandler(
     CharacterLoader loader,
     CampaignSystems systems,
     IChangeRequestRepository changeRequests,
+    ChangeRequestLoader requests,
     IUnitOfWork unitOfWork,
     ICampaignNotifier notifier,
     IDateTimeProvider clock)
@@ -47,8 +48,7 @@ public sealed class SubmitCharacterHandler(
         await unitOfWork.SaveChangesAsync(cancellationToken);
         await notifier.ChangeRequestUpdatedAsync(character.CampaignId, character.Id, request.Id, clock.UtcNow, cancellationToken);
 
-        var view = (await changeRequests.ListViewsAsync(new ChangeRequestQuery(Id: request.Id), cancellationToken)).Single();
-        return ChangeRequestDto.From(view, system);
+        return await requests.ToDtoAsync(request.Id, cancellationToken);
     }
 }
 

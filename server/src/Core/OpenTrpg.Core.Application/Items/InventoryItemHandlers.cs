@@ -66,7 +66,7 @@ public sealed class RemoveInventoryItemHandler(
         }
 
         var templates = await reader.TemplatesAsync(character, cancellationToken);
-        var payload = new RemoveItemPayload(itemId, quantity, InventoryView.Resolve(templates, item).Name);
+        var payload = new RemoveItemPayload(itemId, quantity, InventoryView.Resolve(templates, item).StoredName, item.Overrides.Name is null ? item.TemplateId : null);
         return await operations.RequestAsync(character, currentUserId, ChangeRequestTypes.RemoveItem, payload, cancellationToken, new { quantity = item.Quantity });
     }
 }

@@ -79,7 +79,7 @@ public sealed class RemoveInventoryItemRequestValidator : AbstractValidator<Remo
     }
 }
 
-public sealed record RemoveItemPayload(Guid ItemId, int? Quantity, string ItemName);
+public sealed record RemoveItemPayload(Guid ItemId, int? Quantity, string ItemName, Guid? TemplateId);
 
 public sealed record AdjustMoneyRequest(int Delta, string? Reason = null);
 

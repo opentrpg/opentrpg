@@ -7,7 +7,7 @@ using OpenTrpg.Core.Domain.Characters;
 
 namespace OpenTrpg.Core.Application.Characters;
 
-public sealed class CharacterViews(CampaignSystems systems, IUserRepository users, IChangeRequestRepository changeRequests)
+public sealed class CharacterViews(CampaignSystems systems, IUserRepository users, IChangeRequestRepository changeRequests, ChangeRequestLoader requests)
 {
     public Task<CharacterDetailDto> BuildDetailAsync(Character character, CancellationToken cancellationToken = default) =>
         BuildDetailAsync(new CharacterRef(character), cancellationToken);
@@ -41,7 +41,7 @@ public sealed class CharacterViews(CampaignSystems systems, IUserRepository user
             CreatedAt = character.CreatedAt,
             UpdatedAt = character.UpdatedAt,
             Version = character.Version,
-            PendingChangeRequests = pending.Select(v => ChangeRequestDto.From(v, system)).ToList(),
+            PendingChangeRequests = await requests.ToDtosAsync(character.CampaignId, pending, cancellationToken),
             SystemFields = JsonFields.From(WithoutCoreFields(systemFields, DetailCoreFields)),
         };
     }

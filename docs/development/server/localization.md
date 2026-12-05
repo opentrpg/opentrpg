@@ -157,6 +157,12 @@
   request language (`TransactionReader`), with `itemOriginalName` when translated and `itemIndex` (the
   template's catalog index) so the app's glossary translates SRD items. The stored name is the fallback
   when the transaction has no reference (a name override, a money movement, a deleted template).
+- Change requests that name an item (`RemoveItem`, `AddItem`, `CustomItem`, the 5e `ItemEnhancement`) keep
+  the template reference in the payload (`templateId`, only when the name comes from the template) next to
+  the stored name. `ChangeRequestDto.item` (`name`, `originalName`, `index`) names it in the request language
+  (`ChangeRequestLoader.ToDtosAsync`, core types in `ChangeRequestItems`, system types through
+  `IChangeRequestSystem.ItemOf`); without a template it carries the stored name (the name override, the
+  template snapshot of an `AddItem`, the payload `itemName`).
 - The catalog trinket table (`ListTrinketsHandler`) gives each item's name and description in the request
   language from its `localized`.
 - The attunement class error ("Only characters of these classes can attune…") names the classes in the

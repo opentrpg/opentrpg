@@ -19,7 +19,7 @@ public sealed class SetItemEnhancementsHandler(
     ItemEnhancementPlanner planner,
     ICharacterSheetService sheets,
     IChangeRequestRepository changeRequests,
-    CampaignSystems systems,
+    ChangeRequestLoader requests,
     IUnitOfWork unitOfWork,
     ICampaignNotifier notifier,
     IDateTimeProvider clock)
@@ -55,15 +55,14 @@ public sealed class SetItemEnhancementsHandler(
             character.Id,
             currentUserId,
             Dnd5eChangeRequestTypes.ItemEnhancement,
-            new ItemEnhancementPayload(item.Id, name, options).ToJson(),
+            new ItemEnhancementPayload(item.Id, name, options, item.Overrides.Name is null ? item.TemplateId : null).ToJson(),
             now,
-            new ItemEnhancementPayload(item.Id, name, character.ItemEnhancementsOf(item.Id)).ToJson());
+            new ItemEnhancementPayload(item.Id, name, character.ItemEnhancementsOf(item.Id), item.Overrides.Name is null ? item.TemplateId : null).ToJson());
         changeRequests.Add(changeRequest);
         await unitOfWork.SaveChangesAsync(cancellationToken);
         await notifier.ChangeRequestUpdatedAsync(character.CampaignId, character.Id, changeRequest.Id, now, cancellationToken);
 
-        var view = (await changeRequests.ListViewsAsync(new ChangeRequestQuery(Id: changeRequest.Id), cancellationToken)).Single();
-        return new ItemEnhancementResult(null, ChangeRequestDto.From(view, await systems.ForCampaignAsync(view.Request.CampaignId, cancellationToken)));
+        return new ItemEnhancementResult(null, await requests.ToDtoAsync(changeRequest.Id, cancellationToken));
     }
 
     public async Task ApplyApprovedAsync(Dnd5eCharacter character, string payloadJson, DateTimeOffset now, CancellationToken cancellationToken)

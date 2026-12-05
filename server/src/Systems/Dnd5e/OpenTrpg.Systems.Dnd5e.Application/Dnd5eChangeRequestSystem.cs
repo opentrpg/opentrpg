@@ -1,5 +1,6 @@
 using System.Text.Json;
 using System.Text.Json.Nodes;
+using OpenTrpg.Core.Application.ChangeRequests;
 using OpenTrpg.Core.Application.Characters;
 using OpenTrpg.Core.Application.Common;
 using OpenTrpg.Core.Domain.Characters;
@@ -29,6 +30,11 @@ public sealed class Dnd5eChangeRequestSystem(
         Dnd5eChangeRequestTypes.RetrainChoice => Strings.Dnd5eChangeRequestTypeRetrainChoice,
         _ => null,
     };
+
+    public StoredItemName? ItemOf(string type, JsonElement payload) =>
+        type == Dnd5eChangeRequestTypes.ItemEnhancement && Items.ItemEnhancementPayload.Parse(payload.GetRawText()) is { } enhancement
+            ? new StoredItemName(enhancement.TemplateId, enhancement.ItemName)
+            : null;
 
     public async Task<JsonObject?> SnapshotAsync(CharacterRef character, string type, JsonElement payload, CancellationToken cancellationToken = default) =>
         type == Dnd5eChangeRequestTypes.EditSheet ? await sheet.SnapshotAsync(character, payload, cancellationToken) : null;
