@@ -10,6 +10,23 @@ final campaignCharactersChangedProvider = Provider.autoDispose.family<Object, St
   (ref, campaignId) => Object(),
 );
 
+typedef CharacterRefreshEvent = ({int serial, String? characterId});
+
+class CharacterRefreshFeed extends Notifier<CharacterRefreshEvent?> {
+  CharacterRefreshFeed(this.campaignId);
+
+  final String campaignId;
+  int _serial = 0;
+
+  @override
+  CharacterRefreshEvent? build() => null;
+
+  void publish(String? characterId) => state = (serial: ++_serial, characterId: characterId);
+}
+
+final characterRefreshFeedProvider = NotifierProvider.autoDispose
+    .family<CharacterRefreshFeed, CharacterRefreshEvent?, String>(CharacterRefreshFeed.new);
+
 void refreshCampaignCharacters(Ref ref, String campaignId, String? characterId) {
   final list = campaignCharactersControllerProvider(campaignId);
   if (characterId == null) {
@@ -22,6 +39,8 @@ void refreshCampaignCharacters(Ref ref, String campaignId, String? characterId) 
     if (ref.exists(list)) ref.read(list.notifier).refreshEntry(characterId);
   }
   ref.invalidate(campaignCharactersChangedProvider(campaignId));
+  final feed = characterRefreshFeedProvider(campaignId);
+  if (ref.exists(feed)) ref.read(feed.notifier).publish(characterId);
 }
 
 typedef CharacterDeltaEvent = ({String characterId, CharacterDelta delta});

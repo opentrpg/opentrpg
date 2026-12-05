@@ -55,8 +55,9 @@
   `new-day` (recovers `Dawn` and `Day` resources; event `party.newDay` reloads the sheets),
   `grant-level` (POST grants, DELETE withdraws a level not taken yet), `level-grants` (the delivery
   state of the granted levels, `levelGrantsProvider`, reloaded by `levelUp.granted`,
-  `levelUp.seen`, `levelUp.completed`, a grant or revoke from this device and a sync gap; it feeds
-  the DM's "Sent to the table") and `adjust`.
+  `levelUp.seen`, `levelUp.completed`, a grant or revoke from this device, a sync gap and a
+  refresh of a character with a level not taken yet, which is how a revoke from another device
+  arrives; it feeds the DM's "Sent to the table") and `adjust`.
 - `adjust` takes several characters at once; a negative `hitPointsDelta` is damage (temporary
   hit points first), a positive one healing; `temporaryHitPoints` replaces them;
   `hitPointsMax` 0 removes the override. The result carries each damage outcome for

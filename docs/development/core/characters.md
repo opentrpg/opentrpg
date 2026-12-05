@@ -7,6 +7,9 @@
   changed (a realtime event, a resolved rest request). Views of a game system that derive from
   the characters (the party of the DM table) watch it, so the core refreshes them without
   knowing them.
+- `characterRefreshFeedProvider` publishes, while something listens to it, the id of each
+  character the core refreshes (null when it refreshes all of them), so a view can reload only
+  when one of its characters changed (the level grants of the DM table).
 - A portrait ring is a 2 px `rune` circle. Owner and DM can change the portrait.
 - `CharacterPermissions`: the DM edits in any state; the owner edits in Draft or sends a request.
   Without the campaign loaded the user counts as a plain player.
