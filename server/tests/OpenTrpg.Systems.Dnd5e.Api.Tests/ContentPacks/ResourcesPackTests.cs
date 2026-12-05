@@ -36,7 +36,7 @@ public partial class ResourcesPackTests(ResourcesPackApiFactory factory) : IClas
     }
 
     [Fact]
-    public async Task Initiative_and_recharge_dice_bring_the_uses_back()
+    public async Task Recharge_dice_and_rests_bring_the_uses_back()
     {
         var s = await ScenarioAsync();
         var hero = await DraftAsync(s, "fighter", 3, FighterScores, I("senda"));
@@ -47,14 +47,7 @@ public partial class ResourcesPackTests(ResourcesPackApiFactory factory) : IClas
         Assert.Equal(("d6", 5), (breath.RechargeRoll!.Dice, breath.RechargeRoll.Min));
         Assert.Null(surge.RechargeRoll);
 
-        await SpendAsync(s, url, surge.Id);
         await SpendAsync(s, url, breath.Id);
-
-        var initiative = await s.Player.Client.PostAsync($"{url}/resources/initiative", null);
-        Assert.True(initiative.StatusCode == HttpStatusCode.OK, await initiative.Content.ReadAsStringAsync());
-        var after = (await initiative.Content.ReadFromJsonAsync<CharacterDetailDto>())!;
-        Assert.Equal(0, Resource(after, I("impulso")).Used);
-        Assert.Equal(1, Resource(after, I("resuello")).Used);
 
         var low = await RechargeAsync(s, url, breath.Id, 3);
         Assert.False(low.Recharged);

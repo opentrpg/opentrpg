@@ -24,6 +24,7 @@ public sealed partial class EncounterHandler(
     Characters.Entities.EntityDamage entityDamage,
     Characters.Entities.EntityCombatants entityCombatants,
     CounterEvents counters,
+    InitiativeRecovery recovery,
     IUnitOfWork unitOfWork,
     ICampaignNotifier notifier,
     IDateTimeProvider clock)
@@ -40,6 +41,7 @@ public sealed partial class EncounterHandler(
         var characters = await party.LoadAsync(campaignId, currentUserId, cancellationToken);
         var now = clock.UtcNow;
         var encounter = await GetOrCreateAsync(campaignId, now, cancellationToken);
+        Guid[] recovered = [];
         var attitude = request.Attitude is null ? (CombatantAttitude?)null : EnumNames.Parse<CombatantAttitude>(request.Attitude);
 
         if (request.IsGroup)
@@ -63,6 +65,7 @@ public sealed partial class EncounterHandler(
             var sheet = (await sheets.CalculateManyAsync([character], cancellationToken))[character.Id];
             var defaultAttitude = character.OwnerUserId is null ? CombatantAttitude.Neutral : CombatantAttitude.Ally;
             var added = encounter.AddCharacter(character.Id, request.Name ?? character.Name, sheet.Initiative, attitude ?? defaultAttitude, now);
+            recovered = RecoverOnInitiative(added, request.Initiative, characters, now);
             added.SetInitiative(request.Initiative);
             await entityCombatants.CloseSlotWindowsAsync([character.Id], now, cancellationToken);
         }
@@ -84,7 +87,7 @@ public sealed partial class EncounterHandler(
             }
         }
 
-        return await SaveAsync(encounter, characters, now, cancellationToken);
+        return await SaveRecoveredAsync(encounter, characters, recovered, now, cancellationToken);
     }
 
     public async Task<EncounterDto> UpdateAsync(Guid currentUserId, Guid campaignId, Guid combatantId, UpdateCombatantRequest request, CancellationToken cancellationToken = default)
@@ -93,6 +96,7 @@ public sealed partial class EncounterHandler(
         var encounter = await RequireAsync(campaignId, cancellationToken);
         var combatant = encounter.Get(combatantId);
         var now = clock.UtcNow;
+        Guid[] recovered = [];
 
         if (request.Name is { } name)
         {
@@ -101,6 +105,7 @@ public sealed partial class EncounterHandler(
 
         if (request.Initiative.IsSet)
         {
+            recovered = RecoverOnInitiative(combatant, request.Initiative.Value, characters, now);
             combatant.SetInitiative(request.Initiative.Value);
         }
 
@@ -124,7 +129,7 @@ public sealed partial class EncounterHandler(
         }
 
         encounter.Touch(now);
-        return await SaveAsync(encounter, characters, now, cancellationToken);
+        return await SaveRecoveredAsync(encounter, characters, recovered, now, cancellationToken);
     }
 
     public async Task<EncounterDto> RemoveAsync(Guid currentUserId, Guid campaignId, Guid combatantId, CancellationToken cancellationToken = default)

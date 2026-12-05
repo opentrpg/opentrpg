@@ -55,11 +55,6 @@ public static partial class Dnd5eCharacterEndpoints
             .WithSummary("Recovers spent uses of a resource.")
             .ProducesValidationProblem();
 
-        group.MapPost("/resources/initiative", async (Guid id, ClaimsPrincipal user, ResourceHandler handler, CancellationToken ct) =>
-                TypedResults.Ok(await handler.RechargeOnInitiativeAsync(user.GetUserId(), id, ct)))
-            .WithName("RechargeResourcesOnInitiative")
-            .WithSummary("Recovers the resources that return when rolling initiative (owner or DM, without approval).");
-
         group.MapPost("/resources/{resourceId:guid}/recharge-roll", async (Guid id, Guid resourceId, RechargeRollRequest request, ClaimsPrincipal user, ResourceHandler handler, CancellationToken ct) =>
                 TypedResults.Ok(await handler.RollRechargeAsync(user.GetUserId(), id, resourceId, request, ct)))
             .WithName("RollResourceRecharge")

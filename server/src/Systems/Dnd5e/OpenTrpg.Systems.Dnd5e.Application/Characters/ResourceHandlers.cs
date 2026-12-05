@@ -62,13 +62,6 @@ public sealed class ResourceHandler(CharacterTracker tracker, IUnitOfWork unitOf
         return CharacterResourceDto.From(resource);
     }
 
-    public async Task<CharacterDetailDto> RechargeOnInitiativeAsync(Guid currentUserId, Guid characterId, CancellationToken cancellationToken = default)
-    {
-        var character = await tracker.LoadAsync(currentUserId, characterId, cancellationToken);
-        character.RechargeOnInitiative(clock.UtcNow, dice);
-        return await tracker.SaveAsync(character, cancellationToken);
-    }
-
     public async Task<RechargeRollResultDto> RollRechargeAsync(Guid currentUserId, Guid characterId, Guid resourceId, RechargeRollRequest request, CancellationToken cancellationToken = default)
     {
         var character = await tracker.LoadAsync(currentUserId, characterId, cancellationToken);

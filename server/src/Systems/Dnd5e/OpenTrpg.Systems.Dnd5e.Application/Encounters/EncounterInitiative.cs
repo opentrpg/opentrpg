@@ -27,6 +27,8 @@ public sealed class EncounterInitiativeHandler(
     ICampaignAccess access,
     IEncounterRepository encounters,
     ICharacterRepository characters,
+    IDnd5eCharacterRepository sheets,
+    InitiativeRecovery recovery,
     IUnitOfWork unitOfWork,
     ICampaignNotifier notifier,
     IDateTimeProvider clock)
@@ -50,10 +52,13 @@ public sealed class EncounterInitiativeHandler(
         }
 
         var now = clock.UtcNow;
+        Guid[] recovered = InitiativeRecovery.Starting(combatant, request.Initiative) is { } id
+            && recovery.Recover(await sheets.GetWithDetailsAsync(id, cancellationToken), now) ? [id] : [];
         combatant.SetInitiative(request.Initiative);
         encounter.Touch(now);
         await unitOfWork.SaveChangesAsync(cancellationToken);
         await notifier.NotifyAsync(new CampaignEvent(Dnd5eEventTypes.EncounterUpdated, campaignId, null, null, now), cancellationToken);
+        await recovery.NotifyAsync(campaignId, recovered, now, cancellationToken);
         return ToDto(encounter, owned);
     }
 

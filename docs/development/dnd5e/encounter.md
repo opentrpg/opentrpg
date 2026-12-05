@@ -12,7 +12,9 @@
 - `initiative` is null until it is rolled. A player reads their own combatants
   (`GET …/encounter/mine`: id, character, name, initiative, bonus, whether it is their turn) and
   sets their initiative total (`PUT …/combatants/{id}/initiative`, -20 to 99); a DM may set
-  anyone's there too. Every write raises `encounter.updated`, which reloads the DM's fight and the
+  anyone's there too. The first initiative a character's combatant gets (there, by the DM's edit or
+  on joining with one) recovers its `Initiative`, `RoundStart` and `TurnStart` resources
+  (`InitiativeRecovery`) with a `character.updated`. Every write raises `encounter.updated`, which reloads the DM's fight and the
   player's own view (`ownEncounterProvider`). `isDown` means 0 hit points: a creature is dead, a
   character is dying.
 - A hit point change (`HitPointsChange`): a negative `delta` is damage (temporary hit points

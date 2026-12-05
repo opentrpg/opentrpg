@@ -62,4 +62,14 @@ public sealed partial class EncounterHandler
 
         return recharged;
     }
+
+    private Guid[] RecoverOnInitiative(EncounterCombatant combatant, int? initiative, IReadOnlyList<Dnd5eCharacter> characters, DateTimeOffset now) =>
+        InitiativeRecovery.Starting(combatant, initiative) is { } id && recovery.Recover(characters.FirstOrDefault(c => c.Id == id), now) ? [id] : [];
+
+    private async Task<EncounterDto> SaveRecoveredAsync(Dnd5eEncounter encounter, IReadOnlyList<Dnd5eCharacter> characters, Guid[] recovered, DateTimeOffset now, CancellationToken cancellationToken)
+    {
+        var result = await SaveAsync(encounter, characters, now, cancellationToken);
+        await recovery.NotifyAsync(encounter.CampaignId, recovered, now, cancellationToken);
+        return result;
+    }
 }

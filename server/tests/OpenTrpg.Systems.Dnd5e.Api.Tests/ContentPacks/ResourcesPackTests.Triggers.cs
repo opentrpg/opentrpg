@@ -48,12 +48,11 @@ public partial class ResourcesPackTests
         Assert.Equal(["OwnAction", "AllyAction"], relay.Allows);
         Assert.Equal(("Reaction", 0), (Resource(hero, I("quite")).Timing, Resource(hero, I("quite")).Allows.Count));
         Assert.Equal("Any", Resource(hero, I("alba")).Timing);
-        await SpendAsync(s, url, relay.Id);
-        await SpendAsync(s, url, Resource(hero, I("quite")).Id);
-
         var encounter = $"/api/v1/systems/dnd5e/campaigns/{s.CampaignId}/encounter";
         await PostOkAsync(s, $"{encounter}/combatants", new { characterId = hero.Id, initiative = 5 });
         await PostOkAsync(s, $"{encounter}/combatants", new { creatureIndex = "wolf", initiative = 18 });
+        await SpendAsync(s, url, relay.Id);
+        await SpendAsync(s, url, Resource(hero, I("quite")).Id);
         var turns = new List<(int, int)>();
         foreach (var direction in new[] { "next", "next", "spend", "next", "previous" })
         {
