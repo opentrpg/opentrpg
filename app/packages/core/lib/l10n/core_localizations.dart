@@ -6999,6 +6999,36 @@ abstract class CoreLocalizations {
   /// **'Leave the campaign'**
   String get campaignSettingsLeave;
 
+  /// No description provided for @campaignSettingsSectionCampaign.
+  ///
+  /// In en, this message translates to:
+  /// **'Campaign'**
+  String get campaignSettingsSectionCampaign;
+
+  /// No description provided for @campaignSettingsExportHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Download a copy of the campaign to keep or move it.'**
+  String get campaignSettingsExportHint;
+
+  /// No description provided for @campaignSettingsTransferHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Give the campaign to another member.'**
+  String get campaignSettingsTransferHint;
+
+  /// No description provided for @campaignSettingsLeaveHint.
+  ///
+  /// In en, this message translates to:
+  /// **'You will lose access to the campaign.'**
+  String get campaignSettingsLeaveHint;
+
+  /// No description provided for @campaignSettingsDeleteHint.
+  ///
+  /// In en, this message translates to:
+  /// **'This cannot be undone.'**
+  String get campaignSettingsDeleteHint;
+
   /// No description provided for @campaignShellRemoved.
   ///
   /// In en, this message translates to:

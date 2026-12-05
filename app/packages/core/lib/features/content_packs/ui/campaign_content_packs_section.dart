@@ -7,6 +7,7 @@ import '../../../core/router/app_router.dart';
 import '../../../core/systems/system_registry.dart';
 import '../../../core/systems/system_terms_ref.dart';
 import '../../../core/ui/app_message.dart';
+import '../../../core/ui/card_link.dart';
 import '../../../l10n/core_l10n.dart';
 import '../data/campaign_content_packs_controller.dart';
 import '../domain/campaign_content_pack.dart';
@@ -14,10 +15,16 @@ import 'content_pack_tiles.dart';
 import 'translation_pack_chip.dart';
 
 class CampaignContentPacksSection extends ConsumerStatefulWidget {
-  const CampaignContentPacksSection({super.key, required this.campaignId, required this.editable});
+  const CampaignContentPacksSection({
+    super.key,
+    required this.campaignId,
+    required this.editable,
+    this.links = const [],
+  });
 
   final String campaignId;
   final bool editable;
+  final List<Widget> links;
 
   @override
   ConsumerState<CampaignContentPacksSection> createState() => _CampaignContentPacksSectionState();
@@ -120,15 +127,13 @@ class _CampaignContentPacksSectionState extends ConsumerState<CampaignContentPac
               ?ref
                   .watch(campaignSystemUiProvider(widget.campaignId))
                   .campaignRulesSection(widget.campaignId),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 8),
-              child: TextButton.icon(
-                key: const Key('campaign-packs-compendium'),
-                onPressed: () => context.push(AppRoutes.campaignCompendium(widget.campaignId)),
-                icon: const Icon(Icons.menu_book_outlined),
-                label: Text(l.contentPacksCompendium),
-              ),
+            CardLink(
+              key: const Key('campaign-packs-compendium'),
+              icon: Icons.menu_book_outlined,
+              label: l.contentPacksCompendium,
+              onPressed: () => context.push(AppRoutes.campaignCompendium(widget.campaignId)),
             ),
+            ...widget.links,
           ],
         ),
       ),

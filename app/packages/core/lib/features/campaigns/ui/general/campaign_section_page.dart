@@ -23,6 +23,7 @@ import '../../data/campaigns_repository.dart';
 import '../../domain/campaign_models.dart';
 import '../members_section.dart';
 import 'campaign_section_labels.dart';
+import 'campaign_settings_cards.dart';
 import 'campaign_settings_section.dart';
 
 export 'campaign_section_labels.dart';
@@ -79,7 +80,12 @@ class CampaignSectionPage extends ConsumerWidget {
     final detail = ref.watch(campaignDetailControllerProvider(campaignId));
     return Scaffold(
       key: Key('section-${section.path}'),
-      appBar: AppBar(title: Text(section.labelIn(context.l10n))),
+      appBar: AppBar(
+        title: Text(section.labelIn(context.l10n)),
+        actions: [
+          if (section == CampaignSection.settings) CampaignEditAction(campaignId: campaignId),
+        ],
+      ),
       body: StyleBackground(
         child: OfflineBannerLayout(
           scopes: [staleTree(CampaignsRepository.campaignPath(campaignId))],

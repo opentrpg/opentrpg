@@ -17,7 +17,7 @@ void main() {
       );
 
       expect(find.text('Una aventura para niveles 1 a 3.'), findsOneWidget);
-      expect(find.text('Edit'), findsNothing);
+      expect(find.byKey(const Key('campaign-edit')), findsNothing);
       expect(find.text('Transfer ownership'), findsNothing);
       expect(find.text('Delete campaign'), findsNothing);
       expect(find.text('Leave the campaign'), findsOneWidget);
@@ -29,7 +29,7 @@ void main() {
         FakeCampaignsRepository(campaigns: [makeCampaign(myRole: CampaignRole.dm)]),
       );
 
-      expect(find.text('Edit'), findsOneWidget);
+      expect(find.byKey(const Key('campaign-edit')), findsOneWidget);
       expect(find.text('Transfer ownership'), findsNothing);
       expect(find.text('Delete campaign'), findsNothing);
       expect(find.text('Leave the campaign'), findsOneWidget);
@@ -38,7 +38,7 @@ void main() {
     testWidgets('the Owner sees Transfer and Delete and not Leave', (tester) async {
       await pumpCampaignDetail(tester, FakeCampaignsRepository(campaigns: [makeCampaign()]));
 
-      expect(find.text('Edit'), findsOneWidget);
+      expect(find.byKey(const Key('campaign-edit')), findsOneWidget);
       expect(find.text('Transfer ownership'), findsOneWidget);
       expect(find.text('Delete campaign'), findsOneWidget);
       expect(find.text('Leave the campaign'), findsNothing);

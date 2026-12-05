@@ -4049,6 +4049,22 @@ class CoreLocalizationsEs extends CoreLocalizations {
   String get campaignSettingsLeave => 'Salir de la campaña';
 
   @override
+  String get campaignSettingsSectionCampaign => 'Campaña';
+
+  @override
+  String get campaignSettingsExportHint =>
+      'Descarga una copia de la campaña para guardarla o llevarla a otro sitio.';
+
+  @override
+  String get campaignSettingsTransferHint => 'Dale la campaña a otro miembro.';
+
+  @override
+  String get campaignSettingsLeaveHint => 'Perderás el acceso a la campaña.';
+
+  @override
+  String get campaignSettingsDeleteHint => 'No se puede deshacer.';
+
+  @override
   String campaignShellRemoved(String campaign) {
     return 'Ya no eres parte de $campaign';
   }

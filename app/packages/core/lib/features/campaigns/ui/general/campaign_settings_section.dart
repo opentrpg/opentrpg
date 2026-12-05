@@ -6,15 +6,15 @@ import '../../../../core/auth/auth_controller.dart';
 import '../../../../core/auth/auth_state.dart';
 import '../../../../core/router/app_router.dart';
 import '../../../../core/systems/system_terms_ref.dart';
-import '../../../../core/theme/components.dart';
+import '../../../../core/theme/styled_card.dart';
 import '../../../../core/theme/typography.dart';
-import '../../../../core/ui/offline_widgets.dart';
+import '../../../../core/ui/card_link.dart';
 import '../../../../l10n/core_l10n.dart';
 import '../../../content_packs/ui/campaign_content_packs_section.dart';
 import '../../../sessions/domain/sessions_format.dart';
 import '../../domain/campaign_models.dart';
-import '../campaign_archive_ui.dart';
 import 'campaign_settings_actions.dart';
+import 'campaign_settings_cards.dart';
 
 class CampaignSettingsSection extends ConsumerWidget {
   const CampaignSettingsSection({super.key, required this.campaign});
@@ -29,6 +29,12 @@ class CampaignSettingsSection extends ConsumerWidget {
     final myUserId = auth is AuthSignedIn ? auth.user.id : '';
     final isAdmin = auth is AuthSignedIn && auth.user.isAdmin;
     final role = campaign.myRole;
+    final documents = CardLink(
+      key: const Key('campaign-documents'),
+      icon: Icons.picture_as_pdf_outlined,
+      label: l10n.campaignSettingsDocuments,
+      onPressed: () => context.push(AppRoutes.campaignDocuments(campaign.id)),
+    );
 
     return ListView(
       padding: const EdgeInsets.all(16),
@@ -84,82 +90,13 @@ class CampaignSettingsSection extends ConsumerWidget {
                 : null,
           ),
         ),
-        if (role.isAtLeastDm) ...[
-          const SizedBox(height: 16),
-          CampaignContentPacksSection(campaignId: campaign.id, editable: true),
-        ],
         const SizedBox(height: 16),
-        Align(
-          alignment: Alignment.centerLeft,
-          child: OutlinedButton.icon(
-            key: const Key('campaign-documents'),
-            onPressed: () => context.push(AppRoutes.campaignDocuments(campaign.id)),
-            icon: const Icon(Icons.picture_as_pdf_outlined),
-            label: Text(l10n.campaignSettingsDocuments),
-          ),
-        ),
-        const SizedBox(height: 8),
         if (role.isAtLeastDm)
-          Align(
-            alignment: Alignment.centerLeft,
-            child: OfflineAware(
-              builder: (context, canWrite) => OutlinedButton.icon(
-                key: const Key('campaign-edit'),
-                onPressed: !canWrite ? null : () => editCampaign(context, ref, campaign),
-                icon: const Icon(Icons.edit_outlined),
-                label: Text(l10n.campaignSettingsEdit),
-              ),
-            ),
-          ),
-        if (role.isOwner || isAdmin) ...[
-          const SizedBox(height: 8),
-          Align(
-            alignment: Alignment.centerLeft,
-            child: OfflineAware(
-              builder: (context, canWrite) => FilledButton.tonalIcon(
-                key: const Key('campaign-export'),
-                style: tonalButtonStyle(context),
-                onPressed: !canWrite ? null : () => exportCampaignArchive(context, ref, campaign),
-                icon: const Icon(Icons.file_download_outlined),
-                label: Text(l10n.campaignSettingsExport),
-              ),
-            ),
-          ),
-        ],
-        if (role.isOwner) ...[
-          const SizedBox(height: 8),
-          Align(
-            alignment: Alignment.centerLeft,
-            child: OutlinedButton.icon(
-              key: const Key('campaign-transfer'),
-              onPressed: () => transferCampaign(context, ref, campaign, myUserId),
-              icon: const Icon(Icons.swap_horiz),
-              label: Text(l10n.campaignSettingsTransfer),
-            ),
-          ),
-          const SizedBox(height: 8),
-          Align(
-            alignment: Alignment.centerLeft,
-            child: OutlinedButton.icon(
-              key: const Key('campaign-delete'),
-              style: OutlinedButton.styleFrom(foregroundColor: theme.colorScheme.error),
-              onPressed: () => deleteCampaign(context, ref, campaign),
-              icon: const Icon(Icons.delete_outline),
-              label: Text(l10n.campaignSettingsDelete),
-            ),
-          ),
-        ] else ...[
-          const SizedBox(height: 8),
-          Align(
-            alignment: Alignment.centerLeft,
-            child: OutlinedButton.icon(
-              key: const Key('campaign-leave'),
-              onPressed: () => leaveCampaign(context, ref, campaign),
-              icon: const Icon(Icons.logout),
-              label: Text(l10n.campaignSettingsLeave),
-            ),
-          ),
-        ],
+          CampaignContentPacksSection(campaignId: campaign.id, editable: true, links: [documents])
+        else
+          StyledCard(padding: const EdgeInsets.symmetric(vertical: 4), child: documents),
+        CampaignManageCard(campaign: campaign, myUserId: myUserId, isAdmin: isAdmin),
+        if (role.isOwner) ...[const SizedBox(height: 16), CampaignDeleteCard(campaign: campaign)],
       ],
     );
   }
