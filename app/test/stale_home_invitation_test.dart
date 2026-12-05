@@ -49,5 +49,5 @@ void main() {
 
       expect(find.byKey(const Key('invitation-inv-c2')), findsOneWidget);
     });
-  }, skip: 'stale-screens audit: CORE-S3-03');
+  });
 }

@@ -80,6 +80,11 @@
 - Any join also runs `refreshAll` while `staleDataProvider` holds a key under
   `/campaigns/<id>`: a screen first opened from the cache during an outage is older than what the
   join replays.
+- The server sends user-wide events (`invitation.received`, `membership.removed`,
+  `members.updated`) to every connection of the user, whatever campaign it follows. Events of
+  another campaign skip the campaign refresher; those three reach `refreshUserScope`, which
+  invalidates my invitations, my campaigns and my sessions, so the badges and Home lists follow
+  while a campaign is open.
 - `CampaignRefresher` maps each event to the providers it invalidates. Notes: the pending counter of
   the app bar derives from the change request lists; shop and stash events, and `refreshAll`, reload
   the transactions ledger (trades and stash moves write it); a map update refreshes every map (deleting one

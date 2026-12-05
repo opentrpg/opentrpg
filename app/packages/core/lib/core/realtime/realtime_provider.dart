@@ -180,7 +180,8 @@ class CampaignRealtime extends Notifier<RealtimeState> {
       .any((key) => '${key.split('?').first}/'.contains('/campaigns/$campaignId/'));
 
   void _onEvent(RealtimeLink link, CampaignEvent event) {
-    if (!link.alive || !event.isFor(campaignId)) return;
+    if (!link.alive) return;
+    if (!event.isFor(campaignId)) return refreshUserScope(ref, event);
     if ((event is MapUpdated || event is MapFogUpdated) && _mapsWait()) {
       _mapsStale = true;
       return;

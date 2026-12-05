@@ -20,7 +20,7 @@ class _CountingInvitations extends FakeCampaignsRepository {
 }
 
 void main() {
-  group('stale-screens audit', () {
+  group('stale screens', () {
     testWidgets('an invitation to another campaign reaches the sidebar while a campaign is open', (
       tester,
     ) async {
@@ -55,5 +55,5 @@ void main() {
 
       expect(campaigns.reads, before + 2);
     });
-  }, skip: 'stale-screens audit: SH-invite-other-campaign');
+  });
 }

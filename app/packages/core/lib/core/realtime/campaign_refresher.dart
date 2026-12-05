@@ -16,6 +16,15 @@ import '../catalog/catalog_sources.dart';
 import '../systems/system_registry.dart';
 import 'realtime_events.dart';
 
+void refreshUserScope(Ref ref, CampaignEvent event) {
+  if (event is! InvitationReceived && event is! MembershipRemoved && event is! MembersUpdated) {
+    return;
+  }
+  ref.invalidate(myInvitationsControllerProvider);
+  ref.invalidate(campaignsControllerProvider);
+  ref.invalidate(mySessionsControllerProvider);
+}
+
 class CampaignRefresher {
   CampaignRefresher(this.ref, this.campaignId);
 
