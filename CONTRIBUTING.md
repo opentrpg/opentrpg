@@ -31,10 +31,11 @@ Project rules (privacy, structure, code, product, UI, testing) are in
   fixes ([ADR 0015](docs/ADR/0015-hand-maintained-semver.md)). Commit subjects do not affect it.
 - `bash scripts/version.sh check` keeps the host pubspecs equal to `VERSION`; update them in the
   same change (`scripts/version.sh name` and `code` print the values).
-- A release is a tag `v<VERSION>` on `master`. The release workflow refuses a tag that differs
-  from `VERSION` and publishes the APK, the desktop AppImage, Flatpak bundle and tarball, the
-  content pack validator and schema, and the server image. Pushes to `master` never publish
-  anything.
+- A release is published by merging to `master` a change whose `VERSION` has no tag yet: the
+  release workflow builds everything and creates the tag `v<VERSION>` on that commit. It publishes
+  the APK, the desktop AppImage, Flatpak bundle and tarball, the content pack validator and
+  schema, and the server image. A push whose `VERSION` is already tagged publishes nothing, and a
+  `VERSION` lower than the latest tag fails. Tags are never created by hand.
 
 ## Continuous integration
 

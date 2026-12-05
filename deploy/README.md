@@ -45,7 +45,7 @@ curl http://127.0.0.1:8080/health/ready
 
 | Variable | Purpose |
 |----------|----------------|
-| `API_IMAGE` | API image in GitHub Packages (`:latest` or a fixed version `:<version>`, both published only by the tag release workflow). For one built locally: `docker build -t opentrpg-api:local ../server` and `API_IMAGE=opentrpg-api:local` |
+| `API_IMAGE` | API image in GitHub Packages (`:latest` or a fixed version `:<version>`, both published only by the release workflow). For one built locally: `docker build -t opentrpg-api:local ../server` and `API_IMAGE=opentrpg-api:local` |
 | `API_BIND`, `API_PORT` | Host address and port the API listens on (`127.0.0.1` only for a local proxy; `0.0.0.0` to expose it on the LAN/VPN) |
 | `POSTGRES_DB`, `POSTGRES_USER`, `POSTGRES_PASSWORD` | Database |
 | `DB_AUTO_MIGRATE` | Apply the migrations when the API starts (`true`) |
@@ -210,7 +210,7 @@ cd deploy
 git pull
 
 # Image published in GitHub Packages (ghcr.io/<owner>/opentrpg-api):
-#   - :latest and :<version> → published only by the release workflow, when a v* tag is pushed
+#   - :latest and :<version> → published only by the release workflow, when a new VERSION reaches master
 #     (<version> is the contents of the VERSION file; see "Versioning")
 # Change API_IMAGE in .env if you want another tag, and then:
 docker compose pull api
@@ -423,10 +423,10 @@ Each `v*` tag pushed to the repository produces, with the same version `X.Y.Z`:
 The version is maintained by hand in the `VERSION` file at the repository root, in semantic
 versioning (`MAJOR.MINOR.PATCH`):
 
-- To release, edit `VERSION`, merge the change, and push a tag `vX.Y.Z` that matches it exactly
-  (`git tag v1.0.1 && git push origin v1.0.1`). The release workflow
-  (`.github/workflows/release.yml`) refuses to publish if the tag and `VERSION` differ.
-- Images and release assets are published only by that tag workflow. Pull requests run the full
+- To release, edit `VERSION` and merge the change: on that push to `master` the release workflow
+  (`.github/workflows/release.yml`) sees a `VERSION` without a tag, publishes everything and
+  creates the tag `vX.Y.Z`. A push whose `VERSION` is already tagged publishes nothing.
+- Images and release assets are published only by that workflow. Pull requests run the full
   validation and pushes to `master` only build (`.github/workflows/ci.yml`); neither publishes
   anything.
 - Image tags are `:<version>` (for example `:1.0.1`) and `:latest`.
