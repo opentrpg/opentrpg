@@ -86,45 +86,48 @@ class DesktopSidebar extends ConsumerWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Expanded(
-              child: ListView(
+              child: SingleChildScrollView(
                 padding: const EdgeInsets.fromLTRB(8, 10, 8, 8),
-                children: [
-                  item(
-                    'campaigns',
-                    AppIcons.castle,
-                    l10n.desktopSidebarCampaigns,
-                    AppRoutes.home,
-                    DesktopPlace.campaigns,
-                    iconWidget: ReservedGold(
-                      reason: GoldReason.pending,
-                      child: Badge(
-                        isLabelVisible: invitations > 0,
-                        label: Text('$invitations'),
-                        child: const AppIcon(AppIcons.castle, size: 20),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    item(
+                      'campaigns',
+                      AppIcons.castle,
+                      l10n.desktopSidebarCampaigns,
+                      AppRoutes.home,
+                      DesktopPlace.campaigns,
+                      iconWidget: ReservedGold(
+                        reason: GoldReason.pending,
+                        child: Badge(
+                          isLabelVisible: invitations > 0,
+                          label: Text('$invitations'),
+                          child: const AppIcon(AppIcons.castle, size: 20),
+                        ),
                       ),
                     ),
-                  ),
-                  const SizedBox(height: 8),
-                  DesktopCampaignPicker(
-                    campaign: campaign,
-                    folded: folded,
-                    onPick: workspace.pickCampaign,
-                    onAll: () => host.open(AppRoutes.home),
-                  ),
-                  for (final section in desktopSidebarSections(
-                    l10n,
-                    item,
-                    campaignId: campaignId,
-                    role: role,
-                    gm: campaignId == null ? '' : ref.watchGm(context, campaignId),
-                    usesMoney:
-                        campaignId != null &&
-                        ref.watch(campaignSystemUiProvider(campaignId)).usesMoney,
-                  )) ...[
-                    DesktopSidebarGroupHeader(group: section.group, folded: folded),
-                    ...section.entries,
+                    const SizedBox(height: 8),
+                    DesktopCampaignPicker(
+                      campaign: campaign,
+                      folded: folded,
+                      onPick: workspace.pickCampaign,
+                      onAll: () => host.open(AppRoutes.home),
+                    ),
+                    for (final section in desktopSidebarSections(
+                      l10n,
+                      item,
+                      campaignId: campaignId,
+                      role: role,
+                      gm: campaignId == null ? '' : ref.watchGm(context, campaignId),
+                      usesMoney:
+                          campaignId != null &&
+                          ref.watch(campaignSystemUiProvider(campaignId)).usesMoney,
+                    )) ...[
+                      DesktopSidebarGroupHeader(group: section.group, folded: folded),
+                      ...section.entries,
+                    ],
                   ],
-                ],
+                ),
               ),
             ),
             Divider(height: 1, color: tokens.rune),
