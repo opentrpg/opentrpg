@@ -147,3 +147,6 @@
   A weapon attack whose name is translated carries `originalName`, like a natural weapon. Rules that match
   an item by name (weapon proficiencies, martial arts weapons) read `EffectiveItem.StoredName`, so the
   sheet does not depend on the language.
+- Items installed in an entity (`EntityInstalledItems`: slot item names, entity attack lines, the install
+  errors "already installed" and "not allowed in the slot") and the taken graft slot error name pack items
+  in the request language.

@@ -1,6 +1,7 @@
 using System.Text.Json.Nodes;
 using OpenTrpg.Core.Application.Characters;
 using OpenTrpg.Core.Application.Common;
+using OpenTrpg.Core.Application.ContentPacks;
 using OpenTrpg.Core.Application.Items;
 using OpenTrpg.Core.Application.Abstractions;
 using OpenTrpg.Core.Application.Abstractions.Persistence;
@@ -20,11 +21,12 @@ using OpenTrpg.Systems.Dnd5e.Domain.Characters;
 
 namespace OpenTrpg.Systems.Dnd5e.Application;
 
-public sealed class Dnd5eItemSystem(
+public sealed partial class Dnd5eItemSystem(
     Dnd5eCharacterParts parts,
     ICharacterSheetService sheets,
     ICatalogRepository catalog,
     IItemTemplateRepository itemTemplates,
+    IContentTextSource texts,
     IDateTimeProvider clock) : IItemSystem
 {
     public string FormatWeight(decimal weight) => string.Format(Strings.ItemWeightPounds, weight);
@@ -157,42 +159,5 @@ public sealed class Dnd5eItemSystem(
         }
 
         Dnd5eAttunement.Change(character.Character, entry.Id, change.Attuned, change.ReplaceAttunedItemId, i => InventoryView.Resolve(templates, i), now);
-    }
-
-    private async Task<string?> AttunementProblemAsync(CharacterRef character, ItemTemplate template, CancellationToken cancellationToken)
-    {
-        var allowed = WeaponRules.Parse(template.SystemJson).AttunementClasses;
-        if (allowed.Count == 0)
-        {
-            return null;
-        }
-
-        var loaded = await parts.LoadAsync(character, cancellationToken);
-        if (loaded.Classes.Any(c => allowed.Contains(c.ClassIndex, StringComparer.Ordinal)))
-        {
-            return null;
-        }
-
-        var names = (await catalog.ListClassesByIndexAsync(allowed, cancellationToken)).ToDictionary(c => c.Index, c => c.Name, StringComparer.Ordinal);
-        return string.Format(Strings.Dnd5eItemAttunementClasses, string.Join(", ", allowed.Select(i => names.GetValueOrDefault(i, i))));
-    }
-
-    public Task<string?> EquipProblemAsync(CharacterRef character, CharacterItem item, IReadOnlyDictionary<Guid, ItemTemplate> templates, CancellationToken cancellationToken = default)
-    {
-        if (item.InstalledIn is { } installedIn)
-        {
-            return Task.FromResult<string?>(string.Format(Strings.ItemInstalledIn, installedIn));
-        }
-
-        if (WeaponRules.Parse(InventoryView.TemplateOf(templates, item.TemplateId)?.SystemJson).GraftSlot is not { } slot)
-        {
-            return Task.FromResult<string?>(null);
-        }
-
-        var other = character.Character.Items.FirstOrDefault(i => i.Id != item.Id && i.Equipped
-            && string.Equals(WeaponRules.Parse(InventoryView.TemplateOf(templates, i.TemplateId)?.SystemJson).GraftSlot, slot, StringComparison.OrdinalIgnoreCase));
-        return Task.FromResult(other is null
-            ? null
-            : string.Format(Strings.Dnd5eItemGraftSlotTaken, slot, InventoryView.Resolve(templates, other).Name));
     }
 }

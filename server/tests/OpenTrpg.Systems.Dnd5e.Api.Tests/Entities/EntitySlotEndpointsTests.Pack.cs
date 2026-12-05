@@ -80,6 +80,7 @@ public partial class EntitySlotEndpointsTests
         ["id"] = PackId,
         ["name"] = "Talleres de ejemplo",
         ["version"] = "1.0.0",
+        ["items"] = new JsonArray(GleamPike(), GleamWeapon("daga", "Gleam Dagger", "Daga centelleante", "simple")),
         ["classes"] = new JsonArray(new JsonObject
         {
             ["extends"] = "fighter",

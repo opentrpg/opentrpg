@@ -24,7 +24,11 @@ public partial class LocalizedItemNamesTests(CatalogApiFactory factory) : IClass
             "modifiers":[{"kind":"AttackBonus","value":1}]},
            {"index":"example-gleam-charm","name":"Gleam Charm","category":"MagicItem","rarity":"Uncommon","costCp":1000,"description":["A charm."],
             "localized":{"es":{"name":"Amuleto centelleante"}},
-            "modifiers":[{"kind":"ArmorClassBonus","value":1}]}]}
+            "modifiers":[{"kind":"ArmorClassBonus","value":1}]},
+           {"index":"example-gleam-arm","name":"Gleam Arm","category":"MagicItem","rarity":"Uncommon","description":["An arm."],
+            "localized":{"es":{"name":"Brazo centelleante"}},"effects":["Glows."],"graft":{"slot":"arms"}},
+           {"index":"example-gleam-claw","name":"Gleam Claw","category":"MagicItem","rarity":"Uncommon","description":["A claw."],
+            "effects":["Cuts."],"graft":{"slot":"arms"}}]}
         """;
 
     [Fact]
@@ -61,6 +65,23 @@ public partial class LocalizedItemNamesTests(CatalogApiFactory factory) : IClass
         Assert.Equal(Blade, BladeAttack(en).GetProperty("name").GetString());
         Assert.Equal(attack.GetProperty("attackBonus").GetInt32(), BladeAttack(en).GetProperty("attackBonus").GetInt32());
         Assert.Contains($"\"{Charm}\"", en.GetProperty("sheet").GetRawText(), StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public async Task A_taken_graft_slot_names_the_equipped_graft_in_the_request_language()
+    {
+        var (s, hero) = await HeroAsync();
+        await EquipAsync(s, hero, "Gleam Arm");
+        var claw = await s.Dm.AddItemAsync(hero, new { templateId = await ItemIdAsync(s, "Gleam Claw"), quantity = 1 });
+
+        using var request = new HttpRequestMessage(HttpMethod.Patch, $"{ItemTestHelpers.InventoryUrl(hero)}/{claw.Id}") { Content = JsonContent.Create(new { equipped = true }) };
+        request.Headers.TryAddWithoutValidation("Accept-Language", "es");
+        var refused = await s.Player.Client.SendAsync(request);
+        var text = await refused.Content.ReadAsStringAsync();
+        Assert.False(refused.IsSuccessStatusCode, text);
+        Assert.Contains("Brazo centelleante", text, StringComparison.Ordinal);
+        var grafts = (await GetAsync(s.Player, ItemTestHelpers.CharacterUrl(hero), "es")).GetProperty("grafts").EnumerateArray().Select(g => g.GetProperty("name").GetString());
+        Assert.Contains("Brazo centelleante", grafts);
     }
 
     private static JsonElement BladeAttack(JsonElement detail) =>
