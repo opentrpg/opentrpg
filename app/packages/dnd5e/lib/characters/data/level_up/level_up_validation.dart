@@ -1,4 +1,5 @@
 import '../../../catalog/domain/catalog_format.dart' show abilityLabel;
+import '../../domain/choice_item_names.dart';
 import '../../domain/device_l10n.dart';
 import '../../models.dart';
 import 'level_up_selection.dart';
@@ -24,12 +25,14 @@ extension LevelUpValidation on LevelUpState {
         final option = choice.option(index);
         if (option != null && !option.eligible) {
           return l.levelUpControllerNotEligible(
-            option.name,
+            choiceOptionForDisplay(l, choice.kind.apiValue, option).name,
             option.reason ?? l.levelUpControllerRequirementsFallback,
           );
         }
         if (option != null && !isAvailableIn(choice, option)) {
-          return l.levelUpControllerDependsOnOther(option.name);
+          return l.levelUpControllerDependsOnOther(
+            choiceOptionForDisplay(l, choice.kind.apiValue, option).name,
+          );
         }
       }
     }

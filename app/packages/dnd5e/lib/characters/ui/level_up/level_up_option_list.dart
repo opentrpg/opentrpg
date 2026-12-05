@@ -5,7 +5,7 @@ import '../../../catalog/domain/catalog_format.dart' show spellLevelLabel;
 import '../../../l10n/dnd5e_l10n.dart';
 import '../../data/level_up_controller.dart';
 import '../../models.dart';
-import '../choice_item_names.dart';
+import '../../domain/choice_item_names.dart';
 import 'level_up_widgets.dart';
 
 const levelUpSearchThreshold = 8;

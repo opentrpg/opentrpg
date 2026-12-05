@@ -1,7 +1,7 @@
 import '../../l10n/dnd5e_l10n.dart';
 import '../domain/character_format.dart' show damageTypeLabel;
 import '../models.dart';
-import 'choice_item_names.dart';
+import '../domain/choice_item_names.dart';
 
 const originSearchThreshold = 8;
 
@@ -29,7 +29,7 @@ LevelUpOption originOptionForDisplay(
   final cantrip = choice.kind == OriginChoiceKind.cantrip && option.spellLevel == null;
   final name = originItemName(
     l,
-    choice.kind,
+    choice,
     option.index,
     option.name,
     originalName: option.originalName,
@@ -47,8 +47,14 @@ LevelUpOption originOptionForDisplay(
 
 String originItemName(
   Dnd5eLocalizations l,
-  OriginChoiceKind kind,
+  OriginChoice choice,
   String index,
   String name, {
   String? originalName,
-}) => choiceItemName(l, kind.apiValue, index, name, originalName: originalName);
+}) => choiceItemName(
+  l,
+  choice.kindName ?? choice.kind.apiValue,
+  index,
+  name,
+  originalName: originalName,
+);

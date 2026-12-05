@@ -91,14 +91,14 @@ List<String> reviewSpellLines(Dnd5eLocalizations l, WizardState state) => [
 List<String> reviewOriginLines(Dnd5eLocalizations l, WizardState state) => [
   for (final c in state.originChoices)
     if (!state.originAnswerOf(c).isEmpty)
-      l.wizardReviewOriginLine(c.name, _originPicks(l, state, c)),
+      l.wizardReviewOriginLine(c.displayName, _originPicks(l, state, c)),
 ];
 
 String _originPicks(Dnd5eLocalizations l, WizardState state, OriginChoice c) {
   final answer = state.originAnswerOf(c);
   String name(String p) => switch (c.option(p)) {
-    final o? => originItemName(l, c.kind, o.index, o.name, originalName: o.originalName),
-    null => c.freeText ? p : originItemName(l, c.kind, p, p),
+    final o? => originItemName(l, c, o.index, o.name, originalName: o.originalName),
+    null => c.freeText ? p : originItemName(l, c, p, p),
   };
   return [
     for (final p in answer.picks)

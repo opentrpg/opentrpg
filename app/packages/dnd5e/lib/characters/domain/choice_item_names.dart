@@ -1,7 +1,7 @@
 import '../../catalog/domain/equipment_names.dart';
 import '../../i18n/glossary.dart';
 import '../../l10n/dnd5e_l10n.dart';
-import '../domain/character_format.dart' show skillIndexes, skillLabel;
+import 'character_format.dart' show skillIndexes, skillLabel;
 import '../models.dart';
 
 String choiceItemName(
@@ -17,6 +17,8 @@ String choiceItemName(
     'Expertise' when skillIndexes.contains(index) => skillLabel(l, index, name),
     'Tool' || 'Weapon' || 'Expertise' => itemTerm(name, index: index),
     'Language' => localizedTerm(GlossaryGroup.languages, name, index: index, capitalize: true),
+    'Subclass' => localizedTerm(GlossaryGroup.subclasses, name, index: index),
+    'OptionSet' => featureName(name),
     _ => name,
   };
   return shown == index && _id.hasMatch(index) ? _titleOf(index) : shown;

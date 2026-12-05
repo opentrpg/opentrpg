@@ -1,3 +1,4 @@
+import '../../i18n/glossary.dart';
 import 'character_choices.dart';
 import 'choice_link.dart';
 import 'json_support.dart';
@@ -81,6 +82,7 @@ class OriginChoice {
   }
   final String key;
   final String name;
+  String get displayName => featureName(name);
   final OriginChoiceKind kind;
   final String? kindName;
   final String? classIndex;

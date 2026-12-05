@@ -12,17 +12,17 @@ extension WizardStateOriginErrors on WizardState {
     if (choice.kind == OriginChoiceKind.feat) {
       final feat = answer.feat == null ? null : choice.option(answer.feat!);
       if (feat == null) {
-        return choice.required == 0 ? null : l.wizardControllerChooseFeat(choice.name);
+        return choice.required == 0 ? null : l.wizardControllerChooseFeat(choice.displayName);
       }
       final increase = feat.abilityIncrease;
       if (increase != null && increase.needsPick && answer.ability == null) {
-        return l.wizardControllerChooseAbility(choice.name, feat.name);
+        return l.wizardControllerChooseAbility(choice.displayName, feat.name);
       }
       return _removedSavesError(l, choice, feat, answer);
     }
     final picks = answer.picks.where((p) => p.trim().isNotEmpty).length;
     if (picks < choice.required) {
-      return l.wizardControllerMissingChoices(choice.name, choice.required - picks);
+      return l.wizardControllerMissingChoices(choice.displayName, choice.required - picks);
     }
     return null;
   }
@@ -36,7 +36,7 @@ extension WizardStateOriginErrors on WizardState {
     final remove = feat.removeSavingThrows;
     if (remove == null || !remove.asks) return null;
     if (answer.removedSavingThrows.length == remove.choose) return null;
-    return l.wizardControllerChooseSaves(choice.name, remove.choose, feat.name);
+    return l.wizardControllerChooseSaves(choice.displayName, remove.choose, feat.name);
   }
 
   int get starterSkillChoicesDelta {

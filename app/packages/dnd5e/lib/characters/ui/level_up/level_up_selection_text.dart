@@ -2,7 +2,7 @@ import '../../../l10n/dnd5e_l10n.dart';
 import '../../data/level_up_controller.dart';
 import '../../domain/character_format.dart' show abilityAbbreviation;
 import '../../models.dart';
-import '../choice_item_names.dart';
+import '../../domain/choice_item_names.dart';
 
 String? describeSelection(Dnd5eLocalizations l, LevelUpState state, LevelUpChoice choice) {
   final selection = state.selectionOf(choice.key);

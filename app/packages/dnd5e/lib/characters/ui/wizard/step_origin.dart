@@ -7,6 +7,7 @@ import '../../data/character_wizard_controller.dart';
 import '../../models.dart';
 import '../level_up/level_up_widgets.dart' show LevelUpNote;
 import '../linked_choice_line.dart';
+import '../origin_choice_support.dart' show originItemName;
 import '../origin_choices_widgets.dart';
 import 'step_basics.dart' show stepPadding;
 
@@ -64,12 +65,12 @@ class OriginStep extends ConsumerWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   if (link.isSame)
-                    Text(choice.name, style: Theme.of(context).textTheme.titleMedium),
+                    Text(choice.displayName, style: Theme.of(context).textTheme.titleMedium),
                   LinkedChoiceLine(
                     key: Key('origin-linked-${choice.key}'),
                     link: link,
-                    source: state.originLinkedChoice(choice)?.name ?? link.choiceKey,
-                    value: _linkedValue(choice, state.originLinkedAnswer(choice)),
+                    source: state.originLinkedChoice(choice)?.displayName ?? link.choiceKey,
+                    value: _linkedValue(l, choice, state.originLinkedAnswer(choice)),
                   ),
                 ],
               ),
@@ -92,8 +93,11 @@ class OriginStep extends ConsumerWidget {
     );
   }
 
-  String? _linkedValue(OriginChoice choice, String? answer) =>
+  String? _linkedValue(Dnd5eLocalizations l, OriginChoice choice, String? answer) =>
       answer == null || !(choice.linkedTo?.isSame ?? false)
       ? answer
-      : choice.option(answer)?.name ?? answer;
+      : switch (choice.option(answer)) {
+          final o? => originItemName(l, choice, o.index, o.name, originalName: o.originalName),
+          null => answer,
+        };
 }

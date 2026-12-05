@@ -7,7 +7,7 @@ import '../../../l10n/dnd5e_l10n.dart';
 import '../../data/level_up_controller.dart';
 import '../../models.dart';
 import '../choice_grant_line.dart';
-import '../choice_item_names.dart';
+import '../../domain/choice_item_names.dart';
 import '../linked_choice_line.dart';
 import 'level_up_feat_panel.dart';
 import 'level_up_improvement_picker.dart';

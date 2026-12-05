@@ -59,7 +59,13 @@ class _OriginChoiceViewState extends State<OriginChoiceView> {
     final visible = [
       for (final o in choice.options)
         if ((query.isEmpty ||
-                originItemName(l, choice.kind, o.index, o.name).toLowerCase().contains(query)) &&
+                originItemName(
+                  l,
+                  choice,
+                  o.index,
+                  o.name,
+                  originalName: o.originalName,
+                ).toLowerCase().contains(query)) &&
             (available == null || available(o)))
           o,
     ];
@@ -78,7 +84,7 @@ class _OriginChoiceViewState extends State<OriginChoiceView> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(choice.name, style: theme.textTheme.titleMedium),
+                    Text(choice.displayName, style: theme.textTheme.titleMedium),
                     Text(
                       choice.required == 0 && choice.choose > 0
                           ? l.originChoicesOptional(source)
@@ -106,7 +112,9 @@ class _OriginChoiceViewState extends State<OriginChoiceView> {
               fixed: choice.fixed.isEmpty
                   ? null
                   : l.originChoicesFixed(
-                      choice.fixed.map((f) => originItemName(l, choice.kind, f.index, f.name)).join(', '),
+                      choice.fixed
+                          .map((f) => originItemName(l, choice, f.index, f.name))
+                          .join(', '),
                     ),
             ),
           if (choice.note.isNotEmpty)
