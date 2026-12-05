@@ -40,8 +40,8 @@ Project rules (privacy, structure, code, product, UI, testing) are in
 ## Continuous integration
 
 - Pull requests: full validation (code rules, server tests, app and desktop analysis and tests,
-  every build).
-- Pushes to `master`: builds only (server, debug APK, desktop bundle and Flatpak bundle, image).
+  every build). It is what decides whether a change can reach `master`.
+- Pushes to `master` run only the release workflow, which publishes when `VERSION` is new.
 
 ## Pull requests that fix something
 

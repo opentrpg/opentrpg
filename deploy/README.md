@@ -427,8 +427,7 @@ versioning (`MAJOR.MINOR.PATCH`):
   (`.github/workflows/release.yml`) sees a `VERSION` without a tag, publishes everything and
   creates the tag `vX.Y.Z`. A push whose `VERSION` is already tagged publishes nothing.
 - Images and release assets are published only by that workflow. Pull requests run the full
-  validation and pushes to `master` only build (`.github/workflows/ci.yml`); neither publishes
-  anything.
+  validation (`.github/workflows/ci.yml`), which publishes nothing.
 - Image tags are `:<version>` (for example `:1.0.1`) and `:latest`.
 
 In the APK, `versionName` is the semantic version and `versionCode` (`buildNumber`) is derived from

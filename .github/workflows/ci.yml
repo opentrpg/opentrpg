@@ -2,20 +2,14 @@ name: CI
 
 on:
   pull_request:
-  push:
-    branches: [master]
 
 concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
 
-env:
-  VALIDATE: ${{ github.event_name == 'pull_request' }}
-
 jobs:
   rules:
     name: Code rules
-    if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -40,12 +34,10 @@ jobs:
       - name: Build
         run: dotnet build --no-restore --configuration Release
       - name: Test
-        if: env.VALIDATE == 'true'
         run: dotnet test --no-build --configuration Release --logger "trx;LogFileName=results.trx"
 
   schema:
     name: Database schema (PostgreSQL)
-    if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     services:
       postgres:
@@ -96,10 +88,8 @@ jobs:
       - name: Get packages
         run: flutter pub get
       - name: Analyze
-        if: env.VALIDATE == 'true'
         run: flutter analyze --no-fatal-infos
       - name: Test
-        if: env.VALIDATE == 'true'
         run: flutter test
       - name: Build the debug APK
         run: flutter build apk --debug --build-name="$(../scripts/version.sh name)" --build-number="$(../scripts/version.sh code)"
@@ -130,10 +120,8 @@ jobs:
       - name: Get packages
         run: flutter pub get
       - name: Analyze
-        if: env.VALIDATE == 'true'
         run: flutter analyze --no-fatal-infos
       - name: Test
-        if: env.VALIDATE == 'true'
         run: flutter test
       - name: Build the Linux bundle
         run: flutter build linux --release --build-name="$(../scripts/version.sh name)" --build-number="$(../scripts/version.sh code)"
