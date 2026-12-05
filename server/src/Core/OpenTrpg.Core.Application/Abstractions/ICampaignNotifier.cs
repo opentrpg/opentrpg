@@ -95,6 +95,9 @@ public static class CampaignNotifierExtensions
     public static Task MapFogUpdatedAsync(this ICampaignNotifier notifier, Guid campaignId, Guid mapId, IReadOnlyCollection<Guid>? onlyUserIds, DateTimeOffset at, CancellationToken cancellationToken = default) =>
         notifier.MapEventAsync(CampaignEventTypes.MapFogUpdated, campaignId, mapId, onlyUserIds, at, cancellationToken);
 
+    public static Task CampaignUpdatedAsync(this ICampaignNotifier notifier, Guid campaignId, DateTimeOffset at, CancellationToken cancellationToken = default) =>
+        notifier.NotifyAsync(new CampaignEvent(CampaignEventTypes.CampaignUpdated, campaignId, null, null, at), cancellationToken);
+
     public static Task StashUpdatedAsync(this ICampaignNotifier notifier, Guid campaignId, DateTimeOffset at, CancellationToken cancellationToken = default) =>
         notifier.NotifyAsync(new CampaignEvent(CampaignEventTypes.PartyStashUpdated, campaignId, null, null, at), cancellationToken);
 

@@ -90,7 +90,8 @@
   it also runs `refreshAll` (what they may see changed) and the router leaves a view of the old role.
   The reload runs only while the detail provider is alive and keeps the old value if it fails.
 - `CampaignRefresher` maps each event to the providers it invalidates. Notes: `lore.updated` reloads
-  the lore list and that entry (`refreshAll` too); the pending counter of
+  the lore list and that entry (`refreshAll` too); `campaign.updated` reloads the campaign detail
+  (name, settings, role), the stash and the content packs; the pending counter of
   the app bar derives from the change request lists; shop and stash events, and `refreshAll`, reload
   the transactions ledger (trades and stash moves write it); a map update refreshes every map (deleting one
   unlinks pins of others); the fog event refetches the map (new mask revision) and the players'

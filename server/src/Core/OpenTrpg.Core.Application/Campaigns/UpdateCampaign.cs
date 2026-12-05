@@ -27,6 +27,7 @@ public sealed class UpdateCampaignHandler(
     ICampaignAccess access,
     ICampaignRepository campaigns,
     IUnitOfWork unitOfWork,
+    ICampaignNotifier notifier,
     IDateTimeProvider clock)
 {
     public async Task<CampaignDto> HandleAsync(Guid currentUserId, Guid campaignId, UpdateCampaignRequest request, CancellationToken cancellationToken = default)
@@ -36,6 +37,7 @@ public sealed class UpdateCampaignHandler(
         var campaign = await campaigns.GetWithMembersAsync(campaignId, cancellationToken) ?? throw CampaignErrors.CampaignNotFound();
         campaign.UpdateDetails(currentUserId, request.Name, request.Description, clock.UtcNow);
         await unitOfWork.SaveChangesAsync(cancellationToken);
+        await notifier.CampaignUpdatedAsync(campaignId, clock.UtcNow, cancellationToken);
 
         var members = await campaigns.ListMembersAsync(campaignId, cancellationToken);
         return CampaignDto.From(campaign, members, currentUserId);

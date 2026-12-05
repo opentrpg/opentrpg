@@ -79,6 +79,8 @@ class CampaignRefresher {
       case MembershipRemoved():
         ref.invalidate(campaignsControllerProvider);
       case CampaignUpdated():
+        unawaited(_reloadDetail());
+        ref.invalidate(stashControllerProvider(campaignId));
         _refreshContentPacks();
       case MapUpdated():
         refreshMaps();

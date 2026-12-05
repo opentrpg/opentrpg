@@ -103,7 +103,7 @@ public sealed class SetCampaignContentPacksHandler(
         var now = clock.UtcNow;
         await packs.ReplaceEnabledAsync(campaignId, enabled, currentUserId, now, cancellationToken);
         await unitOfWork.SaveChangesAsync(cancellationToken);
-        await notifier.NotifyAsync(new CampaignEvent(CampaignEventTypes.CampaignUpdated, campaignId, null, null, now), cancellationToken);
+        await notifier.CampaignUpdatedAsync(campaignId, now, cancellationToken);
 
         return available.Values
             .OrderByDescending(p => p.IsBase)

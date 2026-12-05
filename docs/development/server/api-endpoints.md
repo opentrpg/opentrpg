@@ -63,7 +63,9 @@ as `?access_token=`, accepted only on the hub paths.
   invitation sent, accepted, declined or cancelled, a role change and an ownership transfer publish
   `members.updated` to the campaign. Content that players may not see publishes only to the DMs
   (`NotifyVisibleAsync`), and a change that hides it from players still reaches them so their
-  screens drop it: `lore.updated` (see maps-lore-library.md), `map.updated`.
+  screens drop it: `lore.updated` (see maps-lore-library.md), `map.updated`. The campaign's name,
+  description, settings (time zone, reminders, players taking from the stash) and enabled packs
+  publish `campaign.updated` to the campaign.
 - `message.read` (the first read of a secret message, `entityId` the message) goes to its sender and
   its reader only (the reader's other devices clear the unread badge);
   `levelUp.seen` to the campaign's DMs and Owner only (`NotifyDmsAsync`).
