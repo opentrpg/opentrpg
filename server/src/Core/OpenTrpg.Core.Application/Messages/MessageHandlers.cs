@@ -72,6 +72,7 @@ public sealed class SendMessageHandler(
     ICharacterRepository characters,
     IDirectMessageRepository messages,
     IUnitOfWork unitOfWork,
+    ICampaignRepository campaigns,
     ICampaignNotifier notifier,
     IDateTimeProvider clock)
 {
@@ -98,8 +99,9 @@ public sealed class SendMessageHandler(
         await unitOfWork.SaveChangesAsync(cancellationToken);
         foreach (var message in created)
         {
-            await notifier.NotifyUserAsync(
-                message.RecipientUserId,
+            await notifier.NotifyDmsAndAsync(
+                campaigns,
+                [message.RecipientUserId, message.SenderUserId],
                 new CampaignEvent(CampaignEventTypes.MessageReceived, campaignId, message.CharacterId, message.Id, now),
                 cancellationToken);
         }
@@ -138,6 +140,7 @@ public sealed class MarkMessageReadHandler(
     ICampaignAccess access,
     IDirectMessageRepository messages,
     IUnitOfWork unitOfWork,
+    ICampaignRepository campaigns,
     ICampaignNotifier notifier,
     IDateTimeProvider clock)
 {
@@ -160,7 +163,7 @@ public sealed class MarkMessageReadHandler(
         await unitOfWork.SaveChangesAsync(cancellationToken);
         if (firstRead)
         {
-            await notifier.NotifyUsersAsync([message.SenderUserId, message.RecipientUserId], new CampaignEvent(CampaignEventTypes.MessageRead, message.CampaignId, message.CharacterId, message.Id, now), cancellationToken);
+            await notifier.NotifyDmsAndAsync(campaigns, [message.SenderUserId, message.RecipientUserId], new CampaignEvent(CampaignEventTypes.MessageRead, message.CampaignId, message.CharacterId, message.Id, now), cancellationToken);
         }
 
         return MessageDto.From((await messages.ListViewsAsync([message.Id], cancellationToken)).Single());

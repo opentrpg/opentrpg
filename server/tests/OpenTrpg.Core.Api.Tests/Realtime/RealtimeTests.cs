@@ -72,25 +72,18 @@ public sealed partial class RealtimeTests(ApiFactory factory) : IClassFixture<Ap
     }
 
     [Fact]
-    public async Task Messages_only_reach_their_recipient()
+    public async Task A_message_also_reaches_the_dms_live()
     {
         var s = await factory.CreateCampaignScenarioAsync();
         var hero = await s.Player.CreateCharacterAsync(s.CampaignId);
-        await using var dmConnection = await ConnectAsync(s.Dm);
-        await using var playerConnection = await ConnectAsync(s.Player);
-        var dmEvents = new List<CampaignEvent>();
-        dmConnection.On<CampaignEvent>("campaignEvent", e => { lock (dmEvents) { dmEvents.Add(e); } });
-        var received = Expect(playerConnection, CampaignEventTypes.MessageReceived);
-        await dmConnection.InvokeAsync<long>("JoinCampaign", s.CampaignId, null);
-        await playerConnection.InvokeAsync<long>("JoinCampaign", s.CampaignId, null);
+        await using var ownerConnection = await ConnectAsync(s.Owner);
+        var received = Expect(ownerConnection, CampaignEventTypes.MessageReceived);
+        await ownerConnection.InvokeAsync<long>("JoinCampaign", s.CampaignId, null);
 
         await s.Dm.Client.PostAsJsonAsync($"/api/v1/campaigns/{s.CampaignId}/messages", new { characterIds = new[] { hero.Id }, body = "Solo para ti." });
-        await received.WaitAsync(EventTimeout);
 
-        lock (dmEvents)
-        {
-            Assert.DoesNotContain(dmEvents, e => e.Type == CampaignEventTypes.MessageReceived);
-        }
+        var e = await received.WaitAsync(EventTimeout);
+        Assert.Equal((s.CampaignId, (Guid?)hero.Id), (e.CampaignId, e.CharacterId));
     }
 
     [Fact]

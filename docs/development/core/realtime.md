@@ -120,6 +120,8 @@
   (`Dnd5eDeltaPatch`): hit points, temporary hit points, `updatedAt`, `version`, and for each resource its `used` in
   `resources` and `combat.resources`, the `uses.current` of the feature, feat or counter action it backs, the panel
   rows that show or cost it (`uses`, `costUses`, `available`); it mirrors the server's rule, so the patched sheet is the one the server would send.
+- `message.read` reaches the sender, the reader and the campaign's DMs: it reloads the messages and
+  the unread count, so a message read on one device stops counting as unread on the others.
 - A write's HTTP response can arrive after the hub already delivered that write's delta and newer
   ones (the server publishes before it answers). `CharacterController.apply` therefore keeps the
   held sheet when the response's `version` is older than the held one (both must be numbers); the

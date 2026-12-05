@@ -91,13 +91,13 @@ public sealed class EventSequenceTests(ReplayApiFactory factory) : IClassFixture
         await dm.JoinAsync(s.CampaignId, last);
 
         var playerEvents = await player.WaitForAsync(2);
-        var dmEvents = await dm.WaitForAsync(3);
+        var dmEvents = await dm.WaitForAsync(4);
         await Task.Delay(300);
         Assert.Equal([CampaignEventTypes.MessageReceived, CampaignEventTypes.PartyStashUpdated], player.Events.Select(e => e.Type));
         Assert.Equal(last, playerEvents[0].Prev);
         Assert.Equal(playerEvents[0].Seq, playerEvents[1].Prev);
-        Assert.Equal([CampaignEventTypes.ActivityLogged, CampaignEventTypes.MapUpdated, CampaignEventTypes.PartyStashUpdated], dm.Events.Select(e => e.Type));
-        Assert.Equal(dmEvents[2].Seq, playerEvents[1].Seq);
+        Assert.Equal([CampaignEventTypes.ActivityLogged, CampaignEventTypes.MapUpdated, CampaignEventTypes.MessageReceived, CampaignEventTypes.PartyStashUpdated], dm.Events.Select(e => e.Type));
+        Assert.Equal(dmEvents[3].Seq, playerEvents[1].Seq);
     }
 
     [Fact]

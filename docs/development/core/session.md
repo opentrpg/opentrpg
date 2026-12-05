@@ -42,8 +42,8 @@
   11:04" (a secret message says "Read"; today shows the time only, older days the date too, in the
   device's local time). Core adds the DM's sent secret messages (`messagesControllerProvider`, read
   state from `readAt`) and the system adds its own (`GameSystemUi.tableDeliveries`, a
-  `TableDelivery` per line; D&D 5e gives the granted levels). It updates live: `message.read`
-  reloads the messages and the system's events reload its part. The envelope icon is `arcane`,
+  `TableDelivery` per line; D&D 5e gives the granted levels). It updates live: `message.received` (it
+  also reaches the DMs) and `message.read` reload the messages and the system's events reload its part. The envelope icon is `arcane`,
   everything else muted; no gold, nothing here waits for the DM.
 - Player view: finds the active character (a selector when there are several, which remembers the
   campaign's last character) next to the switch

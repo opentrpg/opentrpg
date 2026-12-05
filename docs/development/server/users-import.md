@@ -17,7 +17,7 @@ The first Admin is created, with a password, while the instance has no users. It
 
 ## Direct messages
 
-A DM sends a secret message to the players of some characters: one message per character, addressed to its owner (404 if a character is not in the campaign, 400 if it has no player). Each recipient receives `MessageReceived`. DMs list what they sent, players what they received, newest first. Unread count is always 0 for DMs. Only the recipient may mark a message read (403 for other members, 404 for non-members).
+A DM sends a secret message to the players of some characters: one message per character, addressed to its owner (404 if a character is not in the campaign, 400 if it has no player). `MessageReceived` reaches each recipient, the sender and the campaign's DMs. DMs list what they sent, players what they received, newest first. Unread count is always 0 for DMs. Only the recipient may mark a message read (403 for other members, 404 for non-members).
 
 ## Releases
 

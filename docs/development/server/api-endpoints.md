@@ -71,8 +71,10 @@ as `?access_token=`, accepted only on the hub paths.
   description, settings (time zone, reminders, players taking from the stash), enabled packs and
   homebrew items publish `campaign.updated` to the campaign. Deleting the campaign sends `campaign.deleted` to every
   member's user, after taking them out of its stream.
-- `message.read` (the first read of a secret message, `entityId` the message) goes to its sender and
-  its reader only (the reader's other devices clear the unread badge);
+- `message.received` goes to the recipient, the sender and the campaign's DMs; `message.read` (the
+  first read of a secret message, `entityId` the message) to its sender, its reader and the DMs
+  (`NotifyDmsAndAsync`): the sender's other devices and co-DMs keep their sent card current, the
+  reader's other devices clear the unread badge, and no other player hears of it;
   `levelUp.seen` to the campaign's DMs and Owner only (`NotifyDmsAsync`).
 - Delivery is per connection from `ConnectionTracker`, no SignalR groups: joined connections of the
   campaign whose user the audience reaches get the event with `prev`; connections of listed users that
