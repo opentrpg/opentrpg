@@ -135,7 +135,7 @@ public static partial class SheetCalculator
             Counter = _character.CounterValue,
         }.ForClass(classIndex);
         BreakdownBuilder FromAbility(string ability) =>
-            new BreakdownBuilder().Add(BreakdownSources.Ability, BreakdownLabels.Ability(ability), Mod(ability));
+            new BreakdownBuilder().AddAbility(ability, Mod(ability));
 
         FeatureModifier Resolve(FeatureModifier m, int walkingSpeed)
         {

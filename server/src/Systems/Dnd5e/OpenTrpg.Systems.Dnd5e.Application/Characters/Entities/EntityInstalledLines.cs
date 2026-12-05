@@ -32,7 +32,7 @@ public static class EntityInstalledLines
             attackParts.Add(new BreakdownPart(BreakdownSources.Proficiency, BreakdownLabels.Proficiency, pilot.ProficiencyBonus));
         }
 
-        var abilityPart = new BreakdownPart(BreakdownSources.Ability, BreakdownLabels.Ability(used), modifier);
+        var abilityPart = new BreakdownPart(BreakdownSources.Ability, BreakdownLabels.Ability(used), modifier) { Ability = used };
         attackParts.Add(abilityPart);
         var damageParts = new List<BreakdownPart> { abilityPart };
         Add(attackParts, BreakdownSources.Item, item.Name, rules.AttackBonus);

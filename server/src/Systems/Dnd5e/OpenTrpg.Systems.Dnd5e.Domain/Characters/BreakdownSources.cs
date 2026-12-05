@@ -122,9 +122,16 @@ internal sealed class BreakdownBuilder
 
     public int Total { get; private set; }
 
-    public BreakdownBuilder Add(string source, string label, int value, string? key = null)
+    public BreakdownBuilder Add(string source, string label, int value, string? key = null, string? ability = null)
     {
-        _parts.Add(new BreakdownPart(source, label, value) { Key = key });
+        _parts.Add(new BreakdownPart(source, label, value) { Key = key, Ability = ability });
+        Total += value;
+        return this;
+    }
+
+    public BreakdownBuilder AddAbility(string ability, int value)
+    {
+        _parts.Add(new BreakdownPart(BreakdownSources.Ability, BreakdownLabels.Ability(ability), value) { Ability = ability });
         Total += value;
         return this;
     }

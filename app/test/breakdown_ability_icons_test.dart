@@ -8,6 +8,14 @@ import 'helpers/combat_tabs.dart';
 
 import 'combat_fixtures.dart';
 
+Map<String, dynamic> _breakdown(List<(String, String, int, String?)> parts) => {
+  'total': parts.fold<int>(0, (sum, p) => sum + p.$3),
+  'parts': [
+    for (final (source, label, value, ability) in parts)
+      {'source': source, 'label': label, 'value': value, 'ability': ?ability},
+  ],
+};
+
 Future<void> _pumpStatus(WidgetTester tester) async {
   final repo = FakeCharactersRepository(
     characters: [
@@ -18,12 +26,12 @@ Future<void> _pumpStatus(WidgetTester tester) async {
           {'classIndex': 'wizard', 'ability': 'int', 'saveDc': 13, 'attackBonus': 5},
         ],
         breakdowns: {
-          'spellSaveDc.wizard': makeBreakdownJson([
-            ('base', 'Base', 8),
-            ('proficiency', 'Proficiency', 2),
-            ('ability', 'Intelligence (14)', 2),
+          'spellSaveDc.wizard': _breakdown([
+            ('base', 'Base', 8, null),
+            ('proficiency', 'Proficiency', 2, null),
+            ('ability', 'Mind', 2, 'int'),
           ]),
-          'armorClass': makeBreakdownJson([('base', 'Base', 10), ('ability', 'Dexterity', 2)]),
+          'armorClass': _breakdown([('base', 'Base', 10, null), ('ability', 'Agility', 2, 'dex')]),
         },
       ),
     ],
@@ -39,7 +47,7 @@ Iterable<AppIcons> _icons(WidgetTester tester, int part) => tester
     .map((w) => w.icon);
 
 void main() {
-  testWidgets('an ability line in a breakdown carries that ability\'s icon', (tester) async {
+  testWidgets('an ability line in a breakdown carries the icon of its ability key', (tester) async {
     await _pumpStatus(tester);
 
     await tapCombat(tester, 'spellcasting-wizard-save');

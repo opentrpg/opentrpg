@@ -104,7 +104,8 @@ Code: `server/src/Systems/Dnd5e/OpenTrpg.Systems.Dnd5e.Domain/Characters`.
 
 Labels of breakdown parts, class and ability names, prerequisite reasons and domain errors are catalog entries
 (`Sheet...` keys in the project `Resources/Strings*.resx`). Breakdown *source keys* (`BreakdownSources`) are data
-and stay as they are.
+and stay as they are; a part about an ability also carries its key (`ability`, e.g. `int`, added by
+`BreakdownBuilder.AddAbility`), so clients never parse the translated label.
 
 Element names in character DTOs (sheet classes and subclasses, race, subrace, background, roster lines, party
 members, level-up class options) are resolved for the request through `SheetCatalog` (`ClassName`, `RaceName`, ...),

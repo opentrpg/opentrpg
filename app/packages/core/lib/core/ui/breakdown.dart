@@ -9,17 +9,24 @@ int? _int(Object? value) {
 String _str(Object? value) => value == null ? '' : (value is String ? value : value.toString());
 
 class BreakdownPart {
-  const BreakdownPart({required this.source, required this.label, required this.value});
+  const BreakdownPart({
+    required this.source,
+    required this.label,
+    required this.value,
+    this.ability,
+  });
 
   factory BreakdownPart.fromJson(Map<String, dynamic> json) => BreakdownPart(
     source: _str(json['source']),
     label: _str(json['label']),
     value: _int(json['value']) ?? 0,
+    ability: json['ability'] is String ? json['ability'] as String : null,
   );
 
   final String source;
   final String label;
   final int value;
+  final String? ability;
 }
 
 class ValueBreakdown {

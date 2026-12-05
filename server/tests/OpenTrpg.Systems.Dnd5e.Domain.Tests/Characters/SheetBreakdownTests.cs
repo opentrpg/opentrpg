@@ -118,6 +118,24 @@ public class SheetBreakdownTests
             sheet.Breakdowns["hitPointsMax"].Parts.Select(p => p.Source));
     }
 
+    [Fact]
+    public void Ability_lines_carry_the_ability_key()
+    {
+        var character = NewCharacter(
+            Scores(str: 10, dex: 14, con: 12, @int: 16, wis: 10, cha: 8),
+            [new ClassEntry("wizard", null, 2)],
+            []);
+
+        var sheet = Sheet(character);
+
+        var dc = Assert.Single(sheet.Breakdowns["spellSaveDc.wizard"].Parts, p => p.Source == BreakdownSources.Ability);
+        Assert.Equal("int", dc.Ability);
+        var attack = Assert.Single(sheet.Breakdowns["spellAttackBonus.wizard"].Parts, p => p.Source == BreakdownSources.Ability);
+        Assert.Equal("int", attack.Ability);
+        Assert.Contains(sheet.Breakdowns["armorClass"].Parts, p => p.Source == BreakdownSources.Ability && p.Ability == "dex");
+        Assert.All(sheet.Breakdowns["proficiencyBonus"].Parts, p => Assert.Null(p.Ability));
+    }
+
     private static EquippedGear Gear(params (ItemTemplate Template, bool Attuned)[] equipped) =>
         EquippedGear.FromEquipped(equipped.Select(e => (TestItems.Effective(e.Template), e.Attuned)));
 }

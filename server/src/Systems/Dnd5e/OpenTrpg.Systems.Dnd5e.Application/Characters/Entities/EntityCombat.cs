@@ -82,7 +82,7 @@ public static class EntityCombat
         }
 
         var modifier = ability is null ? 0 : pilot.Modifier(ability);
-        var abilityParts = ability is null ? [] : new[] { new BreakdownPart(BreakdownSources.Ability, BreakdownLabels.Ability(ability), modifier) };
+        var abilityParts = ability is null ? [] : new[] { new BreakdownPart(BreakdownSources.Ability, BreakdownLabels.Ability(ability), modifier) { Ability = ability } };
         var bonus = pilot.ProficiencyBonus + modifier;
         var dice = main?.Dice ?? string.Empty;
         var damage = modifier == 0 || dice.Length == 0 ? dice : $"{dice}{modifier:+0;-0}";

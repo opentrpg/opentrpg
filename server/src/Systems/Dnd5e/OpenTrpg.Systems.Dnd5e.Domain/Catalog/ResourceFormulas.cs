@@ -41,7 +41,7 @@ public static class ResourceFormulas
         for (var i = 0; i < formula.Terms.Count; i++)
         {
             var (source, label) = TermLabel(formula.Terms[i], constantLabel);
-            builder.Add(source, label, int.TryParse(value.Terms[i].Value, out var number) ? number : 0);
+            builder.Add(source, label, int.TryParse(value.Terms[i].Value, out var number) ? number : 0, ability: TermAbility(formula.Terms[i]));
         }
     }
 
@@ -51,6 +51,16 @@ public static class ResourceFormulas
         ArgumentNullException.ThrowIfNull(value);
         return [.. formula.Terms.Select((t, i) => new DicePart(t.Node is FormulaDice ? constantLabel : TermLabel(t, constantLabel).Label, value.Terms[i].Value))];
     }
+
+    private static string? TermAbility(FormulaTerm term) => term.Node switch
+    {
+        FormulaName name => AbilityOfName(name.Name),
+        FormulaBinary { Operator: '*', Right: FormulaName name } => AbilityOfName(name.Name),
+        _ => null,
+    };
+
+    private static string? AbilityOfName(string name) =>
+        name.StartsWith("mod:", StringComparison.Ordinal) && Abilities.IsValid(name[4..]) ? name[4..] : null;
 
     internal static (string Source, string Label) TermLabel(FormulaTerm term, string constantLabel) => term.Node switch
     {

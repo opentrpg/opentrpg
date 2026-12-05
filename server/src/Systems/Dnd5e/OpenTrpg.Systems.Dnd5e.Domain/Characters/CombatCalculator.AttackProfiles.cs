@@ -31,7 +31,7 @@ public static partial class CombatCalculator
             var ownAttack = active ? rules.Modifiers.Where(m => m.Kind == ItemModifierKind.AttackBonus).Sum(m => m.Value) : 0;
             var ownDamage = active ? rules.Modifiers.Where(m => m.Kind == ItemModifierKind.DamageBonus).Sum(m => m.Value) : 0;
 
-            var attack = new BreakdownBuilder().Add(BreakdownSources.Ability, BreakdownLabels.Ability(ability), _sheet.Modifier(ability));
+            var attack = new BreakdownBuilder().AddAbility(ability, _sheet.Modifier(ability));
             if (proficient)
             {
                 attack.Add(BreakdownSources.Proficiency, BreakdownLabels.Proficiency, _sheet.ProficiencyBonus);
@@ -39,7 +39,7 @@ public static partial class CombatCalculator
 
             var addAbility = weapon.Rules.AddAbilityToDamage ?? !firearm;
             var damageBonus = addAbility
-                ? new BreakdownBuilder().Add(BreakdownSources.Ability, BreakdownLabels.Ability(ability), _sheet.Modifier(ability))
+                ? new BreakdownBuilder().AddAbility(ability, _sheet.Modifier(ability))
                 : new BreakdownBuilder();
             if (ownAttack != 0)
             {
@@ -110,12 +110,12 @@ public static partial class CombatCalculator
             var ability = weapon.Finesse && _dex > _str ? Abilities.Dex : Abilities.Str;
             var context = _conditions.WithAttack(NaturalFacts(weapon, ability, _equippedWeapons.Count > 0));
             var attack = new BreakdownBuilder()
-                .Add(BreakdownSources.Ability, BreakdownLabels.Ability(ability), _sheet.Modifier(ability))
+                .AddAbility(ability, _sheet.Modifier(ability))
                 .Add(BreakdownSources.Proficiency, BreakdownLabels.Proficiency, _sheet.ProficiencyBonus)
                 .AddAll(_globalAttack)
                 .AddAll(FeatureParts(_featureAttack, context));
             var damage = new BreakdownBuilder()
-                .Add(BreakdownSources.Ability, BreakdownLabels.Ability(ability), _sheet.Modifier(ability))
+                .AddAbility(ability, _sheet.Modifier(ability))
                 .AddAll(_globalDamage)
                 .AddAll(FeatureParts(_featureDamage, context));
             var dice = weapon.DamageAt(SheetVariables.Of(_sheet, _character)) ?? "1";
@@ -159,12 +159,12 @@ public static partial class CombatCalculator
             var unarmedAbility = _martialArtsDie is not null && _dex > _str ? Abilities.Dex : Abilities.Str;
             var context = _conditions.WithAttack(new ConditionAttackFacts(AttackRange.Melee, AttackWith.Unarmed) { OtherWeapon = _equippedWeapons.Count > 0, Ability = unarmedAbility });
             var unarmedAttack = new BreakdownBuilder()
-                .Add(BreakdownSources.Ability, BreakdownLabels.Ability(unarmedAbility), _sheet.Modifier(unarmedAbility))
+                .AddAbility(unarmedAbility, _sheet.Modifier(unarmedAbility))
                 .Add(BreakdownSources.Proficiency, BreakdownLabels.Proficiency, _sheet.ProficiencyBonus)
                 .AddAll(_globalAttack)
                 .AddAll(FeatureParts(_featureAttack, context));
             var unarmedDamage = new BreakdownBuilder()
-                .Add(BreakdownSources.Ability, BreakdownLabels.Ability(unarmedAbility), _sheet.Modifier(unarmedAbility))
+                .AddAbility(unarmedAbility, _sheet.Modifier(unarmedAbility))
                 .AddAll(_globalDamage)
                 .AddAll(FeatureParts(_featureDamage, context));
             var (unarmedCritical, unarmedCriticalSource) = Critical(context);

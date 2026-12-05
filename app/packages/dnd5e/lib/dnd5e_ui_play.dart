@@ -13,7 +13,7 @@ import 'dnd5e_events.dart';
 import 'encounter/encounter_controller.dart' show encounterControllerProvider;
 import 'encounter/own_encounter.dart' show ownEncounterProvider;
 import 'items/money_format.dart' as money;
-import 'ui/ability_label_icon.dart';
+import 'ui/rule_icons.dart' show abilityIcon;
 import 'i18n/glossary.dart';
 import 'session/dnd5e_delta_patch.dart';
 import 'session/level_grants.dart';
@@ -52,7 +52,7 @@ mixin Dnd5ePlayUi on GameSystemUi {
       case 'race' || 'subrace':
         return AppIcons.users;
       case 'ability':
-        return abilityIconOfLabel(part.label);
+        return abilityIcon(part.ability);
     }
     if (part.source != 'class' && part.source != 'feature') return null;
     final label = part.label.toLowerCase();

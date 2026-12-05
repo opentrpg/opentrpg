@@ -7,6 +7,9 @@ public sealed record BreakdownPart(string Source, string Label, int Value)
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public string? Condition { get; init; }
 
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public string? Ability { get; init; }
+
     [JsonIgnore]
     public string? Key { get; init; }
 }

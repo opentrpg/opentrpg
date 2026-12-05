@@ -47,7 +47,7 @@ public static partial class SheetCalculator
                 total - classLevel * conModifier);
         }
 
-        return classes.Count == 0 ? builder : builder.Add(BreakdownSources.Ability, BreakdownLabels.Ability(Abilities.Con), conTotal);
+        return classes.Count == 0 ? builder : builder.AddAbility(Abilities.Con, conTotal);
     }
 
     private static (IReadOnlyList<int> Slots, int CasterLevel) CalculateSpellSlots(List<ResolvedClass> classes)

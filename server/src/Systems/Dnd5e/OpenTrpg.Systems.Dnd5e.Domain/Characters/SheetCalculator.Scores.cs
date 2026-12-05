@@ -93,7 +93,7 @@ public static partial class SheetCalculator
             var candidate = new BreakdownBuilder().Add(BreakdownSources.Feature, formula.Label, formula.Value);
             foreach (var ability in formula.Abilities)
             {
-                candidate.Add(BreakdownSources.Ability, BreakdownLabels.Ability(ability), mod(ability));
+                candidate.AddAbility(ability, mod(ability));
             }
 
             if (gear.HasShield && formula.AllowShield)
@@ -121,12 +121,12 @@ public static partial class SheetCalculator
             builder.Add(BreakdownSources.Armor, gear.ArmorName ?? BreakdownLabels.Armor, armorBase);
             if (gear.AddDexModifier)
             {
-                builder.Add(BreakdownSources.Ability, BreakdownLabels.Ability(Abilities.Dex), gear.MaxDexBonus is { } maxDex ? Math.Min(dex, maxDex) : dex);
+                builder.AddAbility(Abilities.Dex, gear.MaxDexBonus is { } maxDex ? Math.Min(dex, maxDex) : dex);
             }
         }
         else
         {
-            builder.Add(BreakdownSources.Base, BreakdownLabels.Unarmored, 10).Add(BreakdownSources.Ability, BreakdownLabels.Ability(Abilities.Dex), dex);
+            builder.Add(BreakdownSources.Base, BreakdownLabels.Unarmored, 10).AddAbility(Abilities.Dex, dex);
         }
 
         if (gear.HasShield)

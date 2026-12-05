@@ -19,10 +19,10 @@ public static partial class SheetCalculator
             BreakdownBuilder DcBase() => new BreakdownBuilder()
                 .Add(BreakdownSources.Base, BreakdownLabels.Base, 8)
                 .Add(BreakdownSources.Proficiency, BreakdownLabels.Proficiency, _proficiencyBonus)
-                .Add(BreakdownSources.Ability, BreakdownLabels.Ability(ability), Mod(ability));
+                .AddAbility(ability, Mod(ability));
             BreakdownBuilder AttackBase() => new BreakdownBuilder()
                 .Add(BreakdownSources.Proficiency, BreakdownLabels.Proficiency, _proficiencyBonus)
-                .Add(BreakdownSources.Ability, BreakdownLabels.Ability(ability), Mod(ability));
+                .AddAbility(ability, Mod(ability));
             var cantrip = _conditions.WithAttack(new ConditionAttackFacts(null, AttackWith.Spell) { Ability = ability, Cantrip = true });
             bool Differs(ItemModifierKind kind) => _featureModifiers
                 .Any(m => m.Kind == kind && m.Condition is not null && (m.Target is null || m.Target == classIndex) && FeatureApplies(m) != FeatureApplies(m, cantrip));
@@ -176,7 +176,7 @@ public static partial class SheetCalculator
                         new BreakdownBuilder()
                             .Add(BreakdownSources.Base, BreakdownLabels.Base, 8)
                             .Add(BreakdownSources.Proficiency, BreakdownLabels.Proficiency, _proficiencyBonus)
-                            .Add(BreakdownSources.Ability, BreakdownLabels.Ability(saveDc.Ability), Mod(saveDc.Ability)));
+                            .AddAbility(saveDc.Ability, Mod(saveDc.Ability)));
                     _classSaveDcs.Add(new ClassSaveDcValue(c.Level.ClassIndex, saveDc.Name, saveDc.Ability, dc, key) { Source = saveDc.Source, LocalizedJson = saveDc.LocalizedJson });
                 }
             }

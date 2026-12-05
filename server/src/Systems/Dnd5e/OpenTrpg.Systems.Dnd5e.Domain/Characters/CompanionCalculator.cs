@@ -33,7 +33,7 @@ public static partial class CompanionCalculator
         {
             var builder = beast.SavingThrows.TryGetValue(ability, out var save)
                 ? new BreakdownBuilder().Add(BreakdownSources.Base, Strings.SheetCompanionBeastBonusLabel, save + variables.Modifier(ability) - beast.Modifier(ability))
-                : new BreakdownBuilder().Add(BreakdownSources.Ability, Strings.SheetCompanionCreatureModifierLabel, variables.Modifier(ability));
+                : new BreakdownBuilder().Add(BreakdownSources.Ability, Strings.SheetCompanionCreatureModifierLabel, variables.Modifier(ability), ability: ability);
             saves[ability] = context.AddTo(builder, saveBonus).Build();
         }
 

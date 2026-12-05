@@ -29,7 +29,7 @@ public static partial class SheetCalculator
                     BreathWeaponDcKey,
                     new BreakdownBuilder()
                         .Add(BreakdownSources.Base, BreakdownLabels.Base, 8)
-                        .Add(BreakdownSources.Ability, BreakdownLabels.Ability(Abilities.Con), Mod(Abilities.Con))
+                        .AddAbility(Abilities.Con, Mod(Abilities.Con))
                         .Add(BreakdownSources.Proficiency, BreakdownLabels.Proficiency, _proficiencyBonus));
                 _breathWeapon = new BreathWeaponValue(
                     weapon.Name,
