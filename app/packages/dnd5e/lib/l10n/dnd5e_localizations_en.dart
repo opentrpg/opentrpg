@@ -3529,10 +3529,28 @@ class Dnd5eLocalizationsEn extends Dnd5eLocalizations {
   }
 
   @override
-  String get combatNumbersSpellDc => 'Spell save DC';
+  String combatNumbersSpellcasting(String source, String ability) {
+    return 'Spellcasting · $source · $ability';
+  }
 
   @override
-  String get combatNumbersSpellAttack => 'Spell attack (melee and ranged)';
+  String get combatNumbersSpellSave => 'Save against your spells';
+
+  @override
+  String combatNumbersSpellSaveDc(int dc) {
+    return 'DC $dc';
+  }
+
+  @override
+  String get combatNumbersSpellSaveNote =>
+      'A creature affected by your spell must roll this or more on its saving throw.';
+
+  @override
+  String get combatNumbersSpellAttack => 'Spell attack';
+
+  @override
+  String get combatNumbersSpellAttackNote =>
+      'Added to your d20 when you attack with a spell, the same for melee and ranged.';
 
   @override
   String get combatNumbersPassivePerception => 'Passive Perception';

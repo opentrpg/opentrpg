@@ -26,9 +26,10 @@
 - Order: combat numbers, defenses, conditions (with concentration; wide layouts keep them in the
   side panel), counters. Death saves stay in the hit points header.
 - `CombatNumbersGroup`: a `NumberTileGrid` of AC, initiative (its corner rolls it), speed and every
-  extra speed in the units setting, one spell save DC and one spell attack per spellcasting entry
-  (with several, the class is the tile's `qualifier`, a smaller line under the label; none without
-  spellcasting), the class save DCs, passive Perception, proficiency, inspiration and attacks per
+  extra speed in the units setting, one full-width `CombatSpellcastingTile` per spellcasting entry
+  (header with class and ability, a "Save against your spells" row with the DC and a "Spell attack"
+  row, each opening the server's `spellSaveDc.<class>` or `spellAttackBonus.<class>` breakdown with
+  a sentence on its meaning; none without spellcasting), the class save DCs, passive Perception, proficiency, inspiration and attacks per
   action (above 1); hit points stay in the header. A tile with a breakdown opens it on tap.
 - Inspiration shows its points or "—" in `old-gold` when there are some; the player spends from the
   tile and the DM gives or removes with − / + (`CombatInspirationTile`; the DM's − is their spend).

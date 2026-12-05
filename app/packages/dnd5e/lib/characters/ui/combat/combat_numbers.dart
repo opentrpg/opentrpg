@@ -2,7 +2,6 @@ import 'package:material_ui/material_ui.dart';
 import 'package:opentrpg_core/core/theme/app_icon.dart';
 import 'package:opentrpg_core/core/theme/components.dart' show SectionHeader;
 import 'package:opentrpg_core/core/theme/icons.dart';
-import 'package:opentrpg_core/core/theme/tokens.dart';
 import 'package:opentrpg_core/core/ui/number_tiles.dart';
 import 'package:opentrpg_core/core/units/measure_units.dart';
 import 'package:opentrpg_core/features/dice/ui/dice_sheet.dart';
@@ -17,6 +16,7 @@ import '../../models.dart';
 import '../override_mark.dart';
 import '../spellcasting_row.dart' show spellSourceLabel;
 import 'combat_inspiration_tile.dart';
+import 'combat_spellcasting_tile.dart';
 import 'combat_support.dart';
 
 class CombatNumbersGroup extends StatelessWidget {
@@ -38,7 +38,6 @@ class CombatNumbersGroup extends StatelessWidget {
     final l = context.l5e;
     final c = character;
     final sheet = c.sheet;
-    final arcane = context.tokens.arcaneText;
     final casters = sheet.spellcasting;
     String source(Spellcasting sc) => sc.name ?? spellSourceLabel(l, c, sc.classIndex);
     String speedLabel(String mode) =>
@@ -102,28 +101,11 @@ class CombatNumbersGroup extends StatelessWidget {
                 totalText: formatFeet(feet),
                 breakdown: sheet.breakdown('speed.$mode'),
               ),
-            for (final sc in casters) ...[
-              NumberTile(
-                key: Key('combat-spell-dc-${sc.classIndex}'),
-                statKey: 'spellSaveDc.${sc.classIndex}',
-                icon: AppIcons.spellSaveDc,
-                iconColor: arcane,
-                label: l.combatNumbersSpellDc,
-                qualifier: casters.length > 1 ? source(sc) : null,
-                value: '${sc.saveDc}',
-                breakdown: sheet.breakdown('spellSaveDc.${sc.classIndex}'),
+            for (final sc in casters)
+              NumberTileSpan(
+                key: Key('spellcasting-${sc.classIndex}'),
+                child: CombatSpellcastingTile(sheet: sheet, spellcasting: sc, source: source(sc)),
               ),
-              NumberTile(
-                key: Key('combat-spell-attack-${sc.classIndex}'),
-                statKey: 'spellAttackBonus.${sc.classIndex}',
-                icon: AppIcons.spellAttack,
-                iconColor: arcane,
-                label: l.combatNumbersSpellAttack,
-                qualifier: casters.length > 1 ? source(sc) : null,
-                value: formatModifier(sc.attackBonus),
-                breakdown: sheet.breakdown('spellAttackBonus.${sc.classIndex}'),
-              ),
-            ],
             for (final dc in sheet.classSaveDcs)
               NumberTile(
                 key: Key('class-save-dc-${dc.breakdownKey}'),

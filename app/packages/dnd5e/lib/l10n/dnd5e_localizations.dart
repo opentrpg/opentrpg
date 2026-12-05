@@ -5769,17 +5769,41 @@ abstract class Dnd5eLocalizations {
   /// **'{mode} (m)'**
   String combatNumbersModeMeters(String mode);
 
-  /// No description provided for @combatNumbersSpellDc.
+  /// No description provided for @combatNumbersSpellcasting.
   ///
   /// In en, this message translates to:
-  /// **'Spell save DC'**
-  String get combatNumbersSpellDc;
+  /// **'Spellcasting · {source} · {ability}'**
+  String combatNumbersSpellcasting(String source, String ability);
+
+  /// No description provided for @combatNumbersSpellSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save against your spells'**
+  String get combatNumbersSpellSave;
+
+  /// No description provided for @combatNumbersSpellSaveDc.
+  ///
+  /// In en, this message translates to:
+  /// **'DC {dc}'**
+  String combatNumbersSpellSaveDc(int dc);
+
+  /// No description provided for @combatNumbersSpellSaveNote.
+  ///
+  /// In en, this message translates to:
+  /// **'A creature affected by your spell must roll this or more on its saving throw.'**
+  String get combatNumbersSpellSaveNote;
 
   /// No description provided for @combatNumbersSpellAttack.
   ///
   /// In en, this message translates to:
-  /// **'Spell attack (melee and ranged)'**
+  /// **'Spell attack'**
   String get combatNumbersSpellAttack;
+
+  /// No description provided for @combatNumbersSpellAttackNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Added to your d20 when you attack with a spell, the same for melee and ranged.'**
+  String get combatNumbersSpellAttackNote;
 
   /// No description provided for @combatNumbersPassivePerception.
   ///

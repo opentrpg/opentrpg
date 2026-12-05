@@ -42,13 +42,9 @@ Future<void> _pumpStatus(
   await openCombatSection(tester, 'status');
 }
 
-String _label(WidgetTester tester, String tile, String text) => tester
-    .widget<Text>(find.descendant(of: find.byKey(Key(tile)), matching: find.text(text)))
-    .data!;
-
 void main() {
   group('combat numbers', () {
-    testWidgets('a multiclass caster gets one DC and one attack per casting class', (tester) async {
+    testWidgets('each spellcasting tile spans the grid between the number rows', (tester) async {
       await _pumpStatus(
         tester,
         classes: [
@@ -56,54 +52,14 @@ void main() {
           {'classIndex': 'cleric', 'className': 'Cleric', 'level': 2},
         ],
         spellcasting: [_caster('wizard', 13, 5), _caster('cleric', 12, 4)],
-        breakdowns: {
-          'spellSaveDc.wizard': makeBreakdownJson([
-            ('base', 'Base', 8),
-            ('ability', 'Intelligence', 3),
-            ('proficiency', 'Proficiency', 2),
-          ]),
-        },
       );
+      Rect rect(String key) => tester.getRect(find.byKey(Key(key)));
       for (final index in ['wizard', 'cleric']) {
-        final name = index == 'wizard' ? 'Wizard' : 'Cleric';
-        expect(_label(tester, 'combat-spell-dc-$index', 'Spell save DC'), isNotEmpty);
-        expect(_label(tester, 'combat-spell-dc-$index', name), isNotEmpty);
-        expect(
-          _label(tester, 'combat-spell-attack-$index', 'Spell attack (melee and ranged)'),
-          isNotEmpty,
-        );
-        expect(_label(tester, 'combat-spell-attack-$index', name), isNotEmpty);
+        expect(rect('spellcasting-$index').width, closeTo(rect('combat-numbers').width - 2, 2));
+        expect(rect('spellcasting-$index').top, greaterThan(rect('combat-speed').bottom - 1));
+        expect(rect('spellcasting-$index').bottom, lessThan(rect('combat-perception').top + 1));
       }
-      expect(
-        find.descendant(
-          of: find.byKey(const Key('combat-spell-attack-cleric')),
-          matching: find.text('+4'),
-        ),
-        findsOneWidget,
-      );
-
-      await tester.tap(find.byKey(const Key('stat-spellSaveDc.wizard')));
-      await tester.pumpAndSettle();
-      expect(
-        tester.widget<Text>(find.byKey(const Key('breakdown-title'))).data,
-        'Spell save DC · Wizard',
-      );
-      expect(tester.widget<Text>(find.byKey(const Key('breakdown-total'))).data, '13');
-      expect(find.text('Intelligence'), findsOneWidget);
-    });
-
-    testWidgets('a single caster reads the owner labels; a non-caster has no DC or attack', (
-      tester,
-    ) async {
-      await _pumpStatus(tester, spellcasting: [_caster('wizard', 13, 5)]);
-      expect(find.text('Spell save DC'), findsOneWidget);
-      expect(find.text('Spell attack (melee and ranged)'), findsOneWidget);
-      await tester.pumpWidget(const SizedBox());
-
-      await _pumpStatus(tester);
-      expect(find.byKey(const Key('combat-numbers')), findsOneWidget);
       expect(find.textContaining('Spell save DC'), findsNothing);
-      expect(find.textContaining('Spell attack'), findsNothing);
     });
 
     testWidgets('Status reads numbers, defenses, conditions and then counters', (tester) async {

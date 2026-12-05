@@ -3110,8 +3110,29 @@
       }
     }
   },
-  "combatNumbersSpellDc": "Spell save DC",
-  "combatNumbersSpellAttack": "Spell attack (melee and ranged)",
+  "combatNumbersSpellcasting": "Spellcasting · {source} · {ability}",
+  "@combatNumbersSpellcasting": {
+    "placeholders": {
+      "source": {
+        "type": "String"
+      },
+      "ability": {
+        "type": "String"
+      }
+    }
+  },
+  "combatNumbersSpellSave": "Save against your spells",
+  "combatNumbersSpellSaveDc": "DC {dc}",
+  "@combatNumbersSpellSaveDc": {
+    "placeholders": {
+      "dc": {
+        "type": "int"
+      }
+    }
+  },
+  "combatNumbersSpellSaveNote": "A creature affected by your spell must roll this or more on its saving throw.",
+  "combatNumbersSpellAttack": "Spell attack",
+  "combatNumbersSpellAttackNote": "Added to your d20 when you attack with a spell, the same for melee and ranged.",
   "combatNumbersPassivePerception": "Passive Perception",
   "combatNumbersProficiency": "Proficiency",
   "combatNumbersInspiration": "Inspiration",

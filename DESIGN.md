@@ -528,12 +528,18 @@ what is spent in the turn (pools, counters, casting paying hit points), what is 
 
 Combat numbers (Status in Combat) are a grid of tiles inside one card (`NumberTileGrid`), split by
 `rune` dividers: three columns on the phone, up to six when wide, a short last row left empty. Each
-tile (`NumberTile`) stacks its own icon (muted; `arcane` for spell DCs and attacks, `old-gold` for
-inspiration while there is some), the value in the style's number figure at 60 % of `BigNumber`, and
-a short label under it that wraps and is never cut (a qualifier such as the casting class goes on its
-own smaller line under it; tiles in a row keep one height). A tap on a tile opens its breakdown; a
-tile may carry one corner action (roll initiative) or a footer of controls (spend or give
-inspiration). A value that does not apply shows "—".
+tile (`NumberTile`) stacks its own icon (muted; `old-gold` for inspiration while there is some), the
+value in the style's number figure at 60 % of `BigNumber`, and a short label under it that wraps and
+is never cut (tiles in a row keep one height). A tap on a tile opens its breakdown; a tile may carry
+one corner action (roll initiative, an overlay that leaves the content centred) or a footer of
+controls (spend or give inspiration). A value that does not apply shows "—".
+
+Each spellcasting entry is one full-width tile in the grid (`NumberTileSpan`): a header with the
+`spellbook` icon, "Spellcasting · Wizard · Intelligence", then two 48 dp rows with `arcane` icons:
+"Save against your spells" with "DC 13" (`spellSaveDc`) and "Spell attack" with "+5"
+(`spellAttack`), each with an info button. No abbreviations in the tile. A row opens its breakdown
+sheet with the same icon, the header as subtitle, the figure large, the server's lines and one
+sentence on what the number means.
 
 ## Roll rows
 

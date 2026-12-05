@@ -3540,10 +3540,28 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   }
 
   @override
-  String get combatNumbersSpellDc => 'CD de salvación de conjuros';
+  String combatNumbersSpellcasting(String source, String ability) {
+    return 'Conjuros de $source · $ability';
+  }
 
   @override
-  String get combatNumbersSpellAttack => 'Ataque de conjuros (cuerpo a cuerpo y a distancia)';
+  String get combatNumbersSpellSave => 'Salvación contra tus conjuros';
+
+  @override
+  String combatNumbersSpellSaveDc(int dc) {
+    return 'CD $dc';
+  }
+
+  @override
+  String get combatNumbersSpellSaveNote =>
+      'Una criatura afectada por tu conjuro debe sacar esto o más en su tirada de salvación.';
+
+  @override
+  String get combatNumbersSpellAttack => 'Ataque de conjuro';
+
+  @override
+  String get combatNumbersSpellAttackNote =>
+      'Se suma a tu d20 cuando atacas con un conjuro, igual cuerpo a cuerpo que a distancia.';
 
   @override
   String get combatNumbersPassivePerception => 'Percepción pasiva';

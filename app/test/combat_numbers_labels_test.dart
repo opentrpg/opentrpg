@@ -54,33 +54,34 @@ void main() {
   setUpAll(_loadFonts);
 
   for (final kind in AppStyleKind.values) {
-    testWidgets('at 412 dp in ${kind.name} the spell labels of a multiclass caster are whole', (
-      tester,
-    ) async {
-      await _pumpStatus(tester, kind);
-      for (final (tile, label) in [
-        ('combat-spell-attack', 'Spell attack (melee and ranged)'),
-        ('combat-spell-dc', 'Spell save DC'),
-      ]) {
-        for (final (index, name) in [('fighter', 'Fighter'), ('wizard', 'Wizard')]) {
-          final key = find.byKey(Key('$tile-$index'));
-          await tester.ensureVisible(key);
+    testWidgets(
+      'at 412 dp in ${kind.name} the spellcasting tiles of a multiclass caster are whole',
+      (tester) async {
+        await _pumpStatus(tester, kind);
+        for (final (index, name, dc, attack) in [
+          ('fighter', 'Fighter', 'DC 12', '+4'),
+          ('wizard', 'Wizard', 'DC 13', '+5'),
+        ]) {
+          final tile = find.byKey(Key('spellcasting-$index'));
+          await tester.ensureVisible(tile);
           await tester.pumpAndSettle();
-          for (final text in [label, name]) {
-            final finder = find.descendant(of: key, matching: find.text(text));
-            expect(finder, findsOneWidget, reason: '$tile-$index $text');
+          for (final text in [
+            'Spellcasting · $name · Intelligence',
+            'Save against your spells',
+            dc,
+            'Spell attack',
+            attack,
+          ]) {
+            final finder = find.descendant(of: tile, matching: find.text(text));
+            expect(finder, findsOneWidget, reason: '$index $text');
             final paragraph = tester.renderObject<RenderParagraph>(finder);
-            expect(paragraph.didExceedMaxLines, isFalse, reason: '$tile-$index $text');
+            expect(paragraph.didExceedMaxLines, isFalse, reason: '$index $text');
             final rect = tester.getRect(finder);
-            expect(tester.getRect(key).contains(rect.bottomRight - const Offset(1, 1)), isTrue);
+            expect(tester.getRect(tile).contains(rect.bottomRight - const Offset(1, 1)), isTrue);
           }
         }
-      }
-      final attack = tester.getRect(find.byKey(const Key('combat-spell-attack-fighter')));
-      final dc = tester.getRect(find.byKey(const Key('combat-spell-dc-fighter')));
-      expect(attack.top, dc.top);
-      expect(attack.height, dc.height);
-      expect(tester.takeException(), isNull);
-    });
+        expect(tester.takeException(), isNull);
+      },
+    );
   }
 }
