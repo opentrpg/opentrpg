@@ -69,9 +69,13 @@
 - A reconnection refreshes nothing by itself: the join replays what was missed. `SyncGap` runs
   `CampaignRefresher.refreshAll`, which also reloads the DM activity history and calls
   `GameSystemUi.onRealtimeRefresh` (D&D 5e reloads the encounter).
-- The first join has nothing to replay, so when it comes after a failed attempt (the screens loaded
-  while the hub was down) it runs `refreshAll` too: a character sent for approval meanwhile
+- The first join has nothing to replay, so when it comes after a failed attempt or after the link
+  started `offline` (the screens loaded while the hub was down, or from the offline cache on a cold
+  start without network) it runs `refreshAll` too: a character sent for approval meanwhile
   reaches the DM table's "To approve".
+- Any join also runs `refreshAll` while `staleDataProvider` holds a key under
+  `/campaigns/<id>`: a screen first opened from the cache during an outage is older than what the
+  join replays.
 - `CampaignRefresher` maps each event to the providers it invalidates. Notes: the pending counter of
   the app bar derives from the change request lists; shop and stash events, and `refreshAll`, reload
   the transactions ledger (trades and stash moves write it); a map update refreshes every map (deleting one

@@ -49,5 +49,5 @@ void main() {
       expect(hub.connects, ['c1']);
       expect(loads(), greaterThan(before));
     });
-  }, skip: 'stale-screens audit: CORE-S3-04');
+  });
 }
