@@ -75,6 +75,7 @@ public sealed class CreateHomebrewItemHandler(
     IItemTemplateRepository templates,
     CampaignSystems systems,
     IUnitOfWork unitOfWork,
+    ICampaignNotifier notifier,
     IDateTimeProvider clock)
 {
     public async Task<ItemDetailDto> HandleAsync(Guid currentUserId, Guid campaignId, ItemTemplateInput input, CancellationToken cancellationToken = default)
@@ -84,6 +85,7 @@ public sealed class CreateHomebrewItemHandler(
         var template = ItemTemplate.CreateHomebrew(campaignId, input.ToData(items), clock.UtcNow);
         templates.Add(template);
         await unitOfWork.SaveChangesAsync(cancellationToken);
+        await notifier.CampaignUpdatedAsync(campaignId, clock.UtcNow, cancellationToken);
         return ItemDetailDto.From(template, items, ContentTexts.Originals);
     }
 }
@@ -93,7 +95,9 @@ public sealed class UpdateHomebrewItemHandler(
     IItemTemplateRepository templates,
     CampaignSystems systems,
     IValidator<ItemTemplateInput> validator,
-    IUnitOfWork unitOfWork)
+    IUnitOfWork unitOfWork,
+    ICampaignNotifier notifier,
+    IDateTimeProvider clock)
 {
     public async Task<ItemDetailDto> HandleAsync(Guid currentUserId, Guid campaignId, Guid templateId, ItemTemplatePatch patch, CancellationToken cancellationToken = default)
     {
@@ -111,11 +115,12 @@ public sealed class UpdateHomebrewItemHandler(
 
         template.UpdateHomebrew(merged.ToData(items));
         await unitOfWork.SaveChangesAsync(cancellationToken);
+        await notifier.CampaignUpdatedAsync(campaignId, clock.UtcNow, cancellationToken);
         return ItemDetailDto.From(template, items, ContentTexts.Originals);
     }
 }
 
-public sealed class DeleteHomebrewItemHandler(ICampaignAccess access, IItemTemplateRepository templates, IUnitOfWork unitOfWork)
+public sealed class DeleteHomebrewItemHandler(ICampaignAccess access, IItemTemplateRepository templates, IUnitOfWork unitOfWork, ICampaignNotifier notifier, IDateTimeProvider clock)
 {
     public async Task HandleAsync(Guid currentUserId, Guid campaignId, Guid templateId, CancellationToken cancellationToken = default)
     {
@@ -128,5 +133,6 @@ public sealed class DeleteHomebrewItemHandler(ICampaignAccess access, IItemTempl
 
         templates.Remove(template);
         await unitOfWork.SaveChangesAsync(cancellationToken);
+        await notifier.CampaignUpdatedAsync(campaignId, clock.UtcNow, cancellationToken);
     }
 }

@@ -67,8 +67,8 @@ as `?access_token=`, accepted only on the hub paths.
   `character.updated` for a created, deleted or portrait change (characters.md). Instance-wide content
   (library documents) publishes to every campaign that can show it: `library.updated`
   (maps-lore-library.md). The campaign's name,
-  description, settings (time zone, reminders, players taking from the stash) and enabled packs
-  publish `campaign.updated` to the campaign. Deleting the campaign sends `campaign.deleted` to every
+  description, settings (time zone, reminders, players taking from the stash), enabled packs and
+  homebrew items publish `campaign.updated` to the campaign. Deleting the campaign sends `campaign.deleted` to every
   member's user, after taking them out of its stream.
 - `message.read` (the first read of a secret message, `entityId` the message) goes to its sender and
   its reader only (the reader's other devices clear the unread badge);

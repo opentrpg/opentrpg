@@ -13,7 +13,8 @@
 - Homebrew items are created and edited by DMs only; SRD items and other campaigns' items answer
   404. Deleting an item still used by an inventory entry or a shop item answers 409. A patch leaves
   absent fields alone and clears optional fields on explicit `null`; the merged result is validated
-  as a full input.
+  as a full input. Creating, editing or deleting one publishes `campaign.updated` to the campaign, so
+  every member's campaign catalog (searches, shop pickers) loads again.
 - Storage: `ItemTemplate` keeps the generic columns plus `SystemJson`, the system's part in the same
   shape as the detail's `system`, and `SystemTags`, searchable tags the system computes (5e:
   `|rarity:rare|prop:finesse|`). Catalog filters match `SystemTags` by substring: the campaign item
