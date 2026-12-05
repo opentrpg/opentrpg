@@ -24,5 +24,5 @@ void main() {
 
       expect(characters.reads.where((id) => id == 'ch1').length, reads + 1);
     });
-  }, skip: 'stale-screens audit: CORE-S3-01');
+  });
 }
