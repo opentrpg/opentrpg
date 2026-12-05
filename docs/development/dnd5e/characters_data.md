@@ -89,6 +89,9 @@
   catalog scope of the character's campaign, so a DM edit, an approval, a pack change or a sync
   gap reloads an open page. The page keeps what the user already picked while it is still offered
   (picks of removed options or choices are dropped).
+- `entityOpenSeatsProvider` (free seats of the other players' vehicles) watches
+  `campaignCharactersChangedProvider`: opening or closing a seat window, taking a seat or
+  creating a vehicle only raise an id-only `character.updated` of the owner or the occupant.
 
 ## Class theme
 - `ClassTheme.labelOf(l)` names the fallback theme through the catalog; the SRD classes keep the

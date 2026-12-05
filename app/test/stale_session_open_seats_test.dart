@@ -48,5 +48,5 @@ void main() {
 
       expect(find.byKey(const Key('entity-open-seats')), findsOneWidget);
     });
-  }, skip: 'stale-screens audit: D5E-05');
+  });
 }

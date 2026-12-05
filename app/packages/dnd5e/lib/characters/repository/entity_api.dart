@@ -1,6 +1,7 @@
 import 'package:dio/dio.dart' show Options;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:opentrpg_core/core/network/api_client.dart';
+import 'package:opentrpg_core/features/characters/data/character_refresh.dart';
 
 import '../data/entity_models.dart';
 import '../models/json_support.dart';
@@ -101,7 +102,10 @@ final entityRepositoryProvider = Provider<EntityRepository>(
   (ref) => EntityRepository(ref.watch(apiClientProvider)),
 );
 
-final entityOpenSeatsProvider = FutureProvider.autoDispose.family<List<OpenSeatVehicle>, String>(
-  (ref, campaignId) => ref.watch(entityRepositoryProvider).openSeats(campaignId),
-  retry: (_, _) => null,
-);
+final entityOpenSeatsProvider = FutureProvider.autoDispose.family<List<OpenSeatVehicle>, String>((
+  ref,
+  campaignId,
+) {
+  ref.watch(campaignCharactersChangedProvider(campaignId));
+  return ref.watch(entityRepositoryProvider).openSeats(campaignId);
+}, retry: (_, _) => null);
