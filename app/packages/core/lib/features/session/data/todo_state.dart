@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/storage/local_preferences.dart';
+import '../../../core/storage/user_preferences.dart';
 
 String todoSeenKey(String campaignId) => 'todoSeen:$campaignId';
 
@@ -11,10 +12,11 @@ class TodoSeen extends Notifier<Set<String>> {
 
   final String campaignId;
 
+  String get _key => ref.read(userPreferenceKeyProvider(todoSeenKey(campaignId)));
+
   @override
   Set<String> build() =>
-      (ref.read(localPreferencesProvider)?.getStringList(todoSeenKey(campaignId)) ?? const [])
-          .toSet();
+      (ref.read(localPreferencesProvider)?.getStringList(_key) ?? const []).toSet();
 
   void markSeen(String key) {
     if (state.contains(key)) return;
@@ -28,10 +30,7 @@ class TodoSeen extends Notifier<Set<String>> {
 
   void _store(Set<String> next) {
     state = next;
-    ref
-        .read(localPreferencesProvider)
-        ?.setStringList(todoSeenKey(campaignId), next.toList())
-        .ignore();
+    ref.read(localPreferencesProvider)?.setStringList(_key, next.toList()).ignore();
   }
 }
 

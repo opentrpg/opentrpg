@@ -8,6 +8,7 @@ import '../../../core/cache/stale_data.dart';
 import '../../../core/files/files_repository.dart';
 import '../../../core/network/api_error.dart';
 import '../../../core/storage/local_preferences.dart';
+import '../../../core/storage/user_preferences.dart';
 import 'library_repository.dart';
 import 'library_storage.dart';
 import 'models.dart';
@@ -38,10 +39,13 @@ class LibraryController extends AsyncNotifier<LibraryListState> {
       final documents = await _repository.list();
       final stale = ref.read(staleSinceProvider(staleExact(LibraryRepository.libraryPath))) != null;
       if (stale) return LibraryListState(documents, offline: true);
-      await prefs?.setString(_cacheKey, jsonEncode([for (final d in documents) d.toJson()]));
+      await prefs?.setString(
+        ref.read(userPreferenceKeyProvider(_cacheKey)),
+        jsonEncode([for (final d in documents) d.toJson()]),
+      );
       return LibraryListState(documents);
     } catch (error) {
-      final cached = prefs?.getString(_cacheKey);
+      final cached = prefs?.getString(ref.read(userPreferenceKeyProvider(_cacheKey)));
       if (isNetworkFailure(error) && cached != null) {
         try {
           return LibraryListState([

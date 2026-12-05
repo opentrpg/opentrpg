@@ -27,8 +27,8 @@
   `criticalRange` applies to attacks; the natural d20 exists only with exactly one d20 roll.
 
 ## History
-- Local, in `shared_preferences`, newest first, at most `diceHistoryLimit` entries. A corrupt line
-  is skipped and the rest stays.
+- Local, in `shared_preferences` per signed-in user (history and favorites), newest first, at
+  most `diceHistoryLimit` entries. A corrupt line is skipped and the rest stays.
 - An entry stores no display text: its kind, the outcome key and tone for that kind, the system id
   and the badge lines without tone as data (`key` plus numbers, e.g. `natural: 7`). The tile
   renders them with that system's `rollBadgeLabel`, so they follow the current language. Rolls

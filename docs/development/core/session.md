@@ -64,7 +64,7 @@
   reloads the character on return. It is hidden when empty and folds; the fold state is a device
   preference (`todoFolded`). A row leaves when the system stops listing it.
 - Badges: the "My session" tab and the campaign card on the home list count items not opened yet.
-  "Open" marks an item seen in a device preference per campaign (`todoSeen:<campaignId>`); seen keys of
+  "Open" marks an item seen in a device preference per campaign (`todoSeen:<campaignId>`, per signed-in user); seen keys of
   items that are gone are dropped once the list is complete, so an item that comes back counts again.
 - The alert rows that leave something to do use these kinds: a party rest or an approved rest with
   hit dice to roll is the 5e rest rolls item, a new day with spells to prepare is the prepare spells

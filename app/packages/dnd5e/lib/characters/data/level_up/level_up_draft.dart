@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:opentrpg_core/core/storage/local_preferences.dart';
+import 'package:opentrpg_core/core/storage/user_preferences.dart';
 
 import '../../models.dart';
 import 'level_up_selection.dart';
@@ -86,9 +87,11 @@ class LevelUpDraftStore extends Notifier<LevelUpDraft?> {
 
   final String characterId;
 
+  String get _key => ref.read(userPreferenceKeyProvider(levelUpDraftKey(characterId)));
+
   @override
   LevelUpDraft? build() {
-    final raw = ref.read(localPreferencesProvider)?.getString(levelUpDraftKey(characterId));
+    final raw = ref.read(localPreferencesProvider)?.getString(_key);
     if (raw == null) return null;
     try {
       return LevelUpDraft.fromJson(jsonDecode(raw) as Map<String, dynamic>);
@@ -99,16 +102,13 @@ class LevelUpDraftStore extends Notifier<LevelUpDraft?> {
 
   void save(LevelUpDraft draft) {
     state = draft;
-    ref
-        .read(localPreferencesProvider)
-        ?.setString(levelUpDraftKey(characterId), jsonEncode(draft.toJson()))
-        .ignore();
+    ref.read(localPreferencesProvider)?.setString(_key, jsonEncode(draft.toJson())).ignore();
   }
 
   void clear() {
     if (state == null) return;
     state = null;
-    ref.read(localPreferencesProvider)?.remove(levelUpDraftKey(characterId)).ignore();
+    ref.read(localPreferencesProvider)?.remove(_key).ignore();
   }
 }
 

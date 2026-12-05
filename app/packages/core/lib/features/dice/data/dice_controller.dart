@@ -7,6 +7,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../core/alerts/session_alerts.dart';
 import '../../../core/storage/local_preferences.dart';
+import '../../../core/storage/user_preferences.dart';
 import '../../../core/systems/game_system_ui.dart';
 import '../../../core/systems/system_registry.dart';
 import '../domain/dice_expression.dart';
@@ -120,12 +121,14 @@ final diceRandomProvider = Provider<Random>((ref) => Random());
 class DiceController extends Notifier<DiceState> {
   SharedPreferences? get _prefs => ref.read(localPreferencesProvider);
 
+  String _key(String key) => ref.read(userPreferenceKeyProvider(key));
+
   @override
   DiceState build() {
     final prefs = _prefs;
     if (prefs == null) return const DiceState();
     final history = <DiceHistoryEntry>[];
-    for (final line in prefs.getStringList(_historyKey) ?? const <String>[]) {
+    for (final line in prefs.getStringList(_key(_historyKey)) ?? const <String>[]) {
       try {
         final entry = DiceHistoryEntry.tryFromJson(jsonDecode(line));
         if (entry != null) history.add(entry);
@@ -135,17 +138,17 @@ class DiceController extends Notifier<DiceState> {
     }
     return DiceState(
       history: history.take(diceHistoryLimit).toList(),
-      favorites: prefs.getStringList(_favoritesKey) ?? const <String>[],
+      favorites: prefs.getStringList(_key(_favoritesKey)) ?? const <String>[],
     );
   }
 
   void _persist() {
     final prefs = _prefs;
     if (prefs == null) return;
-    prefs.setStringList(_historyKey, [
+    prefs.setStringList(_key(_historyKey), [
       for (final e in state.history) jsonEncode(e.toJson()),
     ]).ignore();
-    prefs.setStringList(_favoritesKey, state.favorites).ignore();
+    prefs.setStringList(_key(_favoritesKey), state.favorites).ignore();
   }
 
   void record(DiceResult result, {String? label, String kind = plainRollKind, String? campaignId}) {

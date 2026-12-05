@@ -8,6 +8,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:opentrpg_core/core/files/file_transfer.dart';
 import 'package:opentrpg_core/core/projector/table_projector.dart';
 import 'package:opentrpg_core/core/storage/local_preferences.dart';
+import 'package:opentrpg_core/core/storage/user_preferences.dart';
 import 'package:opentrpg_core/core/ui/app_message.dart';
 
 import '../../l10n/dnd5e_l10n.dart';
@@ -22,7 +23,7 @@ mixin ProjectorImagesActions<T extends ConsumerStatefulWidget> on ConsumerState<
   late List<ProjectorImage> images = load();
   String? showing;
 
-  String get prefsKey => 'table.$campaignId.projectorImages';
+  String get prefsKey => ref.read(userPreferenceKeyProvider('table.$campaignId.projectorImages'));
 
   List<ProjectorImage> load() {
     final raw = ref.read(localPreferencesProvider)?.getString(prefsKey);

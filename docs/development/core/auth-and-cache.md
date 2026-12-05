@@ -49,7 +49,13 @@
   (`signInReturnProvider`) is carried into the new container. Device state lives in preferences
   or host overrides and comes back as before. Ending a session that was never signed in (a
   server switch from the login) does not reset. On the desktop the projector window closes with
-  the container.
+  the container (the encounter undo history, the DM feed and the projector scene live in it).
+- What a user leaves in the preferences (level-up drafts, dice history and favorites, To do seen
+  marks, the offline library list, the projector images of a table) is stored under
+  `userPreferenceKeyProvider(key)` (`core/storage/user_preferences.dart`), `user.<user id>.<key>`
+  while signed in, like the desktop workspace: the next user on the device never sees it and the
+  same user finds it again after signing back in. Device settings (theme, motion, alerts, window
+  layout) keep plain keys.
 - `UserRole.label` and the other model labels resolve through the device language
   (`lookupCoreLocalizations(deviceLocale())`) because models have no `BuildContext`.
 

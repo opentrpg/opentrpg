@@ -1,7 +1,7 @@
 # Library (features/library)
 
 - The library is the PDF list of the instance. The last list is kept in the preferences
-  (`library.cache`) so downloaded documents stay reachable offline: when the server is unreachable
+  (`library.cache`, per signed-in user) so downloaded documents stay reachable offline: when the server is unreachable
   (or the response cache answered stale) the list is marked offline and only downloaded
   documents are shown. A damaged cache is treated as none. Errors show a retry button; they are
   never retried silently.

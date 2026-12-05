@@ -10,7 +10,7 @@ Folder: `characters/ui/level_up/`. Full-screen wizard at `/characters/:id/level-
 - Page spacing matches the creation wizard: 12 dp above the step title and 8 below.
 - The wizard can be paused: the close button is always in the app bar and back works. The
   progress (class, step, hit points text and mode, selections) is a device preference per
-  character (`levelUpDraftProvider`, `levelUpDraft:<characterId>`) for the target level; reopening
+  character (`levelUpDraftProvider`, `levelUpDraft:<characterId>` under the signed-in user, see `userPreferenceKeyProvider`) for the target level; reopening
   restores it, a different target level discards it, and applying the level clears it. The app bar
   shows "step / steps" and the "To do" entry "step N of M".
 - Steps with nothing to choose are neither shown nor counted: the hit points step is left out when
