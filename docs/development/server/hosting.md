@@ -16,7 +16,8 @@ Startup and middleware of `OpenTrpg.Core.Api` (`Program.cs`, `Hosting/`).
 - `WritableFolders` creates and deletes a probe file in `FileStorage:RootPath` and in the Data
   Protection keys folder. At start a failure is logged once as an error naming the folders and the
   process UID (read from `/proc/self/status` on Linux, left out elsewhere); the API keeps running and
-  `/health/ready` is Unhealthy with the same text until the folders are writable again.
+  `/health/ready` is Unhealthy with the same text until the folders are writable again. The
+  operator's fix for a bind-mounted folder is in `deploy/README.md`, "Bind-mounting a host folder".
 - `Program` is `public partial` so integration tests can host it with `WebApplicationFactory`.
 
 ## Logging

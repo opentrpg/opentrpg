@@ -248,7 +248,7 @@ scope.
   API can write to its files folder and its key folder (readiness); it is the `healthcheck` of the
   `api` service in the compose file. When a folder is not writable, the API still starts, logs one
   error naming the folder and the process UID, and `/health/ready` answers `Unhealthy` with that
-  reason.
+  reason (see [Bind-mounting a host folder](#bind-mounting-a-host-folder)).
 - Statistics for the administrator: `GET /api/v1/admin/stats` returns the API version, number of
   users (active and total), campaigns, characters, scheduled sessions, files (count and bytes) and
   the latest APK release:
@@ -320,6 +320,24 @@ docker compose exec -T postgres psql -U opentrpg opentrpg -c 'DELETE FROM "Refre
 ```
 
 Rotate the secret if you suspect it has leaked and, periodically, on the dates you decide.
+
+## Bind-mounting a host folder
+
+The Compose file keeps the uploaded files in the `files` named volume. If you replace it with a host
+folder, for example `- /srv/opentrpg/files:/data/files`, Docker creates a missing host folder as
+`root`, while the API runs as UID `1654` and cannot write there: uploads and campaign imports fail
+with «The server cannot write its files», the API logs one error naming the folder and its UID, and
+`/health/ready` answers `Unhealthy` with the same reason. Give the folder to that user and restart
+the API:
+
+```bash
+sudo mkdir -p /srv/opentrpg/files
+sudo chown -R 1654:1654 /srv/opentrpg/files
+docker compose up -d api
+```
+
+On hosts with SELinux (Fedora, RHEL and derivatives) also add `:Z` to the volume so the container
+may use the folder: `- /srv/opentrpg/files:/data/files:Z`.
 
 ## Upload limits
 
