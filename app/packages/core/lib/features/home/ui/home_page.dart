@@ -7,6 +7,7 @@ import '../../../core/cache/stale_data.dart';
 import '../../../core/ui/offline_widgets.dart';
 import '../../../l10n/core_l10n.dart';
 import '../../campaigns/data/campaigns_repository.dart';
+import '../../campaigns/data/home_refresh.dart';
 import '../../campaigns/ui/campaign_archive_ui.dart';
 import '../../campaigns/ui/campaigns_page.dart';
 import '../../sessions/data/sessions_repository.dart';
@@ -17,6 +18,7 @@ class HomePage extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    ref.watch(homeRefreshProvider);
     return Scaffold(
       key: const Key('home-page'),
       appBar: AppBar(

@@ -12,6 +12,7 @@ import '../../../core/theme/reserved_gold.dart';
 import '../../../core/theme/tokens.dart';
 import '../../../l10n/core_l10n.dart';
 import '../../campaigns/data/campaigns_controller.dart';
+import '../../campaigns/data/home_refresh.dart';
 import '../data/desktop_workspace.dart';
 import 'desktop_campaign_picker.dart';
 import 'desktop_location.dart';
@@ -43,6 +44,7 @@ class DesktopSidebar extends ConsumerWidget {
     final campaign = campaignId == null
         ? null
         : ref.watch(campaignDetailControllerProvider(campaignId)).value;
+    ref.watch(homeRefreshProvider);
     final invitations = ref.watch(myInvitationsControllerProvider).value?.length ?? 0;
     final user = switch (ref.watch(authControllerProvider)) {
       AuthSignedIn(:final user) => user,

@@ -18,6 +18,7 @@ import '../../../core/ui/app_message.dart';
 import '../../../l10n/core_l10n.dart';
 import '../data/campaign_background.dart';
 import '../data/campaigns_controller.dart';
+import '../data/home_refresh.dart';
 import 'campaign_alert.dart';
 import 'campaign_event_alerts.dart';
 import 'campaign_request_alerts.dart';
@@ -27,6 +28,7 @@ mixin CampaignShellRealtime
     on ConsumerState<CampaignShell>, CampaignRequestAlerts, CampaignEventAlerts {
   final List<ProviderSubscription<Object?>> _listened = [];
   StreamSubscription<CampaignEvent>? _notices;
+  HomeRefresh? _home;
 
   StatefulNavigationShell get navigationShell => widget.navigationShell;
 
@@ -35,6 +37,7 @@ mixin CampaignShellRealtime
       ..add(ref.listenManual(campaignRealtimeProvider(campaignId), (_, _) {}))
       ..add(ref.listenManual(campaignBackgroundProvider(campaignId), (_, _) {}));
     _notices = ref.read(realtimeHubProvider).events.listen(_onRealtimeEvent);
+    _home = ref.read(homeRefreshProvider.notifier);
     seedEventAlerts();
   }
 
@@ -45,6 +48,8 @@ mixin CampaignShellRealtime
     _listened.clear();
     unawaited(_notices?.cancel());
     _notices = null;
+    _home?.request();
+    _home = null;
   }
 
   void _alert(

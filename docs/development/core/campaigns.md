@@ -14,6 +14,12 @@
   "next session" card of the home page refresh with every membership change.
 - The campaign card on Home tells a DM how many players there are and a player the names of all
   their characters there, active ones first.
+- Home has no hub connection, so its lists (campaigns, my invitations, my sessions, and what the
+  campaign cards count: rest and change requests, messages, characters) are reloaded by
+  `HomeRefresh` (`features/campaigns/data/home_refresh.dart`) when the app comes back from the
+  background (`appResumedAfterBackgroundProvider`) and when a campaign shell closes (the user
+  goes back to Home). Home and the desktop sidebar keep it alive. The list and invitations reload
+  in place; the rest is invalidated, and only what is on screen refetches.
 - Archives (`.otrpg`): a multipart body can be sent only once, so it is rebuilt per attempt; the
   interceptor refreshes the token on a 401 but cannot replay a consumed body, hence one more
   attempt with the new token. The server explains a rejected archive in its `detail`, which is
