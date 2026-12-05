@@ -1,5 +1,5 @@
 import '../../l10n/dnd5e_l10n.dart';
-import '../domain/character_format.dart' show damageTypeLabel, skillLabel;
+import '../domain/character_format.dart' show damageTypeLabel;
 import '../models.dart';
 import 'choice_item_names.dart';
 
@@ -51,6 +51,4 @@ String originItemName(
   String index,
   String name, {
   String? originalName,
-}) => kind == OriginChoiceKind.skill && originalName == null
-    ? skillLabel(l, index, name)
-    : choiceItemName(l, kind.apiValue, index, name, originalName: originalName);
+}) => choiceItemName(l, kind.apiValue, index, name, originalName: originalName);

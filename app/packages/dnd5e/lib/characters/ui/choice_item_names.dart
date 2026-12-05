@@ -1,5 +1,7 @@
 import '../../catalog/domain/equipment_names.dart';
+import '../../i18n/glossary.dart';
 import '../../l10n/dnd5e_l10n.dart';
+import '../domain/character_format.dart' show skillIndexes, skillLabel;
 import '../models.dart';
 
 String choiceItemName(
@@ -10,11 +12,19 @@ String choiceItemName(
   String? originalName,
 }) {
   if (originalName != null) return name;
-  return switch (kind) {
-    'Tool' => itemTerm(name, index: index),
+  final shown = switch (kind) {
+    'Skill' => skillLabel(l, index, name),
+    'Expertise' when skillIndexes.contains(index) => skillLabel(l, index, name),
+    'Tool' || 'Weapon' || 'Expertise' => itemTerm(name, index: index),
+    'Language' => localizedTerm(GlossaryGroup.languages, name, index: index, capitalize: true),
     _ => name,
   };
+  return shown == index && _id.hasMatch(index) ? _titleOf(index) : shown;
 }
+
+final _id = RegExp(r'^[a-z0-9]+(-[a-z0-9]+)+$');
+
+String _titleOf(String index) => index.split('-').map(capitalizeFirst).join(' ');
 
 LevelUpOption choiceOptionForDisplay(Dnd5eLocalizations l, String? kind, LevelUpOption option) {
   final name = choiceItemName(
