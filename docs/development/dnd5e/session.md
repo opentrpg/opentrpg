@@ -48,6 +48,8 @@
 ## Party data
 - `PartyController` reloads when the campaign's characters change (realtime events, resolved
   rest requests); every mutation rethrows errors for the UI and refreshes the sheets it touched.
+  A write's response replaces the party except members held at a newer `version` (deltas that
+  arrived before the response), which stay ([realtime](../core/realtime.md)).
   Errors are not retried silently: the UI shows a retry button.
 - Endpoints under `/api/v1/systems/dnd5e/campaigns/{id}/party` (DM at least): list, `rest`,
   `new-day` (recovers `Dawn` and `Day` resources; event `party.newDay` reloads the sheets),

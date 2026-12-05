@@ -30,8 +30,19 @@ class EncounterController extends AsyncNotifier<Encounter> {
   Encounter get _current => state.value ?? const Encounter();
 
   Future<void> _write(Future<Encounter> Function() action) async {
-    state = AsyncData(await action());
+    state = AsyncData(_newest(await action()));
   }
+
+  Encounter _newest(Encounter fresh) => Encounter(
+    round: fresh.round,
+    activeCombatantId: fresh.activeCombatantId,
+    combatants: [
+      for (final c in fresh.combatants)
+        if (_current.byId(c.id) case final h? when _version(h) > _version(c)) h else c,
+    ],
+  );
+
+  static int _version(Combatant c) => c.character?.version ?? 0;
 
   Future<void> addCreature(String index, {int count = 1}) =>
       _write(() => _repository.add(campaignId, creatureIndex: index, count: count));

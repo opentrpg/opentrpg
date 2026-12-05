@@ -84,6 +84,12 @@
   (`Dnd5eDeltaPatch`): hit points, temporary hit points, `updatedAt`, `version`, and for each resource its `used` in
   `resources` and `combat.resources`, the `uses.current` of the feature, feat or counter action it backs, the panel
   rows that show or cost it (`uses`, `costUses`, `available`); it mirrors the server's rule, so the patched sheet is the one the server would send.
+- A write's HTTP response can arrive after the hub already delivered that write's delta and newer
+  ones (the server publishes before it answers). `CharacterController.apply` therefore keeps the
+  held sheet when the response's `version` is older than the held one (both must be numbers); the
+  lists are still invalidated. The 5e party writes and the encounter writes do the same per
+  character (`PartyMember.version`, a combatant's `character.version`): a held member or
+  combatant at a newer version stays, the rest of the response is taken.
 - Apart from deltas, events only carry ids; the app fetches again over HTTP whatever changed. `CampaignEvent.fromJson`
   matches keys ignoring case and gives `UnknownCampaignEvent` for a type the core does not know.
 

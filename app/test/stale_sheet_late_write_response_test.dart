@@ -43,5 +43,5 @@ void main() {
         expect((held['version'], held['hitPointsCurrent']), (6, 11));
       },
     );
-  }, skip: 'stale-screens audit: D5E-02');
+  });
 }

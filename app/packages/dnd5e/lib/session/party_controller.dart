@@ -40,6 +40,14 @@ class PartyController extends AsyncNotifier<List<PartyMember>> {
     return true;
   }
 
+  List<PartyMember> _newest(List<PartyMember> fresh) {
+    final held = {for (final m in state.value ?? const <PartyMember>[]) m.id: m};
+    return [
+      for (final m in fresh)
+        if (held[m.id] case final h? when h.version > m.version) h else m,
+    ];
+  }
+
   Future<void> reload() async {
     state = AsyncData(await _repository.party(campaignId));
   }
@@ -51,10 +59,12 @@ class PartyController extends AsyncNotifier<List<PartyMember>> {
 
   Future<void> rest(PartyRestKind kind, {List<String>? characterIds}) async {
     state = AsyncData(
-      await _repository.rest(
-        campaignId,
-        kind,
-        characterIds: characterIds == null || characterIds.isEmpty ? null : characterIds,
+      _newest(
+        await _repository.rest(
+          campaignId,
+          kind,
+          characterIds: characterIds == null || characterIds.isEmpty ? null : characterIds,
+        ),
       ),
     );
     _refreshSheets();
@@ -62,7 +72,7 @@ class PartyController extends AsyncNotifier<List<PartyMember>> {
 
   Future<List<DamageOutcome>> adjust(List<PartyAdjustment> adjustments) async {
     final result = await _repository.adjust(campaignId, adjustments);
-    state = AsyncData(result.members);
+    state = AsyncData(_newest(result.members));
     _refreshSheets();
     return result.damage;
   }
@@ -75,9 +85,11 @@ class PartyController extends AsyncNotifier<List<PartyMember>> {
 
   Future<void> newDay({List<String>? characterIds}) async {
     state = AsyncData(
-      await _repository.newDay(
-        campaignId,
-        characterIds: characterIds == null || characterIds.isEmpty ? null : characterIds,
+      _newest(
+        await _repository.newDay(
+          campaignId,
+          characterIds: characterIds == null || characterIds.isEmpty ? null : characterIds,
+        ),
       ),
     );
     _refreshSheets();
@@ -85,9 +97,11 @@ class PartyController extends AsyncNotifier<List<PartyMember>> {
 
   Future<void> grantLevel({List<String>? characterIds}) async {
     state = AsyncData(
-      await _repository.grantLevel(
-        campaignId,
-        characterIds: characterIds == null || characterIds.isEmpty ? null : characterIds,
+      _newest(
+        await _repository.grantLevel(
+          campaignId,
+          characterIds: characterIds == null || characterIds.isEmpty ? null : characterIds,
+        ),
       ),
     );
     _refreshSheets();
@@ -96,9 +110,11 @@ class PartyController extends AsyncNotifier<List<PartyMember>> {
 
   Future<void> revokeLevel({List<String>? characterIds}) async {
     state = AsyncData(
-      await _repository.revokeLevel(
-        campaignId,
-        characterIds: characterIds == null || characterIds.isEmpty ? null : characterIds,
+      _newest(
+        await _repository.revokeLevel(
+          campaignId,
+          characterIds: characterIds == null || characterIds.isEmpty ? null : characterIds,
+        ),
       ),
     );
     _refreshSheets();

@@ -42,6 +42,9 @@
   does. When one changed since (a player, another screen or another DM), nothing is written, the
   entry is dropped and the DM is told who changed ("… has changed since: it cannot be undone.").
   A combatant no longer in the fight is skipped.
+- Every write takes the whole fight from the response, except a character combatant the client
+  already holds at a newer character version (a delta reload ran before the response arrived):
+  that one stays as held ([realtime](../core/realtime.md)).
 - Changing a character refreshes its sheet, the campaign list and the party.
 
 ## Frame

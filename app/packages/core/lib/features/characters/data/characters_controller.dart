@@ -65,7 +65,9 @@ class CharacterController extends AsyncNotifier<CharacterDetail> {
   }
 
   void apply(CharacterDetail detail) {
-    state = AsyncData(detail);
+    final held = state.value?.raw['version'];
+    final version = detail.raw['version'];
+    if (held is! int || version is! int || version >= held) state = AsyncData(detail);
     _invalidateLists(detail.campaignId);
   }
 
