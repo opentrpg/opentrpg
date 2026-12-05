@@ -122,7 +122,6 @@ public sealed partial class LevelUpPlanner
             Picks = _active.Select(p => p.Item.Index).Concat(pendingPicks).ToHashSet(StringComparer.Ordinal),
             Pending = pendingPicks,
             Size = Size,
-            IsPactClass = IsPactClass,
             Name = Name,
             CurrentPactBoon = _active.FirstOrDefault(p => p.SetId == OptionSets.PactBoons)?.Item is { } boon ? Names(boon.Index) ?? boon.Name
                 : pendingPicks.Select(p => _options.GetValueOrDefault(p)).FirstOrDefault(o => o?.SetId == OptionSets.PactBoons) is { } pending ? Name(pending.Index) : null,

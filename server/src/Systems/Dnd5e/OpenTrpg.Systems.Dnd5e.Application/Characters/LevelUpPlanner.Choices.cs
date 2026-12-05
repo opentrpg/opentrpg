@@ -130,7 +130,6 @@ public sealed partial class LevelUpPlanner
             Weapons = weapons,
             Tools = tools,
             Languages = languages,
-            IsPactClass = c => allClasses.FirstOrDefault(d => d.Index == c)?.IsPactCaster ?? false,
             CharacterLevel = input.CharacterLevel,
             Own = input.Own ?? new Dictionary<string, IReadOnlySet<string>>(StringComparer.Ordinal),
             Rest = input.Rest,

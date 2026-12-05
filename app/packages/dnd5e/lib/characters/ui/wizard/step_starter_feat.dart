@@ -56,11 +56,12 @@ class StarterFeatStep extends ConsumerWidget {
           padding: LevelUpNote.headingPadding,
           subtitle: LevelUpNote.of(l.wizardStarterFeatSubtitle),
         ),
-        if (choice == null)
+        if (choice == null || !state.hasStarterFeatOffer)
           Text(l.wizardStarterFeatNone, key: const Key('starter-feat-none'))
         else
           OriginChoiceView(
             choice: choice,
+            isAvailable: (option) => state.isStarterFeatOffered(choice, option),
             answer: state.originAnswerOf(choice),
             onToggle: (index) => controller.toggleOriginOption(choice, index),
             onText: (slot, text) => controller.setOriginText(choice, slot, text),

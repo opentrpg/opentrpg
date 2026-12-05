@@ -24,8 +24,6 @@ public sealed record PrerequisiteFacts
 
     public string? Size { get; init; }
 
-    public Func<string, bool> IsPactClass { get; init; } = _ => false;
-
     public Func<string, string> Name { get; init; } = index => index;
 
     public string? CurrentPactBoon { get; init; }
@@ -68,11 +66,11 @@ public static partial class PrerequisiteEvaluator
         var classes = facts.Character.Classes.Select(c => c.ClassIndex)
             .Where(c => prerequisites.Classes.Count == 0 || prerequisites.Classes.Contains(c, StringComparer.Ordinal))
             .ToList();
-        var casting = facts.Sheet.Spellcasting.Select(c => c.ClassIndex).ToHashSet(StringComparer.Ordinal);
+        bool Casts(string classIndex, bool pact) => facts.Sheet.Spellcasting.Any(c => c.ClassIndex == classIndex && c.PactMagic == pact);
         return prerequisites.ClassFeature switch
         {
-            ClassFeatures.Spellcasting => classes.Any(c => casting.Contains(c) && !facts.IsPactClass(c)),
-            ClassFeatures.PactMagic => classes.Any(c => casting.Contains(c) && facts.IsPactClass(c)),
+            ClassFeatures.Spellcasting => classes.Any(c => Casts(c, false)),
+            ClassFeatures.PactMagic => classes.Any(c => Casts(c, true)),
             _ => classes.Count > 0,
         };
     }

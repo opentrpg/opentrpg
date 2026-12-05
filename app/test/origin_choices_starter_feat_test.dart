@@ -146,6 +146,33 @@ void main() {
       expect(find.byKey(const Key('step-equipment')), findsOneWidget);
     });
 
+    testWidgets('it lists only the feats whose prerequisites the character meets', (tester) async {
+      final unmet = {
+        'index': 'ejemplo-pacto',
+        'name': 'Pacto de ejemplo',
+        'eligible': false,
+        'reason': 'Requires the Pact Magic feature.',
+      };
+      final withUnmet = starterChoice()
+        ..['options'] = [...starterChoice()['options'] as List, unmet];
+      await originToBackground(tester, race: 'human', choices: [withUnmet], rules: enabled);
+      await originNext(tester);
+      expect(find.byKey(const Key('step-starter-feat')), findsOneWidget);
+      expect(find.text('Chispa de ejemplo'), findsOneWidget);
+      expect(find.text('Pacto de ejemplo'), findsNothing);
+    });
+
+    testWidgets('with no feat met it says there is none', (tester) async {
+      final onlyUnmet = starterChoice()
+        ..['options'] = [
+          {'index': 'ejemplo-pacto', 'name': 'Pacto de ejemplo', 'eligible': false},
+        ];
+      await originToBackground(tester, race: 'human', choices: [onlyUnmet], rules: enabled);
+      await originNext(tester);
+      expect(find.byKey(const Key('starter-feat-none')), findsOneWidget);
+      expect(find.text('Pacto de ejemplo'), findsNothing);
+    });
+
     testWidgets('without the setting on there is no step', (tester) async {
       await originToBackground(
         tester,

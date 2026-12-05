@@ -43,8 +43,6 @@ public sealed partial class LevelUpPlanner
 
         public IReadOnlyDictionary<string, string> ResourceNames { get; init; } = new Dictionary<string, string>(StringComparer.Ordinal);
 
-        public Func<string, bool> IsPactClass { get; init; } = _ => false;
-
         public IReadOnlyList<ItemTemplate> Weapons { get; init; } = [];
 
         public IReadOnlyList<ItemTemplate> Tools { get; init; } = [];

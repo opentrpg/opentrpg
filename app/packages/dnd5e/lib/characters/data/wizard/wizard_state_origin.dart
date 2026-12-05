@@ -60,6 +60,14 @@ extension WizardStateOrigin on WizardState {
     return null;
   }
 
+  bool isStarterFeatOffered(OriginChoice choice, LevelUpOption option) =>
+      option.eligible || originAnswerOf(choice).feat == option.index;
+
+  bool get hasStarterFeatOffer {
+    final choice = starterFeatChoice;
+    return choice != null && choice.options.any((o) => isStarterFeatOffered(choice, o));
+  }
+
   OriginAnswer originAnswerOf(OriginChoice choice) =>
       originAnswers[choice.key] ?? const OriginAnswer();
 

@@ -96,6 +96,9 @@ Code: `server/src/Systems/Dnd5e/OpenTrpg.Systems.Dnd5e.Domain/Characters`.
   (for its own save DCs, say) is not a spell source.
 - Multiclass caster slots use the SRD multiclass table; single-classed casters use progression 1 full, 2 half,
   3 third; Pact Magic slots are all of the same level.
+- Each `spellcasting` entry of the domain sheet carries `PactMagic` (the class, or its subclass, casts with pact
+  magic; not in the API DTO). The `classFeature` prerequisite reads it, so the sheet's invalid-choice check,
+  the level-up plan and the starter feat choice judge `spellcasting` and `pactMagic` the same way.
 
 ## Localization
 

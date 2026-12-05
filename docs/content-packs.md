@@ -921,6 +921,12 @@ others. It is answered like any origin feat (`{ "feat": "...", "ability": "..." 
 setting off, the API rejects it (400, `code: starter-feat-not-allowed`); an answer already given is kept and can
 be removed.
 
+Unlike the feats of a race or background, a starter feat's `prerequisites` count in full, evaluated exactly as
+the sheet's invalid-choice check does, with what the draft has when the choice is asked: race, class, ability
+scores, background and the earlier origin answers. An unmet feat comes with `eligible: false` and its `reason`,
+and saving it is refused (400). The spells of the first class are picked after this choice, so a `cantrip`
+prerequisite counts only spells the character already knows (a racial cantrip, for example).
+
 If the feat brings `grants.removeSavingThrows` with a choice (see [Sheet grants](#sheet-grants)), the answer also carries
 the saving throws that are lost: `{ "feat": "...", "removedSavingThrows": ["con"] }` (exactly `choose`
 of `from`). Each feat option in the plan carries `removeSavingThrows` (`{ choose, from }` or `null`) and
@@ -929,7 +935,8 @@ of `from`). Each feat option in the plan carries `removeSavingThrows` (`{ choose
 
 In the app, the "Starter feats" switch is in Campaign settings → "Content and rules" (the same section
 opens as the "Packs" step right after creating a campaign), and the creation wizard adds the optional
-"Starter feat" step after the race and background choices when the campaign offers it.
+"Starter feat" step after the race and background choices when the campaign offers it. The step lists only
+the feats the server marks eligible (plus the one already chosen); when none is, it says so.
 
 ```json
 "feats": [
@@ -2214,7 +2221,7 @@ if it is chosen, also the "Oath"; at level 4, the feat appears next to Grappler.
 | `characterLevel` | 1–20, **total** character level (unlike `minLevel`, which counts the choice's class). |
 | `subclasses` | Subclass indices (from any class); having **one** is enough. |
 | `options` | Indices of options from any set (feats included) that the character must have, **all** of them. Those chosen in the same level-up count. |
-| `classFeature` | `spellcasting` (a character class casts spells without pact magic) or `pactMagic` (a class with pact magic). With `classes`, the class must be one of them. |
+| `classFeature` | `spellcasting` (a character class casts spells without pact magic) or `pactMagic` (a class with pact magic, such as the SRD warlock from level 1, or a subclass with `spellcasting.progression: "pact"`). With `classes`, the class must be one of them. A warlock meets `pactMagic` and `spellcasting: true`, not `classFeature: "spellcasting"`. |
 | `classes` | Class indices; the character must have a level in **one** (and, with `classFeature`, that feature in it). |
 | `spellcastingAbilityMin` | 1–30: the spellcasting ability of any of its casting classes (of `classes`, if given) reaches that value. |
 | `sizes` | Race sizes (`tiny`, `small`, `medium`, `large`, `huge`, `gargantuan`); **one** is enough. Without a race it is not checked. |
@@ -2236,7 +2243,8 @@ Human", "Requires proficiency with heavy armor; you do not have it"). If the opt
 proficiency with heavy armor").
 
 In origin feats (`choices.feats` of a race, subrace or background) only `abilities`,
-`races` and `sizes` count: the rest depends on classes the character does not have yet.
+`races` and `sizes` count: the rest depends on classes the character does not have yet. Starter feats are the
+exception: they count in full ([see Starter feats](#starter-feats)).
 
 **`choices` and `levelChoices` of an option or feat.** They use the [`levelChoices`](#levelchoices) format
 with the types `OptionSet`, `Skill`, `Expertise`, `Tool`, `Language`, `CantripsKnown`, `SpellsKnown`,

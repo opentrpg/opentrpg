@@ -28,6 +28,8 @@ public sealed record SpellcastingValue(string ClassIndex, string Ability, int Sa
 
     public string? Progression { get; init; }
 
+    public bool PactMagic { get; init; }
+
     public IReadOnlyList<int> HitPointCost { get; init; } = Array.Empty<int>();
 
     public string? UsesResource { get; init; }

@@ -72,7 +72,7 @@ public partial class SheetCalculatorTests
         Assert.Equal(new PactMagicValue(2, 2), sheet.PactMagic);
         Assert.Equal(2, sheet.SpellSlotMax(SpellSlotState.PactLevel));
         Assert.All(sheet.SpellSlotsMax, s => Assert.Equal(0, s));
-        Assert.Equal(new SpellcastingValue("warlock", "cha", 13, 5, null) { MaxSpellLevel = 2 }, Assert.Single(sheet.Spellcasting));
+        Assert.Equal(new SpellcastingValue("warlock", "cha", 13, 5, null) { MaxSpellLevel = 2, PactMagic = true }, Assert.Single(sheet.Spellcasting));
     }
 
     [Fact]
