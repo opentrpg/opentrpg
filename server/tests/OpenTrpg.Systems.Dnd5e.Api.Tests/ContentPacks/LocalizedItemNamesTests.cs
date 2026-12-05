@@ -68,6 +68,24 @@ public partial class LocalizedItemNamesTests(CatalogApiFactory factory) : IClass
     }
 
     [Fact]
+    public async Task Shop_and_stash_items_carry_the_pack_name_in_the_request_language()
+    {
+        var (s, _) = await HeroAsync();
+        var templateId = await ItemIdAsync(s, Blade);
+        var shop = await s.Dm.CreateShopAsync(s.CampaignId);
+        await s.Dm.AddShopItemAsync(shop.Id, new { templateId, price = 1500 });
+        var stashed = await s.Dm.Client.PostAsJsonAsync($"/api/v1/campaigns/{s.CampaignId}/stash/items", new { templateId, quantity = 1 });
+        Assert.True(stashed.IsSuccessStatusCode, await stashed.Content.ReadAsStringAsync());
+
+        string? ShopName(JsonElement dto) => dto.GetProperty("items")[0].GetProperty("effective").GetProperty("name").GetString();
+        string? StashName(JsonElement dto) => dto.GetProperty("items")[0].GetProperty("item").GetProperty("name").GetString();
+        Assert.Equal("Hoja centelleante", ShopName(await GetAsync(s.Player, ItemTestHelpers.ShopUrl(shop.Id), "es")));
+        Assert.Equal(Blade, ShopName(await GetAsync(s.Player, ItemTestHelpers.ShopUrl(shop.Id), "en")));
+        Assert.Equal("Hoja centelleante", StashName(await GetAsync(s.Player, $"/api/v1/campaigns/{s.CampaignId}/stash", "es")));
+        Assert.Equal(Blade, StashName(await GetAsync(s.Player, $"/api/v1/campaigns/{s.CampaignId}/stash", "en")));
+    }
+
+    [Fact]
     public async Task A_taken_graft_slot_names_the_equipped_graft_in_the_request_language()
     {
         var (s, hero) = await HeroAsync();

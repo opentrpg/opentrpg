@@ -150,3 +150,5 @@
 - Items installed in an entity (`EntityInstalledItems`: slot item names, entity attack lines, the install
   errors "already installed" and "not allowed in the slot") and the taken graft slot error name pack items
   in the request language.
+- Shop items and party stash items (`ShopItemDto.effective`, `PartyStashItemDto.item`) name pack items in
+  the request language the same way. Transactions keep the item name stored when they were recorded.

@@ -75,7 +75,7 @@ public sealed class AddShopItemHandler(ShopLoader loader, ShopEventPublisher eve
         var item = shop.AddItem(template?.Id, request.Overrides?.ToDomain(items) ?? ItemOverrides.None(), request.Price, request.Stock, clock.UtcNow);
         await unitOfWork.SaveChangesAsync(cancellationToken);
         await events.UpdatedAsync(shop, cancellationToken);
-        return ShopItemDto.From(item, template, items);
+        return await loader.ItemDtoAsync(shop, item, template, cancellationToken);
     }
 }
 

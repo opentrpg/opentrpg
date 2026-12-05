@@ -14,14 +14,14 @@ public sealed record ShopItemDto(
     ItemOverridesDto Overrides,
     EffectiveItemDto Effective)
 {
-    public static ShopItemDto From(ShopItem item, ItemTemplate? template, IItemSystem items) => new(
+    public static ShopItemDto From(ShopItem item, ItemTemplate? template, IItemSystem items, ContentTexts texts) => new(
         item.Id,
         item.TemplateId,
         item.Price,
         item.Stock,
         item.SortOrder,
         ItemOverridesDto.From(item.Overrides, items),
-        EffectiveItemDto.From(EffectiveItem.Resolve(template, item.Overrides), items));
+        EffectiveItemDto.From(EffectiveItem.Resolve(template, item.Overrides, texts), items));
 }
 
 public sealed record ShopDto(

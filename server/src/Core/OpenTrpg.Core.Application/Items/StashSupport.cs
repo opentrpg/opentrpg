@@ -1,6 +1,7 @@
 using OpenTrpg.Core.Application.Abstractions.Persistence;
 using OpenTrpg.Core.Application.Campaigns;
 using OpenTrpg.Core.Application.Common;
+using OpenTrpg.Core.Application.ContentPacks;
 using OpenTrpg.Core.Application.Resources;
 using OpenTrpg.Core.Domain.Campaigns;
 using OpenTrpg.Core.Domain.Catalog;
@@ -24,7 +25,8 @@ public sealed class StashSupport(
     IItemTemplateRepository templates,
     IUserRepository users,
     ITransactionRepository transactions,
-    CampaignSystems systems)
+    CampaignSystems systems,
+    IContentTextSource texts)
 {
     public async Task<PartyStashItem> LoadItemAsync(Guid campaignId, Guid itemId, CancellationToken cancellationToken)
     {
@@ -94,10 +96,11 @@ public sealed class StashSupport(
         var loaded = await InventoryView.LoadTemplatesAsync(templates, items.Select(i => i.TemplateId), cancellationToken);
         var names = await users.GetDisplayNamesAsync(items.Select(i => i.AddedByUserId).Distinct().ToList(), cancellationToken);
         var itemSystem = (await systems.ForCampaignAsync(campaignId, cancellationToken)).Items;
+        var resolved = await texts.GetAsync(cancellationToken);
         return new PartyStashDto(
             campaign.StashMoney,
             campaign.PlayersCanTakeFromStash,
-            items.Select(i => ToDto(i, InventoryView.TemplateOf(loaded, i.TemplateId), names.GetValueOrDefault(i.AddedByUserId), itemSystem)).ToList());
+            items.Select(i => ToDto(i, InventoryView.TemplateOf(loaded, i.TemplateId), names.GetValueOrDefault(i.AddedByUserId), itemSystem, resolved)).ToList());
     }
 
     public async Task<PartyStashItemDto> BuildItemAsync(PartyStashItem item, CancellationToken cancellationToken)
@@ -105,13 +108,13 @@ public sealed class StashSupport(
         var template = await TemplateAsync(item.TemplateId, cancellationToken);
         var names = await users.GetDisplayNamesAsync([item.AddedByUserId], cancellationToken);
         var itemSystem = (await systems.ForCampaignAsync(item.CampaignId, cancellationToken)).Items;
-        return ToDto(item, template, names.GetValueOrDefault(item.AddedByUserId), itemSystem);
+        return ToDto(item, template, names.GetValueOrDefault(item.AddedByUserId), itemSystem, await texts.GetAsync(cancellationToken));
     }
 
-    private static PartyStashItemDto ToDto(PartyStashItem item, ItemTemplate? template, string? addedBy, IItemSystem itemSystem) => new(
+    private static PartyStashItemDto ToDto(PartyStashItem item, ItemTemplate? template, string? addedBy, IItemSystem itemSystem, ContentTexts texts) => new(
         item.Id,
         item.TemplateId,
-        EffectiveItemDto.From(EffectiveItem.Resolve(template, item.Overrides), itemSystem),
+        EffectiveItemDto.From(EffectiveItem.Resolve(template, item.Overrides, texts), itemSystem),
         item.Quantity,
         item.Charges,
         item.ChargesMax,

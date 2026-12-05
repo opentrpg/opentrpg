@@ -1,6 +1,7 @@
 using OpenTrpg.Core.Application.Abstractions;
 using OpenTrpg.Core.Application.Abstractions.Persistence;
 using OpenTrpg.Core.Application.Common;
+using OpenTrpg.Core.Application.ContentPacks;
 using OpenTrpg.Core.Application.Resources;
 using OpenTrpg.Core.Domain.Campaigns;
 using OpenTrpg.Core.Domain.Catalog;
@@ -14,7 +15,7 @@ public sealed record LoadedShop(Shop Shop, CampaignRole Role)
     public bool IsDm => Role.IsAtLeast(CampaignRole.DM);
 }
 
-public sealed class ShopLoader(IShopRepository shops, ICampaignAccess access, IItemTemplateRepository templates, CampaignSystems systems)
+public sealed class ShopLoader(IShopRepository shops, ICampaignAccess access, IItemTemplateRepository templates, CampaignSystems systems, IContentTextSource texts)
 {
     public async Task<LoadedShop> LoadAsync(Guid shopId, Guid actorUserId, bool hideClosedFromPlayers, CancellationToken cancellationToken)
     {
@@ -39,6 +40,7 @@ public sealed class ShopLoader(IShopRepository shops, ICampaignAccess access, II
     {
         var loaded = await InventoryView.LoadTemplatesAsync(templates, shop.Items.Select(i => i.TemplateId), cancellationToken);
         var items = await ItemsAsync(shop.CampaignId, cancellationToken);
+        var resolved = await texts.GetAsync(cancellationToken);
         return new ShopDto(
             shop.Id,
             shop.CampaignId,
@@ -49,15 +51,18 @@ public sealed class ShopLoader(IShopRepository shops, ICampaignAccess access, II
             shop.Items
                 .OrderBy(i => i.SortOrder)
                 .ThenBy(i => i.Id)
-                .Select(i => ShopItemDto.From(i, InventoryView.TemplateOf(loaded, i.TemplateId), items))
+                .Select(i => ShopItemDto.From(i, InventoryView.TemplateOf(loaded, i.TemplateId), items, resolved))
                 .ToList());
     }
 
     public async Task<ShopItemDto> ToDtoAsync(Shop shop, ShopItem item, CancellationToken cancellationToken)
     {
         var template = item.TemplateId is { } id ? (await templates.ListByIdsAsync([id], cancellationToken)).SingleOrDefault() : null;
-        return ShopItemDto.From(item, template, await ItemsAsync(shop.CampaignId, cancellationToken));
+        return await ItemDtoAsync(shop, item, template, cancellationToken);
     }
+
+    public async Task<ShopItemDto> ItemDtoAsync(Shop shop, ShopItem item, ItemTemplate? template, CancellationToken cancellationToken) =>
+        ShopItemDto.From(item, template, await ItemsAsync(shop.CampaignId, cancellationToken), await texts.GetAsync(cancellationToken));
 
     public async Task<IItemSystem> ItemsAsync(Guid campaignId, CancellationToken cancellationToken) =>
         (await systems.ForCampaignAsync(campaignId, cancellationToken)).Items;
