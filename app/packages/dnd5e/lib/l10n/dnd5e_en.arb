@@ -3111,23 +3111,7 @@
     }
   },
   "combatNumbersSpellDc": "Spell save DC",
-  "combatNumbersSpellDcOf": "Spell save DC · {source}",
-  "@combatNumbersSpellDcOf": {
-    "placeholders": {
-      "source": {
-        "type": "String"
-      }
-    }
-  },
   "combatNumbersSpellAttack": "Spell attack (melee and ranged)",
-  "combatNumbersSpellAttackOf": "Spell attack · {source}",
-  "@combatNumbersSpellAttackOf": {
-    "placeholders": {
-      "source": {
-        "type": "String"
-      }
-    }
-  },
   "combatNumbersPassivePerception": "Passive Perception",
   "combatNumbersProficiency": "Proficiency",
   "combatNumbersInspiration": "Inspiration",

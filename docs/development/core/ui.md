@@ -35,8 +35,9 @@
   line up with the first five. The corner widget gets the tight box and never resizes the tile.
 - `NumberTileGrid`: one `StyledCard` split into cells by dividers, 3 to 6 columns (112 dp each),
   every row as tall as its tallest tile and a short last row left empty. `NumberTile` stacks its
-  icon, the value (`BigNumber.valueStyle(compact: true)`) and the label; with a breakdown or lines
-  the whole tile opens the `BreakdownSheet`, keyed `stat-<statKey>` like `StatValue`.
+  icon, the value (`BigNumber.valueStyle(compact: true)`), the label (wrapped, never cut) and an
+  optional `qualifier` on a smaller line; with a breakdown or lines the whole tile opens the
+  `BreakdownSheet` (titled "label · qualifier"), keyed `stat-<statKey>` like `StatValue`.
 - `StatValue` opens the `BreakdownSheet`; a gold dot marks values an item or override contributes to.
   The sheet reads the game system's icon from the enclosing `ProviderScope` when there is one (it is
   also shown by widgets pumped without it).

@@ -63,10 +63,16 @@ void main() {
           ]),
         },
       );
-      expect(_label(tester, 'combat-spell-dc-wizard', 'Spell save DC · Wizard'), isNotEmpty);
-      expect(_label(tester, 'combat-spell-attack-wizard', 'Spell attack · Wizard'), isNotEmpty);
-      expect(_label(tester, 'combat-spell-dc-cleric', 'Spell save DC · Cleric'), isNotEmpty);
-      expect(_label(tester, 'combat-spell-attack-cleric', 'Spell attack · Cleric'), isNotEmpty);
+      for (final index in ['wizard', 'cleric']) {
+        final name = index == 'wizard' ? 'Wizard' : 'Cleric';
+        expect(_label(tester, 'combat-spell-dc-$index', 'Spell save DC'), isNotEmpty);
+        expect(_label(tester, 'combat-spell-dc-$index', name), isNotEmpty);
+        expect(
+          _label(tester, 'combat-spell-attack-$index', 'Spell attack (melee and ranged)'),
+          isNotEmpty,
+        );
+        expect(_label(tester, 'combat-spell-attack-$index', name), isNotEmpty);
+      }
       expect(
         find.descendant(
           of: find.byKey(const Key('combat-spell-attack-cleric')),

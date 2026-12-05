@@ -5775,23 +5775,11 @@ abstract class Dnd5eLocalizations {
   /// **'Spell save DC'**
   String get combatNumbersSpellDc;
 
-  /// No description provided for @combatNumbersSpellDcOf.
-  ///
-  /// In en, this message translates to:
-  /// **'Spell save DC · {source}'**
-  String combatNumbersSpellDcOf(String source);
-
   /// No description provided for @combatNumbersSpellAttack.
   ///
   /// In en, this message translates to:
   /// **'Spell attack (melee and ranged)'**
   String get combatNumbersSpellAttack;
-
-  /// No description provided for @combatNumbersSpellAttackOf.
-  ///
-  /// In en, this message translates to:
-  /// **'Spell attack · {source}'**
-  String combatNumbersSpellAttackOf(String source);
 
   /// No description provided for @combatNumbersPassivePerception.
   ///

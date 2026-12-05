@@ -68,6 +68,7 @@ class NumberTile extends StatelessWidget {
     required this.statKey,
     required this.icon,
     required this.label,
+    this.qualifier,
     required this.value,
     this.breakdown,
     this.lines = const [],
@@ -83,6 +84,7 @@ class NumberTile extends StatelessWidget {
   final String statKey;
   final AppIcons icon;
   final String label;
+  final String? qualifier;
   final String value;
   final ValueBreakdown? breakdown;
   final List<String> lines;
@@ -137,9 +139,13 @@ class NumberTile extends StatelessWidget {
             label,
             style: theme.textTheme.bodySmall?.copyWith(color: tokens.boneMuted),
             textAlign: TextAlign.center,
-            maxLines: 3,
-            overflow: TextOverflow.ellipsis,
           ),
+          if (qualifier case final qualifier?)
+            Text(
+              qualifier,
+              style: theme.textTheme.labelSmall?.copyWith(color: tokens.boneMuted),
+              textAlign: TextAlign.center,
+            ),
           ?footer,
         ],
       ),
@@ -153,7 +159,7 @@ class NumberTile extends StatelessWidget {
               key: Key('stat-$statKey'),
               onTap: () => showBreakdownSheet(
                 context,
-                title: label,
+                title: qualifier == null ? label : '$label · $qualifier',
                 breakdown: origin,
                 totalText: totalText ?? value,
                 lines: lines,

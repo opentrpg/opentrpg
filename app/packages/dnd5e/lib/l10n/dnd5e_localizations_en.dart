@@ -3532,17 +3532,7 @@ class Dnd5eLocalizationsEn extends Dnd5eLocalizations {
   String get combatNumbersSpellDc => 'Spell save DC';
 
   @override
-  String combatNumbersSpellDcOf(String source) {
-    return 'Spell save DC · $source';
-  }
-
-  @override
   String get combatNumbersSpellAttack => 'Spell attack (melee and ranged)';
-
-  @override
-  String combatNumbersSpellAttackOf(String source) {
-    return 'Spell attack · $source';
-  }
 
   @override
   String get combatNumbersPassivePerception => 'Passive Perception';

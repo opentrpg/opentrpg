@@ -530,9 +530,10 @@ Combat numbers (Status in Combat) are a grid of tiles inside one card (`NumberTi
 `rune` dividers: three columns on the phone, up to six when wide, a short last row left empty. Each
 tile (`NumberTile`) stacks its own icon (muted; `arcane` for spell DCs and attacks, `old-gold` for
 inspiration while there is some), the value in the style's number figure at 60 % of `BigNumber`, and
-a short label under it. A tap on a tile opens its breakdown; a tile may carry one corner action
-(roll initiative) or a footer of controls (spend or give inspiration). A value that does not apply
-shows "—".
+a short label under it that wraps and is never cut (a qualifier such as the casting class goes on its
+own smaller line under it; tiles in a row keep one height). A tap on a tile opens its breakdown; a
+tile may carry one corner action (roll initiative) or a footer of controls (spend or give
+inspiration). A value that does not apply shows "—".
 
 ## Roll rows
 

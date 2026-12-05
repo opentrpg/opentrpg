@@ -3543,17 +3543,7 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   String get combatNumbersSpellDc => 'CD de salvación de conjuros';
 
   @override
-  String combatNumbersSpellDcOf(String source) {
-    return 'CD de salvación de conjuros · $source';
-  }
-
-  @override
   String get combatNumbersSpellAttack => 'Ataque de conjuros (cuerpo a cuerpo y a distancia)';
-
-  @override
-  String combatNumbersSpellAttackOf(String source) {
-    return 'Ataque de conjuros · $source';
-  }
 
   @override
   String get combatNumbersPassivePerception => 'Percepción pasiva';

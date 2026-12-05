@@ -109,9 +109,8 @@ class CombatNumbersGroup extends StatelessWidget {
                 statKey: 'spellSaveDc.${sc.classIndex}',
                 icon: AppIcons.spellSaveDc,
                 iconColor: arcane,
-                label: casters.length > 1
-                    ? l.combatNumbersSpellDcOf(source(sc))
-                    : l.combatNumbersSpellDc,
+                label: l.combatNumbersSpellDc,
+                qualifier: casters.length > 1 ? source(sc) : null,
                 value: '${sc.saveDc}',
                 breakdown: sheet.breakdown('spellSaveDc.${sc.classIndex}'),
               ),
@@ -120,9 +119,8 @@ class CombatNumbersGroup extends StatelessWidget {
                 statKey: 'spellAttackBonus.${sc.classIndex}',
                 icon: AppIcons.spellAttack,
                 iconColor: arcane,
-                label: casters.length > 1
-                    ? l.combatNumbersSpellAttackOf(source(sc))
-                    : l.combatNumbersSpellAttack,
+                label: l.combatNumbersSpellAttack,
+                qualifier: casters.length > 1 ? source(sc) : null,
                 value: formatModifier(sc.attackBonus),
                 breakdown: sheet.breakdown('spellAttackBonus.${sc.classIndex}'),
               ),
