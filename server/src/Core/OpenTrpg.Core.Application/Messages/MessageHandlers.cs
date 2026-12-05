@@ -160,7 +160,7 @@ public sealed class MarkMessageReadHandler(
         await unitOfWork.SaveChangesAsync(cancellationToken);
         if (firstRead)
         {
-            await notifier.NotifyUserAsync(message.SenderUserId, new CampaignEvent(CampaignEventTypes.MessageRead, message.CampaignId, message.CharacterId, message.Id, now), cancellationToken);
+            await notifier.NotifyUsersAsync([message.SenderUserId, message.RecipientUserId], new CampaignEvent(CampaignEventTypes.MessageRead, message.CampaignId, message.CharacterId, message.Id, now), cancellationToken);
         }
 
         return MessageDto.From((await messages.ListViewsAsync([message.Id], cancellationToken)).Single());

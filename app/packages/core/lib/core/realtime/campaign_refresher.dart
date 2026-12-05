@@ -61,11 +61,9 @@ class CampaignRefresher {
         ref.invalidate(campaignInvitationsProvider(campaignId));
         ref.invalidate(myInvitationsControllerProvider);
         ref.read(campaignDetailControllerProvider(campaignId).notifier).refreshMembers();
-      case MessageReceived():
+      case MessageReceived() || MessageRead():
         ref.invalidate(messagesControllerProvider(campaignId));
         ref.invalidate(unreadMessagesCountProvider(campaignId));
-      case MessageRead():
-        ref.invalidate(messagesControllerProvider(campaignId));
       case SessionUpdated(:final entityId):
         _refreshSessions(entityId);
       case RestRequestUpdated(:final characterId):
