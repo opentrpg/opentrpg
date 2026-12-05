@@ -7,6 +7,7 @@ import 'package:opentrpg_core/core/theme/tokens.dart';
 import 'package:opentrpg_core/core/ui/breakdown.dart';
 import 'package:opentrpg_core/core/ui/stat_value.dart';
 
+import '../../catalog/data/reference_models.dart';
 import '../../catalog/domain/catalog_format.dart';
 import '../../l10n/dnd5e_l10n.dart';
 import '../../ui/rule_icons.dart';
@@ -17,10 +18,16 @@ import 'override_mark.dart';
 import 'roll_row.dart';
 
 class AbilityBlock extends StatelessWidget {
-  const AbilityBlock({super.key, required this.character, required this.abilityKey});
+  const AbilityBlock({
+    super.key,
+    required this.character,
+    required this.abilityKey,
+    this.skills = const [],
+  });
 
   final CharacterDetail character;
   final String abilityKey;
+  final Iterable<Skill> skills;
 
   @override
   Widget build(BuildContext context) {
@@ -30,7 +37,7 @@ class AbilityBlock extends StatelessWidget {
     final ability = sheet.ability(abilityKey);
     final name = abilityLabel(l, abilityKey);
     final save = sheet.savingThrows[abilityKey];
-    final skills = abilitySkills(sheet, abilityKey, ability.modifier)
+    final rolls = abilitySkills(sheet, abilityKey, ability.modifier, skills)
       ..sort(
         (a, b) => skillLabel(
           l,
@@ -70,7 +77,7 @@ class AbilityBlock extends StatelessWidget {
         breakdown: sheet.breakdown('save.$abilityKey'),
         statKey: 'save.$abilityKey',
       ),
-      for (final (:skill, :listed) in skills)
+      for (final (:skill, :listed) in rolls)
         RollRow(
           id: 'skill-${skill.index}',
           character: character,

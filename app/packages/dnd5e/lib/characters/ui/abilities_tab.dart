@@ -1,8 +1,10 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:opentrpg_core/core/theme/components.dart' show SectionHeader;
 import 'package:opentrpg_core/core/theme/tokens.dart';
 import 'package:opentrpg_core/core/ui/stat_value.dart';
 
+import '../../catalog/data/catalog_providers.dart';
 import '../../l10n/dnd5e_l10n.dart';
 import '../models.dart';
 import 'ability_block.dart';
@@ -10,14 +12,15 @@ import 'proficiencies_section.dart';
 import 'roll_row.dart';
 import 'sheet_tab_support.dart';
 
-class AbilitiesTab extends StatelessWidget {
+class AbilitiesTab extends ConsumerWidget {
   const AbilitiesTab({super.key, required this.character});
 
   final CharacterDetail character;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l = context.l5e;
+    final skills = ref.watch(skillsProvider).value?.values ?? const [];
     final theme = Theme.of(context);
     final muted = theme.textTheme.bodySmall?.copyWith(color: context.tokens.boneMuted);
     final sheet = character.sheet;
@@ -52,7 +55,8 @@ class AbilitiesTab extends StatelessWidget {
             style: muted,
           ),
         ),
-        for (final key in abilityKeys) AbilityBlock(character: character, abilityKey: key),
+        for (final key in abilityKeys)
+          AbilityBlock(character: character, abilityKey: key, skills: skills),
         SectionHeader.flush(l.sheetSkillsPassives),
         Wrap(
           key: const Key('passives'),

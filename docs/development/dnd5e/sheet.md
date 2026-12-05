@@ -11,9 +11,9 @@
   Status tab.
 - Abilities: one `AbilityBlock` per ability (score with its breakdown, modifier) with a `RollRow` for
   the check and the saving throw (labelled "Check" and "Saving throw"; the roll and its breakdown
-  keep the ability's name) and each of its skills, sorted by name: every SRD skill of the ability
-  (`abilitySkills`; one the sheet has no row for rolls the ability modifier) plus any other skill
-  row of that ability. A row taps to roll d20 plus
+  keep the ability's name) and each of its skills, sorted by name: every catalog skill of the ability
+  (`skillsProvider`, `abilitySkills`; one the sheet has no row for rolls the ability modifier)
+  plus any other skill row of that ability. A row taps to roll d20 plus
   its modifier through the virtual dice (history and activity feed), a long press asks for
   advantage or disadvantage first (`pickAdvantageMode`) and its info button opens the breakdown
   (the check's is the ability modifier). `ProficiencyDot`: filled for proficient, a double ring for
