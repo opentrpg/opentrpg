@@ -537,8 +537,8 @@ shows "—".
 ## Roll rows
 
 The Abilities tab is one card per ability: the name with its icon, the score (`BigNumber` figure at
-60 %, with its breakdown) and the modifier muted, then one row per roll: the check, the saving throw
-and that ability's skills. A row is a 48 dp target: a proficiency dot (filled `ember` for
+60 %, with its breakdown) and the modifier muted, then one row per roll: "Check", "Saving throw"
+(the card title already names the ability) and that ability's skills. A row is a 48 dp target: a proficiency dot (filled `ember` for
 proficient, double ring for expertise, empty `edge` ring for none), the name, the modifier, an info
 button that opens the breakdown and the `dice` icon. Tap rolls d20 plus the modifier with the
 virtual dice; a long press asks for advantage or disadvantage first. A muted hint opens the tab and

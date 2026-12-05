@@ -37,7 +37,7 @@ class AbilityBlock extends StatelessWidget {
       RollRow(
         id: 'check-$abilityKey',
         character: character,
-        label: l.sheetAbilityCheck(name),
+        label: l.abilitiesCheck,
         rollLabel: l.sheetAbilityCheck(name),
         value: ability.modifier,
         proficiency: RollProficiency.none,
@@ -55,7 +55,7 @@ class AbilityBlock extends StatelessWidget {
       RollRow(
         id: 'save-$abilityKey',
         character: character,
-        label: l.sheetSaveRoll(name),
+        label: l.abilitiesSavingThrow,
         rollLabel: l.sheetSaveRoll(name),
         value: save?.value ?? ability.modifier,
         proficiency: (save?.proficient ?? false)

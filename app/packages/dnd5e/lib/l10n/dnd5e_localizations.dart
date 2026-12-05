@@ -5859,6 +5859,18 @@ abstract class Dnd5eLocalizations {
   /// **'Breakdown: {name}'**
   String abilitiesBreakdownOf(String name);
 
+  /// No description provided for @abilitiesCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'Check'**
+  String get abilitiesCheck;
+
+  /// No description provided for @abilitiesSavingThrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving throw'**
+  String get abilitiesSavingThrow;
+
   /// No description provided for @abilitiesScorePart.
   ///
   /// In en, this message translates to:

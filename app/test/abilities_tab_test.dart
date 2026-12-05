@@ -93,6 +93,27 @@ void main() {
       expect(tester.takeException(), isNull);
     });
 
+    testWidgets('the rows read Check and Saving throw; the card title names the ability', (
+      tester,
+    ) async {
+      await _open(tester);
+      for (final ability in ['str', 'dex', 'con', 'int', 'wis', 'cha']) {
+        Finder inRow(String key, String text) =>
+            find.descendant(of: find.byKey(Key('$key-$ability')), matching: find.text(text));
+        expect(inRow('check', 'Check'), findsOneWidget, reason: ability);
+        expect(inRow('save', 'Saving throw'), findsOneWidget, reason: ability);
+      }
+      expect(find.textContaining(' check'), findsNothing);
+      expect(find.textContaining(' saving throw'), findsNothing);
+      expect(
+        find.descendant(
+          of: find.byKey(const Key('skill-athletics')),
+          matching: find.text('Athletics'),
+        ),
+        findsOneWidget,
+      );
+    });
+
     testWidgets('tap rolls d20 + modifier into the history; long press offers advantage', (
       tester,
     ) async {

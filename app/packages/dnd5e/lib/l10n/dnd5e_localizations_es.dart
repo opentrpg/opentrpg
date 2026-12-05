@@ -3601,6 +3601,12 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   }
 
   @override
+  String get abilitiesCheck => 'Prueba';
+
+  @override
+  String get abilitiesSavingThrow => 'Salvación';
+
+  @override
   String abilitiesScorePart(String ability, int score) {
     return '$ability $score';
   }

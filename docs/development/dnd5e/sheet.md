@@ -10,7 +10,8 @@
   there repeats what Combat shows: hit points, AC, speeds and the other combat numbers live in its
   Status tab.
 - Abilities: one `AbilityBlock` per ability (score with its breakdown, modifier) with a `RollRow` for
-  the check, the saving throw and each of its skills, sorted by name. A row taps to roll d20 plus
+  the check and the saving throw (labelled "Check" and "Saving throw"; the roll and its breakdown
+  keep the ability's name) and each of its skills, sorted by name. A row taps to roll d20 plus
   its modifier through the virtual dice (history and activity feed), a long press asks for
   advantage or disadvantage first (`pickAdvantageMode`) and its info button opens the breakdown
   (the check's is the ability modifier). `ProficiencyDot`: filled for proficient, a double ring for

@@ -960,6 +960,8 @@
   "abilitiesHint": "Toca una fila para tirar · mantén pulsado para ventaja o desventaja",
   "abilitiesHintBreakdown": "desglose",
   "abilitiesBreakdownOf": "Desglose: {name}",
+  "abilitiesCheck": "Prueba",
+  "abilitiesSavingThrow": "Salvación",
   "abilitiesScorePart": "{ability} {score}",
   "attacksTitle": "Ataques",
   "attacksHoldHint": "Mantén pulsado \"Tirar ataque\" para ventaja o desventaja.",

@@ -124,11 +124,11 @@ class RollRow extends StatelessWidget {
               if (field != null) OverrideMark(character: character, field: field),
               IconButton(
                 key: Key('$id-info'),
-                tooltip: l.abilitiesBreakdownOf(label),
+                tooltip: l.abilitiesBreakdownOf(rollLabel),
                 visualDensity: VisualDensity.compact,
                 onPressed: () => showBreakdownSheet(
                   context,
-                  title: label,
+                  title: rollLabel,
                   breakdown: breakdown ?? const ValueBreakdown(),
                   totalText: modifier,
                 ),

@@ -3181,6 +3181,8 @@
       }
     }
   },
+  "abilitiesCheck": "Check",
+  "abilitiesSavingThrow": "Saving throw",
   "abilitiesScorePart": "{ability} {score}",
   "@abilitiesScorePart": {
     "placeholders": {
