@@ -1,7 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/content/content_visibility.dart';
-import '../../../core/server/app_session_epoch.dart';
 import 'fog.dart';
 import 'maps_repository.dart';
 import 'models.dart';
@@ -17,7 +16,6 @@ class MapsController extends AsyncNotifier<List<MapSummary>> {
 
   @override
   Future<List<MapSummary>> build() {
-    ref.watch(appSessionEpochProvider);
     return _repository.list(campaignId);
   }
 

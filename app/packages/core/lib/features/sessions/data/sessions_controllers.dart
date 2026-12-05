@@ -1,6 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../core/server/app_session_epoch.dart';
 import 'models.dart';
 import 'sessions_repository.dart';
 
@@ -17,7 +16,6 @@ class SessionsController extends AsyncNotifier<List<Session>> {
 
   @override
   Future<List<Session>> build() {
-    ref.watch(appSessionEpochProvider);
     return _repository.list(campaignId, includePast: true);
   }
 
@@ -45,7 +43,6 @@ class SessionController extends AsyncNotifier<Session> {
 
   @override
   Future<Session> build() {
-    ref.watch(appSessionEpochProvider);
     return _repository.get(id);
   }
 
@@ -92,7 +89,6 @@ class JournalController extends AsyncNotifier<List<SessionSummary>> {
 
   @override
   Future<List<SessionSummary>> build() async {
-    ref.watch(appSessionEpochProvider);
     final repository = ref.read(sessionsRepositoryProvider);
     final all = <SessionSummary>[];
     var page = 1;
@@ -115,7 +111,6 @@ final journalControllerProvider = AsyncNotifierProvider.autoDispose
 class MySessionsController extends AsyncNotifier<List<Session>> {
   @override
   Future<List<Session>> build() async {
-    ref.watch(appSessionEpochProvider);
     final sessions = await ref.read(sessionsRepositoryProvider).mySessions();
     return [...sessions]..sort((a, b) => a.startsAt.compareTo(b.startsAt));
   }

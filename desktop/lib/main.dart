@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
@@ -8,6 +9,7 @@ import 'package:opentrpg_core/core/alerts/asset_sound_player.dart';
 import 'package:opentrpg_core/core/alerts/local_notification_sink.dart';
 import 'package:opentrpg_core/core/alerts/session_alerts.dart';
 import 'package:opentrpg_core/core/app/host_bootstrap.dart';
+import 'package:opentrpg_core/core/app/session_scope.dart';
 import 'package:opentrpg_core/core/app/open_trpg_app.dart';
 import 'package:opentrpg_core/core/auth/token_storage.dart';
 import 'package:opentrpg_core/core/projector/table_projector.dart';
@@ -37,18 +39,24 @@ Future<void> main(List<String> args) async {
     debugPrint('OpenTRPG: no usable keyring; the session is kept in memory only.');
   }
   runApp(
-    ProviderScope(
+    SessionScope(
       overrides: [
         ...await hostOverrides(systems: hostGameSystems),
         notificationSinkProvider.overrideWithValue(await LocalNotificationSink.create()),
         soundPlayerProvider.overrideWithValue(AssetSoundPlayer()),
         if (!keystore) tokenStorageProvider.overrideWithValue(TokenStorage(MemorySecretStore())),
-        projectorOutputProvider.overrideWith((ref) => MultiWindowProjectorOutput(ref)),
+        projectorOutputProvider.overrideWith(_projectorOutput),
         desktopUiProvider.overrideWithValue(true),
       ],
       child: const OpenTrpgApp(localizationsDelegates: [Dnd5eLocalizations.delegate]),
     ),
   );
+}
+
+ProjectorOutput _projectorOutput(Ref ref) {
+  final output = MultiWindowProjectorOutput(ref);
+  ref.onDispose(() => unawaited(output.close()));
+  return output;
 }
 
 Future<int> _probeKeyring() async {

@@ -6,8 +6,8 @@
   language, `labelIn(l10n)` takes the catalog of the widget).
 - `campaignRoleCacheProvider` remembers the role of the user in every campaign seen (list or
   detail). The router reads it synchronously to keep each user in the campaign views of their
-  role (`campaignModeRedirect`). It is rebuilt on a server switch or a new session
-  (`appSessionEpochProvider`).
+  role (`campaignModeRedirect`). It starts empty with every session (the session scope is reset
+  on sign-out).
 - Controllers rethrow errors so the UI shows them (with a retry button) instead of retrying
   silently. After a mutation the whole campaign comes back from the server: the members already
   loaded are kept in case the answer omits them. The list of campaigns, the member count and the

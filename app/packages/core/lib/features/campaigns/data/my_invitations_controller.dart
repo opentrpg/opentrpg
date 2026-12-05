@@ -1,6 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../core/server/app_session_epoch.dart';
 import '../domain/campaign_models.dart';
 import 'campaigns_controller.dart';
 import 'campaigns_repository.dart';
@@ -10,7 +9,6 @@ class MyInvitationsController extends AsyncNotifier<List<MyInvitation>> {
 
   @override
   Future<List<MyInvitation>> build() async {
-    ref.watch(appSessionEpochProvider);
     return _repository.myInvitations();
   }
 

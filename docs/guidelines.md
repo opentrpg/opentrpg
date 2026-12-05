@@ -25,6 +25,9 @@ Rules for anyone changing this repository. How a change reaches `master` is in
   plus a small versioned delta for HP, temporary HP and resource uses that the client patches in place;
   anything else, and any version gap, is fetched again over HTTP. Private dice with local history.
 - **Offline is read-only**: the app caches the last state; writes are disabled without network.
+  The cache is per user and the app shows it only when the server cannot be reached; signing
+  out drops it and every in-memory state, so the next user (or the same one) starts from the
+  server.
 - **Connection state lives in the Server screen**, never in a constant bar: a band only when
   writes are blocked (offline, read only, session ended), never for a reconnection.
 - **Never open a screen the user did not ask for**, and never block back. An event is told (sound,

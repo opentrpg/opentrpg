@@ -1,7 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../auth/auth_controller.dart';
-import 'app_session_epoch.dart';
 import 'server_config.dart';
 import 'server_config_repository.dart';
 import 'server_url.dart';
@@ -38,7 +37,6 @@ class ServerConfigController extends Notifier<ServerConfig> {
 
   Future<void> _closeSession() async {
     await ref.read(authControllerProvider.notifier).signOutLocally();
-    ref.read(appSessionEpochProvider.notifier).bump();
   }
 
   Future<void> _update(ServerConfig next) async {

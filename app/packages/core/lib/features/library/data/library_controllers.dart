@@ -7,7 +7,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/cache/stale_data.dart';
 import '../../../core/files/files_repository.dart';
 import '../../../core/network/api_error.dart';
-import '../../../core/server/app_session_epoch.dart';
 import '../../../core/storage/local_preferences.dart';
 import 'library_repository.dart';
 import 'library_storage.dart';
@@ -30,7 +29,6 @@ class LibraryController extends AsyncNotifier<LibraryListState> {
 
   @override
   Future<LibraryListState> build() async {
-    ref.watch(appSessionEpochProvider);
     return _load();
   }
 

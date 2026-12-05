@@ -1,7 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/auth/user_dto.dart';
-import '../../../core/server/app_session_epoch.dart';
 import '../domain/paged_users.dart';
 import 'admin_users_repository.dart';
 
@@ -12,7 +11,6 @@ class AdminUsersController extends AsyncNotifier<PagedUsers> {
 
   @override
   Future<PagedUsers> build() {
-    ref.watch(appSessionEpochProvider);
     _search = '';
     return _repository.list();
   }

@@ -52,8 +52,12 @@ final sessionEndedProvider = Provider<bool>((ref) => ref.watch(sessionEndProvide
 typedef SignInReturn = ({String userId, String email, String? location});
 
 class SignInReturnController extends Notifier<SignInReturn?> {
+  SignInReturnController([this._initial]);
+
+  final SignInReturn? _initial;
+
   @override
-  SignInReturn? build() => null;
+  SignInReturn? build() => _initial;
 
   void remember(SignInReturn value) => state = value;
 

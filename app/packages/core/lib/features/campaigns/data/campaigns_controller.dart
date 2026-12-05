@@ -1,6 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../core/server/app_session_epoch.dart';
 import '../domain/campaign_models.dart';
 import 'campaigns_repository.dart';
 
@@ -9,10 +8,7 @@ export 'my_invitations_controller.dart';
 
 class CampaignRoleCache extends Notifier<Map<String, CampaignRole>> {
   @override
-  Map<String, CampaignRole> build() {
-    ref.watch(appSessionEpochProvider);
-    return const {};
-  }
+  Map<String, CampaignRole> build() => const {};
 
   void remember(String campaignId, CampaignRole role) {
     if (state[campaignId] == role) return;
@@ -35,7 +31,6 @@ class CampaignsController extends AsyncNotifier<List<CampaignSummary>> {
 
   @override
   Future<List<CampaignSummary>> build() async {
-    ref.watch(appSessionEpochProvider);
     return _remember(await _repository.list());
   }
 

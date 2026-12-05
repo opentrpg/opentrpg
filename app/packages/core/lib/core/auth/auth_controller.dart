@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../app/session_scope.dart';
 import '../cache/cache_maintenance.dart';
 import '../network/api_error.dart';
 import '../network/connectivity.dart';
@@ -79,14 +80,22 @@ class AuthController extends Notifier<AuthState> {
   Future<void> logout() async {
     await _repository.logout();
     ref.read(signInReturnProvider.notifier).clear();
-    await _forgetSessionData();
-    if (ref.mounted) state = const AuthSignedOut();
+    await _endSession();
   }
 
   Future<void> signOutLocally() async {
     await ref.read(tokenStorageProvider).clear();
+    await _endSession();
+  }
+
+  Future<void> _endSession() async {
+    if (!ref.mounted) return;
+    final wasSignedIn = state is AuthSignedIn;
+    final reset = ref.read(sessionResetProvider);
     await _forgetSessionData();
-    if (ref.mounted) state = const AuthSignedOut();
+    if (!ref.mounted) return;
+    state = const AuthSignedOut();
+    if (wasSignedIn) reset(ref.read(signInReturnProvider));
   }
 
   void onSessionExpired() {
@@ -133,3 +142,10 @@ class AuthController extends Notifier<AuthState> {
 }
 
 final authControllerProvider = NotifierProvider<AuthController, AuthState>(AuthController.new);
+
+final sessionUserIdProvider = Provider<String?>(
+  (ref) => switch (ref.watch(authControllerProvider)) {
+    AuthSignedIn(:final user) => user.id,
+    _ => null,
+  },
+);

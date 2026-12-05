@@ -1,6 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../core/server/app_session_epoch.dart';
 import 'lore_repository.dart';
 import 'models.dart';
 
@@ -15,7 +14,6 @@ class LoreController extends AsyncNotifier<List<LoreSummary>> {
 
   @override
   Future<List<LoreSummary>> build() {
-    ref.watch(appSessionEpochProvider);
     return _repository.list(campaignId);
   }
 

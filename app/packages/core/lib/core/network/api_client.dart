@@ -23,6 +23,7 @@ class ApiClient {
     String? pinnedFingerprint,
     ResponseCache? cache,
     this.onFreshness,
+    this.cacheOwner,
     HttpClientAdapter Function()? adapterFactory,
   }) : _adapterFactory =
            adapterFactory ??
@@ -37,6 +38,7 @@ class ApiClient {
   final Dio dio;
   final ResponseCache cache;
   final FreshnessReporter? onFreshness;
+  final String? Function()? cacheOwner;
 
   final HttpClientAdapter Function()? _adapterFactory;
 
@@ -85,13 +87,14 @@ class ApiClient {
         if (entry.value != null) entry.key: entry.value!,
     };
     final key = responseCacheKey(path, params);
+    final storedKey = _ownedKey(key);
 
     final Response<Object?> response;
     try {
       response = await dio.get<Object?>(path, queryParameters: params.isEmpty ? null : params);
     } on DioException catch (error, stack) {
       if (!isNetworkFailure(error) && !isSessionEnded(error)) rethrow;
-      final stale = await _readStale(key, parse);
+      final stale = await _readStale(storedKey, parse);
       if (stale == null) Error.throwWithStackTrace(error, stack);
       onFreshness?.call(key, stale.fetchedAt);
       return stale;
@@ -100,10 +103,15 @@ class ApiClient {
     final data = parse(response.data);
     final fetchedAt = DateTime.now().toUtc();
     try {
-      await cache.write(key, jsonEncode(response.data), fetchedAt);
+      await cache.write(storedKey, jsonEncode(response.data), fetchedAt);
     } catch (_) {}
     onFreshness?.call(key, null);
     return CachedResult(data, isStale: false, fetchedAt: fetchedAt);
+  }
+
+  String _ownedKey(String key) {
+    final owner = cacheOwner?.call();
+    return owner == null ? key : 'user:$owner$key';
   }
 
   Future<CachedResult<T>?> _readStale<T>(String key, T Function(Object? json) parse) async {

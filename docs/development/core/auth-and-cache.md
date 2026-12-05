@@ -37,12 +37,29 @@
 - Logout revokes the refresh token best effort and always clears the local session. A server
   switch ends the session locally without a request (the tokens belong to the previous server).
   Closing a session also drops the cached user and the offline data.
+- Session scope (`core/app/session_scope.dart`): both hosts run the app inside `SessionScope`,
+  which owns the `ProviderScope`. When a signed-in session ends (logout, `signOutLocally` for a
+  server switch or "Sign in again"), `AuthController` calls `sessionResetProvider` and the scope
+  rebuilds the `ProviderScope` with a new key: the whole container is disposed and a fresh one
+  starts from the host overrides, so no provider (lists, details, realtime, To do, drafts,
+  desktop tabs) keeps the previous user's state and the next sign-in fetches everything from the
+  server. Riverpod keeps the previous value while an async provider rebuilds, so invalidating
+  providers one by one would still paint the old data for a frame. Nothing user-scoped needs to
+  watch the session: new providers are covered by default. Only the "Sign in again" return
+  (`signInReturnProvider`) is carried into the new container. Device state lives in preferences
+  or host overrides and comes back as before. Ending a session that was never signed in (a
+  server switch from the login) does not reset. On the desktop the projector window closes with
+  the container.
 - `UserRole.label` and the other model labels resolve through the device language
   (`lookupCoreLocalizations(deviceLocale())`) because models have no `BuildContext`.
 
 ## Response cache (`core/cache`)
 - Stores the last successful answer of each read-only GET so screens show without a connection
-  (ADR 0002). Key: the path plus the query sorted by name, null values dropped.
+  (ADR 0002). Key: the path plus the query sorted by name, null values dropped. Stored per user:
+  while signed in the stored key is `user:<user id>` followed by that key (`ApiClient.cacheOwner`,
+  read from `sessionUserIdProvider` on every request), so the offline fallback only ever serves
+  the signed-in user's own answers, even when a clear failed. The stale-data marks use the plain
+  key.
 - SQLite through drift in the app (`response_cache.sqlite` in the documents directory); a
   volatile in-memory cache is the default for tests until `main.dart` installs the SQLite one.
   One table, `cached_responses (key, body, fetched_at)`, with the JSON body as received and no

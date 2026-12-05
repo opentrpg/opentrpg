@@ -1,7 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../core/server/app_session_epoch.dart';
 import '../../../core/catalog/catalog_sources.dart';
 import '../domain/content_pack.dart';
 import '../domain/content_pack_report.dart';
@@ -12,7 +11,6 @@ class ContentPacksController extends AsyncNotifier<List<ContentPack>> {
 
   @override
   Future<List<ContentPack>> build() {
-    ref.watch(appSessionEpochProvider);
     return _repository.list();
   }
 

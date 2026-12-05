@@ -6,8 +6,9 @@
 - `ServerConfigController` loads the config synchronously at startup and persists every change.
   `setBaseUrl` normalizes first and throws `ServerUrlException` when invalid. When the server
   actually changes, the previous session is closed locally (the old server is not contacted), the
-  tokens are removed and `appSessionEpochProvider` is bumped; long-lived data providers watch the
-  epoch in `build` so they reload from the new server. `clear` does the same when configured.
+  tokens are removed and, when a user was signed in, the session scope is reset (see
+  [auth and cache](auth-and-cache.md)), so every data provider starts again against the new
+  server. `clear` does the same when configured.
 - `ServerConfigRepository` stores the config in `shared_preferences`. The build-time default URL
   (`AppConfig.defaultServerUrl`) is only the initial value while nothing has been saved. The
   provider must be overridden at startup with the loaded preferences (see `main.dart`).

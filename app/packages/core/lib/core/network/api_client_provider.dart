@@ -29,6 +29,7 @@ final Provider<(ApiClient, SessionRenewal)> _authenticatedClientProvider =
         onFreshness: (key, staleSince) {
           if (ref.mounted) ref.read(staleDataProvider.notifier).report(key, staleSince);
         },
+        cacheOwner: () => ref.mounted ? ref.read(sessionUserIdProvider) : null,
       );
       final storage = ref.watch(tokenStorageProvider);
       final renewal = SessionRenewal(

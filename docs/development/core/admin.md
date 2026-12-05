@@ -2,7 +2,7 @@
 
 - Admin endpoints (`/api/v1/admin/users`, `/api/v1/admin/content-packs`) require the `Admin`
   role. The user list is searchable and paged; errors are shown with a retry button, never
-  retried silently. The lists reload from scratch after a server switch (`appSessionEpochProvider`).
+  retried silently. The lists start from scratch with every session (the session scope is reset on sign-out).
 - Users import: the file is sent as text so the body can be replayed after a token refresh. A dry
   run produces the preview; the real run creates the users and optionally emails the setup link.
   The export never carries passwords or tokens.
