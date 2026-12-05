@@ -2,6 +2,12 @@ import 'package:opentrpg_core/core/characters/models.dart';
 import 'package:opentrpg_core/features/characters/data/characters_repository.dart';
 
 class StressCharactersRepository implements CharactersRepository {
+  @override
+  Future<void> remember(CharacterDetail detail) async {}
+
+  @override
+  Future<void> rememberList(String campaignId, List<CharacterSummary> list) async {}
+
   StressCharactersRepository(List<Map<String, dynamic>> characters)
     : characters = {for (final c in characters) c['id'] as String: Map.of(c)};
 

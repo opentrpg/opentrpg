@@ -82,6 +82,9 @@ PartyMember _copy(
 );
 
 class FakePartyRepository implements PartyRepository {
+  @override
+  Future<void> rememberParty(String campaignId, List<PartyMember> members) async {}
+
   FakePartyRepository({List<PartyMember> members = const []}) : members = [...members];
 
   final List<PartyMember> members;

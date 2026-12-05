@@ -56,13 +56,16 @@ class ShopsRepository {
   }
 
   Future<Shop> addItemsBulk(String shopId, List<BulkShopItem> items) async {
-    final response = await _client.dio.post<Map<String, dynamic>>(
-      '$_api/shops/$shopId/items/bulk',
-      data: {
-        'items': [for (final i in items) i.toJson()],
-      },
+    final body = await _client.writeThrough(
+      _client.dio.post<Map<String, dynamic>>(
+        '$_api/shops/$shopId/items/bulk',
+        data: {
+          'items': [for (final i in items) i.toJson()],
+        },
+      ),
+      '$_api/shops/$shopId',
     );
-    return Shop.fromJson(response.data!);
+    return Shop.fromJson(body);
   }
 
   Future<ShopItem> updateItem(String shopId, String shopItemId, ShopItemPatch patch) async {

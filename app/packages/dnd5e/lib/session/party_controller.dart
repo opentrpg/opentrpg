@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:opentrpg_core/features/characters/data/character_refresh.dart';
 import 'package:opentrpg_core/features/characters/data/characters_controller.dart';
@@ -36,7 +38,9 @@ class PartyController extends AsyncNotifier<List<PartyMember>> {
     if (state.isLoading || !delta.follows(current[index].version)) return false;
     final raw = const Dnd5eDeltaPatch().partyMember(current[index].raw, delta);
     if (raw == null) return false;
-    state = AsyncData([...current]..[index] = PartyMember.fromJson(raw));
+    final members = [...current]..[index] = PartyMember.fromJson(raw);
+    state = AsyncData(members);
+    unawaited(_repository.rememberParty(campaignId, members));
     return true;
   }
 

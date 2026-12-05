@@ -64,6 +64,14 @@
   volatile in-memory cache is the default for tests until `main.dart` installs the SQLite one.
   One table, `cached_responses (key, body, fetched_at)`, with the JSON body as received and no
   schema per entity; `fetched_at` is milliseconds since the epoch (UTC).
+- A write whose answer is the same body as a cached GET stores it under that GET's key
+  (`ApiClient.writeThrough`, `storeCached`): the campaign detail (edit, settings, ownership
+  transfer), the stash (take, give back, money), a session (edit, RSVP, start, summary), a shop
+  (bulk add), the D&D 5e party (rests, new day, levels, adjust). The character sheet stores every
+  answer it applies (`CharacterController.apply`, so every system sheet write) and its patched
+  tracking deltas; the character list and the 5e party store their patched lines too. Without it,
+  offline (or an offline cold start) showed the values of the last GET, before the session's
+  writes and deltas.
 - `prune` keeps the newest rows (searches and pages add up) and drops the oldest first. Prefix
   removal uses `substr`, not `LIKE`: `LIKE` is case-insensitive and treats `%` and `_` as
   wildcards.

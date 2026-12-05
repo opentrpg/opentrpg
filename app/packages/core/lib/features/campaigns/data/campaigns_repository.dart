@@ -33,11 +33,14 @@ class CampaignsRepository {
       (await _client.getCached('$_base/$id', parse: parseObject(CampaignDetail.fromJson))).data;
 
   Future<CampaignDetail> update(String id, {String? name, String? description}) async {
-    final response = await _client.dio.patch<Map<String, dynamic>>(
+    final body = await _client.writeThrough(
+      _client.dio.patch<Map<String, dynamic>>(
+        '$_base/$id',
+        data: {'name': ?name, 'description': ?description},
+      ),
       '$_base/$id',
-      data: {'name': ?name, 'description': ?description},
     );
-    return CampaignDetail.fromJson(response.data!);
+    return CampaignDetail.fromJson(body);
   }
 
   Future<CampaignDetail> updateSettings(
@@ -46,15 +49,18 @@ class CampaignsRepository {
     List<int>? reminderOffsetsMinutes,
     bool? playersCanTakeFromStash,
   }) async {
-    final response = await _client.dio.patch<Map<String, dynamic>>(
-      '$_base/$id/settings',
-      data: {
-        'timeZoneId': ?timeZoneId,
-        'reminderOffsetsMinutes': ?reminderOffsetsMinutes,
-        'playersCanTakeFromStash': ?playersCanTakeFromStash,
-      },
+    final body = await _client.writeThrough(
+      _client.dio.patch<Map<String, dynamic>>(
+        '$_base/$id/settings',
+        data: {
+          'timeZoneId': ?timeZoneId,
+          'reminderOffsetsMinutes': ?reminderOffsetsMinutes,
+          'playersCanTakeFromStash': ?playersCanTakeFromStash,
+        },
+      ),
+      '$_base/$id',
     );
-    return CampaignDetail.fromJson(response.data!);
+    return CampaignDetail.fromJson(body);
   }
 
   Future<void> delete(String id) async {
@@ -122,11 +128,14 @@ class CampaignsRepository {
     required String toUserId,
     required CampaignRole previousOwnerRole,
   }) async {
-    final response = await _client.dio.post<Map<String, dynamic>>(
-      '$_base/$id/transfer-ownership',
-      data: {'toUserId': toUserId, 'previousOwnerRole': previousOwnerRole.apiValue},
+    final body = await _client.writeThrough(
+      _client.dio.post<Map<String, dynamic>>(
+        '$_base/$id/transfer-ownership',
+        data: {'toUserId': toUserId, 'previousOwnerRole': previousOwnerRole.apiValue},
+      ),
+      '$_base/$id',
     );
-    return CampaignDetail.fromJson(response.data!);
+    return CampaignDetail.fromJson(body);
   }
 
   Future<List<UserSummary>> searchUsers(String query, {int limit = 10}) async {

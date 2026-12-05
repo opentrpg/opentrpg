@@ -46,11 +46,11 @@ class SessionsRepository {
       (await _client.getCached('$_api/sessions/$id', parse: parseObject(Session.fromJson))).data;
 
   Future<Session> patch(String id, SessionPatch patch) async {
-    final response = await _client.dio.patch<Map<String, dynamic>>(
+    final body = await _client.writeThrough(
+      _client.dio.patch<Map<String, dynamic>>('$_api/sessions/$id', data: patch.toJson()),
       '$_api/sessions/$id',
-      data: patch.toJson(),
     );
-    return Session.fromJson(response.data!);
+    return Session.fromJson(body);
   }
 
   Future<void> delete(String id) async {
@@ -58,19 +58,25 @@ class SessionsRepository {
   }
 
   Future<Session> rsvp(String id, RsvpStatus status, {String? comment}) async {
-    final response = await _client.dio.put<Map<String, dynamic>>(
-      '$_api/sessions/$id/rsvp',
-      data: {
-        'status': status.apiValue,
-        if (comment != null && comment.trim().isNotEmpty) 'comment': comment.trim(),
-      },
+    final body = await _client.writeThrough(
+      _client.dio.put<Map<String, dynamic>>(
+        '$_api/sessions/$id/rsvp',
+        data: {
+          'status': status.apiValue,
+          if (comment != null && comment.trim().isNotEmpty) 'comment': comment.trim(),
+        },
+      ),
+      '$_api/sessions/$id',
     );
-    return Session.fromJson(response.data!);
+    return Session.fromJson(body);
   }
 
   Future<Session> start(String id) async {
-    final response = await _client.dio.post<Map<String, dynamic>>('$_api/sessions/$id/start');
-    return Session.fromJson(response.data!);
+    final body = await _client.writeThrough(
+      _client.dio.post<Map<String, dynamic>>('$_api/sessions/$id/start'),
+      '$_api/sessions/$id',
+    );
+    return Session.fromJson(body);
   }
 
   Future<void> notify(String id, {required String subject, required String message}) async {
@@ -81,11 +87,14 @@ class SessionsRepository {
   }
 
   Future<Session> setSummary(String id, String summaryMarkdown) async {
-    final response = await _client.dio.put<Map<String, dynamic>>(
-      '$_api/sessions/$id/summary',
-      data: {'summaryMarkdown': summaryMarkdown},
+    final body = await _client.writeThrough(
+      _client.dio.put<Map<String, dynamic>>(
+        '$_api/sessions/$id/summary',
+        data: {'summaryMarkdown': summaryMarkdown},
+      ),
+      '$_api/sessions/$id',
     );
-    return Session.fromJson(response.data!);
+    return Session.fromJson(body);
   }
 
   Future<Page<SessionSummary>> journal(

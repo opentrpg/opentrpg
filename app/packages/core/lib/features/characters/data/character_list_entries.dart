@@ -38,7 +38,7 @@ mixin CharacterListEntries on AsyncNotifier<List<CharacterSummary>> {
     }
     final raw = patch.line(current[index].raw, delta);
     if (raw == null) return false;
-    state = AsyncData([...current]..[index] = CharacterSummary.fromJson(raw));
+    _store([...current]..[index] = CharacterSummary.fromJson(raw));
     return true;
   }
 
@@ -77,6 +77,11 @@ mixin CharacterListEntries on AsyncNotifier<List<CharacterSummary>> {
       ref.invalidateSelf();
       return;
     }
-    state = AsyncData([...current]..[index] = entry);
+    _store([...current]..[index] = entry);
+  }
+
+  void _store(List<CharacterSummary> list) {
+    state = AsyncData(list);
+    unawaited(ref.read(charactersRepositoryProvider).rememberList(campaignId, list));
   }
 }

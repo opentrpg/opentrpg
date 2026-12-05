@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/characters/models.dart';
@@ -69,7 +71,10 @@ class CharacterController extends AsyncNotifier<CharacterDetail> {
   void apply(CharacterDetail detail) {
     final held = state.value?.raw['version'];
     final version = detail.raw['version'];
-    if (held is! int || version is! int || version >= held) state = AsyncData(detail);
+    if (held is! int || version is! int || version >= held) {
+      state = AsyncData(detail);
+      unawaited(_repository.remember(detail));
+    }
     _invalidateLists(detail.campaignId);
   }
 
@@ -80,7 +85,9 @@ class CharacterController extends AsyncNotifier<CharacterDetail> {
     if (state.isLoading || !delta.isFull || !delta.follows(current.raw['version'])) return false;
     final raw = patch.detail(current.raw, delta);
     if (raw == null) return false;
-    state = AsyncData(CharacterDetail.fromJson(raw));
+    final detail = CharacterDetail.fromJson(raw);
+    state = AsyncData(detail);
+    unawaited(_repository.remember(detail));
     return true;
   }
 

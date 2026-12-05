@@ -17,6 +17,11 @@ class PartyRepository {
   static List<PartyMember> _parse(Object? json) =>
       parseList(PartyMember.fromJson)((json as Map<String, dynamic>)['characters']);
 
+  Future<void> rememberParty(String campaignId, List<PartyMember> members) =>
+      _client.storeCached(partyPath(campaignId), {
+        'characters': [for (final m in members) m.raw],
+      });
+
   Future<List<PartyMember>> party(String campaignId) async =>
       (await _client.getCached(partyPath(campaignId), parse: _parse)).data;
 
@@ -25,19 +30,25 @@ class PartyRepository {
     PartyRestKind kind, {
     List<String>? characterIds,
   }) async {
-    final response = await _client.dio.post<Map<String, dynamic>>(
-      '${partyPath(campaignId)}/rest',
-      data: {'kind': kind.apiValue, 'characterIds': ?characterIds},
+    final body = await _client.writeThrough(
+      _client.dio.post<Map<String, dynamic>>(
+        '${partyPath(campaignId)}/rest',
+        data: {'kind': kind.apiValue, 'characterIds': ?characterIds},
+      ),
+      partyPath(campaignId),
     );
-    return _parse(response.data);
+    return _parse(body);
   }
 
   Future<List<PartyMember>> newDay(String campaignId, {List<String>? characterIds}) async {
-    final response = await _client.dio.post<Map<String, dynamic>>(
-      '${partyPath(campaignId)}/new-day',
-      data: {'characterIds': ?characterIds},
+    final body = await _client.writeThrough(
+      _client.dio.post<Map<String, dynamic>>(
+        '${partyPath(campaignId)}/new-day',
+        data: {'characterIds': ?characterIds},
+      ),
+      partyPath(campaignId),
     );
-    return _parse(response.data);
+    return _parse(body);
   }
 
   Future<List<LevelGrant>> levelGrants(String campaignId, {int? limit}) async =>
@@ -48,29 +59,38 @@ class PartyRepository {
       )).data;
 
   Future<List<PartyMember>> grantLevel(String campaignId, {List<String>? characterIds}) async {
-    final response = await _client.dio.post<Map<String, dynamic>>(
-      '${partyPath(campaignId)}/grant-level',
-      data: {'characterIds': ?characterIds},
+    final body = await _client.writeThrough(
+      _client.dio.post<Map<String, dynamic>>(
+        '${partyPath(campaignId)}/grant-level',
+        data: {'characterIds': ?characterIds},
+      ),
+      partyPath(campaignId),
     );
-    return _parse(response.data);
+    return _parse(body);
   }
 
   Future<List<PartyMember>> revokeLevel(String campaignId, {List<String>? characterIds}) async {
-    final response = await _client.dio.delete<Map<String, dynamic>>(
-      '${partyPath(campaignId)}/grant-level',
-      data: {'characterIds': ?characterIds},
+    final body = await _client.writeThrough(
+      _client.dio.delete<Map<String, dynamic>>(
+        '${partyPath(campaignId)}/grant-level',
+        data: {'characterIds': ?characterIds},
+      ),
+      partyPath(campaignId),
     );
-    return _parse(response.data);
+    return _parse(body);
   }
 
   Future<PartyAdjustResult> adjust(String campaignId, List<PartyAdjustment> adjustments) async {
-    final response = await _client.dio.post<Map<String, dynamic>>(
-      '${partyPath(campaignId)}/adjust',
-      data: [for (final a in adjustments) a.toJson()],
+    final body = await _client.writeThrough(
+      _client.dio.post<Map<String, dynamic>>(
+        '${partyPath(campaignId)}/adjust',
+        data: [for (final a in adjustments) a.toJson()],
+      ),
+      partyPath(campaignId),
     );
-    final damage = response.data?['damage'];
+    final damage = body['damage'];
     return PartyAdjustResult(
-      members: _parse(response.data),
+      members: _parse(body),
       damage: [
         if (damage is List)
           for (final d in damage)

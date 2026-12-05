@@ -82,10 +82,7 @@ class ApiClient {
     Map<String, Object?>? query,
     required T Function(Object? json) parse,
   }) async {
-    final params = <String, Object>{
-      for (final entry in (query ?? const <String, Object?>{}).entries)
-        if (entry.value != null) entry.key: entry.value!,
-    };
+    final params = _params(query);
     final key = responseCacheKey(path, params);
     final storedKey = _ownedKey(key);
 
@@ -108,6 +105,28 @@ class ApiClient {
     onFreshness?.call(key, null);
     return CachedResult(data, isStale: false, fetchedAt: fetchedAt);
   }
+
+  Future<Map<String, dynamic>> writeThrough(
+    Future<Response<Map<String, dynamic>>> request,
+    String path, {
+    Map<String, Object?>? query,
+  }) async {
+    final body = (await request).data!;
+    await storeCached(path, body, query: query);
+    return body;
+  }
+
+  Future<void> storeCached(String path, Object? json, {Map<String, Object?>? query}) async {
+    final key = _ownedKey(responseCacheKey(path, _params(query)));
+    try {
+      await cache.write(key, jsonEncode(json), DateTime.now().toUtc());
+    } catch (_) {}
+  }
+
+  static Map<String, Object> _params(Map<String, Object?>? query) => {
+    for (final entry in (query ?? const <String, Object?>{}).entries)
+      if (entry.value != null) entry.key: entry.value!,
+  };
 
   String _ownedKey(String key) {
     final owner = cacheOwner?.call();

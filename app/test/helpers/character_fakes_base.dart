@@ -7,6 +7,12 @@ import 'package:opentrpg_dnd5e/characters/models.dart';
 import 'fakes.dart';
 
 abstract class FakeCharactersBase implements CharactersRepository, Dnd5eCharactersRepository {
+  @override
+  Future<void> remember(CharacterDetail detail) async {}
+
+  @override
+  Future<void> rememberList(String campaignId, List<CharacterSummary> list) async {}
+
   FakeCharactersBase({
     List<Map<String, dynamic>> characters = const [],
     List<ChangeRequest> requests = const [],

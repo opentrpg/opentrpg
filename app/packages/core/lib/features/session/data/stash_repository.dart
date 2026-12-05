@@ -60,11 +60,14 @@ class StashRepository {
     required String characterId,
     int quantity = 1,
   }) async {
-    final response = await _client.dio.post<Map<String, dynamic>>(
-      '${stashPath(campaignId)}/items/$itemId/take',
-      data: {'characterId': characterId, 'quantity': quantity},
+    final body = await _client.writeThrough(
+      _client.dio.post<Map<String, dynamic>>(
+        '${stashPath(campaignId)}/items/$itemId/take',
+        data: {'characterId': characterId, 'quantity': quantity},
+      ),
+      stashPath(campaignId),
     );
-    return PartyStash.fromJson(response.data!);
+    return PartyStash.fromJson(body);
   }
 
   Future<PartyStash> giveBack(
@@ -73,27 +76,40 @@ class StashRepository {
     required String characterItemId,
     int quantity = 1,
   }) async {
-    final response = await _client.dio.post<Map<String, dynamic>>(
-      '${stashPath(campaignId)}/items/return',
-      data: {'characterId': characterId, 'characterItemId': characterItemId, 'quantity': quantity},
+    final body = await _client.writeThrough(
+      _client.dio.post<Map<String, dynamic>>(
+        '${stashPath(campaignId)}/items/return',
+        data: {
+          'characterId': characterId,
+          'characterItemId': characterItemId,
+          'quantity': quantity,
+        },
+      ),
+      stashPath(campaignId),
     );
-    return PartyStash.fromJson(response.data!);
+    return PartyStash.fromJson(body);
   }
 
   Future<PartyStash> adjustMoney(String campaignId, int delta) async {
-    final response = await _client.dio.post<Map<String, dynamic>>(
-      '${stashPath(campaignId)}/money',
-      data: {'delta': delta},
+    final body = await _client.writeThrough(
+      _client.dio.post<Map<String, dynamic>>(
+        '${stashPath(campaignId)}/money',
+        data: {'delta': delta},
+      ),
+      stashPath(campaignId),
     );
-    return PartyStash.fromJson(response.data!);
+    return PartyStash.fromJson(body);
   }
 
   Future<PartyStash> splitMoney(String campaignId, {List<String>? characterIds}) async {
-    final response = await _client.dio.post<Map<String, dynamic>>(
-      '${stashPath(campaignId)}/money/split',
-      data: {'characterIds': ?characterIds},
+    final body = await _client.writeThrough(
+      _client.dio.post<Map<String, dynamic>>(
+        '${stashPath(campaignId)}/money/split',
+        data: {'characterIds': ?characterIds},
+      ),
+      stashPath(campaignId),
     );
-    return PartyStash.fromJson(response.data!);
+    return PartyStash.fromJson(body);
   }
 }
 

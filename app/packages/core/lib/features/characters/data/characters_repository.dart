@@ -23,15 +23,20 @@ class CharactersRepository {
 
   static String characterPath(String id) => '$_api/characters/$id';
 
+  Future<void> remember(CharacterDetail detail) =>
+      _client.storeCached(characterPath(detail.id), detail.raw);
+
+  Future<void> rememberList(String campaignId, List<CharacterSummary> list) =>
+      _client.storeCached('$_api/campaigns/$campaignId/characters', [for (final c in list) c.raw]);
+
   Future<List<CharacterSummary>> listByCampaign(String campaignId) async =>
       (await _client.getCached(
         '$_api/campaigns/$campaignId/characters',
         parse: parseList(CharacterSummary.fromJson),
       )).data;
 
-  Future<CharacterSummary> summary(String campaignId, String id) async => CharacterSummary.fromJson(
-    await _json('GET', '$_api/campaigns/$campaignId/characters/$id'),
-  );
+  Future<CharacterSummary> summary(String campaignId, String id) async =>
+      CharacterSummary.fromJson(await _json('GET', '$_api/campaigns/$campaignId/characters/$id'));
 
   Future<CharacterDetail> create(
     String campaignId, {
