@@ -10,11 +10,20 @@ import 'invalid_choices_page.dart';
 mixin InvalidChoicesActions on ConsumerState<InvalidChoicesPage> {
   final Map<String, String> picked = {};
   final Map<String, String> abilities = {};
+  InvalidChoices? _source;
   bool busy = false;
   String? error;
 
   Dnd5eCharacterController get _controller =>
       ref.read(dnd5eCharacterControllerProvider(widget.characterId).notifier);
+
+  void sync(InvalidChoices plan) {
+    if (identical(_source, plan)) return;
+    _source = plan;
+    final choices = {for (final c in plan.choices) c.key: c};
+    picked.removeWhere((key, index) => choices[key]?.option(index) == null);
+    abilities.removeWhere((key, _) => !picked.containsKey(key));
+  }
 
   bool answered(LevelUpChoice choice) {
     if (choice.required == 0) return true;

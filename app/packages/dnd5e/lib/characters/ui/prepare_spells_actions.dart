@@ -9,6 +9,7 @@ import 'prepare_spells_page.dart';
 
 mixin PrepareSpellsActions on ConsumerState<PrepareSpellsPage> {
   Map<String, Set<String>>? selected;
+  SpellPreparation? _source;
   bool busy = false;
   String? error;
 
@@ -16,8 +17,18 @@ mixin PrepareSpellsActions on ConsumerState<PrepareSpellsPage> {
       ref.read(dnd5eCharacterControllerProvider(widget.characterId).notifier);
 
   void init(SpellPreparation prep) {
-    selected ??= {
-      for (final c in prep.classes) c.classIndex: {...c.prepared},
+    if (identical(_source, prep)) return;
+    _source = prep;
+    final previous = selected;
+    selected = {
+      for (final c in prep.classes)
+        c.classIndex: switch (previous?[c.classIndex]) {
+          final kept? => {
+            for (final index in kept)
+              if (c.candidates.any((s) => s.index == index)) index,
+          },
+          null => {...c.prepared},
+        },
     };
   }
 

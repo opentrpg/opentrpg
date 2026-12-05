@@ -51,13 +51,16 @@ class _RetrainingPageState extends ConsumerState<RetrainingPage>
             ),
           ),
         ),
-        data: (plan) => ListView(
-          padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
-          children: [
-            if (plan.choices.isEmpty) Text(l.retrainingEmpty, key: const Key('retraining-empty')),
-            for (final choice in plan.choices) _choice(choice),
-          ],
-        ),
+        data: (plan) {
+          sync(plan);
+          return ListView(
+            padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
+            children: [
+              if (plan.choices.isEmpty) Text(l.retrainingEmpty, key: const Key('retraining-empty')),
+              for (final choice in plan.choices) _choice(choice),
+            ],
+          );
+        },
       ),
     );
   }

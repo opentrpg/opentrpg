@@ -69,6 +69,7 @@ class _InvalidChoicesPageState extends ConsumerState<InvalidChoicesPage>
 
   Widget _body(InvalidChoices plan) {
     final l = context.l5e;
+    sync(plan);
     final complete = plan.choices.every(answered);
     return Column(
       children: [

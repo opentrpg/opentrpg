@@ -84,6 +84,11 @@
   sheet).
 - `Dnd5eCharactersRepository` is assembled from `repository/`: sheet and companion, combat and
   resources, level up and spell preparation. A 202 answer is a `PendingApproval`.
+- The plans computed by the server for a character (spell preparation, retraining, invalid
+  choices; `controller/spell_info.dart`) watch `campaignCharactersChangedProvider` and the
+  catalog scope of the character's campaign, so a DM edit, an approval, a pack change or a sync
+  gap reloads an open page. The page keeps what the user already picked while it is still offered
+  (picks of removed options or choices are dropped).
 
 ## Class theme
 - `ClassTheme.labelOf(l)` names the fallback theme through the catalog; the SRD classes keep the

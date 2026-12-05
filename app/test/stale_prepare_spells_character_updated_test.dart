@@ -20,5 +20,26 @@ void main() {
 
       expect(find.text('0 of 3'), findsOneWidget);
     });
-  }, skip: 'stale-screens audit: D5E-03');
+
+    testWidgets('the reload keeps the picks that are still candidates', (tester) async {
+      final (:characters, :hub, router: _) = await pumpPrepare(tester);
+      await tapPrepareKey(tester, 'prepare-spell-bless');
+      await tapPrepareKey(tester, 'prepare-spell-guiding-bolt');
+      expect(find.text('2 of 2'), findsOneWidget);
+
+      characters.preparations['ch1'] = makePreparationJson(
+        max: 3,
+        candidates: [
+          makePreparationSpellJson('bless', 'Bless', category: 'Buff'),
+          makePreparationSpellJson('cure-wounds', 'Cure Wounds', category: 'Healing'),
+        ],
+      );
+      hub.emit(const CharacterUpdated(campaignId: 'c1', characterId: 'ch1'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('1 of 3'), findsOneWidget);
+      expect(prepareBox(tester, 'prepare-spell-bless').value, isTrue);
+      expect(prepareBox(tester, 'prepare-spell-cure-wounds').value, isFalse);
+    });
+  });
 }

@@ -17,8 +17,15 @@ mixin RetrainingActions on ConsumerState<RetrainingPage> {
   String? ability;
   bool busy = false;
   String? error;
+  Retraining? _source;
 
   static const points = 2;
+
+  void sync(Retraining plan) {
+    if (identical(_source, plan)) return;
+    _source = plan;
+    if (plan.choices.every((c) => c.choiceId != editing)) editing = null;
+  }
 
   void edit(RetrainChoice choice) => setState(() {
     editing = editing == choice.choiceId ? null : choice.choiceId;
