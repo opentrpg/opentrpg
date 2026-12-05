@@ -8,6 +8,10 @@
   `SignalRRealtimeHub` implements it; tests use a fake. `campaignIds` changes synchronously with
   `connect` and `leave`, before the connection completes. The status is the connection's, shared
   by every campaign; a new connection, a restart and a reconnection join every followed campaign.
+- A join the server refuses (not a member, deleted campaign) drops only that campaign: it leaves
+  the followed set, the hub reports it on `rejections` and the connection stays up for the others
+  (a timeout or a lost connection still fails the whole connection). Its `CampaignRealtime` reports
+  `disconnected`, does not retry until `retryNow`, and reloads the campaign list.
 - The JWT goes in the `access_token` query parameter. Negotiate and every reconnection take it from
   `SessionRenewal.validToken`, the same renewal the HTTP client uses, so a token about to expire is
   renewed first. A `401` from the hub (`HttpError` 401) calls `onUnauthorized`, which renews the

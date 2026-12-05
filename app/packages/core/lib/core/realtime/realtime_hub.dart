@@ -7,6 +7,8 @@ abstract interface class RealtimeHub {
 
   Stream<RealtimeStatus> get statusChanges;
 
+  Stream<String> get rejections;
+
   RealtimeStatus get status;
 
   Set<String> get campaignIds;

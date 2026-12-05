@@ -21,6 +21,7 @@ class FakeRealtimeHub implements RealtimeHub {
 
   final _events = StreamController<CampaignEvent>.broadcast();
   final _statuses = StreamController<RealtimeStatus>.broadcast();
+  final _rejections = StreamController<String>.broadcast();
   RealtimeStatus _status = RealtimeStatus.disconnected;
   final Set<String> _campaignIds = {};
 
@@ -29,6 +30,9 @@ class FakeRealtimeHub implements RealtimeHub {
 
   @override
   Stream<RealtimeStatus> get statusChanges => _statuses.stream;
+
+  @override
+  Stream<String> get rejections => _rejections.stream;
 
   @override
   RealtimeStatus get status => _status;
@@ -78,6 +82,7 @@ class FakeRealtimeHub implements RealtimeHub {
   Future<void> dispose() async {
     await _events.close();
     await _statuses.close();
+    await _rejections.close();
   }
 
   void setStatus(RealtimeStatus status) {

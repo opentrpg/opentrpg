@@ -11,11 +11,13 @@ import '../auth/auth_state.dart';
 import '../auth/session_end.dart';
 import '../network/connectivity.dart';
 import 'background_connection.dart';
+import '../../features/campaigns/data/campaigns_controller.dart';
 import 'campaign_refresher.dart';
 import 'live_connection.dart';
 import 'realtime_events.dart';
 import 'realtime_hub.dart';
 import 'realtime_hub_provider.dart';
+import 'realtime_link.dart';
 import 'realtime_state.dart';
 
 export 'app_visibility.dart';
@@ -24,34 +26,19 @@ export 'live_connection.dart';
 export 'realtime_hub_provider.dart';
 export 'realtime_state.dart';
 
-class _Connection {
-  _Connection(this.hub);
-
-  final RealtimeHub hub;
-  bool alive = true;
-  int attempt = 0;
-  Timer? retry;
-}
-
 class CampaignRealtime extends Notifier<RealtimeState> {
   CampaignRealtime(this.campaignId);
 
   final String campaignId;
 
-  _Connection? _link;
+  RealtimeLink? _link;
   bool _mapsStale = false;
   bool _joined = false;
   bool _missedBeforeJoin = false;
 
   CampaignRefresher get _refresher => CampaignRefresher(ref, campaignId);
 
-  static const retryDelays = [
-    Duration(seconds: 2),
-    Duration(seconds: 5),
-    Duration(seconds: 15),
-    Duration(seconds: 30),
-    Duration(seconds: 60),
-  ];
+  static const retryDelays = realtimeRetryDelays;
 
   @override
   RealtimeState build() {
@@ -65,10 +52,13 @@ class CampaignRealtime extends Notifier<RealtimeState> {
       return const RealtimeState(status: RealtimeStatus.offline);
     }
 
-    final link = _Connection(ref.watch(realtimeHubProvider));
+    final link = RealtimeLink(ref.watch(realtimeHubProvider));
     _link = link;
     final events = link.hub.events.listen((event) => _onEvent(link, event));
     final statuses = link.hub.statusChanges.listen((status) => _onStatus(link, status));
+    final refusals = link.hub.rejections.listen((id) {
+      if (id == campaignId) _refused(link);
+    });
     final lifecycle = AppLifecycleListener(onShow: _refreshStaleMaps, onResume: _refreshStaleMaps);
     ref.onDispose(() {
       lifecycle.dispose();
@@ -76,6 +66,7 @@ class CampaignRealtime extends Notifier<RealtimeState> {
       link.retry?.cancel();
       unawaited(events.cancel());
       unawaited(statuses.cancel());
+      unawaited(refusals.cancel());
       unawaited(link.hub.leave(campaignId));
     });
     ref.listen(
@@ -86,7 +77,7 @@ class CampaignRealtime extends Notifier<RealtimeState> {
     return const RealtimeState(status: RealtimeStatus.connecting);
   }
 
-  Future<void> _restart(_Connection link) async {
+  Future<void> _restart(RealtimeLink link) async {
     if (!link.alive) return;
     link.retry?.cancel();
     link.retry = null;
@@ -107,11 +98,12 @@ class CampaignRealtime extends Notifier<RealtimeState> {
     link.retry?.cancel();
     link.retry = null;
     link.attempt = 0;
+    link.refused = false;
     state = state.copyWith(status: RealtimeStatus.connecting, nextRetryAt: () => null);
     await _connect(link);
   }
 
-  Future<void> _connect(_Connection link) async {
+  Future<void> _connect(RealtimeLink link) async {
     try {
       await link.hub.connect(campaignId);
     } catch (_) {
@@ -121,21 +113,30 @@ class CampaignRealtime extends Notifier<RealtimeState> {
     _adopt(link);
   }
 
-  void _failed(_Connection link) {
-    if (!link.alive) return;
+  void _failed(RealtimeLink link) {
+    if (!link.alive || link.refused) return;
     _missedBeforeJoin = true;
     if (link.hub.status == RealtimeStatus.connected) return _adopt(link);
     state = state.copyWith(status: RealtimeStatus.disconnected);
     _scheduleRetry(link);
   }
 
-  void _adopt(_Connection link) {
+  void _adopt(RealtimeLink link) {
     final live = link.hub.status;
     if (live != state.status) _onStatus(link, live);
   }
 
-  void _scheduleRetry(_Connection link) {
-    if (!link.alive || (link.retry?.isActive ?? false)) return;
+  void _refused(RealtimeLink link) {
+    if (!link.alive) return;
+    link.refused = true;
+    link.retry?.cancel();
+    link.retry = null;
+    state = state.copyWith(status: RealtimeStatus.disconnected, nextRetryAt: () => null);
+    ref.invalidate(campaignsControllerProvider);
+  }
+
+  void _scheduleRetry(RealtimeLink link) {
+    if (!link.alive || link.refused || (link.retry?.isActive ?? false)) return;
     final delay = retryDelays[link.attempt.clamp(0, retryDelays.length - 1)];
     link.attempt++;
     state = state.copyWith(nextRetryAt: () => DateTime.now().add(delay));
@@ -147,7 +148,7 @@ class CampaignRealtime extends Notifier<RealtimeState> {
     });
   }
 
-  void _onStatus(_Connection link, RealtimeStatus status) {
+  void _onStatus(RealtimeLink link, RealtimeStatus status) {
     if (!link.alive || !link.hub.campaignIds.contains(campaignId)) return;
     var next = state.copyWith(status: status);
     switch (status) {
@@ -170,7 +171,7 @@ class CampaignRealtime extends Notifier<RealtimeState> {
     state = next;
   }
 
-  void _onEvent(_Connection link, CampaignEvent event) {
+  void _onEvent(RealtimeLink link, CampaignEvent event) {
     if (!link.alive || !event.isFor(campaignId)) return;
     if ((event is MapUpdated || event is MapFogUpdated) && _mapsWait()) {
       _mapsStale = true;

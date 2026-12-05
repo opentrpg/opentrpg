@@ -57,16 +57,30 @@ extension _HubConnecting on SignalRRealtimeHub {
       _setStatus(RealtimeStatus.disconnected);
       rethrow;
     }
-    if (identical(_connection, connection)) _setStatus(RealtimeStatus.connected);
+    if (!identical(_connection, connection)) return;
+    if (_campaigns.isEmpty) return _stop();
+    _setStatus(RealtimeStatus.connected);
   }
 
   Future<void> _joinAll(HubLink connection) async {
     for (final campaignId in _campaigns.toList()) {
       if (!identical(_connection, connection)) return;
       if (!_campaigns.contains(campaignId) || _joined.contains(campaignId)) continue;
-      final current = await connection
-          .invoke('JoinCampaign', [campaignId, _sequence.lastOf(campaignId)])
-          .timeout(startTimeout);
+      final Object? current;
+      try {
+        current = await connection
+            .invoke('JoinCampaign', [campaignId, _sequence.lastOf(campaignId)])
+            .timeout(startTimeout);
+      } catch (error) {
+        if (error is TimeoutException ||
+            !identical(_connection, connection) ||
+            connection.state != HubConnectionState.Connected) {
+          rethrow;
+        }
+        debugPrint('Realtime: the server refused to join $campaignId: $error');
+        if (_campaigns.remove(campaignId)) _rejections.add(campaignId);
+        continue;
+      }
       if (!identical(_connection, connection)) return;
       _sequence.joined(campaignId, current);
       _joined.add(campaignId);

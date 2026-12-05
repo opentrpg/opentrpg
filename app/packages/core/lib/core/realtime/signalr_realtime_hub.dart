@@ -51,6 +51,7 @@ class SignalRRealtimeHub implements RealtimeHub {
 
   final _events = StreamController<CampaignEvent>.broadcast();
   final _statuses = StreamController<RealtimeStatus>.broadcast();
+  final _rejections = StreamController<String>.broadcast();
   final _sequence = EventSequence();
 
   HubLink? _connection;
@@ -69,6 +70,9 @@ class SignalRRealtimeHub implements RealtimeHub {
 
   @override
   Stream<RealtimeStatus> get statusChanges => _statuses.stream;
+
+  @override
+  Stream<String> get rejections => _rejections.stream;
 
   @override
   RealtimeStatus get status => _status;
@@ -178,5 +182,6 @@ class SignalRRealtimeHub implements RealtimeHub {
     _disposed = true;
     await _events.close();
     await _statuses.close();
+    await _rejections.close();
   }
 }

@@ -41,6 +41,7 @@ class FakeHubLink implements HubLink {
   int stops = 0;
   final List<String> invocations = [];
   Object? joinResult;
+  Set<Object?> refusedJoins = {};
 
   void Function(List<Object?>?)? _onEvent;
   void Function()? _onReconnecting;
@@ -66,6 +67,9 @@ class FakeHubLink implements HubLink {
   @override
   Future<Object?> invoke(String method, List<Object?> args) async {
     invocations.add('$method ${args.join(',')}');
+    if (method == 'JoinCampaign' && refusedJoins.contains(args.first)) {
+      throw Exception('Not a member of the campaign');
+    }
     return method == 'JoinCampaign' ? joinResult : null;
   }
 
@@ -106,10 +110,11 @@ class FakeHubLinks {
 
   final Set<int> hang;
   final List<FakeHubLink> created = [];
+  Set<Object?> refusedJoins = {};
 
   HubLink call(String url, Future<String> Function() accessToken) {
     final hangs = hang.contains(created.length);
-    final link = FakeHubLink(url, hangStart: hangs, hangStop: hangs);
+    final link = FakeHubLink(url, hangStart: hangs, hangStop: hangs)..refusedJoins = refusedJoins;
     created.add(link);
     return link;
   }
