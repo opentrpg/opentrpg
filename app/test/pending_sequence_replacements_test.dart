@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:opentrpg_dnd5e/characters/models.dart';
-import 'package:opentrpg_dnd5e/characters/ui/character_tabs.dart';
+import 'package:opentrpg_dnd5e/characters/ui/invalid_choices_notice.dart';
 
 import 'helpers/app_pump.dart';
 import 'helpers/fakes.dart';
@@ -97,7 +97,7 @@ void main() {
       final c = CharacterDetail.fromJson(json);
       await tester.pumpWidget(
         MaterialApp(
-          home: Scaffold(body: SummaryTab(character: c)),
+          home: Scaffold(body: InvalidChoicesNotice(character: c)),
         ),
       );
       expect(find.byKey(const Key('invalid-choices-notice')), findsOneWidget);
@@ -106,7 +106,7 @@ void main() {
       final clean = CharacterDetail.fromJson(sequenceCharacter());
       await tester.pumpWidget(
         MaterialApp(
-          home: Scaffold(body: SummaryTab(character: clean)),
+          home: Scaffold(body: InvalidChoicesNotice(character: clean)),
         ),
       );
       expect(find.byKey(const Key('invalid-choices-notice')), findsNothing);

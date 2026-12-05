@@ -9,16 +9,16 @@ import 'combat_fixtures.dart';
 
 void main() {
   group('Status tab', () {
-    const rows = {
-      'combat-ac': 'Armor Class',
+    const tiles = {
+      'combat-ac': 'AC',
       'combat-initiative': 'Initiative',
-      'combat-speed': 'Speed',
+      'combat-speed': 'Speed (ft)',
       'combat-perception': 'Passive Perception',
-      'combat-proficiency': 'Proficiency bonus',
+      'combat-proficiency': 'Proficiency',
       'combat-inspiration': 'Inspiration',
     };
 
-    testWidgets('lists the six values with their full name, outside the header', (tester) async {
+    testWidgets('shows the combat numbers as tiles in the Status tab', (tester) async {
       final repo = FakeCharactersRepository(
         characters: [
           makeCharacterJson(
@@ -34,31 +34,20 @@ void main() {
         ],
       );
       await pumpCombat(tester, characters: repo);
-      expect(find.byKey(const Key('combat-stats-grid')), findsNothing);
-      for (final label in rows.values) {
-        expect(find.text(label), findsNothing, reason: label);
-      }
+      expect(find.byKey(const Key('combat-numbers')), findsNothing);
 
       await openCombatSection(tester, 'status');
-      final grid = find.byKey(const Key('combat-stats-grid'));
+      final grid = find.byKey(const Key('combat-numbers'));
       expect(grid, findsOneWidget);
-      for (final MapEntry(key: key, value: label) in rows.entries) {
-        final row = find.descendant(of: grid, matching: find.byKey(Key(key)));
-        expect(row, findsOneWidget, reason: key);
+      for (final MapEntry(key: key, value: label) in tiles.entries) {
+        final tile = find.descendant(of: grid, matching: find.byKey(Key(key)));
+        expect(tile, findsOneWidget, reason: key);
         expect(
-          find.descendant(of: row, matching: find.text(label)),
+          find.descendant(of: tile, matching: find.text(label)),
           findsOneWidget,
           reason: key,
         );
       }
-      final tops = [for (final key in rows.keys) tester.getTopLeft(find.byKey(Key(key))).dy];
-      for (var i = 1; i < tops.length; i++) {
-        expect(tops[i] > tops[i - 1], isTrue, reason: rows.keys.elementAt(i));
-      }
-      for (final short in ['CA', 'Inic.', 'Vel.', 'Perc. pas.', 'Comp.', 'Insp.']) {
-        expect(find.text(short), findsNothing, reason: short);
-      }
-
       expect(
         find.descendant(
           of: find.byKey(const Key('combat-initiative')),
@@ -66,9 +55,11 @@ void main() {
         ),
         findsOneWidget,
       );
+      expect(find.byKey(const Key('defenses')), findsNothing);
       await tapCombat(tester, 'stat-armorClass');
       expect(find.byKey(const Key('breakdown-sheet')), findsOneWidget);
-      expect(tester.widget<Text>(find.byKey(const Key('breakdown-title'))).data, 'Armor Class');
+      expect(tester.widget<Text>(find.byKey(const Key('breakdown-title'))).data, 'AC');
+      expect(tester.widget<Text>(find.byKey(const Key('breakdown-total'))).data, '17');
 
       expect(find.byKey(const Key('quick-skills')), findsNothing);
       expect(find.byKey(const Key('all-skills')), findsNothing);

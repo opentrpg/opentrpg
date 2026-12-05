@@ -1,0 +1,91 @@
+import 'package:material_ui/material_ui.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:opentrpg_core/core/theme/icons.dart';
+import 'package:opentrpg_core/core/theme/reserved_gold.dart';
+import 'package:opentrpg_core/core/theme/tokens.dart';
+import 'package:opentrpg_core/core/ui/app_message.dart';
+import 'package:opentrpg_core/core/ui/number_tiles.dart';
+
+import '../../../l10n/dnd5e_l10n.dart';
+import '../../dnd5e_characters_controller.dart';
+import '../../models.dart';
+import 'combat_support.dart';
+
+class CombatInspirationTile extends ConsumerWidget {
+  const CombatInspirationTile({
+    super.key,
+    required this.character,
+    required this.canEdit,
+    required this.isDm,
+  });
+
+  final CharacterDetail character;
+  final bool canEdit;
+  final bool isDm;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = context.l5e;
+    final c = character;
+    final points = c.inspirationPoints;
+    void change(int n) => runCombat(
+      context,
+      () => ref
+          .read(dnd5eCharacterControllerProvider(c.id).notifier)
+          .patchCombat(CombatPatch(inspirationPoints: n)),
+    );
+    final spend = canEdit && points > 0;
+    return ReservedGold(
+      key: const Key('inspiration'),
+      reason: GoldReason.turn,
+      child: NumberTile(
+        key: const Key('combat-inspiration'),
+        statKey: 'inspiration',
+        icon: AppIcons.inspiration,
+        iconColor: points > 0 ? context.tokens.oldGoldText : null,
+        label: l.combatNumbersInspiration,
+        value: points > 0 ? '$points' : '—',
+        valueKey: const Key('inspiration-value'),
+        valueColor: points > 0 ? context.tokens.oldGoldText : null,
+        footer: !spend && !isDm
+            ? null
+            : Wrap(
+                alignment: WrapAlignment.center,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                children: [
+                  if (isDm)
+                    IconButton(
+                      key: const Key('inspiration-minus'),
+                      tooltip: l.combatStatusInspirationRemove,
+                      visualDensity: VisualDensity.compact,
+                      onPressed: points > 0 ? () => change(points - 1) : null,
+                      icon: const Icon(Icons.remove),
+                    ),
+                  if (spend)
+                    TextButton(
+                      key: const Key('inspiration-spend'),
+                      style: TextButton.styleFrom(visualDensity: VisualDensity.compact),
+                      onPressed: () {
+                        change(points - 1);
+                        showAppMessage(
+                          context,
+                          l.combatStatusInspirationSpent,
+                          key: const Key('inspiration-spent'),
+                        );
+                      },
+                      child: Text(l.combatStatusInspirationSpend, textAlign: TextAlign.center),
+                    ),
+                  if (isDm)
+                    IconButton(
+                      key: const Key('inspiration-plus'),
+                      tooltip: l.combatStatusInspirationGive,
+                      visualDensity: VisualDensity.compact,
+                      onPressed: points < c.inspirationMax ? () => change(points + 1) : null,
+                      icon: const Icon(Icons.add),
+                    ),
+                ],
+              ),
+      ),
+    );
+  }
+}

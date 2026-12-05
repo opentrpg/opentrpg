@@ -52,6 +52,7 @@ void main() {
       location: '/characters/ch1',
       fakes: AppFakes(characters: characters),
     );
+    await openDetailTab(tester, 'tab-traits');
 
     expect(find.byKey(const Key('invalid-choices-notice')), findsOneWidget);
     expect(find.text('A content pack update changed content this character uses'), findsOneWidget);

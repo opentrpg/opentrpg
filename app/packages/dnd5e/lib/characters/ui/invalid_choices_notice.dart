@@ -13,6 +13,7 @@ class InvalidChoicesNotice extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    if (character.invalidChoices.isEmpty) return const SizedBox.shrink();
     final l = context.l5e;
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;

@@ -11,11 +11,13 @@ void main() {
       final repository = FakeCharactersRepository(characters: [makeCharacterJson()]);
       await pumpCharactersApp(tester, characters: repository, location: '/characters/ch1');
 
-      await openDetailTab(tester, 'tab-skills');
+      await openDetailTab(tester, 'tab-abilities');
 
       expect(find.text('Athletics'), findsOneWidget);
+      await tester.ensureVisible(find.byKey(const Key('skill-stealth')));
       expect(find.text('Stealth'), findsOneWidget);
-      expect(find.text('Proficient'), findsOneWidget);
+      expect(tester.widget<Text>(find.byKey(const Key('skill-athletics-value'))).data, '+5');
+      expect(find.byKey(const Key('skill-athletics-proficient')), findsOneWidget);
       expect(find.text('Fue · Proficient'), findsNothing);
     });
 

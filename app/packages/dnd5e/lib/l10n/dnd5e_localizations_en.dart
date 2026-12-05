@@ -3486,28 +3486,10 @@ class Dnd5eLocalizationsEn extends Dnd5eLocalizations {
   String get combatStatusConditions => 'Conditions';
 
   @override
-  String get combatStatusTitle => 'Status';
-
-  @override
-  String get combatStatusArmorClass => 'Armor Class';
-
-  @override
   String get combatStatusInitiative => 'Initiative';
 
   @override
   String get combatStatusRollInitiative => 'Roll initiative';
-
-  @override
-  String get combatStatusSpeed => 'Speed';
-
-  @override
-  String get combatStatusPassivePerception => 'Passive Perception';
-
-  @override
-  String get combatStatusProficiencyBonus => 'Proficiency bonus';
-
-  @override
-  String get combatStatusInspiration => 'Inspiration';
 
   @override
   String get combatStatusInspirationRemove => 'Remove an inspiration point';
@@ -3516,10 +3498,104 @@ class Dnd5eLocalizationsEn extends Dnd5eLocalizations {
   String get combatStatusInspirationGive => 'Give an inspiration point';
 
   @override
-  String get combatStatusInspirationSpend => 'Spend: advantage';
+  String get combatStatusInspirationSpend => 'Spend';
 
   @override
   String get combatStatusInspirationSpent => 'Inspiration spent: your next roll has advantage.';
+
+  @override
+  String get combatNumbersTitle => 'Combat numbers';
+
+  @override
+  String get combatNumbersArmorClass => 'AC';
+
+  @override
+  String get combatNumbersInitiative => 'Initiative';
+
+  @override
+  String get combatNumbersSpeedFeet => 'Speed (ft)';
+
+  @override
+  String get combatNumbersSpeedMeters => 'Speed (m)';
+
+  @override
+  String combatNumbersModeFeet(String mode) {
+    return '$mode (ft)';
+  }
+
+  @override
+  String combatNumbersModeMeters(String mode) {
+    return '$mode (m)';
+  }
+
+  @override
+  String get combatNumbersSpellDc => 'Spell save DC';
+
+  @override
+  String combatNumbersSpellDcOf(String source) {
+    return 'Spell save DC · $source';
+  }
+
+  @override
+  String get combatNumbersSpellAttack => 'Spell attack (melee and ranged)';
+
+  @override
+  String combatNumbersSpellAttackOf(String source) {
+    return 'Spell attack · $source';
+  }
+
+  @override
+  String get combatNumbersPassivePerception => 'Passive Perception';
+
+  @override
+  String get combatNumbersProficiency => 'Proficiency';
+
+  @override
+  String get combatNumbersInspiration => 'Inspiration';
+
+  @override
+  String get combatNumbersMaxHp => 'Max HP';
+
+  @override
+  String sheetDefensesResistance(String type) {
+    return 'Resistance: $type';
+  }
+
+  @override
+  String sheetDefensesImmunity(String type) {
+    return 'Immunity: $type';
+  }
+
+  @override
+  String sheetDefensesConditionImmunity(String condition) {
+    return 'Immune to $condition';
+  }
+
+  @override
+  String sheetDefensesLostSave(String ability) {
+    return 'No proficiency: $ability saving throw';
+  }
+
+  @override
+  String sheetDefensesLostSkill(String skill) {
+    return 'No proficiency: $skill';
+  }
+
+  @override
+  String get abilitiesHint => 'Tap a row to roll · hold for advantage or disadvantage';
+
+  @override
+  String get abilitiesHintBreakdown => 'breakdown';
+
+  @override
+  String abilitiesBreakdownOf(String name) {
+    return 'Breakdown: $name';
+  }
+
+  @override
+  String abilitiesScorePart(String ability, int score) {
+    return '$ability $score';
+  }
 
   @override
   String get attacksTitle => 'Attacks';
@@ -5020,79 +5096,19 @@ class Dnd5eLocalizationsEn extends Dnd5eLocalizations {
   }
 
   @override
-  String get sheetSummaryAbilities => 'Abilities';
-
-  @override
-  String get sheetSummaryCombat => 'Combat';
-
-  @override
-  String get sheetSummaryArmorClass => 'AC';
-
-  @override
-  String get sheetSummaryInitiative => 'Initiative';
-
-  @override
-  String get sheetSummarySpeed => 'Speed';
-
-  @override
-  String get sheetSummaryMaxHp => 'Max HP';
-
-  @override
-  String get sheetSummaryPassivePerception => 'Passive Perception';
-
-  @override
-  String get sheetSummaryProficiency => 'Proficiency';
-
-  @override
-  String get sheetSummaryCurrentHp => 'Current HP';
-
-  @override
-  String get sheetSummaryTempHp => 'Temporary HP';
-
-  @override
-  String get sheetSummaryInspiration => 'Inspiration';
-
-  @override
-  String get sheetSummaryYes => 'Yes';
-
-  @override
-  String get sheetSummaryNo => 'No';
-
-  @override
   String get sheetSummaryHeightWeight => 'Height and weight';
 
   @override
   String get sheetSummarySize => 'Size';
 
   @override
-  String get sheetSummaryClassDc => 'Class DC';
-
-  @override
   String get sheetSummaryCompanion => 'Animal companion';
-
-  @override
-  String get sheetSummarySaves => 'Saving throws';
 
   @override
   String get sheetSummaryItemEffects => 'Item effects';
 
   @override
   String get sheetDefensesTitle => 'Defenses';
-
-  @override
-  String get sheetDefensesResistances => 'Resistances';
-
-  @override
-  String get sheetDefensesImmunities => 'Immunities';
-
-  @override
-  String get sheetDefensesConditions => 'Condition immunities';
-
-  @override
-  String get sheetDefensesLostSaves => 'No saving throw proficiency';
-
-  @override
-  String get sheetDefensesLostSkills => 'No skill proficiency';
 
   @override
   String get sheetInvalidNoticePack => 'There are choices from a disabled pack';
@@ -5127,16 +5143,7 @@ class Dnd5eLocalizationsEn extends Dnd5eLocalizations {
   }
 
   @override
-  String get sheetSkillsTitle => 'Skills';
-
-  @override
-  String get sheetSkillsHint => 'Tap to roll; long-press for advantage or disadvantage.';
-
-  @override
   String get sheetSkillsPassives => 'Passives';
-
-  @override
-  String get sheetSkillsPerception => 'Perception';
 
   @override
   String get sheetSkillsInvestigation => 'Investigation';
@@ -5588,13 +5595,10 @@ class Dnd5eLocalizationsEn extends Dnd5eLocalizations {
   String get sheetEditorSentToDm => 'Sent to the DM for approval';
 
   @override
-  String get dnd5eTabSummary => 'Summary';
+  String get dnd5eTabAbilities => 'Abilities';
 
   @override
-  String get dnd5eTabSkills => 'Skills';
-
-  @override
-  String get dnd5eTabTraits => 'Traits';
+  String get dnd5eTabTraits => 'Features';
 
   @override
   String get dnd5eTabSpells => 'Spells';

@@ -148,9 +148,9 @@ void main() {
     test('the detail tabs keep their ids and labels', () {
       final character = core.CharacterDetail.fromJson(makeCharacterJson());
       final tabs = ui.detailTabs(character, canEdit: true);
-      expect([for (final t in tabs) t.id], ['summary', 'skills', 'traits', 'spells']);
-      expect([for (final t in tabs) t.label], ['Summary', 'Skills', 'Traits', 'Spells']);
-      expect(tabs.first.tabKey, const Key('tab-summary'));
+      expect([for (final t in tabs) t.id], ['abilities', 'traits', 'spells']);
+      expect([for (final t in tabs) t.label], ['Abilities', 'Features', 'Spells']);
+      expect(tabs.first.tabKey, const Key('tab-abilities'));
     });
 
     test('the breakdown icon comes from the class', () {

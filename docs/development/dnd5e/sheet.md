@@ -1,21 +1,28 @@
 # D&D 5e module: character sheet screens (`characters/ui`)
 
 ## Sheet tabs
-- `character_tabs.dart` only re-exports the tabs (`SummaryTab`, `SkillsTab`, `TraitsTab`, `SpellsTab`),
+- `character_tabs.dart` only re-exports the tabs (`AbilitiesTab`, `TraitsTab`, `SpellsTab`),
   `OverrideMark` and the helpers other folders import (`titleFromSpellIndex`, `raceSpellClassIndex`,
   `spellcastingLabel`).
 - `OverrideMark`: the note of an override on long press; it renders nothing for values that were not
   overridden.
-- Summary: abilities, combat grid, size, class save DCs, companion, saving throws, defenses, item
-  enhancements, breath weapon and item effects. The state of the moment (current and temporary hit
-  points, inspiration) closes the combat grid so its rows stay balanced (3 x 3 on the phone).
-- The ability cards shrink their content (`FittedBox`) instead of overflowing the fixed grid tile.
-- Skills: tap rolls, long press asks for advantage or disadvantage first. Constitution has no skills,
-  so the groups follow the SRD sheet order.
+- The detail tabs are Abilities, Features and Spells (plus the core Inventory and Notes). Nothing
+  there repeats what Combat shows: hit points, AC, speeds and the other combat numbers live in its
+  Status tab.
+- Abilities: one `AbilityBlock` per ability (score with its breakdown, modifier) with a `RollRow` for
+  the check, the saving throw and each of its skills, sorted by name. A row taps to roll d20 plus
+  its modifier through the virtual dice (history and activity feed), a long press asks for
+  advantage or disadvantage first (`pickAdvantageMode`) and its info button opens the breakdown
+  (the check's is the ability modifier). `ProficiencyDot`: filled for proficient, a double ring for
+  expertise, an empty ring for none; the legend closes the tab after the passives and the other
+  proficiencies.
+- Features: content and invalid choice notices first, height and weight, size, senses, then the
+  choices, class features, racial traits and feats, then the breath weapon, companion, vehicles and
+  forms, item enhancements and item effects (`features_sheet_sections.dart`).
 - Spells: racial spells (`classIndex == 'race'`) and spells granted by a feat, option or subclass with
   their own ability get their own section. A granted spell with casts per long rest reads them from
   the resource `<entry>.<spell>`.
-- Features: the server evaluates the class and subclass features. The ones not reached yet are dimmed
+- Class features: the server evaluates the class and subclass features. The ones not reached yet are dimmed
   with what they need; descriptions come from the cached class detail of the catalog, not from the
   character (pack features run to thousands of characters).
 
@@ -46,8 +53,8 @@
   hold, whose content pack the campaign disabled, or that a pack update removed or changed
   (`content-removed`, `content-changed`; `InvalidChoice.contentUpdated`), or that sit outside a linked
   choice's new answer (`linked-choice-changed`; `InvalidChoice.linkedChanged`), must be replaced. The notice and the intro say which case applies.
-- Content notices (`InvalidChoice.isContentNotice`, `kind: "content"`) share the summary card
-  (`InvalidChoicesNotice`) but never add that page to "To do": `ContentNoticeRow` shows the type label, the reason
+- Content notices (`InvalidChoice.isContentNotice`, `kind: "content"`) share the notice card at the
+  top of Features (`InvalidChoicesNotice`) but never add that page to "To do": `ContentNoticeRow` shows the type label, the reason
   and, for `content-removed`, where to fix it (sheet editor, spell list, companion, inventory); a
   `content-changed` row has a "Got it" button that calls `content-notices/acknowledge`, disabled offline.
   The Replace button only shows when there are real invalid picks.

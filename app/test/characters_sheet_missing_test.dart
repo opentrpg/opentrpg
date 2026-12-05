@@ -89,7 +89,7 @@ void main() {
       expect(find.byKey(const Key('dice-fab')), findsOneWidget);
     });
 
-    testWidgets('the sheet has two main tabs and detail holds the six subtabs', (tester) async {
+    testWidgets('the sheet has two main tabs and detail holds the five subtabs', (tester) async {
       final repository = FakeCharactersRepository(characters: [makeCharacterJson()]);
       await pumpCharactersApp(tester, characters: repository, location: '/characters/ch1');
 
@@ -98,14 +98,14 @@ void main() {
       final detail = tester.widget<TabBar>(find.byKey(const Key('character-detail-tabs')));
       expect(
         [for (final t in detail.tabs) (t as IconTab).text],
-        ['Summary', 'Skills', 'Traits', 'Spells', 'Inventory', 'Notes'],
+        ['Abilities', 'Features', 'Spells', 'Inventory', 'Notes'],
       );
       expect(detail.controller!.index, 0);
       expect(find.byKey(const Key('tab-session')), findsNothing);
       for (final (key, text) in [
         ('tab-combat', 'Combat'),
         ('tab-detail', 'Detail'),
-        ('tab-summary', 'Summary'),
+        ('tab-abilities', 'Abilities'),
         ('tab-inventory', 'Inventory'),
       ]) {
         final tab = find.byKey(Key(key));

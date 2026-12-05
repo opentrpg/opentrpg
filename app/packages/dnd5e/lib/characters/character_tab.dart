@@ -1,11 +1,10 @@
 enum CharacterTab {
   combat,
-  summary,
-  skills,
+  abilities,
   traits,
   spells,
   inventory,
   notes;
 
-  static const detailTabs = [summary, skills, traits, spells, inventory, notes];
+  static const detailTabs = [abilities, traits, spells, inventory, notes];
 }

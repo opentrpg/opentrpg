@@ -2,12 +2,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:opentrpg_core/core/theme/app_icon.dart';
 import 'package:opentrpg_core/core/theme/icons.dart';
 import 'package:opentrpg_core/features/dice/domain/dice_expression.dart';
-import 'package:opentrpg_core/features/dice/ui/dice_sheet.dart';
 
 import '../../l10n/dnd5e_l10n.dart';
-import '../domain/character_format.dart';
-import '../models.dart';
-import '../../dice/d20_rolls.dart';
 
 Future<AdvantageMode?> pickAdvantageMode(BuildContext context, String title) {
   return showModalBottomSheet<AdvantageMode>(
@@ -40,20 +36,4 @@ Future<AdvantageMode?> pickAdvantageMode(BuildContext context, String title) {
       ),
     ),
   );
-}
-
-Future<void> rollSkill(
-  BuildContext context,
-  SheetSkill skill, [
-  AdvantageMode mode = AdvantageMode.normal,
-]) => rollAndShow(
-  context,
-  d20Expression(skill.value, mode: mode),
-  label: skillLabel(context.l5e, skill.index, skill.name),
-);
-
-Future<void> rollSkillWithMode(BuildContext context, SheetSkill skill) async {
-  final mode = await pickAdvantageMode(context, skillLabel(context.l5e, skill.index, skill.name));
-  if (mode == null || !context.mounted) return;
-  await rollSkill(context, skill, mode);
 }

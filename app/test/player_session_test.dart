@@ -84,7 +84,7 @@ void main() {
       final tabs = tester.widget<TabBar>(find.byKey(const Key('character-detail-tabs')));
       expect(
         [for (final t in tabs.tabs) (t as IconTab).text],
-        ['Session', 'Summary', 'Skills', 'Traits', 'Spells', 'Inventory', 'Notes'],
+        ['Session', 'Abilities', 'Features', 'Spells', 'Inventory', 'Notes'],
       );
       expect(tabs.controller!.index, 0);
       expect(find.byKey(const Key('player-session')), findsOneWidget);
@@ -107,7 +107,7 @@ void main() {
       await openDetailView(tester);
       expect(find.byKey(const Key('inventory-money')), findsOneWidget);
 
-      await openDetailTab(tester, 'tab-skills');
+      await openDetailTab(tester, 'tab-abilities');
       expect(find.text('Athletics'), findsOneWidget);
     });
   });

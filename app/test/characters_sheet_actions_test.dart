@@ -2,7 +2,6 @@ import 'package:material_ui/material_ui.dart' hide Page;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:opentrpg_core/features/campaigns/domain/campaign_models.dart';
 
-import 'helpers/app_pump.dart';
 import 'helpers/character_fakes.dart';
 import 'helpers/fakes.dart';
 import 'characters_fixtures.dart';
@@ -87,81 +86,6 @@ void main() {
         findsOneWidget,
       );
       expect(find.text('Retry'), findsOneWidget);
-    });
-  });
-
-  group('skills tab', () {
-    FakeCharactersRepository repo() {
-      final json = makeCharacterJson();
-      final sheet = json['sheet'] as Map<String, dynamic>;
-      Map<String, dynamic> skill(String index, String name, String ability, int value) => {
-        'index': index,
-        'name': name,
-        'ability': ability,
-        'value': value,
-        'proficient': false,
-        'expertise': false,
-      };
-      sheet['skills'] = [
-        ...(sheet['skills'] as List),
-        skill('acrobatics', 'Acrobatics', 'dex', 2),
-        skill('arcana', 'Arcana', 'int', 0),
-        skill('insight', 'Insight', 'wis', 1),
-        skill('persuasion', 'Persuasion', 'cha', -1),
-      ];
-      return FakeCharactersRepository(characters: [json]);
-    }
-
-    testWidgets('groups by ability in sheet order, without Constitution', (tester) async {
-      await pumpCharactersApp(tester, characters: repo(), location: '/characters/ch1');
-      await openDetailTab(tester, 'tab-skills');
-
-      expect(find.byKey(const Key('skills-hint')), findsOneWidget);
-      const groups = ['str', 'dex', 'int', 'wis', 'cha'];
-      for (final g in groups) {
-        expect(find.byKey(Key('skills-group-$g')), findsOneWidget, reason: g);
-      }
-      expect(find.byKey(const Key('skills-group-con')), findsNothing);
-      expect(find.text('Strength +3'), findsOneWidget);
-      double top(String key) => tester.getTopLeft(find.byKey(Key(key))).dy;
-      for (var i = 1; i < groups.length; i++) {
-        expect(top('skills-group-${groups[i]}'), greaterThan(top('skills-group-${groups[i - 1]}')));
-      }
-      expect(top('skill-acrobatics'), lessThan(top('skill-stealth')));
-      expect(top('skill-stealth'), greaterThan(top('skills-group-dex')));
-      expect(top('skill-stealth'), lessThan(top('skills-group-int')));
-      expect(
-        find.descendant(
-          of: find.byKey(const Key('skill-athletics')),
-          matching: find.text('Proficient'),
-        ),
-        findsOneWidget,
-      );
-      expect(tester.widget<ListTile>(find.byKey(const Key('skill-stealth'))).subtitle, isNull);
-    });
-
-    testWidgets('tapping rolls and long press asks for advantage or disadvantage', (tester) async {
-      await pumpCharactersApp(tester, characters: repo(), location: '/characters/ch1');
-      await openDetailTab(tester, 'tab-skills');
-
-      await tapAndSettle(tester, find.byKey(const Key('skill-athletics')));
-      expect(find.text('1d20+5'), findsOneWidget);
-      await tester.tapAt(const Offset(10, 10));
-      await tester.pumpAndSettle();
-
-      await tester.longPress(find.byKey(const Key('skill-stealth')));
-      await tester.pumpAndSettle();
-      await tapAndSettle(tester, find.byKey(const Key('mode-disadvantage')));
-      expect(find.text('dis+2'), findsOneWidget);
-    });
-
-    testWidgets('combat no longer has skills', (tester) async {
-      await pumpCharactersApp(tester, characters: repo(), location: '/characters/ch1');
-      await tapAndSettle(tester, find.byKey(const Key('tab-combat')));
-      await tapAndSettle(tester, find.byKey(const Key('combat-tab-status')));
-      expect(find.byKey(const Key('combat-stats-grid')), findsOneWidget);
-      expect(find.byKey(const Key('quick-skills')), findsNothing);
-      expect(find.byKey(const Key('all-skills')), findsNothing);
     });
   });
 }

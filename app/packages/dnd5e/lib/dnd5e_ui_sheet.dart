@@ -41,22 +41,16 @@ mixin Dnd5eSheetUi on GameSystemUi {
     final l = lookupDnd5eLocalizations(deviceLocale());
     return [
       SheetTab(
-        id: 'summary',
-        icon: AppIcons.hood,
-        label: l.dnd5eTabSummary,
-        builder: (_) => SummaryTab(character: character, canEdit: canEdit, isDm: isDm),
-      ),
-      SheetTab(
-        id: 'skills',
-        icon: AppIcons.abilityDexterity,
-        label: l.dnd5eTabSkills,
-        builder: (_) => SkillsTab(character: character),
+        id: 'abilities',
+        icon: AppIcons.abilityStrength,
+        label: l.dnd5eTabAbilities,
+        builder: (_) => AbilitiesTab(character: character),
       ),
       SheetTab(
         id: 'traits',
         icon: AppIcons.seal,
         label: l.dnd5eTabTraits,
-        builder: (_) => TraitsTab(character: character),
+        builder: (_) => TraitsTab(character: character, canEdit: canEdit, isDm: isDm),
       ),
       SheetTab(
         id: 'spells',

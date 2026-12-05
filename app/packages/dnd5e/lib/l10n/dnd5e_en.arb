@@ -3083,18 +3083,116 @@
     }
   },
   "combatStatusConditions": "Conditions",
-  "combatStatusTitle": "Status",
-  "combatStatusArmorClass": "Armor Class",
   "combatStatusInitiative": "Initiative",
   "combatStatusRollInitiative": "Roll initiative",
-  "combatStatusSpeed": "Speed",
-  "combatStatusPassivePerception": "Passive Perception",
-  "combatStatusProficiencyBonus": "Proficiency bonus",
-  "combatStatusInspiration": "Inspiration",
   "combatStatusInspirationRemove": "Remove an inspiration point",
   "combatStatusInspirationGive": "Give an inspiration point",
-  "combatStatusInspirationSpend": "Spend: advantage",
+  "combatStatusInspirationSpend": "Spend",
   "combatStatusInspirationSpent": "Inspiration spent: your next roll has advantage.",
+  "combatNumbersTitle": "Combat numbers",
+  "combatNumbersArmorClass": "AC",
+  "combatNumbersInitiative": "Initiative",
+  "combatNumbersSpeedFeet": "Speed (ft)",
+  "combatNumbersSpeedMeters": "Speed (m)",
+  "combatNumbersModeFeet": "{mode} (ft)",
+  "@combatNumbersModeFeet": {
+    "placeholders": {
+      "mode": {
+        "type": "String"
+      }
+    }
+  },
+  "combatNumbersModeMeters": "{mode} (m)",
+  "@combatNumbersModeMeters": {
+    "placeholders": {
+      "mode": {
+        "type": "String"
+      }
+    }
+  },
+  "combatNumbersSpellDc": "Spell save DC",
+  "combatNumbersSpellDcOf": "Spell save DC · {source}",
+  "@combatNumbersSpellDcOf": {
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "combatNumbersSpellAttack": "Spell attack (melee and ranged)",
+  "combatNumbersSpellAttackOf": "Spell attack · {source}",
+  "@combatNumbersSpellAttackOf": {
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "combatNumbersPassivePerception": "Passive Perception",
+  "combatNumbersProficiency": "Proficiency",
+  "combatNumbersInspiration": "Inspiration",
+  "combatNumbersMaxHp": "Max HP",
+  "sheetDefensesResistance": "Resistance: {type}",
+  "@sheetDefensesResistance": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      }
+    }
+  },
+  "sheetDefensesImmunity": "Immunity: {type}",
+  "@sheetDefensesImmunity": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      }
+    }
+  },
+  "sheetDefensesConditionImmunity": "Immune to {condition}",
+  "@sheetDefensesConditionImmunity": {
+    "placeholders": {
+      "condition": {
+        "type": "String"
+      }
+    }
+  },
+  "sheetDefensesLostSave": "No proficiency: {ability} saving throw",
+  "@sheetDefensesLostSave": {
+    "placeholders": {
+      "ability": {
+        "type": "String"
+      }
+    }
+  },
+  "sheetDefensesLostSkill": "No proficiency: {skill}",
+  "@sheetDefensesLostSkill": {
+    "placeholders": {
+      "skill": {
+        "type": "String"
+      }
+    }
+  },
+  "abilitiesHint": "Tap a row to roll · hold for advantage or disadvantage",
+  "abilitiesHintBreakdown": "breakdown",
+  "abilitiesBreakdownOf": "Breakdown: {name}",
+  "@abilitiesBreakdownOf": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "abilitiesScorePart": "{ability} {score}",
+  "@abilitiesScorePart": {
+    "placeholders": {
+      "ability": {
+        "type": "String"
+      },
+      "score": {
+        "type": "int"
+      }
+    }
+  },
   "attacksTitle": "Attacks",
   "attacksHoldHint": "Long press \"Roll attack\" for advantage or disadvantage.",
   "attacksRollLabel": "Attack: {name}",
@@ -4619,31 +4717,11 @@
       }
     }
   },
-  "sheetSummaryAbilities": "Abilities",
-  "sheetSummaryCombat": "Combat",
-  "sheetSummaryArmorClass": "AC",
-  "sheetSummaryInitiative": "Initiative",
-  "sheetSummarySpeed": "Speed",
-  "sheetSummaryMaxHp": "Max HP",
-  "sheetSummaryPassivePerception": "Passive Perception",
-  "sheetSummaryProficiency": "Proficiency",
-  "sheetSummaryCurrentHp": "Current HP",
-  "sheetSummaryTempHp": "Temporary HP",
-  "sheetSummaryInspiration": "Inspiration",
-  "sheetSummaryYes": "Yes",
-  "sheetSummaryNo": "No",
   "sheetSummaryHeightWeight": "Height and weight",
   "sheetSummarySize": "Size",
-  "sheetSummaryClassDc": "Class DC",
   "sheetSummaryCompanion": "Animal companion",
-  "sheetSummarySaves": "Saving throws",
   "sheetSummaryItemEffects": "Item effects",
   "sheetDefensesTitle": "Defenses",
-  "sheetDefensesResistances": "Resistances",
-  "sheetDefensesImmunities": "Immunities",
-  "sheetDefensesConditions": "Condition immunities",
-  "sheetDefensesLostSaves": "No saving throw proficiency",
-  "sheetDefensesLostSkills": "No skill proficiency",
   "sheetInvalidNoticePack": "There are choices from a disabled pack",
   "sheetInvalidNoticeRequirements": "There are choices that no longer meet their requirements",
   "sheetInvalidNoticeContent": "There are choices whose content was removed or changed in a pack update",
@@ -4676,10 +4754,7 @@
       }
     }
   },
-  "sheetSkillsTitle": "Skills",
-  "sheetSkillsHint": "Tap to roll; long-press for advantage or disadvantage.",
   "sheetSkillsPassives": "Passives",
-  "sheetSkillsPerception": "Perception",
   "sheetSkillsInvestigation": "Investigation",
   "sheetSkillsInsight": "Insight",
   "sheetSkillsPassiveTitle": "Passive {skill}",
@@ -5041,9 +5116,8 @@
   "sheetEditorNoChanges": "There are no changes to save.",
   "sheetEditorSaved": "Sheet saved.",
   "sheetEditorSentToDm": "Sent to the DM for approval",
-  "dnd5eTabSummary": "Summary",
-  "dnd5eTabSkills": "Skills",
-  "dnd5eTabTraits": "Traits",
+  "dnd5eTabAbilities": "Abilities",
+  "dnd5eTabTraits": "Features",
   "dnd5eTabSpells": "Spells",
   "dnd5eCompendiumTabSpells": "Spells",
   "dnd5eCompendiumTabItems": "Items",

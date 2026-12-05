@@ -5691,18 +5691,6 @@ abstract class Dnd5eLocalizations {
   /// **'Conditions'**
   String get combatStatusConditions;
 
-  /// No description provided for @combatStatusTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Status'**
-  String get combatStatusTitle;
-
-  /// No description provided for @combatStatusArmorClass.
-  ///
-  /// In en, this message translates to:
-  /// **'Armor Class'**
-  String get combatStatusArmorClass;
-
   /// No description provided for @combatStatusInitiative.
   ///
   /// In en, this message translates to:
@@ -5714,30 +5702,6 @@ abstract class Dnd5eLocalizations {
   /// In en, this message translates to:
   /// **'Roll initiative'**
   String get combatStatusRollInitiative;
-
-  /// No description provided for @combatStatusSpeed.
-  ///
-  /// In en, this message translates to:
-  /// **'Speed'**
-  String get combatStatusSpeed;
-
-  /// No description provided for @combatStatusPassivePerception.
-  ///
-  /// In en, this message translates to:
-  /// **'Passive Perception'**
-  String get combatStatusPassivePerception;
-
-  /// No description provided for @combatStatusProficiencyBonus.
-  ///
-  /// In en, this message translates to:
-  /// **'Proficiency bonus'**
-  String get combatStatusProficiencyBonus;
-
-  /// No description provided for @combatStatusInspiration.
-  ///
-  /// In en, this message translates to:
-  /// **'Inspiration'**
-  String get combatStatusInspiration;
 
   /// No description provided for @combatStatusInspirationRemove.
   ///
@@ -5754,7 +5718,7 @@ abstract class Dnd5eLocalizations {
   /// No description provided for @combatStatusInspirationSpend.
   ///
   /// In en, this message translates to:
-  /// **'Spend: advantage'**
+  /// **'Spend'**
   String get combatStatusInspirationSpend;
 
   /// No description provided for @combatStatusInspirationSpent.
@@ -5762,6 +5726,150 @@ abstract class Dnd5eLocalizations {
   /// In en, this message translates to:
   /// **'Inspiration spent: your next roll has advantage.'**
   String get combatStatusInspirationSpent;
+
+  /// No description provided for @combatNumbersTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Combat numbers'**
+  String get combatNumbersTitle;
+
+  /// No description provided for @combatNumbersArmorClass.
+  ///
+  /// In en, this message translates to:
+  /// **'AC'**
+  String get combatNumbersArmorClass;
+
+  /// No description provided for @combatNumbersInitiative.
+  ///
+  /// In en, this message translates to:
+  /// **'Initiative'**
+  String get combatNumbersInitiative;
+
+  /// No description provided for @combatNumbersSpeedFeet.
+  ///
+  /// In en, this message translates to:
+  /// **'Speed (ft)'**
+  String get combatNumbersSpeedFeet;
+
+  /// No description provided for @combatNumbersSpeedMeters.
+  ///
+  /// In en, this message translates to:
+  /// **'Speed (m)'**
+  String get combatNumbersSpeedMeters;
+
+  /// No description provided for @combatNumbersModeFeet.
+  ///
+  /// In en, this message translates to:
+  /// **'{mode} (ft)'**
+  String combatNumbersModeFeet(String mode);
+
+  /// No description provided for @combatNumbersModeMeters.
+  ///
+  /// In en, this message translates to:
+  /// **'{mode} (m)'**
+  String combatNumbersModeMeters(String mode);
+
+  /// No description provided for @combatNumbersSpellDc.
+  ///
+  /// In en, this message translates to:
+  /// **'Spell save DC'**
+  String get combatNumbersSpellDc;
+
+  /// No description provided for @combatNumbersSpellDcOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Spell save DC · {source}'**
+  String combatNumbersSpellDcOf(String source);
+
+  /// No description provided for @combatNumbersSpellAttack.
+  ///
+  /// In en, this message translates to:
+  /// **'Spell attack (melee and ranged)'**
+  String get combatNumbersSpellAttack;
+
+  /// No description provided for @combatNumbersSpellAttackOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Spell attack · {source}'**
+  String combatNumbersSpellAttackOf(String source);
+
+  /// No description provided for @combatNumbersPassivePerception.
+  ///
+  /// In en, this message translates to:
+  /// **'Passive Perception'**
+  String get combatNumbersPassivePerception;
+
+  /// No description provided for @combatNumbersProficiency.
+  ///
+  /// In en, this message translates to:
+  /// **'Proficiency'**
+  String get combatNumbersProficiency;
+
+  /// No description provided for @combatNumbersInspiration.
+  ///
+  /// In en, this message translates to:
+  /// **'Inspiration'**
+  String get combatNumbersInspiration;
+
+  /// No description provided for @combatNumbersMaxHp.
+  ///
+  /// In en, this message translates to:
+  /// **'Max HP'**
+  String get combatNumbersMaxHp;
+
+  /// No description provided for @sheetDefensesResistance.
+  ///
+  /// In en, this message translates to:
+  /// **'Resistance: {type}'**
+  String sheetDefensesResistance(String type);
+
+  /// No description provided for @sheetDefensesImmunity.
+  ///
+  /// In en, this message translates to:
+  /// **'Immunity: {type}'**
+  String sheetDefensesImmunity(String type);
+
+  /// No description provided for @sheetDefensesConditionImmunity.
+  ///
+  /// In en, this message translates to:
+  /// **'Immune to {condition}'**
+  String sheetDefensesConditionImmunity(String condition);
+
+  /// No description provided for @sheetDefensesLostSave.
+  ///
+  /// In en, this message translates to:
+  /// **'No proficiency: {ability} saving throw'**
+  String sheetDefensesLostSave(String ability);
+
+  /// No description provided for @sheetDefensesLostSkill.
+  ///
+  /// In en, this message translates to:
+  /// **'No proficiency: {skill}'**
+  String sheetDefensesLostSkill(String skill);
+
+  /// No description provided for @abilitiesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a row to roll · hold for advantage or disadvantage'**
+  String get abilitiesHint;
+
+  /// No description provided for @abilitiesHintBreakdown.
+  ///
+  /// In en, this message translates to:
+  /// **'breakdown'**
+  String get abilitiesHintBreakdown;
+
+  /// No description provided for @abilitiesBreakdownOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Breakdown: {name}'**
+  String abilitiesBreakdownOf(String name);
+
+  /// No description provided for @abilitiesScorePart.
+  ///
+  /// In en, this message translates to:
+  /// **'{ability} {score}'**
+  String abilitiesScorePart(String ability, int score);
 
   /// No description provided for @attacksTitle.
   ///
@@ -8085,84 +8193,6 @@ abstract class Dnd5eLocalizations {
   /// **'{ability} saving throw'**
   String sheetSaveRoll(String ability);
 
-  /// No description provided for @sheetSummaryAbilities.
-  ///
-  /// In en, this message translates to:
-  /// **'Abilities'**
-  String get sheetSummaryAbilities;
-
-  /// No description provided for @sheetSummaryCombat.
-  ///
-  /// In en, this message translates to:
-  /// **'Combat'**
-  String get sheetSummaryCombat;
-
-  /// No description provided for @sheetSummaryArmorClass.
-  ///
-  /// In en, this message translates to:
-  /// **'AC'**
-  String get sheetSummaryArmorClass;
-
-  /// No description provided for @sheetSummaryInitiative.
-  ///
-  /// In en, this message translates to:
-  /// **'Initiative'**
-  String get sheetSummaryInitiative;
-
-  /// No description provided for @sheetSummarySpeed.
-  ///
-  /// In en, this message translates to:
-  /// **'Speed'**
-  String get sheetSummarySpeed;
-
-  /// No description provided for @sheetSummaryMaxHp.
-  ///
-  /// In en, this message translates to:
-  /// **'Max HP'**
-  String get sheetSummaryMaxHp;
-
-  /// No description provided for @sheetSummaryPassivePerception.
-  ///
-  /// In en, this message translates to:
-  /// **'Passive Perception'**
-  String get sheetSummaryPassivePerception;
-
-  /// No description provided for @sheetSummaryProficiency.
-  ///
-  /// In en, this message translates to:
-  /// **'Proficiency'**
-  String get sheetSummaryProficiency;
-
-  /// No description provided for @sheetSummaryCurrentHp.
-  ///
-  /// In en, this message translates to:
-  /// **'Current HP'**
-  String get sheetSummaryCurrentHp;
-
-  /// No description provided for @sheetSummaryTempHp.
-  ///
-  /// In en, this message translates to:
-  /// **'Temporary HP'**
-  String get sheetSummaryTempHp;
-
-  /// No description provided for @sheetSummaryInspiration.
-  ///
-  /// In en, this message translates to:
-  /// **'Inspiration'**
-  String get sheetSummaryInspiration;
-
-  /// No description provided for @sheetSummaryYes.
-  ///
-  /// In en, this message translates to:
-  /// **'Yes'**
-  String get sheetSummaryYes;
-
-  /// No description provided for @sheetSummaryNo.
-  ///
-  /// In en, this message translates to:
-  /// **'No'**
-  String get sheetSummaryNo;
-
   /// No description provided for @sheetSummaryHeightWeight.
   ///
   /// In en, this message translates to:
@@ -8175,23 +8205,11 @@ abstract class Dnd5eLocalizations {
   /// **'Size'**
   String get sheetSummarySize;
 
-  /// No description provided for @sheetSummaryClassDc.
-  ///
-  /// In en, this message translates to:
-  /// **'Class DC'**
-  String get sheetSummaryClassDc;
-
   /// No description provided for @sheetSummaryCompanion.
   ///
   /// In en, this message translates to:
   /// **'Animal companion'**
   String get sheetSummaryCompanion;
-
-  /// No description provided for @sheetSummarySaves.
-  ///
-  /// In en, this message translates to:
-  /// **'Saving throws'**
-  String get sheetSummarySaves;
 
   /// No description provided for @sheetSummaryItemEffects.
   ///
@@ -8204,36 +8222,6 @@ abstract class Dnd5eLocalizations {
   /// In en, this message translates to:
   /// **'Defenses'**
   String get sheetDefensesTitle;
-
-  /// No description provided for @sheetDefensesResistances.
-  ///
-  /// In en, this message translates to:
-  /// **'Resistances'**
-  String get sheetDefensesResistances;
-
-  /// No description provided for @sheetDefensesImmunities.
-  ///
-  /// In en, this message translates to:
-  /// **'Immunities'**
-  String get sheetDefensesImmunities;
-
-  /// No description provided for @sheetDefensesConditions.
-  ///
-  /// In en, this message translates to:
-  /// **'Condition immunities'**
-  String get sheetDefensesConditions;
-
-  /// No description provided for @sheetDefensesLostSaves.
-  ///
-  /// In en, this message translates to:
-  /// **'No saving throw proficiency'**
-  String get sheetDefensesLostSaves;
-
-  /// No description provided for @sheetDefensesLostSkills.
-  ///
-  /// In en, this message translates to:
-  /// **'No skill proficiency'**
-  String get sheetDefensesLostSkills;
 
   /// No description provided for @sheetInvalidNoticePack.
   ///
@@ -8283,29 +8271,11 @@ abstract class Dnd5eLocalizations {
   /// **'{name} DC'**
   String sheetBreathDcTitle(String name);
 
-  /// No description provided for @sheetSkillsTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Skills'**
-  String get sheetSkillsTitle;
-
-  /// No description provided for @sheetSkillsHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Tap to roll; long-press for advantage or disadvantage.'**
-  String get sheetSkillsHint;
-
   /// No description provided for @sheetSkillsPassives.
   ///
   /// In en, this message translates to:
   /// **'Passives'**
   String get sheetSkillsPassives;
-
-  /// No description provided for @sheetSkillsPerception.
-  ///
-  /// In en, this message translates to:
-  /// **'Perception'**
-  String get sheetSkillsPerception;
 
   /// No description provided for @sheetSkillsInvestigation.
   ///
@@ -9051,22 +9021,16 @@ abstract class Dnd5eLocalizations {
   /// **'Sent to the DM for approval'**
   String get sheetEditorSentToDm;
 
-  /// No description provided for @dnd5eTabSummary.
+  /// No description provided for @dnd5eTabAbilities.
   ///
   /// In en, this message translates to:
-  /// **'Summary'**
-  String get dnd5eTabSummary;
-
-  /// No description provided for @dnd5eTabSkills.
-  ///
-  /// In en, this message translates to:
-  /// **'Skills'**
-  String get dnd5eTabSkills;
+  /// **'Abilities'**
+  String get dnd5eTabAbilities;
 
   /// No description provided for @dnd5eTabTraits.
   ///
   /// In en, this message translates to:
-  /// **'Traits'**
+  /// **'Features'**
   String get dnd5eTabTraits;
 
   /// No description provided for @dnd5eTabSpells.

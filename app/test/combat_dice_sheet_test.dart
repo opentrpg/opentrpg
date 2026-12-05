@@ -15,18 +15,17 @@ void main() {
       await pumpCombat(tester, characters: repoCombat(), startInCombat: false, face: 14);
 
       await tapCombat(tester, 'save-str');
-      expect(find.text('Strength saving throw'), findsOneWidget);
+      expect(find.text('Strength saving throw'), findsWidgets);
       expect(tester.widget<Text>(find.byKey(const Key('dice-result-total'))).data, '19');
       await tester.tapAt(const Offset(10, 10));
       await tester.pumpAndSettle();
 
-      await tapCombat(tester, 'ability-dex');
-      expect(find.text('Dexterity check'), findsOneWidget);
+      await tapCombat(tester, 'check-dex');
+      expect(find.text('Dexterity check'), findsWidgets);
       expect(tester.widget<Text>(find.byKey(const Key('dice-result-total'))).data, '16');
       await tester.tapAt(const Offset(10, 10));
       await tester.pumpAndSettle();
 
-      await openDetailTab(tester, 'tab-skills');
       await tapCombat(tester, 'skill-athletics');
       expect(find.text('Athletics'), findsWidgets);
       expect(tester.widget<Text>(find.byKey(const Key('dice-result-total'))).data, '19');

@@ -102,7 +102,7 @@ void main() {
     expect(find.text('Remove companion'), findsNothing);
   });
   testWidgets('the sheet also offers choosing a companion', (tester) async {
-    await pumpCompanion(tester, characters: repoCompanion(), tab: 'summary');
+    await pumpCompanion(tester, characters: repoCompanion());
 
     expect(find.text('Animal companion'), findsWidgets);
     expect(find.byKey(const Key('companion-choose')), findsOneWidget);

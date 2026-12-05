@@ -13,13 +13,16 @@ class BigNumber extends StatelessWidget {
 
   final Color? color;
 
-  static TextStyle valueStyle(BuildContext context) => AppTypography.numeric.copyWith(
-    fontSize: context.styleTokens.numberSize,
-    fontWeight: FontWeight.w700,
-    fontVariations: const [FontVariation.weight(700)],
-    height: 1.0,
-    color: context.tokens.bone,
-  );
+  static const compactScale = 0.6;
+
+  static TextStyle valueStyle(BuildContext context, {bool compact = false}) =>
+      AppTypography.numeric.copyWith(
+        fontSize: context.styleTokens.numberSize * (compact ? compactScale : 1),
+        fontWeight: FontWeight.w700,
+        fontVariations: const [FontVariation.weight(700)],
+        height: 1.0,
+        color: context.tokens.bone,
+      );
 
   @override
   Widget build(BuildContext context) {

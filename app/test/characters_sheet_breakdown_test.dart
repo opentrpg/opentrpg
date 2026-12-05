@@ -5,6 +5,11 @@ import 'helpers/app_pump.dart';
 import 'helpers/character_fakes.dart';
 import 'characters_fixtures.dart';
 
+Future<void> _openStatus(WidgetTester tester) async {
+  await tapAndSettle(tester, find.byKey(const Key('tab-combat')));
+  await tapAndSettle(tester, find.byKey(const Key('combat-tab-status')));
+}
+
 void main() {
   group('detailed sheet', () {
     testWidgets('tapping a value opens the breakdown with its parts and total', (tester) async {
@@ -43,6 +48,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.byKey(const Key('breakdown-sheet')), findsNothing);
 
+      await _openStatus(tester);
       await tapAndSettle(tester, find.byKey(const Key('stat-armorClass')));
       expect(find.byKey(const Key('breakdown-sheet')), findsOneWidget);
       expect(find.text('Ajuste manual: bendición'), findsOneWidget);
@@ -73,13 +79,17 @@ void main() {
 
       expect(find.byKey(const Key('stat-mark-ability.dex')), findsOneWidget);
       expect(find.byKey(const Key('stat-mark-ability.str')), findsNothing);
-      expect(find.text('Guantes ágiles: +3 Dexterity'), findsOneWidget);
 
       await tester.tap(find.byKey(const Key('stat-ability.dex')));
       await tester.pumpAndSettle();
       expect(find.text('Guantes ágiles'), findsOneWidget);
       expect(find.text('+3'), findsWidgets);
       expect(tester.widget<Text>(find.byKey(const Key('breakdown-total'))).data, '15');
+      await tester.tapAt(const Offset(10, 10));
+      await tester.pumpAndSettle();
+
+      await openDetailTab(tester, 'tab-traits');
+      expect(find.text('Guantes ágiles: +3 Dexterity'), findsOneWidget);
     });
 
     testWidgets('saves, skills and speed also have a breakdown', (tester) async {
@@ -102,23 +112,25 @@ void main() {
       );
       await pumpCharactersApp(tester, characters: repository, location: '/characters/ch1');
 
-      await tapAndSettle(tester, find.byKey(const Key('stat-save.str')));
+      await tapAndSettle(tester, find.byKey(const Key('save-str-info')));
       expect(find.text('Strength saving throw'), findsWidgets);
       expect(find.text('Competencia'), findsOneWidget);
       expect(tester.widget<Text>(find.byKey(const Key('breakdown-total'))).data, '+5');
       await tester.tapAt(const Offset(10, 10));
       await tester.pumpAndSettle();
 
-      await tapAndSettle(tester, find.byKey(const Key('stat-speed')));
-      expect(tester.widget<Text>(find.byKey(const Key('breakdown-total'))).data, '30 ft');
+      await tester.ensureVisible(find.byKey(const Key('skill-stealth')));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('stat-mark-skill.stealth')), findsOneWidget);
+      await tapAndSettle(tester, find.byKey(const Key('skill-stealth-info')));
+      expect(find.text('Botas élficas'), findsOneWidget);
+      expect(tester.widget<Text>(find.byKey(const Key('breakdown-total'))).data, '+2');
       await tester.tapAt(const Offset(10, 10));
       await tester.pumpAndSettle();
 
-      await openDetailTab(tester, 'tab-skills');
-      expect(find.byKey(const Key('stat-mark-skill.stealth')), findsOneWidget);
-      await tapAndSettle(tester, find.byKey(const Key('stat-skill.stealth')));
-      expect(find.text('Botas élficas'), findsOneWidget);
-      expect(tester.widget<Text>(find.byKey(const Key('breakdown-total'))).data, '+2');
+      await _openStatus(tester);
+      await tapAndSettle(tester, find.byKey(const Key('stat-speed')));
+      expect(tester.widget<Text>(find.byKey(const Key('breakdown-total'))).data, '30 ft');
     });
 
     testWidgets('subclass feature modifiers appear in the breakdown', (tester) async {
@@ -134,6 +146,7 @@ void main() {
       final repository = FakeCharactersRepository(characters: [json]);
       await pumpCharactersApp(tester, characters: repository, location: '/characters/ch1');
 
+      await _openStatus(tester);
       await tapAndSettle(tester, find.byKey(const Key('stat-speed')));
       expect(find.text('Pies ligeros (nivel 3)'), findsOneWidget);
       expect(tester.widget<Text>(find.byKey(const Key('breakdown-total'))).data, '40 ft');

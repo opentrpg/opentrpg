@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart' hide Page;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:opentrpg_dnd5e/characters/models.dart';
-import 'package:opentrpg_dnd5e/characters/ui/summary_tab.dart';
+import 'package:opentrpg_dnd5e/characters/ui/invalid_choices_notice.dart';
 
 import 'first_class_choices_fixtures.dart';
 import 'pending_sequence_fixtures.dart';
@@ -52,7 +52,7 @@ void main() {
     final character = CharacterDetail.fromJson(sequenceCharacter(invalid: [invalid]));
     await tester.pumpWidget(
       MaterialApp(
-        home: Scaffold(body: SummaryTab(character: character)),
+        home: Scaffold(body: InvalidChoicesNotice(character: character)),
       ),
     );
     expect(find.text('There are choices whose linked choice changed'), findsOneWidget);

@@ -54,7 +54,7 @@ Future<void> _pump(
       ],
       child: MaterialApp(
         theme: AppTheme.light(),
-        home: Scaffold(body: SkillsTab(character: character)),
+        home: Scaffold(body: AbilitiesTab(character: character)),
       ),
     ),
   );

@@ -88,8 +88,8 @@ void main() {
       expect(chipCombat('concentration-chip'), findsOneWidget);
       expect(chipCombat('condition-poisoned'), findsOneWidget);
       expect(
-        tester.getBottomLeft(find.byKey(const Key('combat-conditions'))).dy,
-        lessThanOrEqualTo(tester.getTopLeft(find.byKey(const Key('combat-stats-grid'))).dy),
+        tester.getTopLeft(find.byKey(const Key('combat-conditions'))).dy,
+        greaterThanOrEqualTo(tester.getBottomLeft(find.byKey(const Key('combat-numbers'))).dy),
       );
     });
 

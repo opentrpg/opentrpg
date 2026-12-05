@@ -11,21 +11,20 @@ void main() {
     IconButton button(WidgetTester tester, String key) =>
         tester.widget<IconButton>(find.byKey(Key(key)));
 
-    testWidgets('a base campaign shows inspiration as yes/no', (tester) async {
+    String value(WidgetTester tester) =>
+        tester.widget<Text>(find.byKey(const Key('inspiration-value'))).data!;
+
+    testWidgets('a base campaign shows its one inspiration point or a dash', (tester) async {
       final repo = repoCombat();
       await pumpCombat(tester, characters: repo, role: CampaignRole.dm);
       await openCombatSection(tester, 'status');
 
-      final pip = tester.widget<Icon>(find.byKey(const Key('inspiration-value')));
-      expect(pip.icon, Icons.circle);
+      expect(value(tester), '1');
       expect(button(tester, 'inspiration-plus').onPressed, isNull);
 
       await tapCombat(tester, 'inspiration-minus');
       expect(repo.combatPatches.last.inspirationPoints, 0);
-      expect(
-        tester.widget<Icon>(find.byKey(const Key('inspiration-value'))).icon,
-        Icons.circle_outlined,
-      );
+      expect(value(tester), '—');
       expect(button(tester, 'inspiration-plus').onPressed, isNotNull);
     });
 
@@ -33,12 +32,11 @@ void main() {
       final repo = repoCombat(inspirationMax: 2);
       await pumpCombat(tester, characters: repo, role: CampaignRole.dm);
       await openCombatSection(tester, 'status');
-      String value() => tester.widget<Text>(find.byKey(const Key('inspiration-value'))).data!;
-      expect(value(), '1');
+      expect(value(tester), '1');
 
       await tapCombat(tester, 'inspiration-plus');
       expect(repo.combatPatches.last.inspirationPoints, 2);
-      expect(value(), '2');
+      expect(value(tester), '2');
       expect(button(tester, 'inspiration-plus').onPressed, isNull);
     });
   });

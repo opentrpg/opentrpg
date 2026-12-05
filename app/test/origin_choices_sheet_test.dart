@@ -2,7 +2,8 @@ import 'package:material_ui/material_ui.dart' hide Page;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:opentrpg_core/core/theme/app_theme.dart';
 import 'package:opentrpg_dnd5e/characters/models.dart';
-import 'package:opentrpg_dnd5e/characters/ui/character_tabs.dart';
+import 'package:opentrpg_dnd5e/characters/ui/breath_weapon_card.dart';
+import 'package:opentrpg_dnd5e/characters/ui/combat/combat_defenses.dart';
 import 'package:opentrpg_dnd5e/characters/ui/level_up/character_choices_section.dart';
 
 import 'helpers/character_fakes.dart';
@@ -45,17 +46,19 @@ void main() {
       await tester.pumpWidget(
         MaterialApp(
           theme: AppTheme.light(),
-          home: Scaffold(body: SummaryTab(character: c)),
+          home: Scaffold(
+            body: ListView(
+              children: [
+                CombatDefensesGroup(sheet: c.sheet),
+                BreathWeaponCard(character: c),
+              ],
+            ),
+          ),
         ),
       );
-      await tester.scrollUntilVisible(
-        find.byKey(const Key('breath-weapon')),
-        300,
-        scrollable: find.byType(Scrollable).first,
-      );
       expect(find.byKey(const Key('resistance-fire')), findsOneWidget);
-      expect(find.text('fuego · Linaje dracónico (rojo)'), findsOneWidget);
-      expect(find.text('veneno · Resistencia enana'), findsOneWidget);
+      expect(find.text('Resistance: fuego · Linaje dracónico (rojo)'), findsOneWidget);
+      expect(find.text('Resistance: veneno · Resistencia enana'), findsOneWidget);
       expect(find.text('Aliento'), findsOneWidget);
       expect(
         find.text('2d6 fuego damage · cono de 15 pies · Dexterity saving throw'),
@@ -77,10 +80,18 @@ void main() {
       await tester.pumpWidget(
         MaterialApp(
           theme: AppTheme.light(),
-          home: Scaffold(body: SummaryTab(character: c)),
+          home: Scaffold(
+            body: ListView(
+              children: [
+                CombatDefensesGroup(sheet: c.sheet),
+                if (c.sheet.breathWeapon != null) BreathWeaponCard(character: c),
+              ],
+            ),
+          ),
         ),
       );
-      expect(find.byKey(const Key('resistances')), findsNothing);
+      expect(find.byKey(const Key('defenses')), findsNothing);
+      expect(find.byKey(const Key('resistance-fire')), findsNothing);
       expect(find.byKey(const Key('breath-weapon')), findsNothing);
     });
 

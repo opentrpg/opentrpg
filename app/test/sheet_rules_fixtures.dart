@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart' hide Page;
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:opentrpg_core/core/theme/app_theme.dart';
 import 'package:opentrpg_dnd5e/characters/models.dart';
@@ -23,9 +24,11 @@ Future<void> pumpSheetTab(WidgetTester tester, Widget tab) async {
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
   await tester.pumpWidget(
-    MaterialApp(
-      theme: AppTheme.light(),
-      home: Scaffold(body: tab),
+    ProviderScope(
+      child: MaterialApp(
+        theme: AppTheme.light(),
+        home: Scaffold(body: tab),
+      ),
     ),
   );
   await tester.pumpAndSettle();

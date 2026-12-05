@@ -524,6 +524,26 @@ what is spent in the turn (pools, counters, casting paying hit points), what is 
 - **Hit points as payment.** Casting paying hit points shows its cost in `blood` and confirms in the
   same sheet ("HP 31 → 21 · uses 4 → 3", Cast) before spending anything.
 
+## Number tiles
+
+Combat numbers (Status in Combat) are a grid of tiles inside one card (`NumberTileGrid`), split by
+`rune` dividers: three columns on the phone, up to six when wide, a short last row left empty. Each
+tile (`NumberTile`) stacks its own icon (muted; `arcane` for spell DCs and attacks, `old-gold` for
+inspiration while there is some), the value in the style's number figure at 60 % of `BigNumber`, and
+a short label under it. A tap on a tile opens its breakdown; a tile may carry one corner action
+(roll initiative) or a footer of controls (spend or give inspiration). A value that does not apply
+shows "—".
+
+## Roll rows
+
+The Abilities tab is one card per ability: the name with its icon, the score (`BigNumber` figure at
+60 %, with its breakdown) and the modifier muted, then one row per roll: the check, the saving throw
+and that ability's skills. A row is a 48 dp target: a proficiency dot (filled `ember` for
+proficient, double ring for expertise, empty `edge` ring for none), the name, the modifier, an info
+button that opens the breakdown and the `dice` icon. Tap rolls d20 plus the modifier with the
+virtual dice; a long press asks for advantage or disadvantage first. A muted hint opens the tab and
+the dot legend closes it.
+
 ## Hit points header
 
 On phones the header is one line of hit points (the current figure a `BigNumber`) and one

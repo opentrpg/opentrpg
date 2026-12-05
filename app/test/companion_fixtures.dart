@@ -97,7 +97,7 @@ Future<void> pumpCompanion(
   required FakeCharactersRepository characters,
   FakeCatalogRepository? catalog,
   CampaignRole role = CampaignRole.player,
-  String tab = 'combat',
+  String tab = 'traits',
 }) async {
   SharedPreferences.setMockInitialValues({
     'character.ch1.tab': tab,

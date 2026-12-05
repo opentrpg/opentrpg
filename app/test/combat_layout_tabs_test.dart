@@ -23,12 +23,12 @@ void main() {
           reason: section,
         );
         expect(
-          find.descendant(of: header, matching: find.byKey(const Key('combat-stats-grid'))),
+          find.descendant(of: header, matching: find.byKey(const Key('combat-numbers'))),
           findsNothing,
           reason: section,
         );
         expect(
-          find.byKey(const Key('combat-stats-grid')),
+          find.byKey(const Key('combat-numbers')),
           section == 'status' ? findsOneWidget : findsNothing,
           reason: section,
         );
@@ -99,7 +99,7 @@ void main() {
       await tester.pumpWidget(const SizedBox());
       await layoutPump(tester, characters: layoutRepo(), prefs: prefs);
       expect(layoutSelected(tester, 'status'), isTrue);
-      expect(find.byKey(const Key('combat-stats-grid')), findsOneWidget);
+      expect(find.byKey(const Key('combat-numbers')), findsOneWidget);
     });
 
     testWidgets('a tab without content loses its chip and goes back to Actions', (tester) async {

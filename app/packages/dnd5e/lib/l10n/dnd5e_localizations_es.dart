@@ -3496,28 +3496,10 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   String get combatStatusConditions => 'Condiciones';
 
   @override
-  String get combatStatusTitle => 'Estado';
-
-  @override
-  String get combatStatusArmorClass => 'Clase de Armadura';
-
-  @override
   String get combatStatusInitiative => 'Iniciativa';
 
   @override
   String get combatStatusRollInitiative => 'Tirar iniciativa';
-
-  @override
-  String get combatStatusSpeed => 'Velocidad';
-
-  @override
-  String get combatStatusPassivePerception => 'Percepción pasiva';
-
-  @override
-  String get combatStatusProficiencyBonus => 'Bonificador de competencia';
-
-  @override
-  String get combatStatusInspiration => 'Inspiración';
 
   @override
   String get combatStatusInspirationRemove => 'Quitar un punto de inspiración';
@@ -3526,11 +3508,105 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   String get combatStatusInspirationGive => 'Dar un punto de inspiración';
 
   @override
-  String get combatStatusInspirationSpend => 'Gastar: ventaja';
+  String get combatStatusInspirationSpend => 'Gastar';
 
   @override
   String get combatStatusInspirationSpent =>
       'Inspiración gastada: tu próxima tirada va con ventaja.';
+
+  @override
+  String get combatNumbersTitle => 'Números de combate';
+
+  @override
+  String get combatNumbersArmorClass => 'CA';
+
+  @override
+  String get combatNumbersInitiative => 'Iniciativa';
+
+  @override
+  String get combatNumbersSpeedFeet => 'Velocidad (pies)';
+
+  @override
+  String get combatNumbersSpeedMeters => 'Velocidad (m)';
+
+  @override
+  String combatNumbersModeFeet(String mode) {
+    return '$mode (pies)';
+  }
+
+  @override
+  String combatNumbersModeMeters(String mode) {
+    return '$mode (m)';
+  }
+
+  @override
+  String get combatNumbersSpellDc => 'CD de salvación de conjuros';
+
+  @override
+  String combatNumbersSpellDcOf(String source) {
+    return 'CD de salvación de conjuros · $source';
+  }
+
+  @override
+  String get combatNumbersSpellAttack => 'Ataque de conjuros (cuerpo a cuerpo y a distancia)';
+
+  @override
+  String combatNumbersSpellAttackOf(String source) {
+    return 'Ataque de conjuros · $source';
+  }
+
+  @override
+  String get combatNumbersPassivePerception => 'Percepción pasiva';
+
+  @override
+  String get combatNumbersProficiency => 'Competencia';
+
+  @override
+  String get combatNumbersInspiration => 'Inspiración';
+
+  @override
+  String get combatNumbersMaxHp => 'PG máx';
+
+  @override
+  String sheetDefensesResistance(String type) {
+    return 'Resistencia: $type';
+  }
+
+  @override
+  String sheetDefensesImmunity(String type) {
+    return 'Inmunidad: $type';
+  }
+
+  @override
+  String sheetDefensesConditionImmunity(String condition) {
+    return 'Inmune a $condition';
+  }
+
+  @override
+  String sheetDefensesLostSave(String ability) {
+    return 'Sin competencia: salvación de $ability';
+  }
+
+  @override
+  String sheetDefensesLostSkill(String skill) {
+    return 'Sin competencia: $skill';
+  }
+
+  @override
+  String get abilitiesHint => 'Toca una fila para tirar · mantén pulsado para ventaja o desventaja';
+
+  @override
+  String get abilitiesHintBreakdown => 'desglose';
+
+  @override
+  String abilitiesBreakdownOf(String name) {
+    return 'Desglose: $name';
+  }
+
+  @override
+  String abilitiesScorePart(String ability, int score) {
+    return '$ability $score';
+  }
 
   @override
   String get attacksTitle => 'Ataques';
@@ -5034,79 +5110,19 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   }
 
   @override
-  String get sheetSummaryAbilities => 'Características';
-
-  @override
-  String get sheetSummaryCombat => 'Combate';
-
-  @override
-  String get sheetSummaryArmorClass => 'CA';
-
-  @override
-  String get sheetSummaryInitiative => 'Iniciativa';
-
-  @override
-  String get sheetSummarySpeed => 'Velocidad';
-
-  @override
-  String get sheetSummaryMaxHp => 'PG máx';
-
-  @override
-  String get sheetSummaryPassivePerception => 'Percepción pasiva';
-
-  @override
-  String get sheetSummaryProficiency => 'Competencia';
-
-  @override
-  String get sheetSummaryCurrentHp => 'PG actuales';
-
-  @override
-  String get sheetSummaryTempHp => 'PG temporales';
-
-  @override
-  String get sheetSummaryInspiration => 'Inspiración';
-
-  @override
-  String get sheetSummaryYes => 'Sí';
-
-  @override
-  String get sheetSummaryNo => 'No';
-
-  @override
   String get sheetSummaryHeightWeight => 'Altura y peso';
 
   @override
   String get sheetSummarySize => 'Tamaño';
 
   @override
-  String get sheetSummaryClassDc => 'CD de clase';
-
-  @override
   String get sheetSummaryCompanion => 'Compañero animal';
-
-  @override
-  String get sheetSummarySaves => 'Salvaciones';
 
   @override
   String get sheetSummaryItemEffects => 'Efectos de objetos';
 
   @override
   String get sheetDefensesTitle => 'Defensas';
-
-  @override
-  String get sheetDefensesResistances => 'Resistencias';
-
-  @override
-  String get sheetDefensesImmunities => 'Inmunidades';
-
-  @override
-  String get sheetDefensesConditions => 'Inmune a estados';
-
-  @override
-  String get sheetDefensesLostSaves => 'Sin competencia en salvación';
-
-  @override
-  String get sheetDefensesLostSkills => 'Sin competencia en habilidad';
 
   @override
   String get sheetInvalidNoticePack => 'Hay elecciones de un paquete desactivado';
@@ -5140,16 +5156,7 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   }
 
   @override
-  String get sheetSkillsTitle => 'Habilidades';
-
-  @override
-  String get sheetSkillsHint => 'Toca para tirar; mantén pulsado para ventaja o desventaja.';
-
-  @override
   String get sheetSkillsPassives => 'Pasivas';
-
-  @override
-  String get sheetSkillsPerception => 'Percepción';
 
   @override
   String get sheetSkillsInvestigation => 'Investigación';
@@ -5601,10 +5608,7 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   String get sheetEditorSentToDm => 'Enviado al DM para aprobación';
 
   @override
-  String get dnd5eTabSummary => 'Resumen';
-
-  @override
-  String get dnd5eTabSkills => 'Habilidades';
+  String get dnd5eTabAbilities => 'Características';
 
   @override
   String get dnd5eTabTraits => 'Rasgos';

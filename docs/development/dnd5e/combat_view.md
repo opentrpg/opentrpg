@@ -7,7 +7,7 @@
 - Tabs (`CombatSection`, keyed `combat-tab-<section>`): Actions (the class panels first, since
   what the class spends goes on top, then the limited uses no panel shows, the entity's group,
   attacks and castable spells), Spells (slots, spells by level, class rows, "Prepare spells"),
-  Status (conditions, counters, the six stats, inspiration), More (companions, consumables or
+  Status (conditions, counters, combat numbers, defenses), More (companions, consumables or
   combat items, class reminders, rests). A section with nothing to show loses its tab
   (`combatSectionsOf`). There is no resources tab: every limited use is shown once, in its panel
   block or as a row of Actions.
@@ -21,6 +21,18 @@
   character directly and may restore automatic resources. `inSession` is the player's own view of
   "My session": the granted level on top, combat items instead of quick consumables, no rests, and
   a dark vignette at 0 hit points.
+
+## Status tab
+- Order: conditions, counters, combat numbers, defenses.
+- `CombatNumbersGroup`: a `NumberTileGrid` of AC, initiative (its corner rolls it), speed and every
+  extra speed in the units setting, one spell save DC and one spell attack per spellcasting entry
+  (labelled with the class only when there are several; none without spellcasting), the class save
+  DCs, passive Perception, proficiency, inspiration, attacks per action (above 1) and maximum hit
+  points. A tile with a breakdown opens it on tap.
+- Inspiration shows its points or "—" in `old-gold` when there are some; the player spends from the
+  tile and the DM gives or removes with − / + (`CombatInspirationTile`).
+- `CombatDefensesGroup`: one chip per resistance, immunity, condition immunity and lost saving throw
+  or skill proficiency, its source after a middle dot; hidden when there are none.
 
 ## Shared pieces
 - `CombatActionRow`: icon, name with its action cost chip and spend, a subtitle clamped to three
@@ -138,7 +150,7 @@
   while the feature has `spellChannel`; with `excludeTouch` it is left out of spells whose range
   starts with "Touch". It only marks the spell; nothing is computed from it.
 
-- Counters (`CountersGroup`, `counter_row.dart`) sit in Status above the stats: value over the maximum, a bar with a mark
+- Counters (`CountersGroup`, `counter_row.dart`) sit in Status between the conditions and the combat numbers: value over the maximum, a bar with a mark
   per threshold (`AmountMeter` with `marks:`), the active row labels and the reset rule; +/− and
   the set dialog send `PUT …/counters/{key}`. After a damage roll the attack row offers "Add to <counter>" when some
   counter counts damage dealt, and the HP block shows a "Prevented" field only when one counts

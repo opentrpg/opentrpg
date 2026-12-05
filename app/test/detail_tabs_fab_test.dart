@@ -43,14 +43,7 @@ void main() {
     expect(tester.getRect(entry).bottom, lessThanOrEqualTo(fab.top));
   });
 
-  for (final tab in [
-    'tab-summary',
-    'tab-skills',
-    'tab-traits',
-    'tab-spells',
-    'tab-inventory',
-    'tab-notes',
-  ]) {
+  for (final tab in ['tab-abilities', 'tab-traits', 'tab-spells', 'tab-inventory', 'tab-notes']) {
     testWidgets('the $tab list ends above the dice button', (tester) async {
       await pumpRealApp(
         tester,
@@ -75,7 +68,9 @@ void main() {
     });
   }
 
-  testWidgets('at 1.3x on 400 dp the Summary abilities do not overflow', (tester) async {
+  testWidgets('at 1.3x on 400 dp the ability cards and combat numbers do not overflow', (
+    tester,
+  ) async {
     tester.platformDispatcher.textScaleFactorTestValue = 1.3;
     addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
     await pumpRealApp(
@@ -84,8 +79,17 @@ void main() {
       size: const Size(400, 860),
       fakes: AppFakes(characters: FakeCharactersRepository(characters: [_character()])),
     );
-    await openDetailTab(tester, 'tab-summary');
+    await openDetailTab(tester, 'tab-abilities');
     expect(find.byKey(const Key('ability-str')), findsOneWidget);
+    await tester.ensureVisible(find.byKey(const Key('skill-athletics')));
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+
+    await tester.tap(find.byKey(const Key('tab-combat')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('combat-tab-status')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('combat-numbers')), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 }

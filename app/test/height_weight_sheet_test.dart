@@ -6,7 +6,7 @@ import 'height_weight_fixtures.dart';
 
 void main() {
   group('sheet', () {
-    testWidgets('the summary shows the height and weight line', (tester) async {
+    testWidgets('the features show the height and weight line', (tester) async {
       await pumpHeightWeight(
         tester,
         location: '/characters/ch1',
@@ -14,9 +14,9 @@ void main() {
           {...makeCharacterJson(status: 'Active'), 'heightInches': 67, 'weightPounds': 165},
         ],
       );
-      await tapHeightWeight(tester, find.byKey(const Key('tab-summary')));
+      await tapHeightWeight(tester, find.byKey(const Key('tab-traits')));
 
-      expect(find.byKey(const Key('summary-height-weight')), findsOneWidget);
+      expect(find.byKey(const Key('features-height-weight')), findsOneWidget);
       expect(
         find.textContaining('5\' 7" (170 cm) · 165 lb (75 kg)', findRichText: true),
         findsOneWidget,

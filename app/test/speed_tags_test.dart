@@ -2,7 +2,7 @@ import 'package:material_ui/material_ui.dart' hide Page;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:opentrpg_dnd5e/catalog/data/beast_models.dart';
 import 'package:opentrpg_dnd5e/characters/data/companion/companion_character.dart';
-import 'package:opentrpg_dnd5e/characters/ui/character_tabs.dart';
+import 'package:opentrpg_dnd5e/characters/ui/combat/combat_numbers.dart';
 import 'package:opentrpg_dnd5e/l10n/dnd5e_l10n.dart';
 
 import 'sheet_rules_fixtures.dart';
@@ -56,11 +56,11 @@ void main() {
           },
         },
       );
-      await pumpSheetTab(tester, SummaryTab(character: c));
+      await pumpSheetTab(tester, CombatNumbersGroup(character: c, canEdit: false, isDm: false));
 
-      expect(find.byKey(const Key('tile-speed-fly')), findsOneWidget);
-      expect(find.text('Fly (hover)'), findsOneWidget);
-      expect(find.text('Swim'), findsOneWidget);
+      expect(find.byKey(const Key('combat-speed-fly')), findsOneWidget);
+      expect(find.text('Fly (hover) (ft)'), findsOneWidget);
+      expect(find.text('Swim (ft)'), findsOneWidget);
     });
   });
 }
