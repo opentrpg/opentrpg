@@ -3,7 +3,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../catalog/data/catalog_controllers.dart';
 import '../../../catalog/data/models.dart' hide Page;
+import '../../../catalog/domain/equipment_names.dart';
 import '../../../catalog/ui/catalog_detail_links.dart';
+import '../../../i18n/glossary.dart' show capitalizeFirst;
 import '../../../l10n/dnd5e_l10n.dart';
 import '../../data/character_wizard_controller.dart';
 import 'wizard_widgets.dart';
@@ -32,7 +34,7 @@ class EquipmentCategoryPickerPage extends ConsumerWidget {
     return Scaffold(
       key: const Key('equipment-category-picker'),
       appBar: AppBar(
-        title: Text(pick.name),
+        title: Text(capitalizeFirst(equipmentCategoryName(pick))),
         actions: [
           TextButton(
             key: const Key('equipment-category-done'),
@@ -78,7 +80,7 @@ class EquipmentCategoryPickerPage extends ConsumerWidget {
                     for (final item in items)
                       ListTile(
                         key: Key('equipment-category-item-${item.index}'),
-                        title: Text(item.name),
+                        title: Text(equipmentCategoryItemName(item)),
                         onTap: () => controller.toggleCategoryItem(pickKey, pick.choose, item),
                         trailing: Row(
                           mainAxisSize: MainAxisSize.min,

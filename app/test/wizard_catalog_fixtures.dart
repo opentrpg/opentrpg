@@ -4,7 +4,11 @@ import 'grant_group_fixtures.dart';
 import 'helpers/catalog_fakes.dart';
 import 'wizard_equipment_fixtures.dart';
 
-FakeCatalogRepository wizardCatalog({bool structured = false}) => FakeCatalogRepository(
+FakeCatalogRepository wizardCatalog({
+  bool structured = false,
+  StartingEquipment? backgroundEquipment,
+  Map<String, EquipmentCategory> extraCategories = const {},
+}) => FakeCatalogRepository(
   classList: const [
     ClassSummary(index: 'cleric', name: 'Cleric', hitDie: 8, isSpellcaster: true),
     ClassSummary(index: 'fighter', name: 'Fighter', hitDie: 10),
@@ -104,7 +108,7 @@ FakeCatalogRepository wizardCatalog({bool structured = false}) => FakeCatalogRep
       name: 'Acolyte',
       choices: OriginChoiceSpec.fromJson(acolyteChoicesJson),
       startingEquipmentText: 'A holy symbol and a prayer book.',
-      startingEquipment: structured ? acolyteStartingEquipment : null,
+      startingEquipment: backgroundEquipment ?? (structured ? acolyteStartingEquipment : null),
       featureName: 'Shelter of the Faithful',
       featureDescription: const ['You command the respect of those who share your faith.'],
     ),
@@ -125,8 +129,9 @@ FakeCatalogRepository wizardCatalog({bool structured = false}) => FakeCatalogRep
       description: ['Standard; Script: Elvish'],
     ),
   ],
-  equipmentCategories: const {
-    'martial-weapons': EquipmentCategory(
+  equipmentCategories: {
+    ...extraCategories,
+    'martial-weapons': const EquipmentCategory(
       index: 'martial-weapons',
       name: 'Martial Weapons',
       items: [

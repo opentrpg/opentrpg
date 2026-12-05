@@ -41,6 +41,7 @@ Future<WizardSetup> pumpWizard(
   Size size = const Size(800, 2400),
   List<AbilityScoreMethod> methods = const [],
   CampaignRules? rules,
+  FakeCatalogRepository? catalog,
 }) async {
   final characters = FakeCharactersRepository(isDm: role.isAtLeastDm);
   if (rules != null) characters.campaignRulesById['c1'] = rules;
@@ -53,7 +54,7 @@ Future<WizardSetup> pumpWizard(
       campaigns: FakeCampaignsRepository(campaigns: [makeCampaign(myRole: role)]),
       characters: characters,
       inventory: inventory,
-      catalog: wizardCatalog(structured: structured)..abilityScoreMethodList = methods,
+      catalog: (catalog ?? wizardCatalog(structured: structured))..abilityScoreMethodList = methods,
       campaignItems: FakeCampaignItemsRepository(
         srd: [
           makeItem(id: 'dagger', name: 'Dagger', cost: 200),

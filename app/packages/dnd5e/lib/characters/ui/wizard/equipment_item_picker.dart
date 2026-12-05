@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:opentrpg_core/core/ui/app_message.dart';
 import 'package:opentrpg_core/features/items/ui/item_search_list.dart';
 
+import '../../../catalog/domain/equipment_names.dart';
 import '../../../l10n/dnd5e_l10n.dart';
 import '../../data/character_wizard_controller.dart';
 
@@ -34,10 +35,9 @@ class EquipmentItemPickerPage extends ConsumerWidget {
       body: ItemSearchList(
         campaignId: args.campaignId,
         onSelected: (item) {
-          ref
-              .read(characterWizardControllerProvider(args).notifier)
-              .addEquipment(item.id, item.name);
-          showAppMessage(context, l.wizardEquipmentAdded(item.name));
+          final name = summaryItemName(item);
+          ref.read(characterWizardControllerProvider(args).notifier).addEquipment(item.id, name);
+          showAppMessage(context, l.wizardEquipmentAdded(name));
         },
       ),
     );

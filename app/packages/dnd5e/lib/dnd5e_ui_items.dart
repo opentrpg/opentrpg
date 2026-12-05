@@ -13,6 +13,7 @@ import 'catalog/data/catalog_controllers.dart' show itemDetailProvider;
 import 'catalog/data/catalog_repository.dart';
 import 'catalog/data/models.dart' show Dnd5eItemSummary;
 import 'catalog/domain/catalog_format.dart' show rarityLabel;
+import 'catalog/domain/equipment_names.dart';
 import 'catalog/ui/catalog_link_navigation.dart';
 import 'characters/domain/entity_slot_fit.dart' show installedInOf;
 import 'dnd5e_item_filters.dart';
@@ -54,15 +55,11 @@ mixin Dnd5eItemsUi on GameSystemUi {
   @override
   String itemDisplayName(String name, {String? index, Map<String, dynamic>? raw}) {
     final rawIndex = raw?['index'];
-    final key = index ?? (rawIndex is String ? rawIndex : null);
-    final magic = glossaryTerm(GlossaryGroup.magicItems, index: key, name: name) != null;
-    return elementTerm(
-      magic ? GlossaryGroup.magicItems : GlossaryGroup.items,
+    return itemTerm(
       name,
-      index: key,
+      index: index ?? (rawIndex is String ? rawIndex : null),
       contentLanguage: raw == null ? null : contentLanguageOf(raw),
       original: ContentOriginal.fromJson(raw?['original']),
-      capitalize: true,
     );
   }
 

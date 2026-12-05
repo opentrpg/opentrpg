@@ -1,11 +1,10 @@
 import '../../../catalog/data/models.dart' hide Page;
+import '../../../catalog/domain/equipment_names.dart';
 import '../../../i18n/glossary.dart';
 import '../../../i18n/spanish_phrases.dart';
 import '../../../l10n/dnd5e_l10n.dart';
 
-String equipmentItemName(StartingItem item) => item.originalName != null
-    ? item.name
-    : localizedTerm(GlossaryGroup.items, item.name, index: item.item, capitalize: true);
+export '../../../catalog/domain/equipment_names.dart';
 
 String equipmentQtyName(StartingItem item) =>
     item.quantity > 1 ? '${item.quantity} × ${equipmentItemName(item)}' : equipmentItemName(item);
@@ -60,6 +59,3 @@ String equipmentChoiceHeading(Dnd5eLocalizations l, StartingEquipmentChoice choi
   ];
   return l.wizardEquipmentOr(parts.sublist(0, parts.length - 1).join(', '), parts.last);
 }
-
-String equipmentCategoryName(StartingCategoryPick pick) =>
-    localizedTerm(GlossaryGroup.equipmentCategories, pick.name, index: pick.category);

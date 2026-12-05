@@ -68,6 +68,19 @@ const glossaryEquipmentCategories = {
   'holy-symbols': 'símbolos sagrados',
   'arcane-foci': 'canalizadores arcanos',
   'druidic-foci': 'canalizadores druídicos',
+  'adventuring-gear': 'equipo de aventurero',
+  'standard-gear': 'equipo estándar',
+  'tools': 'herramientas',
+  'artisans-tools': 'herramientas de artesano',
+  'gaming-sets': 'juegos',
+  'other-tools': 'otras herramientas',
+  'kits': 'kits',
+  'equipment-packs': 'paquetes de equipo',
+  'mounts-and-vehicles': 'monturas y vehículos',
+  'mounts-and-other-animals': 'monturas y otros animales',
+  'tack-harness-and-drawn-vehicles': 'arreos, arneses y vehículos de tiro',
+  'land-vehicles': 'vehículos terrestres',
+  'waterborne-vehicles': 'vehículos acuáticos',
 };
 
 const glossaryCategorySingulars = {
@@ -89,6 +102,12 @@ const glossaryCategorySingulars = {
   'holy-symbols': 'símbolo sagrado',
   'arcane-foci': 'canalizador arcano',
   'druidic-foci': 'canalizador druídico',
+  'tools': 'herramienta',
+  'artisans-tools': 'herramienta de artesano',
+  'gaming-sets': 'juego',
+  'other-tools': 'herramienta',
+  'kits': 'kit',
+  'equipment-packs': 'paquete de equipo',
 };
 
 const glossaryHitPointModes = {'roll': 'Tirar el dado de golpe', 'fixed': 'Valor fijo'};

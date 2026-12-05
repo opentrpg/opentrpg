@@ -124,16 +124,7 @@ class EquipmentOptionCard extends StatelessWidget {
                                       equipmentCategoryName(option.categories[k]),
                                     )
                                   : l.wizardEquipmentPicked(
-                                      picks[k]
-                                          .map(
-                                            (e) => localizedTerm(
-                                              GlossaryGroup.items,
-                                              e.name,
-                                              index: e.index,
-                                              capitalize: true,
-                                            ),
-                                          )
-                                          .join(', '),
+                                      picks[k].map(equipmentCategoryItemName).join(', '),
                                       picks[k].length,
                                       option.categories[k].choose,
                                     ),

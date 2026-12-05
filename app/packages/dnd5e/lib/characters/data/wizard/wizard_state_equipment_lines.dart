@@ -1,4 +1,5 @@
 import '../../../catalog/data/models.dart' show StartingItem;
+import '../../../catalog/domain/equipment_names.dart';
 import '../../domain/device_l10n.dart';
 import 'wizard_enums.dart';
 import 'wizard_state.dart';
@@ -55,11 +56,11 @@ extension WizardStateEquipmentLines on WizardState {
       final contents = i.contents;
       if (contents != null && contents.isNotEmpty && contents.every((c) => c.templateId != null)) {
         for (final c in contents) {
-          add(c.templateId, c.name, c.quantity * i.quantity);
+          add(c.templateId, equipmentItemName(c), c.quantity * i.quantity);
         }
         return;
       }
-      add(i.templateId, i.name, i.quantity);
+      add(i.templateId, equipmentItemName(i), i.quantity);
     }
 
     if (equipmentMode == EquipmentMode.kit && from(EquipmentOrigin.characterClass)) {
@@ -77,7 +78,7 @@ extension WizardStateEquipmentLines on WizardState {
         option.items.forEach(addItem);
         for (var k = 0; k < option.categories.length; k++) {
           for (final i in picks[categoryPickKey(c, o, k)] ?? const []) {
-            add(i.templateId, i.name, 1);
+            add(i.templateId, equipmentCategoryItemName(i), 1);
           }
         }
       }
