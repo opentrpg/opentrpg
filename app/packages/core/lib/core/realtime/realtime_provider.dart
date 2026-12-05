@@ -4,6 +4,8 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../alerts/session_alerts.dart';
+import '../projector/table_projector.dart';
+import 'app_visibility.dart';
 import '../auth/auth_controller.dart';
 import '../auth/auth_state.dart';
 import '../auth/session_end.dart';
@@ -16,6 +18,7 @@ import 'realtime_hub.dart';
 import 'realtime_hub_provider.dart';
 import 'realtime_state.dart';
 
+export 'app_visibility.dart';
 export 'background_connection.dart';
 export 'live_connection.dart';
 export 'realtime_hub_provider.dart';
@@ -66,7 +69,7 @@ class CampaignRealtime extends Notifier<RealtimeState> {
     _link = link;
     final events = link.hub.events.listen((event) => _onEvent(link, event));
     final statuses = link.hub.statusChanges.listen((status) => _onStatus(link, status));
-    final lifecycle = AppLifecycleListener(onResume: _refreshStaleMaps);
+    final lifecycle = AppLifecycleListener(onShow: _refreshStaleMaps, onResume: _refreshStaleMaps);
     ref.onDispose(() {
       lifecycle.dispose();
       link.alive = false;
@@ -169,11 +172,17 @@ class CampaignRealtime extends Notifier<RealtimeState> {
 
   void _onEvent(_Connection link, CampaignEvent event) {
     if (!link.alive || !event.isFor(campaignId)) return;
-    if ((event is MapUpdated || event is MapFogUpdated) && !ref.read(appInForegroundProvider)()) {
+    if ((event is MapUpdated || event is MapFogUpdated) && _mapsWait()) {
       _mapsStale = true;
       return;
     }
     _refresher.handle(event);
+  }
+
+  bool _mapsWait() {
+    if (ref.read(appVisibleProvider)()) return false;
+    final table = ref.read(tableProjectorProvider);
+    return !table.open || table.live == null;
   }
 
   void _refreshStaleMaps() {

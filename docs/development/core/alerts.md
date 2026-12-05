@@ -148,8 +148,10 @@ still fire. No screen or setting of its own: it follows the Table alerts switch.
   replays what was missed or sends `sync.gap` (full refresh), see [realtime](realtime.md).
 - Nothing stops the hub on pause. The resume after more than 30 s hidden still restarts it
   (`AppResumeWatcher` -> `networkGeneration`).
-- While not in the foreground, `map.updated` and `map.fog.updated` only mark the maps stale; they
-  are refetched on resume. Every other event refreshes as before.
+- While the app is hidden or paused (`appVisibleProvider`; an unfocused desktop window is still
+  visible) and the table shows no live map, `map.updated` and `map.fog.updated` only mark the maps
+  stale; they are refetched when the app shows again. Every other event refreshes as before. The
+  alerts keep their own foreground rule above.
 - The service cannot be started from the background (Android 12+); it is started on entering the
   campaign, while the app is visible. Android 13+ without `POST_NOTIFICATIONS`: the service still
   runs, but its notification only appears in the Task Manager, not in the drawer.

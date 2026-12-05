@@ -5,6 +5,7 @@ import 'package:opentrpg_core/core/alerts/session_alerts.dart';
 import 'package:opentrpg_core/core/auth/auth_controller.dart';
 import 'package:opentrpg_core/core/auth/auth_state.dart';
 import 'package:opentrpg_core/core/network/connectivity.dart';
+import 'package:opentrpg_core/core/projector/table_projector.dart';
 import 'package:opentrpg_core/core/realtime/realtime_provider.dart';
 import 'package:opentrpg_core/features/maps/data/maps_controllers.dart';
 import 'package:opentrpg_core/features/maps/data/maps_repository.dart';
@@ -13,6 +14,7 @@ import '../helpers/content_fakes.dart';
 import '../helpers/fake_realtime_hub.dart';
 import '../helpers/fakes.dart';
 import '../helpers/network_change_helpers.dart';
+import '../helpers/projector_fakes.dart';
 
 void main() {
   late bool foreground;
@@ -31,6 +33,7 @@ void main() {
         realtimeHubProvider.overrideWithValue(hub),
         mapsRepositoryProvider.overrideWithValue(maps),
         appInForegroundProvider.overrideWithValue(() => foreground),
+        projectorOutputProvider.overrideWithValue(FakeProjectorOutput()),
       ],
     );
     addTearDown(container.dispose);
@@ -55,26 +58,51 @@ void main() {
     expect(await requests(tester), 2);
   });
 
-  testWidgets('in the background map events wait for the app to resume', (tester) async {
+  void moveTo(WidgetTester tester, List<AppLifecycleState> states) {
+    for (final state in states) {
+      tester.binding.handleAppLifecycleStateChanged(state);
+    }
+  }
+
+  const hide = [AppLifecycleState.inactive, AppLifecycleState.hidden];
+  const show = [AppLifecycleState.inactive, AppLifecycleState.resumed];
+
+  testWidgets('an unfocused window refetches map events at once', (tester) async {
     await setUpMaps(tester);
     foreground = false;
+    moveTo(tester, [AppLifecycleState.inactive]);
+    addTearDown(() => moveTo(tester, [AppLifecycleState.resumed]));
+
+    hub.emitJson({'type': 'map.fog.updated', 'campaignId': 'c1', 'entityId': 'm1'});
+
+    expect(await requests(tester), 2);
+  });
+
+  testWidgets('a hidden app refetches map events at once while the table shows a map', (
+    tester,
+  ) async {
+    await setUpMaps(tester);
+    await container.read(tableProjectorProvider.notifier).bringToTable(tableScene());
+    foreground = false;
+    moveTo(tester, hide);
+    addTearDown(() => moveTo(tester, show));
+
+    hub.emitJson({'type': 'map.updated', 'campaignId': 'c1', 'entityId': 'm1'});
+
+    expect(await requests(tester), 2);
+  });
+
+  testWidgets('in the background map events wait for the app to show again', (tester) async {
+    await setUpMaps(tester);
+    foreground = false;
+    moveTo(tester, [...hide, AppLifecycleState.paused]);
 
     hub.emitJson({'type': 'map.updated', 'campaignId': 'c1', 'entityId': 'm1'});
     hub.emitJson({'type': 'map.fog.updated', 'campaignId': 'c1', 'entityId': 'm1'});
     expect(await requests(tester), 1);
 
-    foreground = true;
-    for (final state in [
-      AppLifecycleState.inactive,
-      AppLifecycleState.hidden,
-      AppLifecycleState.paused,
-      AppLifecycleState.hidden,
-      AppLifecycleState.inactive,
-      AppLifecycleState.resumed,
-    ]) {
-      tester.binding.handleAppLifecycleStateChanged(state);
-    }
-
+    moveTo(tester, [AppLifecycleState.hidden, AppLifecycleState.inactive]);
     expect(await requests(tester), 2);
+    moveTo(tester, [AppLifecycleState.resumed]);
   });
 }
