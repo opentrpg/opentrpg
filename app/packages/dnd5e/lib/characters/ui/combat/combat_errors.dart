@@ -1,19 +1,10 @@
-import 'dart:ui' show Locale, PlatformDispatcher;
-
 import 'package:material_ui/material_ui.dart';
 import 'package:opentrpg_core/core/network/api_error.dart';
 import 'package:opentrpg_core/core/ui/app_message.dart';
 import 'package:opentrpg_core/features/campaigns/ui/feedback.dart';
 
 import '../../../l10n/dnd5e_l10n.dart';
-
-Dnd5eLocalizations _deviceStrings() {
-  final device = PlatformDispatcher.instance.locale;
-  final supported = Dnd5eLocalizations.supportedLocales.any(
-    (l) => l.languageCode == device.languageCode,
-  );
-  return lookupDnd5eLocalizations(supported ? Locale(device.languageCode) : const Locale('en'));
-}
+import '../../domain/device_l10n.dart';
 
 String describeCombatError(
   Object error, {
@@ -22,7 +13,7 @@ String describeCombatError(
 }) {
   final base = describeCharacterError(error, byStatus: byStatus);
   if (base == networkErrorMessage) {
-    return (l ?? _deviceStrings()).combatOffline;
+    return (l ?? deviceDnd5eL10n()).combatOffline;
   }
   final detail = problemDetail(error);
   if (detail != null && !byStatus.containsKey(400)) return detail;

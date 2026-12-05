@@ -20,6 +20,12 @@
   `<pkg>_es.arb` the Spanish translation. `flutter gen-l10n` (configured in `l10n.yaml`) writes
   `CoreLocalizations` next to them.
 - Locale follows the device; English is the fallback (first of `supportedLocales`).
+- Text built without a `BuildContext` (controllers, models, notifications) uses `deviceLocale()`
+  (`l10n/device_locale.dart`), which resolves the device languages of the running binding with
+  the same rule as `MaterialApp` (`basicLocaleListResolution` over the supported locales), so it
+  always matches the UI: with `pt-BR, es` the UI and these texts are both Spanish. The D&D 5e
+  module does the same with `deviceDnd5eL10n()` (`appLocaleAmong`). No in-app language choice
+  exists; the server keeps the device language of the user only for emails.
 - Hosts pass the delegates of the systems they bring through
   `OpenTrpgApp(localizationsDelegates: ...)`.
 - Keys are grouped per screen: `<screen><Element>`.

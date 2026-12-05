@@ -28,8 +28,8 @@
   `alignmentLabel`, `overrideFieldLabel`, `conditionTitle`, `describePayload`,
   `describeHeightWeightTable`, `applyDeathSaveRoll`...).
 - Controllers and state objects have no context (wizard and level-up `validate`, activity log
-  titles, load errors): they resolve the catalog with `deviceDnd5eL10n()`, the platform locale
-  through `lookupDnd5eLocalizations`, English when unsupported. `describeChange` and
+  titles, load errors): they resolve the catalog with `deviceDnd5eL10n()`, the locale the app
+  resolves for its UI (`appLocaleAmong`, see the core network notes), English when unsupported. `describeChange` and
   `describeDnd5eChange` accept an optional `l` and use the device locale otherwise (the core
   calls them without one).
 - Typed height and weight errors use the core catalog (`measuresHeightLabel/Unit`,
