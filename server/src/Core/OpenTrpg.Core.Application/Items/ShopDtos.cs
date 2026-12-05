@@ -49,12 +49,21 @@ public sealed record TransactionDto(
     int Total,
     DateTimeOffset At)
 {
-    public static TransactionDto From(TransactionView view)
+    public string? ItemOriginalName { get; init; }
+
+    public string? ItemIndex { get; init; }
+
+    public static TransactionDto From(TransactionView view, ItemTemplate? template, ContentTexts texts)
     {
         var t = view.Transaction;
+        var name = template is null ? null : texts.For(template.Source, template.LocalizedJson).Named("name", template.Name);
         return new TransactionDto(
             t.Id, t.ShopId, view.ShopName, t.CharacterId, view.CharacterName, t.ActorUserId, view.ActorDisplayName,
-            t.Type.ToString(), t.ItemName, t.Quantity, t.Total, t.At);
+            t.Type.ToString(), name?.Name ?? t.ItemName, t.Quantity, t.Total, t.At)
+        {
+            ItemOriginalName = name?.OriginalName,
+            ItemIndex = template?.Index,
+        };
     }
 }
 

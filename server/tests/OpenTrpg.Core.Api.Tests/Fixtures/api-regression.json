@@ -52715,7 +52715,9 @@
         "itemName": "Espada de prueba",
         "quantity": 1,
         "total": 1800,
-        "at": "<time>"
+        "at": "<time>",
+        "itemOriginalName": null,
+        "itemIndex": null
       }
     }
   },
@@ -55010,7 +55012,9 @@
           "itemName": "Espada de prueba",
           "quantity": 1,
           "total": 1800,
-          "at": "<time>"
+          "at": "<time>",
+          "itemOriginalName": null,
+          "itemIndex": null
         }
       ],
       "total": 1,

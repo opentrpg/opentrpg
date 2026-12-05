@@ -89,6 +89,7 @@ public static partial class DependencyInjection
         services.AddScoped<BuyHandler>();
         services.AddScoped<SellHandler>();
         services.AddScoped<ListTransactionsHandler>();
+        services.AddScoped<TransactionReader>();
         services.AddScoped<StashSupport>();
         services.AddScoped<GetStashHandler>();
         services.AddScoped<AddStashItemHandler>();

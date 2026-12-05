@@ -60,6 +60,7 @@ public sealed class BuyHandler(
     TradeLoader loader,
     IItemTemplateRepository templates,
     ITransactionRepository transactions,
+    TransactionReader reader,
     InventoryReader inventory,
     InventoryHooks hooks,
     IUnitOfWork unitOfWork,
@@ -91,13 +92,14 @@ public sealed class BuyHandler(
         await TradeEvents.PublishAsync(notifier, shop, character, now, cancellationToken);
         return new TradeResultDto(
             await inventory.BuildAsync(character, cancellationToken),
-            await TradeEvents.ToDtoAsync(transactions, transaction, cancellationToken));
+            await reader.GetAsync(transaction.Id, cancellationToken));
     }
 }
 
 public sealed class SellHandler(
     TradeLoader loader,
     ITransactionRepository transactions,
+    TransactionReader reader,
     InventoryReader inventory,
     InventoryHooks hooks,
     CampaignSystems systems,
@@ -142,7 +144,7 @@ public sealed class SellHandler(
         await TradeEvents.PublishAsync(notifier, shop, character, now, cancellationToken);
         return new TradeResultDto(
             await inventory.BuildAsync(character, cancellationToken),
-            await TradeEvents.ToDtoAsync(transactions, transaction, cancellationToken));
+            await reader.GetAsync(transaction.Id, cancellationToken));
     }
 }
 
@@ -154,8 +156,6 @@ internal static class TradeEvents
         await notifier.NotifyAsync(new CampaignEvent(CampaignEventTypes.ShopUpdated, shop.CampaignId, null, shop.Id, now), cancellationToken);
     }
 
-    public static async Task<TransactionDto> ToDtoAsync(ITransactionRepository transactions, Transaction transaction, CancellationToken cancellationToken) =>
-        TransactionDto.From(await transactions.GetViewAsync(transaction.Id, cancellationToken) ?? throw new InvalidOperationException("Saved transaction not found."));
 }
 
 public sealed record ListTransactionsQuery(Guid? CharacterId, int? Page, int? PageSize);
@@ -172,7 +172,7 @@ public sealed class ListTransactionsQueryValidator : AbstractValidator<ListTrans
     }
 }
 
-public sealed class ListTransactionsHandler(ICampaignAccess access, ITransactionRepository transactions)
+public sealed class ListTransactionsHandler(ICampaignAccess access, ITransactionRepository transactions, TransactionReader reader)
 {
     public async Task<PagedResult<TransactionDto>> HandleAsync(Guid currentUserId, Guid campaignId, ListTransactionsQuery query, CancellationToken cancellationToken = default)
     {
@@ -188,7 +188,7 @@ public sealed class ListTransactionsHandler(ICampaignAccess access, ITransaction
             pageSize,
             cancellationToken);
         return new PagedResult<TransactionDto>(
-            items.Select(TransactionDto.From).ToList(),
+            await reader.ToDtosAsync(items, cancellationToken),
             total,
             page,
             pageSize);

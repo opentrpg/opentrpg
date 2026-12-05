@@ -152,7 +152,11 @@
   errors "already installed" and "not allowed in the slot") and the taken graft slot error name pack items
   in the request language.
 - Shop items and party stash items (`ShopItemDto.effective`, `PartyStashItemDto.item`) name pack items in
-  the request language the same way. Transactions keep the item name stored when they were recorded.
+  the request language the same way.
+- Transactions (`TransactionDto.itemName`) name the item through its stored template reference in the
+  request language (`TransactionReader`), with `itemOriginalName` when translated and `itemIndex` (the
+  template's catalog index) so the app's glossary translates SRD items. The stored name is the fallback
+  when the transaction has no reference (a name override, a money movement, a deleted template).
 - The catalog trinket table (`ListTrinketsHandler`) gives each item's name and description in the request
   language from its `localized`.
 - The attunement class error ("Only characters of these classes can attune…") names the classes in the
