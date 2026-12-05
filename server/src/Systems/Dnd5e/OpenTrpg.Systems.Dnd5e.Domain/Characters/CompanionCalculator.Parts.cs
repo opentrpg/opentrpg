@@ -40,8 +40,8 @@ public static partial class CompanionCalculator
 
             if (die.Count == 0)
             {
-                var (source, label) = CompanionTermLabels.Label(formula.Terms[i], context.ClassIndex, context.Variables.Ability);
-                builder.Add(source, label, int.TryParse(value.Terms[i].Value, out var number) ? number : 0);
+                var (source, label, ability) = CompanionTermLabels.Label(formula.Terms[i], context.ClassIndex, context.Variables.Ability);
+                builder.Add(source, label, int.TryParse(value.Terms[i].Value, out var number) ? number : 0, ability: ability);
             }
             else if (rolled is { } done && die.Index == dice[0].Index)
             {

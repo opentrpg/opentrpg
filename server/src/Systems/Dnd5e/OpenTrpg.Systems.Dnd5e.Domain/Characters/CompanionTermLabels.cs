@@ -12,21 +12,23 @@ public static class CompanionTermLabels
         ArgumentNullException.ThrowIfNull(value);
         for (var i = 0; i < formula.Terms.Count; i++)
         {
-            var (source, label) = Label(formula.Terms[i], classIndex, chosen);
-            builder.Add(source, label, int.TryParse(value.Terms[i].Value, out var number) ? number : 0);
+            var (source, label, ability) = Label(formula.Terms[i], classIndex, chosen);
+            builder.Add(source, label, int.TryParse(value.Terms[i].Value, out var number) ? number : 0, ability: ability);
         }
     }
 
-    public static (string Source, string Label) Label(FormulaTerm term, string classIndex, string? chosen = null)
+    public static (string Source, string Label, string? Ability) Label(FormulaTerm term, string classIndex, string? chosen = null)
     {
         ArgumentNullException.ThrowIfNull(term);
         var sign = term.Negative ? "-" : string.Empty;
         return term.Node switch
         {
-            FormulaNumber => (BreakdownSources.Feature, Strings.SheetCompanionFeatureBonusLabel),
-            FormulaName { Scope: FormulaScope.Owner } name => Owner(name.Name, classIndex, chosen) is var (source, label) ? (source, sign + label) : default,
-            FormulaName { Scope: FormulaScope.Self } name => (BreakdownSources.Base, sign + Self(name.Name, chosen)),
-            _ => (BreakdownSources.Feature, term.Negative ? $"-{term.Source}" : term.Source),
+            FormulaNumber => (BreakdownSources.Feature, Strings.SheetCompanionFeatureBonusLabel, null),
+            FormulaName { Scope: FormulaScope.Owner } name => Owner(name.Name, classIndex, chosen) is var (source, label)
+                ? (source, sign + label, source == BreakdownSources.Ability ? AbilityKey(name.Name, chosen) : null)
+                : default,
+            FormulaName { Scope: FormulaScope.Self } name => (BreakdownSources.Base, sign + Self(name.Name, chosen), null),
+            _ => (BreakdownSources.Feature, term.Negative ? $"-{term.Source}" : term.Source, null),
         };
     }
 
@@ -55,10 +57,14 @@ public static class CompanionTermLabels
         _ => name,
     };
 
-    private static string AbilityOf(string name, string? chosen)
+    private static string AbilityOf(string name, string? chosen) =>
+        AbilityKey(name, chosen) is { } key ? BreakdownLabels.Ability(key) : KeyOf(name, chosen);
+
+    private static string? AbilityKey(string name, string? chosen) => KeyOf(name, chosen) is var key && Abilities.IsValid(key) ? key : null;
+
+    private static string KeyOf(string name, string? chosen)
     {
         var key = name[(name.IndexOf(':', StringComparison.Ordinal) + 1)..];
-        key = key.StartsWith(FormulaVocabulary.ChoiceMarker, StringComparison.Ordinal) ? chosen ?? key : key;
-        return Abilities.IsValid(key) ? BreakdownLabels.Ability(key) : key;
+        return key.StartsWith(FormulaVocabulary.ChoiceMarker, StringComparison.Ordinal) ? chosen ?? key : key;
     }
 }

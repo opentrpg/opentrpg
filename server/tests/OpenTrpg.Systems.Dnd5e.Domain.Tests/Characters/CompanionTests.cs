@@ -54,6 +54,9 @@ public partial class CompanionTests
         Assert.Equal((5, "Character Wisdom"), (bite.AttackBonus!.Total, bite.AttackBonus.Parts[1].Label));
         Assert.Equal("2d4+4", bite.Damage[0].Dice);
         Assert.Equal((6, "2d4+5"), (arcane.AttackBonus!.Total, arcane.Damage[0].Dice));
+        Assert.Equal(("ability", "wis"), (bite.AttackBonus.Parts[1].Source, bite.AttackBonus.Parts[1].Ability));
+        Assert.Equal("int", arcane.AttackBonus.Parts[1].Ability);
+        Assert.Null(bite.AttackBonus.Parts[0].Ability);
     }
 
     [Fact]
