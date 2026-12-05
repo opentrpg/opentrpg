@@ -5,6 +5,7 @@ import 'package:opentrpg_core/core/theme/app_icon.dart';
 import '../../../catalog/data/catalog_controllers.dart';
 import '../../../catalog/domain/catalog_format.dart';
 import '../../../catalog/ui/catalog_detail_links.dart';
+import '../../../i18n/glossary.dart' show featureName;
 import '../../../l10n/dnd5e_l10n.dart';
 import '../../data/character_wizard_controller.dart';
 import '../../domain/class_theme.dart';
@@ -109,7 +110,11 @@ class WizardClassSummary extends StatelessWidget {
           Text(
             detail.subclassFlavor == null || detail.subclassFlavor!.isEmpty
                 ? l.wizardSubclass
-                : detail.subclassFlavor!,
+                : featureName(
+                    detail.subclassFlavor!,
+                    contentLanguage: detail.language,
+                    translated: detail.original != null,
+                  ),
             key: const Key('wizard-subclass-title'),
             style: theme.textTheme.titleSmall?.copyWith(
               color: state.showsErrorsOf(WizardStep.classChoice) && state.subclassIndex == null
