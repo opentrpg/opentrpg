@@ -67,4 +67,26 @@ void main() {
       });
     }
   }
+
+  for (final kind in AppStyleKind.values) {
+    testWidgets('in ${kind.name} the initiative tile is centred and its corner rolls', (
+      tester,
+    ) async {
+      await _pumpStatus(tester, kind, CampaignRole.player);
+      double offset(String tile, String text) =>
+          tester
+              .getCenter(find.descendant(of: find.byKey(Key(tile)), matching: find.text(text)))
+              .dx -
+          tester.getCenter(find.byKey(Key(tile))).dx;
+      expect(offset('combat-ac', '17').abs(), lessThan(1));
+      expect(offset('combat-initiative', '+2').abs(), lessThan(1));
+      expect(offset('combat-initiative', 'Initiative').abs(), lessThan(1));
+      final roll = tester.getRect(find.byKey(const Key('roll-initiative')));
+      expect(roll.width, greaterThanOrEqualTo(48));
+      expect(roll.height, greaterThanOrEqualTo(48));
+      await tester.tap(find.byKey(const Key('roll-initiative')));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('dice-result-total')), findsOneWidget);
+    });
+  }
 }

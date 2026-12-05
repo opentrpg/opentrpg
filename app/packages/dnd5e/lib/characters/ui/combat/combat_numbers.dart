@@ -70,7 +70,6 @@ class CombatNumbersGroup extends StatelessWidget {
               corner: IconButton(
                 key: const Key('roll-initiative'),
                 tooltip: l.combatStatusRollInitiative,
-                visualDensity: VisualDensity.compact,
                 onPressed: () => rollAndShow(
                   context,
                   d20Expression(sheet.initiative),

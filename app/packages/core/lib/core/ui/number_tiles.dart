@@ -171,7 +171,7 @@ class NumberTile extends StatelessWidget {
     if (cornerWidget == null) return body;
     return Stack(
       children: [
-        body,
+        SizedBox(width: double.infinity, child: body),
         Positioned(top: 0, right: 0, child: cornerWidget),
       ],
     );
