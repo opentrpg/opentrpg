@@ -2,8 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:opentrpg_core/features/characters/data/character_refresh.dart';
 import 'package:opentrpg_core/features/characters/data/characters_controller.dart';
 
-import '../../catalog/data/catalog_filters.dart' show watchCatalogScope;
-import '../../catalog/data/catalog_repository.dart';
+import '../../catalog/data/catalog_filters.dart' show watchCatalog, watchCatalogScope;
 import '../../catalog/data/models.dart' show SpellSummary;
 import '../data/retraining_models.dart';
 import '../dnd5e_characters_repository.dart';
@@ -15,7 +14,7 @@ final spellInfoProvider = FutureProvider.autoDispose.family<Map<String, SpellSum
   ref,
   key,
 ) async {
-  final catalog = ref.watch(catalogRepositoryProvider);
+  final catalog = watchCatalog(ref);
   final indexes = key.isEmpty ? const <String>[] : key.split(',');
   final found = await Future.wait(
     indexes.map((index) async {

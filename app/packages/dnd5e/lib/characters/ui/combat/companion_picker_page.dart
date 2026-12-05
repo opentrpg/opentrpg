@@ -5,7 +5,6 @@ import 'package:opentrpg_core/core/ui/source_chip.dart';
 
 import '../../../catalog/data/beast_models.dart';
 import '../../../catalog/data/catalog_controllers.dart';
-import '../../../catalog/data/catalog_repository.dart' show catalogRepositoryProvider;
 import '../../../catalog/ui/catalog_detail_links.dart';
 import '../../../l10n/dnd5e_l10n.dart';
 import '../../models.dart';
@@ -14,7 +13,7 @@ typedef CompanionCandidatesQuery = ({double maxCr, String? type});
 
 final companionCandidatesProvider = FutureProvider.autoDispose
     .family<List<BeastSummary>, CompanionCandidatesQuery>(
-      (ref, q) => ref.watch(catalogRepositoryProvider).creatures(maxCr: q.maxCr, type: q.type),
+      (ref, q) => watchCatalog(ref).creatures(maxCr: q.maxCr, type: q.type),
       retry: catalogNoRetry,
     );
 

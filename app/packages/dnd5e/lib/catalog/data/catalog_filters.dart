@@ -1,6 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:opentrpg_core/core/catalog/catalog_sources.dart';
 
+import 'catalog_repository.dart';
+
 const catalogPageSize = 50;
 
 Duration? catalogNoRetry(int retryCount, Object error) => null;
@@ -66,4 +68,9 @@ final itemGroupFilterProvider = NotifierProvider.autoDispose
 void watchCatalogScope(Ref ref, String? campaignId) {
   ref.watch(catalogRevisionProvider);
   if (campaignId != null) ref.watch(campaignCatalogRevisionProvider(campaignId));
+}
+
+CatalogRepository watchCatalog(Ref ref, [String? campaignId]) {
+  watchCatalogScope(ref, campaignId);
+  return ref.watch(catalogRepositoryProvider);
 }

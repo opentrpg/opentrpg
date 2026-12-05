@@ -9,7 +9,8 @@
   imported or deleted); `campaignCatalogRevisionProvider` per campaign when the packs the
   campaign enables change (its own save or the `campaign.updated` realtime event). The catalog
   providers of each system watch them and reload, so the core never knows the systems (D&D 5e:
-  `watchCatalogScope` in every catalog provider that takes a campaign).
+  every catalog provider, details and the sheet's spell names included, reads the repository
+  through `watchCatalog`, or calls `watchCatalogScope` itself).
 - The source list is kept alive (tiny, read by every chip); an error leaves the chips showing
   nothing instead of failing.
 - A compendium keeps its search text, its `CompendiumFilter` (`campaignOnly` narrows to the packs

@@ -68,7 +68,7 @@ final abilityScoreMethodsProvider = FutureProvider.autoDispose
     }, retry: catalogNoRetry);
 
 final ruleDetailProvider = FutureProvider.autoDispose.family<Rule, String>(
-  (ref, index) => ref.watch(catalogRepositoryProvider).rule(index),
+  (ref, index) => watchCatalog(ref).rule(index),
   retry: catalogNoRetry,
 );
 
@@ -104,19 +104,17 @@ final equipmentCategoryProvider = FutureProvider.autoDispose
     }, retry: catalogNoRetry);
 
 final rollTablesProvider = FutureProvider.autoDispose.family<List<RollTable>, String?>(
-  (ref, subclass) => ref.watch(catalogRepositoryProvider).rollTables(subclass: subclass),
+  (ref, subclass) => watchCatalog(ref).rollTables(subclass: subclass),
   retry: catalogNoRetry,
 );
 
 final beastsProvider = FutureProvider.autoDispose.family<List<BeastSummary>, BeastQuery>(
-  (ref, q) => ref
-      .watch(catalogRepositoryProvider)
-      .creatures(maxCr: q.maxCr, fly: q.fly, swim: q.swim, type: 'beast'),
+  (ref, q) => watchCatalog(ref).creatures(maxCr: q.maxCr, fly: q.fly, swim: q.swim, type: 'beast'),
   retry: catalogNoRetry,
 );
 
 final beastDetailProvider = FutureProvider.autoDispose.family<Beast, String>(
-  (ref, index) => ref.watch(catalogRepositoryProvider).creature(index),
+  (ref, index) => watchCatalog(ref).creature(index),
   retry: catalogNoRetry,
 );
 
@@ -129,7 +127,7 @@ final conditionsProvider = FutureProvider.autoDispose.family<List<Condition>, St
 }, retry: catalogNoRetry);
 
 final attributionProvider = FutureProvider.autoDispose<Attribution>(
-  (ref) => ref.watch(catalogRepositoryProvider).attribution(),
+  (ref) => watchCatalog(ref).attribution(),
   retry: catalogNoRetry,
 );
 
@@ -139,31 +137,31 @@ final attributionTextProvider = FutureProvider.autoDispose<String>(
 );
 
 final spellDetailProvider = FutureProvider.autoDispose.family<SpellDetail, String>(
-  (ref, index) => ref.watch(catalogRepositoryProvider).spellDetail(index),
+  (ref, index) => watchCatalog(ref).spellDetail(index),
   retry: catalogNoRetry,
 );
 
 final featureDetailProvider = FutureProvider.autoDispose.family<Feature, String>(
-  (ref, index) => ref.watch(catalogRepositoryProvider).feature(index),
+  (ref, index) => watchCatalog(ref).feature(index),
   retry: catalogNoRetry,
 );
 
 final itemDetailProvider = FutureProvider.autoDispose.family<ItemDetail, String>(
-  (ref, id) => ref.watch(catalogRepositoryProvider).itemDetail(id),
+  (ref, id) => watchCatalog(ref).itemDetail(id),
   retry: catalogNoRetry,
 );
 
 final classDetailProvider = FutureProvider.autoDispose.family<ClassDetail, String>(
-  (ref, index) => ref.watch(catalogRepositoryProvider).classDetail(index),
+  (ref, index) => watchCatalog(ref).classDetail(index),
   retry: catalogNoRetry,
 );
 
 final raceDetailProvider = FutureProvider.autoDispose.family<RaceDetail, String>(
-  (ref, index) => ref.watch(catalogRepositoryProvider).raceDetail(index),
+  (ref, index) => watchCatalog(ref).raceDetail(index),
   retry: catalogNoRetry,
 );
 
 final optionDetailProvider = FutureProvider.autoDispose.family<OptionDetail, String>(
-  (ref, index) => ref.watch(catalogRepositoryProvider).option(index),
+  (ref, index) => watchCatalog(ref).option(index),
   retry: catalogNoRetry,
 );
