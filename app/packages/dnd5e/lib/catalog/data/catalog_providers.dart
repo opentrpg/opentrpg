@@ -96,12 +96,12 @@ final creaturesProvider = FutureProvider.autoDispose.family<List<BeastSummary>, 
 }, retry: catalogNoRetry);
 
 final equipmentCategoryProvider = FutureProvider.autoDispose
-    .family<EquipmentCategory, ({String index, String? campaignId})>(
-      (ref, key) => ref
+    .family<EquipmentCategory, ({String index, String? campaignId})>((ref, key) {
+      watchCatalogScope(ref, key.campaignId);
+      return ref
           .watch(catalogRepositoryProvider)
-          .equipmentCategory(key.index, campaignId: key.campaignId),
-      retry: catalogNoRetry,
-    );
+          .equipmentCategory(key.index, campaignId: key.campaignId);
+    }, retry: catalogNoRetry);
 
 final rollTablesProvider = FutureProvider.autoDispose.family<List<RollTable>, String?>(
   (ref, subclass) => ref.watch(catalogRepositoryProvider).rollTables(subclass: subclass),
