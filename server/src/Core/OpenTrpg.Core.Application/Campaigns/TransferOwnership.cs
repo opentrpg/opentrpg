@@ -24,6 +24,7 @@ public sealed class TransferOwnershipHandler(
     IUserRepository users,
     CharacterOwnerRules ownerRules,
     IUnitOfWork unitOfWork,
+    ICampaignNotifier notifier,
     IDateTimeProvider clock)
 {
     public async Task<CampaignDto> HandleAsync(Guid currentUserId, Guid campaignId, TransferOwnershipRequest request, CancellationToken cancellationToken = default)
@@ -45,6 +46,7 @@ public sealed class TransferOwnershipHandler(
             clock.UtcNow);
         campaigns.AddOwnershipTransfer(transfer);
         await unitOfWork.SaveChangesAsync(cancellationToken);
+        await notifier.MembersUpdatedAsync(campaignId, clock.UtcNow, cancellationToken);
 
         var members = await campaigns.ListMembersAsync(campaignId, cancellationToken);
         return CampaignDto.From(campaign, members, currentUserId);

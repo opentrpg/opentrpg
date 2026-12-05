@@ -59,11 +59,13 @@ class CampaignDetailController extends AsyncNotifier<CampaignDetail> {
     ref.invalidate(campaignInvitationsProvider(id));
   }
 
-  Future<void> refreshMembers() => _reloadMembers();
-
-  Future<void> reload() async {
+  Future<bool> reload() async {
+    final before = state.value?.myRole;
     final detail = _remember(await _repository.get(id));
-    if (ref.mounted) state = AsyncData(detail);
+    if (!ref.mounted) return false;
+    state = AsyncData(detail);
+    _refreshList();
+    return before != null && before != detail.myRole;
   }
 
   Future<void> changeRole(String userId, CampaignRole role) async {

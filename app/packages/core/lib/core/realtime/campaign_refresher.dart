@@ -66,7 +66,7 @@ class CampaignRefresher {
       case MembersUpdated():
         ref.invalidate(campaignInvitationsProvider(campaignId));
         ref.invalidate(myInvitationsControllerProvider);
-        ref.read(campaignDetailControllerProvider(campaignId).notifier).refreshMembers();
+        unawaited(_reloadDetail());
       case MessageReceived() || MessageRead():
         ref.invalidate(messagesControllerProvider(campaignId));
         ref.invalidate(unreadMessagesCountProvider(campaignId));
@@ -97,10 +97,17 @@ class CampaignRefresher {
     }
   }
 
+  Future<void> _reloadDetail() async {
+    if (!ref.exists(campaignDetailControllerProvider(campaignId))) return;
+    final detail = ref.read(campaignDetailControllerProvider(campaignId).notifier);
+    final roleChanged = await detail.reload().catchError((Object _) => false);
+    if (roleChanged) refreshAll();
+  }
+
   void _refreshCampaign() {
     if (ref.exists(campaignDetailControllerProvider(campaignId))) {
       final reload = ref.read(campaignDetailControllerProvider(campaignId).notifier).reload();
-      unawaited(reload.catchError((Object _) {}));
+      unawaited(reload.catchError((Object _) => false));
     }
     ref.invalidate(campaignInvitationsProvider(campaignId));
     ref.invalidate(myInvitationsControllerProvider);

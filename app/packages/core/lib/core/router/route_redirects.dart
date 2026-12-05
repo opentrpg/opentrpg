@@ -45,9 +45,16 @@ String? campaignModeRedirect(CampaignRole? role, String location) {
   };
   if (segments.length == 2) return roleView;
   if (role == null) return null;
+  if (!role.isAtLeastDm && _dmOnly(segments.skip(2).toList())) return roleView;
   return switch (segments[2]) {
-    'dm' when !role.isAtLeastDm => roleView,
     'player' when role != CampaignRole.player => roleView,
     _ => null,
   };
 }
+
+bool _dmOnly(List<String> page) => switch (page) {
+  ['dm', ...] || ['table'] || ['content-setup'] || ['assign-characters'] => true,
+  ['lore', 'new'] || ['lore', _, 'edit'] => true,
+  ['sessions', 'new'] || ['sessions', _, 'edit' || 'summary'] => true,
+  _ => false,
+};

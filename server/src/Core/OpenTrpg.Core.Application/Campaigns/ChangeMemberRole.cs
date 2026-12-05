@@ -23,7 +23,9 @@ public sealed class ChangeMemberRoleHandler(
     ICampaignRepository campaigns,
     IUserRepository users,
     CharacterOwnerRules ownerRules,
-    IUnitOfWork unitOfWork)
+    IUnitOfWork unitOfWork,
+    ICampaignNotifier notifier,
+    IDateTimeProvider clock)
 {
     public async Task<MemberDto> HandleAsync(Guid currentUserId, Guid campaignId, Guid userId, ChangeMemberRoleRequest request, CancellationToken cancellationToken = default)
     {
@@ -42,6 +44,7 @@ public sealed class ChangeMemberRoleHandler(
         var user = await users.GetByIdAsync(userId, cancellationToken)
             ?? throw AppException.NotFound(Strings.UserNotFound);
         await unitOfWork.SaveChangesAsync(cancellationToken);
+        await notifier.MembersUpdatedAsync(campaignId, clock.UtcNow, cancellationToken);
 
         return new MemberDto(user.Id, user.DisplayName, user.Email, member.Role.ToString(), member.JoinedAt);
     }
