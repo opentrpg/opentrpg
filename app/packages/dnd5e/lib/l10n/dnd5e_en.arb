@@ -5741,9 +5741,13 @@
   "wizardControllerMissingFlaw": "the flaw",
   "wizardControllerMissingBackgroundDetail": "the background detail",
   "wizardControllerAnd": " and ",
-  "wizardControllerPersonalityIncomplete": "Incomplete personality: {list} missing. You can complete it later on the sheet.",
+  "wizardControllerPersonalityIncomplete": "{count, plural, =1{Incomplete personality: {list} missing. You can complete it later on the sheet.} other{Incomplete personality: {list} missing. You can complete it later on the sheet.}}",
   "@wizardControllerPersonalityIncomplete": {
+    "description": "count is 1 when a single singular item is missing (the ideal, one trait), otherwise 2.",
     "placeholders": {
+      "count": {
+        "type": "int"
+      },
       "list": {
         "type": "String"
       }

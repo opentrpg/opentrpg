@@ -15,7 +15,9 @@ equipment, spells and a review). A DM can preselect the owner (`ownerUserId`).
 - A step with nothing to choose (spells for a class that picks none at level 1, the origin
   choices while nothing asks) is neither shown nor counted, like in level-up: the rail and
   "Step N of M" cover only the steps that remain, and M follows the race, class and background.
-- The personality step is optional: leaving it incomplete only warns on "Next".
+- The personality step is optional: leaving it incomplete only warns on "Next". The warning
+  lists what is missing and agrees in number with it (`count` 1 for a single singular item such as
+  "the ideal" or "one trait", 2 otherwise: "falta el defecto", "faltan los rasgos").
 - A failed save of the origin choices is kept as the page error; validation errors are
   recomputed live. A failed creation shows the server's own explanation first and the generic
   text only when it gave none.

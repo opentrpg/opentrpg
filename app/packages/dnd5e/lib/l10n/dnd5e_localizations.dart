@@ -10678,11 +10678,11 @@ abstract class Dnd5eLocalizations {
   /// **' and '**
   String get wizardControllerAnd;
 
-  /// No description provided for @wizardControllerPersonalityIncomplete.
+  /// count is 1 when a single singular item is missing (the ideal, one trait), otherwise 2.
   ///
   /// In en, this message translates to:
-  /// **'Incomplete personality: {list} missing. You can complete it later on the sheet.'**
-  String wizardControllerPersonalityIncomplete(String list);
+  /// **'{count, plural, =1{Incomplete personality: {list} missing. You can complete it later on the sheet.} other{Incomplete personality: {list} missing. You can complete it later on the sheet.}}'**
+  String wizardControllerPersonalityIncomplete(int count, String list);
 
   /// No description provided for @wizardControllerEnterGoldRoll.
   ///

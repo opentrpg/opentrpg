@@ -6579,8 +6579,14 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   String get wizardControllerAnd => ' y ';
 
   @override
-  String wizardControllerPersonalityIncomplete(String list) {
-    return 'Personalidad incompleta: falta $list. Puedes completarla más tarde en la hoja.';
+  String wizardControllerPersonalityIncomplete(int count, String list) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Personalidad incompleta: faltan $list. Puedes completarla más tarde en la hoja.',
+      one: 'Personalidad incompleta: falta $list. Puedes completarla más tarde en la hoja.',
+    );
+    return '$_temp0';
   }
 
   @override

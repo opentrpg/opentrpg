@@ -1762,7 +1762,7 @@
   "wizardControllerMissingFlaw": "el defecto",
   "wizardControllerMissingBackgroundDetail": "el detalle del trasfondo",
   "wizardControllerAnd": " y ",
-  "wizardControllerPersonalityIncomplete": "Personalidad incompleta: falta {list}. Puedes completarla más tarde en la hoja.",
+  "wizardControllerPersonalityIncomplete": "{count, plural, =1{Personalidad incompleta: falta {list}. Puedes completarla más tarde en la hoja.} other{Personalidad incompleta: faltan {list}. Puedes completarla más tarde en la hoja.}}",
   "wizardControllerEnterGoldRoll": "Escribe el resultado de la tirada de oro",
   "wizardControllerGoldRange": "La tirada va de {min} a {max}",
   "wizardControllerCompleteEquipment": "Completa todas las elecciones de equipo",

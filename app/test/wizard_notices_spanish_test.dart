@@ -65,6 +65,7 @@ void main() {
     await wizardTap(tester, find.byKey(const Key('skill-perception')));
     await wizardNext(tester);
     final notice = es.wizardControllerPersonalityIncomplete(
+      2,
       '${es.wizardControllerMissingTraits}, ${es.wizardControllerMissingIdeal}, '
       '${es.wizardControllerMissingBond}${es.wizardControllerAnd}${es.wizardControllerMissingFlaw}',
     );

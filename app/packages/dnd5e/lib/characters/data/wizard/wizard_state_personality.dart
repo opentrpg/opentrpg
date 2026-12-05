@@ -49,7 +49,8 @@ extension WizardStatePersonality on WizardState {
     final list = missing.length == 1
         ? missing.single
         : '${missing.take(missing.length - 1).join(', ')}${l.wizardControllerAnd}${missing.last}';
-    return l.wizardControllerPersonalityIncomplete(list);
+    final plural = missing.length > 1 || traits == 2;
+    return l.wizardControllerPersonalityIncomplete(plural ? 2 : 1, list);
   }
 
   String? personalityText(PersonalityKind kind) {
