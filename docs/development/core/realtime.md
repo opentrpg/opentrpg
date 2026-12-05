@@ -68,7 +68,11 @@
   answered, so writes are enabled again.
 - A reconnection refreshes nothing by itself: the join replays what was missed. `SyncGap` runs
   `CampaignRefresher.refreshAll`, which also reloads the DM activity history and calls
-  `GameSystemUi.onRealtimeRefresh` (D&D 5e reloads the encounter).
+  `GameSystemUi.onRealtimeRefresh` (D&D 5e reloads the encounter). It covers what member and
+  invitation events would have refreshed: the campaign detail (name, role, members) is fetched
+  again in place (`CampaignDetailController.reload`, keeping the old value if it fails, so the
+  shell never flashes a loading or error state), and the campaign invitations, my invitations and
+  my campaigns are invalidated.
 - The first join has nothing to replay, so when it comes after a failed attempt or after the link
   started `offline` (the screens loaded while the hub was down, or from the offline cache on a cold
   start without network) it runs `refreshAll` too: a character sent for approval meanwhile

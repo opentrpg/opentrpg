@@ -84,6 +84,16 @@ class CampaignRefresher {
     }
   }
 
+  void _refreshCampaign() {
+    if (ref.exists(campaignDetailControllerProvider(campaignId))) {
+      final reload = ref.read(campaignDetailControllerProvider(campaignId).notifier).reload();
+      unawaited(reload.catchError((Object _) {}));
+    }
+    ref.invalidate(campaignInvitationsProvider(campaignId));
+    ref.invalidate(myInvitationsControllerProvider);
+    ref.invalidate(campaignsControllerProvider);
+  }
+
   void _refreshContentPacks() {
     ref.invalidate(campaignContentPacksControllerProvider(campaignId));
     ref.read(campaignCatalogRevisionProvider(campaignId).notifier).bump();
@@ -108,6 +118,7 @@ class CampaignRefresher {
   }
 
   void refreshAll() {
+    _refreshCampaign();
     _refreshCharacters(null);
     ref.invalidate(restRequestsControllerProvider(campaignId));
     ref.invalidate(shopsControllerProvider(campaignId));

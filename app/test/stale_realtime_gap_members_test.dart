@@ -25,7 +25,7 @@ class _CountingCampaigns extends FakeCampaignsRepository {
 }
 
 void main() {
-  group('stale-screens audit', () {
+  group('stale screens', () {
     testWidgets('a sync gap reloads the campaign members and name it may have missed', (
       tester,
     ) async {
@@ -44,5 +44,5 @@ void main() {
 
       expect(campaigns.detailReads, greaterThan(before));
     });
-  }, skip: 'stale-screens audit: SH-gap-members');
+  });
 }
