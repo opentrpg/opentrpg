@@ -9,7 +9,7 @@ import '../../../../l10n/core_localizations.dart';
 import '../../data/fog.dart';
 import '../../data/maps_controllers.dart';
 import '../../data/models.dart';
-import '../map_viewer_geometry.dart';
+import 'table_live_follower.dart';
 import 'fog_brush.dart';
 import 'stage_frame.dart';
 
@@ -40,9 +40,13 @@ class TableSync {
   Timer? _liveTimer;
   Timer? _viewTimer;
 
+  late final LiveMapViews _views = ref.read(liveMapViewsProvider.notifier);
+  bool _following = false;
+
   void dispose() {
     _liveTimer?.cancel();
     _viewTimer?.cancel();
+    if (_following) scheduleMicrotask(() => _views.follow(this, false));
   }
 
   Rect viewRect() {
@@ -86,36 +90,25 @@ class TableSync {
   }
 
   FogMask? _tableMask(MapDetail map, FogBrush brush) =>
-      brush.mask ??
-      lastFog()?.mask ??
-      (map.hasFog ? FogMask.filled(FogBrush.newMaskSide, map.aspectRatio, FogMask.covered) : null);
+      brush.mask ?? lastFog()?.mask ?? defaultTableMask(map);
 
-  List<TableScenePin> _pins(MapDetail map, FogMask? mask) => [
-    for (final pin in mapAsPlayersSee(map, mask).pins)
-      TableScenePin(
-        x: pin.x,
-        y: pin.y,
-        title: pin.title,
-        icon: pin.icon.apiValue,
-        color: pin.color,
-        labelOffsetX: pin.labelOffsetX,
-        labelOffsetY: pin.labelOffsetY,
-      ),
-  ];
+  List<TableScenePin> _pins(MapDetail map, FogMask? mask) => tableScenePins(map, mask);
 
-  String _signature(MapDetail map, FogBrush brush, FogMask? mask) {
-    String f(double v) => v.toStringAsFixed(3);
-    final pins = _pins(map, mask)
-        .map(
-          (p) =>
-              '${f(p.x)},${f(p.y)},${p.title},${p.icon},${p.color},'
-              '${p.labelOffsetX},${p.labelOffsetY}',
-        )
-        .join(';');
-    return [map.id, map.fogVersion, brush.edits, pins].join('|');
+  String _signature(MapDetail map, FogBrush brush, FogMask? mask) =>
+      tableSignature(map, brush.edits, _pins(map, mask));
+
+  void track(MapDetail? map, FogBrush? brush, FogMask? mask, {required bool shown}) {
+    final live = ref.read(tableProjectorProvider);
+    final following =
+        shown && map != null && brush != null && live.open && live.live?.mapId == map.id;
+    if (following != _following) {
+      _following = following;
+      scheduleMicrotask(() => _views.follow(this, following));
+    }
+    if (following) _followLive(map, brush, mask);
   }
 
-  void followLive(MapDetail map, FogBrush brush, FogMask? mask) {
+  void _followLive(MapDetail map, FogBrush brush, FogMask? mask) {
     final content = _signature(map, brush, mask);
     if (content == _sentContent || (_liveTimer?.isActive ?? false)) return;
     _liveTimer = Timer(const Duration(milliseconds: 250), () async {

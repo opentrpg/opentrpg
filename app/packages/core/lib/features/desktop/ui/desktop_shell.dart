@@ -8,6 +8,7 @@ import '../../../core/router/app_router.dart';
 import '../../../core/theme/tokens.dart';
 import '../../activity/dm_feed_overlay.dart';
 import '../../campaigns/data/campaigns_controller.dart';
+import '../../maps/ui/workbench/table_live_follower.dart';
 import '../data/desktop_workspace.dart';
 import 'desktop_sidebar.dart';
 import 'desktop_tab_router.dart';
@@ -23,6 +24,7 @@ class DesktopGate extends ConsumerWidget {
     if (!ref.watch(desktopUiProvider)) return child;
     final auth = ref.watch(authControllerProvider);
     if (auth is! AuthSignedIn) return child;
+    ref.listen(tableLiveFollowerProvider, (_, _) {});
     return DesktopShell(key: ValueKey(auth.user.id), userId: auth.user.id);
   }
 }

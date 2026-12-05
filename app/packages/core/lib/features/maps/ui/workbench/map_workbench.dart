@@ -141,9 +141,7 @@ class _MapWorkbenchState extends ConsumerState<MapWorkbench> {
         !projector.paused &&
         onTable != null &&
         onTable.mapId == map.id;
-    if (map != null && brush != null && projector.open && onTable?.mapId == map.id) {
-      _sync.followLive(map, brush, brush.mask ?? fog?.mask);
-    }
+    _sync.track(map, brush, brush?.mask ?? fog?.mask, shown: TickerMode.valuesOf(context).enabled);
     final framed = live && _sync.framedAsTable(onTable);
 
     return Scaffold(
