@@ -69,6 +69,8 @@ class ResourceRow extends ConsumerWidget {
         ResourceTiming.any => null,
         ResourceTiming.outOfTurn => ActionKind.other,
         ResourceTiming.reaction => ActionKind.reaction,
+        ResourceTiming.action => ActionKind.action,
+        ResourceTiming.bonusAction => ActionKind.bonusAction,
       },
       actionLabel: r.timing == ResourceTiming.outOfTurn ? l.resourceTimingOutOfTurn : null,
       cost: isPool ? null : '$remaining / ${r.max}',

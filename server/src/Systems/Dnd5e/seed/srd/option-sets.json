@@ -227,7 +227,8 @@
             "key": "bewitching-whispers",
             "name": "Bewitching Whispers",
             "max": 1,
-            "recharge": "LongRest"
+            "recharge": "LongRest",
+            "timing": "Action"
           }
         },
         {
@@ -305,7 +306,8 @@
             "key": "dreadful-word",
             "name": "Dreadful Word",
             "max": 1,
-            "recharge": "LongRest"
+            "recharge": "LongRest",
+            "timing": "Action"
           }
         },
         {
@@ -496,7 +498,8 @@
             "key": "mire-the-mind",
             "name": "Mire the Mind",
             "max": 1,
-            "recharge": "LongRest"
+            "recharge": "LongRest",
+            "timing": "Action"
           }
         },
         {
@@ -594,7 +597,8 @@
             "key": "sculptor-of-flesh",
             "name": "Sculptor of Flesh",
             "max": 1,
-            "recharge": "LongRest"
+            "recharge": "LongRest",
+            "timing": "Action"
           }
         },
         {
@@ -620,7 +624,8 @@
             "key": "sign-of-ill-omen",
             "name": "Sign of Ill Omen",
             "max": 1,
-            "recharge": "LongRest"
+            "recharge": "LongRest",
+            "timing": "Action"
           }
         },
         {
@@ -644,7 +649,8 @@
             "key": "thief-of-five-fates",
             "name": "Thief of Five Fates",
             "max": 1,
-            "recharge": "LongRest"
+            "recharge": "LongRest",
+            "timing": "Action"
           }
         },
         {

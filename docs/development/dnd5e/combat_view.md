@@ -97,7 +97,7 @@
 - `ResourceUsesSection` (Actions, `combat-resource-uses`, "Limited uses") has one `ResourceRow` per
   resource no class panel shows: race traits, feats, features without a panel block, manual resources.
   The row reads like a spell row: name, action chip from the resource's `timing` (`Reaction` the
-  reaction chip, `OutOfTurn` an "Another's turn" chip, `Any` none), uses, spend and the origin button.
+  reaction chip, `Action` and `BonusAction` theirs, `OutOfTurn` an "Another's turn" chip, `Any` none), uses, spend and the origin button.
 - `ResourceRow`: pips up to `maxPipResource`, a pool meter (`AmountMeter`) above it. A tap spends,
   a long press restores when allowed (`canRestoreResource`: automatic class resources only come back with rests
   or by the DM, except those whose pack resource has `playerRestore`). The origin button opens the feature,

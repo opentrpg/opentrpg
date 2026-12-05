@@ -13,6 +13,8 @@ public static partial class ResourcesPack
         Trigger("marea", "Marea", "Custom", TideText),
         Trigger("relevo", "Relevo", "TurnStart", timing: "OutOfTurn", allows: ["OwnAction", "AllyAction"]),
         Trigger("quite", "Quite", "RoundStart", timing: "Reaction"),
+        Trigger("embate", "Embate", "ShortRest", timing: "Action"),
+        Trigger("brinco", "Brinco", "ShortRest", timing: "BonusAction"),
     ];
 
     private static JsonObject Trigger(string index, string name, string recharge, string? text = null, string? timing = null, string[]? allows = null)

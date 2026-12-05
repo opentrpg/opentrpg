@@ -11,6 +11,12 @@ internal static partial class SrdSnapshot
     private const string ResourceMax = "The pack importer writes the maximum of a resource as the formula text (\"1\" "
         + "instead of 1); LevelChoiceJson.ParseResource reads both the same.";
 
+    private const string ActionTiming = "The SRD resource used with an action (Breath Weapon, the invocations that cast an "
+        + "action spell once) declares timing Action, so the combat row shows the action chip.";
+
+    private const string TraitResource = "The SRD race trait that can be used once per rest carries its resource (Breath Weapon, "
+        + "Relentless Endurance); the old dataset left it without uses.";
+
     private const string Trimmed = "The pack importer trims the paragraphs and drops the empty ones (trailing spaces "
         + "and an empty paragraph of the old dataset).";
 

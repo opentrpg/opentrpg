@@ -3,7 +3,7 @@
   "system": "dnd5e",
   "id": "srd",
   "name": "SRD 5.1",
-  "version": "5.1.33",
+  "version": "5.1.34",
   "edition": "5.1",
   "attribution": "This work includes material taken from the System Reference Document 5.1 (“SRD 5.1”) by Wizards of the Coast LLC and available at https://dnd.wizards.com/resources/systems-reference-document. The SRD 5.1 is licensed under the Creative Commons Attribution 4.0 International License available at https://creativecommons.org/licenses/by/4.0/legalcode.",
   "defaultProvenance": {
@@ -2372,7 +2372,8 @@
             "key": "bewitching-whispers",
             "name": "Bewitching Whispers",
             "max": 1,
-            "recharge": "LongRest"
+            "recharge": "LongRest",
+            "timing": "Action"
           }
         },
         {
@@ -2439,7 +2440,8 @@
             "key": "dreadful-word",
             "name": "Dreadful Word",
             "max": 1,
-            "recharge": "LongRest"
+            "recharge": "LongRest",
+            "timing": "Action"
           }
         },
         {
@@ -2598,7 +2600,8 @@
             "key": "mire-the-mind",
             "name": "Mire the Mind",
             "max": 1,
-            "recharge": "LongRest"
+            "recharge": "LongRest",
+            "timing": "Action"
           }
         },
         {
@@ -2683,7 +2686,8 @@
             "key": "sculptor-of-flesh",
             "name": "Sculptor of Flesh",
             "max": 1,
-            "recharge": "LongRest"
+            "recharge": "LongRest",
+            "timing": "Action"
           }
         },
         {
@@ -2708,7 +2712,8 @@
             "key": "sign-of-ill-omen",
             "name": "Sign of Ill Omen",
             "max": 1,
-            "recharge": "LongRest"
+            "recharge": "LongRest",
+            "timing": "Action"
           }
         },
         {
@@ -2729,7 +2734,8 @@
             "key": "thief-of-five-fates",
             "name": "Thief of Five Fates",
             "max": 1,
-            "recharge": "LongRest"
+            "recharge": "LongRest",
+            "timing": "Action"
           }
         },
         {
@@ -36569,7 +36575,14 @@
       ],
       "races": [
         "dragonborn"
-      ]
+      ],
+      "resource": {
+        "key": "breath-weapon",
+        "name": "Breath Weapon",
+        "max": 1,
+        "recharge": "ShortRest",
+        "timing": "Action"
+      }
     },
     {
       "index": "damage-resistance",
@@ -36643,7 +36656,13 @@
       ],
       "races": [
         "half-orc"
-      ]
+      ],
+      "resource": {
+        "key": "relentless-endurance",
+        "name": "Relentless Endurance",
+        "max": 1,
+        "recharge": "LongRest"
+      }
     },
     {
       "index": "savage-attacks",

@@ -5,4 +5,6 @@ public enum ResourceTiming
     Any,
     OutOfTurn,
     Reaction,
+    Action,
+    BonusAction,
 }

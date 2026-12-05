@@ -4,7 +4,9 @@ import 'json_support.dart';
 enum ResourceTiming {
   any('Any'),
   outOfTurn('OutOfTurn'),
-  reaction('Reaction');
+  reaction('Reaction'),
+  action('Action'),
+  bonusAction('BonusAction');
 
   const ResourceTiming(this.apiValue);
   final String apiValue;

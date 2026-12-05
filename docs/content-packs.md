@@ -3025,7 +3025,9 @@ resources) and only change how the app shows the resource; the server computes n
 
 | `timing` | Meaning |
 | --- | --- |
-| `Any` | Default: used on the character's own turn. |
+| `Any` | Default: used on the character's own turn, with no action of its own (or one the pack leaves unsaid). |
+| `Action` | Used with an action. |
+| `BonusAction` | Used with a bonus action. |
 | `OutOfTurn` | Spent at the end of another creature's turn. |
 | `Reaction` | Spent as a reaction. |
 
@@ -3034,8 +3036,8 @@ resources) and only change how the app shows the resource; the server computes n
 | `OwnAction` | the character take an action of its own. |
 | `AllyAction` | an ally who can hear or see the character take an action (the ally uses its own features, such as extra attacks). |
 
-The combat view shows the timing as the row's action chip (`Reaction` as a reaction, `OutOfTurn` as
-**Another's turn**), with what `allows` gives on each row. The character's resource (and the catalog class resource) carries
+The combat view shows the timing as the row's action chip (`Action`, `BonusAction` and `Reaction` as those
+chips, `OutOfTurn` as **Another's turn**, `Any` without chip), with what `allows` gives on each row. The character's resource (and the catalog class resource) carries
 `timing` and `allows`.
 
 ```json
@@ -3769,6 +3771,11 @@ The SRD domain and oath spells (Life, Devotion) come from the dataset's subclass
 the subclass's first level with `minLevel` (the Life Domain's heavy armor, which the dataset lacks, is added
 there by the converter as `grants.armor`); the Land circle spells are `grants.spells` of each land option
 (`druid-lands`), chosen at level 2.
+
+The SRD resources that the SRD text uses with an action declare `"timing": "Action"`: Breath Weapon (a resource
+of the trait, once per short rest, added by the converter with Relentless Endurance, once per long rest and
+without timing) and the invocations that cast a 1-action spell once per long rest (Minions of Chaos casts a
+1-minute spell and has none). Class resources are shown by their class panel and declare no timing.
 
 The format extensions the SRD needed serve any pack: `attribution`,
 [shared traits](#shared-traits), per-level spell tables (`spellcastingAbility`,

@@ -14,6 +14,7 @@ internal sealed partial class PackWriter
         var json = Obj(("index", t.Index), ("name", t.Name), ("description", Strings(t.Description)));
         Put(json, "races", Strings(t.RaceIndexes));
         Put(json, "subraces", Strings(t.SubraceIndexes));
+        Put(json, "resource", SrdTraitResources.For(t.Index));
         return json;
     }
 
