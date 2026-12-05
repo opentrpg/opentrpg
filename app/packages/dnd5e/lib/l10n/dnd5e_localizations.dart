@@ -5811,12 +5811,6 @@ abstract class Dnd5eLocalizations {
   /// **'Inspiration'**
   String get combatNumbersInspiration;
 
-  /// No description provided for @combatNumbersMaxHp.
-  ///
-  /// In en, this message translates to:
-  /// **'Max HP'**
-  String get combatNumbersMaxHp;
-
   /// No description provided for @sheetDefensesResistance.
   ///
   /// In en, this message translates to:

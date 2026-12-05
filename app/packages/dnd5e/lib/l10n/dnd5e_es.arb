@@ -952,7 +952,6 @@
   "combatNumbersPassivePerception": "Percepción pasiva",
   "combatNumbersProficiency": "Competencia",
   "combatNumbersInspiration": "Inspiración",
-  "combatNumbersMaxHp": "PG máx",
   "sheetDefensesResistance": "Resistencia: {type}",
   "sheetDefensesImmunity": "Inmunidad: {type}",
   "sheetDefensesConditionImmunity": "Inmune a {condition}",

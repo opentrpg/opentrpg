@@ -30,7 +30,8 @@ void main() {
       await _openStatus(tester);
       expect(inCard('combat-ac', '17'), findsOneWidget);
       expect(inCard('combat-initiative', '+2'), findsOneWidget);
-      expect(inCard('combat-max-hp', '28'), findsOneWidget);
+      expect(find.byKey(const Key('combat-max-hp')), findsNothing);
+      expect(find.text('Max HP'), findsNothing);
       expect(inCard('combat-perception', '11'), findsOneWidget);
       expect(find.byKey(const Key('tile-hp-current')), findsNothing);
       expect(find.byKey(const Key('tile-temp-hp')), findsNothing);
@@ -50,7 +51,6 @@ void main() {
         'combat-perception',
         'combat-proficiency',
         'combat-inspiration',
-        'combat-max-hp',
       ];
       final grid = find.byKey(const Key('combat-numbers'));
       for (final key in keys) {

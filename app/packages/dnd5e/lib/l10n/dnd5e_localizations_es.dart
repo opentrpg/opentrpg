@@ -3565,9 +3565,6 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   String get combatNumbersInspiration => 'Inspiración';
 
   @override
-  String get combatNumbersMaxHp => 'PG máx';
-
-  @override
   String sheetDefensesResistance(String type) {
     return 'Resistencia: $type';
   }

@@ -27,8 +27,8 @@
 - `CombatNumbersGroup`: a `NumberTileGrid` of AC, initiative (its corner rolls it), speed and every
   extra speed in the units setting, one spell save DC and one spell attack per spellcasting entry
   (labelled with the class only when there are several; none without spellcasting), the class save
-  DCs, passive Perception, proficiency, inspiration, attacks per action (above 1) and maximum hit
-  points. A tile with a breakdown opens it on tap.
+  DCs, passive Perception, proficiency, inspiration and attacks per action (above 1); hit points
+  stay in the header. A tile with a breakdown opens it on tap.
 - Inspiration shows its points or "—" in `old-gold` when there are some; the player spends from the
   tile and the DM gives or removes with − / + (`CombatInspirationTile`).
 - `CombatDefensesGroup`: one chip per resistance, immunity, condition immunity and lost saving throw

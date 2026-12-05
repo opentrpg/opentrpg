@@ -37,7 +37,6 @@ void main() {
     'combat-perception',
     'combat-proficiency',
     'combat-inspiration',
-    'combat-max-hp',
   ];
   Rect rect(WidgetTester tester, String key) => tester.getRect(find.byKey(Key(key)));
 
