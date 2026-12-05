@@ -34,7 +34,7 @@ class CombatInspirationTile extends ConsumerWidget {
           .read(dnd5eCharacterControllerProvider(c.id).notifier)
           .patchCombat(CombatPatch(inspirationPoints: n)),
     );
-    final spend = canEdit && points > 0;
+    final spend = canEdit && !isDm && points > 0;
     return ReservedGold(
       key: const Key('inspiration'),
       reason: GoldReason.turn,
@@ -97,8 +97,6 @@ IconButton _footerButton({
   key: key,
   tooltip: tooltip,
   onPressed: onPressed,
-  padding: EdgeInsets.zero,
-  style: const ButtonStyle(tapTargetSize: MaterialTapTargetSize.shrinkWrap),
-  constraints: const BoxConstraints.tightFor(width: 36, height: 44),
+  constraints: const BoxConstraints.tightFor(width: 48, height: 48),
   icon: Icon(icon, size: 20),
 );
