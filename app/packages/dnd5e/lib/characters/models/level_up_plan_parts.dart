@@ -1,3 +1,4 @@
+import '../../i18n/glossary.dart';
 import 'json_support.dart';
 
 enum LevelChoiceKind {
@@ -92,6 +93,8 @@ class LevelUpFeature {
   final int level;
   final String index;
   final String name;
+  String get displayName => featureName(name, translated: originalName != null);
+  String? get shownOriginal => originalName ?? (displayName == name ? null : name);
   final List<String> description;
 }
 

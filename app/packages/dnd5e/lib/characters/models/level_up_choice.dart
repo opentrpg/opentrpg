@@ -140,6 +140,8 @@ class LevelUpNewFeature {
     originalName: jsonStrOrNull(json['originalName']),
   );
   final String name;
+  String get displayName => featureName(name, translated: originalName != null);
+  String? get shownOriginal => originalName ?? (displayName == name ? null : name);
   final List<String> description;
   final String? subclassIndex;
   final String? originalName;

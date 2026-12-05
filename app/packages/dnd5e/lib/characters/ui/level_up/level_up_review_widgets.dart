@@ -34,8 +34,8 @@ class LevelUpNewFeatures extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 NameWithOriginal(
-                  feature.name,
-                  original: feature.originalName,
+                  feature.displayName,
+                  original: feature.shownOriginal,
                   style: theme.textTheme.labelLarge,
                 ),
                 if (feature.description.isNotEmpty) ...[

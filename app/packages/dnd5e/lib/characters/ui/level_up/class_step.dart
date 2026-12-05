@@ -119,7 +119,7 @@ class LevelUpClassStep extends ConsumerWidget {
                 collapsedShape: const Border(),
                 childrenPadding: const EdgeInsets.only(bottom: 8),
                 expandedCrossAxisAlignment: CrossAxisAlignment.start,
-                title: NameWithOriginal(feature.name, original: feature.originalName),
+                title: NameWithOriginal(feature.displayName, original: feature.shownOriginal),
                 subtitle: Text(
                   feature.subclassIndex == null
                       ? l.levelUpFeatureLevel(plan.classLevel)
