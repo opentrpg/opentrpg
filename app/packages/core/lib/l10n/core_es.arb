@@ -148,6 +148,7 @@
   "changeSummaryReceive": "Recibe {amount}",
   "changeSummaryGive": "Entrega {amount}",
   "changeSummaryActivate": "Pasa de borrador a activo",
+  "changeDetailItemFallback": "objeto",
   "userRoleAdmin": "Administrador",
   "userRoleUser": "Usuario",
   "imageUploadTitle": "Subiendo fichero",

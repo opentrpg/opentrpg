@@ -981,6 +981,12 @@ abstract class CoreLocalizations {
   /// **'Goes from draft to active'**
   String get changeSummaryActivate;
 
+  /// No description provided for @changeDetailItemFallback.
+  ///
+  /// In en, this message translates to:
+  /// **'item'**
+  String get changeDetailItemFallback;
+
   /// No description provided for @userRoleAdmin.
   ///
   /// In en, this message translates to:

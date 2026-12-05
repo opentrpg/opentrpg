@@ -67,7 +67,9 @@ ChangeDetail? describeCoreChange(ChangeRequest request) {
   final before = request.before;
   return switch (request.type) {
     ChangeRequestType.removeItem => RemoveItemDetail(
-      name: request.item?.name ?? '${payload['itemName'] ?? 'Objeto'}',
+      name:
+          request.item?.name ??
+          '${payload['itemName'] ?? characterStrings().changeDetailItemFallback}',
       quantity: _int(payload['quantity']) ?? 1,
       had: _int(before?['quantity']),
     ),

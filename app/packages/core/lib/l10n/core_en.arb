@@ -302,6 +302,7 @@
     }
   },
   "changeSummaryActivate": "Goes from draft to active",
+  "changeDetailItemFallback": "item",
   "userRoleAdmin": "Administrator",
   "userRoleUser": "User",
   "imageUploadTitle": "Uploading file",

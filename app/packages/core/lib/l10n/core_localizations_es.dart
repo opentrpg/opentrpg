@@ -513,6 +513,9 @@ class CoreLocalizationsEs extends CoreLocalizations {
   String get changeSummaryActivate => 'Pasa de borrador a activo';
 
   @override
+  String get changeDetailItemFallback => 'objeto';
+
+  @override
   String get userRoleAdmin => 'Administrador';
 
   @override

@@ -513,6 +513,9 @@ class CoreLocalizationsEn extends CoreLocalizations {
   String get changeSummaryActivate => 'Goes from draft to active';
 
   @override
+  String get changeDetailItemFallback => 'item';
+
+  @override
   String get userRoleAdmin => 'Administrator';
 
   @override
