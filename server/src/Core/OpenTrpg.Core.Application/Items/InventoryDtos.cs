@@ -27,13 +27,13 @@ public sealed record CharacterItemDto(
 
     public ElementUsesDto? Uses { get; init; }
 
-    public static CharacterItemDto From(CharacterItem item, ItemTemplate? template, IItemSystem items)
+    public static CharacterItemDto From(CharacterItem item, ItemTemplate? template, IItemSystem items, ContentTexts texts)
     {
-        var effective = EffectiveItem.Resolve(template, item.Overrides);
+        var effective = EffectiveItem.Resolve(template, item.Overrides, texts);
         return new CharacterItemDto(
             item.Id,
             item.TemplateId,
-            template?.Name,
+            template is null ? null : texts.Name(template.Source, template.LocalizedJson, template.Name),
             item.Quantity,
             item.Equipped,
             item.Charges,

@@ -1,4 +1,5 @@
 using OpenTrpg.Core.Application.Abstractions.Persistence;
+using OpenTrpg.Core.Application.ContentPacks;
 using OpenTrpg.Core.Application.Systems;
 using OpenTrpg.Core.Domain.Catalog;
 using OpenTrpg.Core.Domain.Characters;
@@ -22,13 +23,13 @@ public static class InventoryView
     public static ItemTemplate? TemplateOf(IReadOnlyDictionary<Guid, ItemTemplate> templates, Guid? templateId) =>
         templateId is { } id ? templates.GetValueOrDefault(id) : null;
 
-    public static EffectiveItem Resolve(IReadOnlyDictionary<Guid, ItemTemplate> templates, CharacterItem item) =>
-        EffectiveItem.Resolve(TemplateOf(templates, item.TemplateId), item.Overrides);
+    public static EffectiveItem Resolve(IReadOnlyDictionary<Guid, ItemTemplate> templates, CharacterItem item, ContentTexts? texts = null) =>
+        EffectiveItem.Resolve(TemplateOf(templates, item.TemplateId), item.Overrides, texts);
 
-    public static InventoryDto Build(Character character, IReadOnlyDictionary<Guid, ItemTemplate> templates, int carryingCapacity, IItemSystem system)
+    public static InventoryDto Build(Character character, IReadOnlyDictionary<Guid, ItemTemplate> templates, int carryingCapacity, IItemSystem system, ContentTexts texts)
     {
         var items = character.Items
-            .Select(i => CharacterItemDto.From(i, TemplateOf(templates, i.TemplateId), system))
+            .Select(i => CharacterItemDto.From(i, TemplateOf(templates, i.TemplateId), system, texts))
             .OrderBy(i => i.SortOrder)
             .ThenBy(i => i.Effective.Name, StringComparer.InvariantCultureIgnoreCase)
             .ThenBy(i => i.Id)
@@ -39,7 +40,7 @@ public static class InventoryView
     }
 }
 
-public sealed class InventoryReader(IItemTemplateRepository templates, CampaignSystems systems)
+public sealed class InventoryReader(IItemTemplateRepository templates, CampaignSystems systems, IContentTextSource texts)
 {
     public Task<IReadOnlyDictionary<Guid, ItemTemplate>> TemplatesAsync(Character character, CancellationToken cancellationToken) =>
         InventoryView.LoadTemplatesAsync(templates, character.Items.Select(i => i.TemplateId), cancellationToken);
@@ -49,14 +50,17 @@ public sealed class InventoryReader(IItemTemplateRepository templates, CampaignS
         var system = await systems.ForCharacterAsync(character, cancellationToken);
         var capacity = await system.Items.CarryingCapacityAsync(new CharacterRef(character), cancellationToken);
         var loaded = await TemplatesAsync(character, cancellationToken);
-        return InventoryView.Build(character, loaded, capacity, system.Items);
+        return InventoryView.Build(character, loaded, capacity, system.Items, await texts.GetAsync(cancellationToken));
     }
 
     public async Task<CharacterItemDto> BuildItemAsync(CharacterItem item, CancellationToken cancellationToken)
     {
         var template = item.TemplateId is { } id ? (await templates.ListByIdsAsync([id], cancellationToken)).SingleOrDefault() : null;
-        return CharacterItemDto.From(item, template, await ItemsAsync(item.CampaignId, cancellationToken));
+        return await DtoAsync(item, template, cancellationToken);
     }
+
+    public async Task<CharacterItemDto> DtoAsync(CharacterItem item, ItemTemplate? template, CancellationToken cancellationToken) =>
+        CharacterItemDto.From(item, template, await ItemsAsync(item.CampaignId, cancellationToken), await texts.GetAsync(cancellationToken));
 
     public async Task<IItemSystem> ItemsAsync(Guid campaignId, CancellationToken cancellationToken) =>
         (await systems.ForCampaignAsync(campaignId, cancellationToken)).Items;

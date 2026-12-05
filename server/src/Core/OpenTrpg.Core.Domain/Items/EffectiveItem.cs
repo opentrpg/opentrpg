@@ -22,17 +22,18 @@ public sealed record EffectiveItem
 
     public bool IsCustom { get; init; }
 
-    public static EffectiveItem Resolve(ItemTemplate? template, ItemOverrides overrides)
+    public static EffectiveItem Resolve(ItemTemplate? template, ItemOverrides overrides, ContentTexts? texts = null)
     {
         ArgumentNullException.ThrowIfNull(overrides);
+        var shown = template is null || texts is null ? null : texts.For(template.Source, template.LocalizedJson);
 
         return new EffectiveItem
         {
-            Name = overrides.Name ?? template?.Name ?? UnnamedItem,
+            Name = overrides.Name ?? (template is null ? UnnamedItem : shown?.Text("name", template.Name) ?? template.Name),
             Category = overrides.Category ?? template?.Category,
             Subcategory = string.IsNullOrEmpty(template?.Subcategory) ? null : template.Subcategory,
             Weight = overrides.Weight ?? template?.Weight,
-            Description = overrides.Description ?? template?.Description ?? [],
+            Description = overrides.Description ?? (template is null ? [] : shown?.Paragraphs("description", template.Description) ?? template.Description),
             System = SystemData.Merge(SystemData.Parse(template?.SystemJson), SystemData.Parse(overrides.SystemJson)),
             IsCustom = template is null || !overrides.IsEmpty,
         };

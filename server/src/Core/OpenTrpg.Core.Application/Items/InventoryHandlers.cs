@@ -107,6 +107,6 @@ public sealed class UpdateInventoryItemHandler(
 
         await unitOfWork.SaveChangesAsync(cancellationToken);
         await notifier.CharacterUpdatedAsync(character.CampaignId, character.Id, clock.UtcNow, cancellationToken);
-        return CharacterItemDto.From(item, InventoryView.TemplateOf(templates, item.TemplateId), await reader.ItemsAsync(character.CampaignId, cancellationToken));
+        return await reader.DtoAsync(item, InventoryView.TemplateOf(templates, item.TemplateId), cancellationToken);
     }
 }

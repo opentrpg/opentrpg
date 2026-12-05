@@ -136,3 +136,8 @@
   `SkillInfo` it hands the calculator with the skill's `localized` name.
 - The origin choices of the catalog race, subrace and background details name their skill, tool and
   cantrip options in the request language (`OriginOptionNames`).
+- Pack items carry their name and description in the request language wherever an inventory entry is
+  read (`CharacterItemDto.effective`, `templateName`, the sheet's `inventory`): `EffectiveItem.Resolve` takes
+  the request texts and resolves the template's `localized`; a name or description the entry overrides
+  stays as written. SRD items without `localized` keep their original name, so the app's glossary still
+  finds them by name.

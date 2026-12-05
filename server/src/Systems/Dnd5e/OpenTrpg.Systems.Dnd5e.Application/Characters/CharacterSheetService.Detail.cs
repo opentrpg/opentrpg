@@ -154,7 +154,7 @@ public sealed partial class CharacterSheetService
             Resources = resources,
             SpellSlots = SpellSlots(character, sheet),
             Sheet = ToDto(merged, resolved),
-            Inventory = InventoryView.Build(character.Character, templates, Dnd5eInventory.CarryingCapacity(sheet.Abilities[Abilities.Str].Score), system.Items),
+            Inventory = InventoryView.Build(character.Character, templates, Dnd5eInventory.CarryingCapacity(sheet.Abilities[Abilities.Str].Score), system.Items, resolved),
             Combat = Entities.EntityCombat.Apply(CombatSummaryBuilder.Build(character, merged, sheetCatalog, templates, resources, lists), occupied, sheet),
             ItemEnhancements = enhancedItems,
             ItemEnhancementFeature = enhancementGrant is null ? null : await enhancementPlanner.FeatureDtoAsync(enhancementGrant, cancellationToken),
