@@ -9,6 +9,7 @@ import '../../../../core/motion/vignette.dart';
 import '../../../../core/network/api_error.dart';
 import '../../../../core/systems/game_system_ui.dart';
 import '../../../../core/systems/system_registry.dart';
+import '../../../activity/activity_scope.dart';
 import '../../../campaigns/domain/campaign_models.dart';
 import '../../../characters/data/characters_controller.dart';
 import '../../../characters/domain/character_permissions.dart';
@@ -47,20 +48,24 @@ class PlayerCharacterSessionState extends ConsumerState<PlayerCharacterSession> 
         message: describeCharacterError(error),
         onRetry: () => ref.invalidate(characterControllerProvider(widget.characterId)),
       ),
-      data: (character) => DarkVignette(
-        key: const Key('player-vignette'),
-        active: system.isDown(character),
-        child: switch (widget.subview) {
-          PlayerSubview.combat => AlertScreenMarker(
-            screen: AlertScreens.combat(widget.campaign.id),
-            child: system.combatView(context, character, canEdit: true, inSession: true),
-          ),
-          PlayerSubview.detail => _DetailSubview(
-            system: system,
-            campaign: widget.campaign,
-            character: character,
-          ),
-        },
+      data: (character) => ActivityScope(
+        campaignId: widget.campaign.id,
+        characterId: character.id,
+        child: DarkVignette(
+          key: const Key('player-vignette'),
+          active: system.isDown(character),
+          child: switch (widget.subview) {
+            PlayerSubview.combat => AlertScreenMarker(
+              screen: AlertScreens.combat(widget.campaign.id),
+              child: system.combatView(context, character, canEdit: true, inSession: true),
+            ),
+            PlayerSubview.detail => _DetailSubview(
+              system: system,
+              campaign: widget.campaign,
+              character: character,
+            ),
+          },
+        ),
       ),
     );
   }

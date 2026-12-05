@@ -4,6 +4,10 @@
 - Players log rolls and abilities for the DMs (`POST/GET /campaigns/{id}/activity`) in the
   background: a failure (offline, an error answer, no server in tests) is ignored and the table goes
   on. `ActivityScope` says whose character sheet is open so rolls are logged as theirs.
+  `rollAndShow` posts to the feed only under one; `DiceController.record` only keeps the local
+  history. It sits once per character screen: the character page, `CharacterDetailTabs` and the
+  whole "My session" character view (`PlayerCharacterSession`, Combat and Detail, phone and
+  desktop). Widgets inside those screens never add their own, and a roll is posted once.
 - The roll history is live (`activity.logged`); the server keeps the last entries of the campaign
   until it restarts. Its tile reads the detail text sent by the dice sheet (`total · rest`); the
   critical and fumble markers are part of that text and must match what the dice sheet writes

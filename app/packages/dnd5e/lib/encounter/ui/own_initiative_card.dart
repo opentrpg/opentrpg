@@ -9,7 +9,6 @@ import 'package:opentrpg_core/core/theme/styled_card.dart';
 import 'package:opentrpg_core/core/theme/tokens.dart';
 import 'package:opentrpg_core/core/theme/typography.dart';
 import 'package:opentrpg_core/core/ui/offline_widgets.dart';
-import 'package:opentrpg_core/features/activity/activity_scope.dart';
 import 'package:opentrpg_core/features/dice/ui/dice_sheet.dart';
 import 'package:opentrpg_core/features/session/ui/session_feedback.dart';
 
@@ -77,80 +76,76 @@ class _OwnInitiativeCardState extends ConsumerState<OwnInitiativeCard> {
     final bonus = combatant.initiativeBonus >= 0
         ? '+${combatant.initiativeBonus}'
         : '−${-combatant.initiativeBonus}';
-    return ActivityScope(
-      campaignId: widget.campaignId,
-      characterId: widget.characterId,
-      child: StyledCard(
-        key: const Key('own-initiative-card'),
-        margin: const EdgeInsets.fromLTRB(16, 8, 16, 4),
-        padding: const EdgeInsets.all(12),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Row(
-              children: [
-                ReservedGold(
-                  reason: GoldReason.pending,
-                  child: AppIcon(AppIcons.dice, size: 28, color: context.tokens.oldGold),
+    return StyledCard(
+      key: const Key('own-initiative-card'),
+      margin: const EdgeInsets.fromLTRB(16, 8, 16, 4),
+      padding: const EdgeInsets.all(12),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Row(
+            children: [
+              ReservedGold(
+                reason: GoldReason.pending,
+                child: AppIcon(AppIcons.dice, size: 28, color: context.tokens.oldGold),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(l.ownInitiativeTitle, style: theme.textTheme.titleMedium),
+                    Text(
+                      l.ownInitiativeHint(combatant.name, bonus),
+                      style: theme.textTheme.bodySmall,
+                    ),
+                  ],
                 ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Text(l.ownInitiativeTitle, style: theme.textTheme.titleMedium),
-                      Text(
-                        l.ownInitiativeHint(combatant.name, bonus),
-                        style: theme.textTheme.bodySmall,
-                      ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 12),
+          OfflineAware(
+            builder: (context, canWrite) => Row(
+              children: [
+                FilledButton.tonalIcon(
+                  key: const Key('own-initiative-roll'),
+                  style: tonalButtonStyle(context),
+                  onPressed: canWrite && !_sending ? () => _roll(context, combatant) : null,
+                  icon: const AppIcon(AppIcons.dice),
+                  label: Text(l.ownInitiativeRoll),
+                ),
+                const Spacer(),
+                SizedBox(
+                  width: 64,
+                  child: TextField(
+                    key: const Key('own-initiative-field'),
+                    controller: _field,
+                    keyboardType: const TextInputType.numberWithOptions(signed: true),
+                    textAlign: TextAlign.center,
+                    inputFormatters: [
+                      FilteringTextInputFormatter.allow(RegExp(r'[-−0-9]')),
+                      LengthLimitingTextInputFormatter(3),
                     ],
+                    style: AppTypography.numeric,
+                    onChanged: (_) => setState(() {}),
+                    onSubmitted: (_) => _send(combatant, _value),
                   ),
+                ),
+                const SizedBox(width: 8),
+                FilledButton(
+                  key: const Key('own-initiative-send'),
+                  onPressed: canWrite && _value != null && !_sending
+                      ? () => _send(combatant, _value)
+                      : null,
+                  child: Text(l.ownInitiativeSend),
                 ),
               ],
             ),
-            const SizedBox(height: 12),
-            OfflineAware(
-              builder: (context, canWrite) => Row(
-                children: [
-                  FilledButton.tonalIcon(
-                    key: const Key('own-initiative-roll'),
-                    style: tonalButtonStyle(context),
-                    onPressed: canWrite && !_sending ? () => _roll(context, combatant) : null,
-                    icon: const AppIcon(AppIcons.dice),
-                    label: Text(l.ownInitiativeRoll),
-                  ),
-                  const Spacer(),
-                  SizedBox(
-                    width: 64,
-                    child: TextField(
-                      key: const Key('own-initiative-field'),
-                      controller: _field,
-                      keyboardType: const TextInputType.numberWithOptions(signed: true),
-                      textAlign: TextAlign.center,
-                      inputFormatters: [
-                        FilteringTextInputFormatter.allow(RegExp(r'[-−0-9]')),
-                        LengthLimitingTextInputFormatter(3),
-                      ],
-                      style: AppTypography.numeric,
-                      onChanged: (_) => setState(() {}),
-                      onSubmitted: (_) => _send(combatant, _value),
-                    ),
-                  ),
-                  const SizedBox(width: 8),
-                  FilledButton(
-                    key: const Key('own-initiative-send'),
-                    onPressed: canWrite && _value != null && !_sending
-                        ? () => _send(combatant, _value)
-                        : null,
-                    child: Text(l.ownInitiativeSend),
-                  ),
-                ],
-              ),
-            ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }
