@@ -791,6 +791,7 @@ Transactions.Id uuid NO
 Transactions.ItemName character varying(200) NO
 Transactions.Quantity integer NO
 Transactions.ShopId uuid YES
+Transactions.TemplateId uuid YES
 Transactions.Total integer NO
 Transactions.Type character varying(16) NO
 Users.CreatedAt timestamp with time zone NO
@@ -928,6 +929,7 @@ CREATE INDEX "IX_Transactions_ActorUserId" ON public."Transactions" USING btree 
 CREATE INDEX "IX_Transactions_CampaignId" ON public."Transactions" USING btree ("CampaignId")
 CREATE INDEX "IX_Transactions_CharacterId" ON public."Transactions" USING btree ("CharacterId")
 CREATE INDEX "IX_Transactions_ShopId" ON public."Transactions" USING btree ("ShopId")
+CREATE INDEX "IX_Transactions_TemplateId" ON public."Transactions" USING btree ("TemplateId")
 CREATE UNIQUE INDEX "IX_AppReleases_BuildNumber" ON public."AppReleases" USING btree ("BuildNumber")
 CREATE UNIQUE INDEX "IX_AppReleases_Version" ON public."AppReleases" USING btree ("Version")
 CREATE UNIQUE INDEX "IX_CampaignDocuments_CampaignId_DocumentId" ON public."CampaignDocuments" USING btree ("CampaignId", "DocumentId")
@@ -1196,6 +1198,7 @@ CREATE UNIQUE INDEX "PK_Users" ON public."Users" USING btree ("Id")
 "StoredFiles" PK_StoredFiles PRIMARY KEY ("Id")
 "Transactions" FK_Transactions_Campaigns_CampaignId FOREIGN KEY ("CampaignId") REFERENCES "Campaigns"("Id") ON DELETE CASCADE
 "Transactions" FK_Transactions_Characters_CharacterId FOREIGN KEY ("CharacterId") REFERENCES "Characters"("Id") ON DELETE CASCADE
+"Transactions" FK_Transactions_ItemTemplates_TemplateId FOREIGN KEY ("TemplateId") REFERENCES "ItemTemplates"("Id") ON DELETE SET NULL
 "Transactions" FK_Transactions_Shops_ShopId FOREIGN KEY ("ShopId") REFERENCES "Shops"("Id") ON DELETE CASCADE
 "Transactions" FK_Transactions_Users_ActorUserId FOREIGN KEY ("ActorUserId") REFERENCES "Users"("Id") ON DELETE RESTRICT
 "Transactions" PK_Transactions PRIMARY KEY ("Id")

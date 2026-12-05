@@ -104,6 +104,7 @@ public static partial class CoreArchiveTables
                 new(nameof(Transaction.ActorUserId), UserOptional),
                 new(nameof(Transaction.CharacterId), Reference, Characters),
                 new(nameof(Transaction.ShopId), Reference, Shops),
+                new(nameof(Transaction.TemplateId), Item),
             ],
         },
     ];

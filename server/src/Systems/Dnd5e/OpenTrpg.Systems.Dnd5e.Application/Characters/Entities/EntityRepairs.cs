@@ -96,7 +96,7 @@ public sealed class EntityRepairs(
             }
 
             owner.AdjustMoney(-total, now);
-            transactions.Add(Transaction.Record(owner.CampaignId, null, owner.Id, currentUserId, TransactionType.Purchase, context.Entity.Name, 1, total, now));
+            transactions.Add(Transaction.Record(owner.CampaignId, null, owner.Id, currentUserId, TransactionType.Purchase, TransactionItem.Named(context.Entity.Name), 1, total, now));
         }
 
         return await access.SaveAsync(context, cancellationToken);

@@ -22,6 +22,14 @@ public enum TransactionType
     StashMoneySplit,
 }
 
+public sealed record TransactionItem(Guid? TemplateId, string Name)
+{
+    public static TransactionItem Of(Guid? templateId, ItemOverrides overrides, EffectiveItem effective) =>
+        new(overrides.Name is null ? templateId : null, effective.StoredName);
+
+    public static TransactionItem Named(string name) => new(null, name);
+}
+
 public sealed class Transaction : EntityBase
 {
     private Transaction()
@@ -38,6 +46,8 @@ public sealed class Transaction : EntityBase
 
     public TransactionType Type { get; private set; }
 
+    public Guid? TemplateId { get; private set; }
+
     public string ItemName { get; private set; } = string.Empty;
 
     public int Quantity { get; private set; }
@@ -52,11 +62,12 @@ public sealed class Transaction : EntityBase
         Guid? characterId,
         Guid? actorUserId,
         TransactionType type,
-        string itemName,
+        TransactionItem item,
         int quantity,
         long total,
         DateTimeOffset now)
     {
+        ArgumentNullException.ThrowIfNull(item);
         if (quantity < 1 || total is < 0 or > int.MaxValue)
         {
             throw DomainException.RuleViolation(Strings.TransactionAmountInvalid);
@@ -74,7 +85,8 @@ public sealed class Transaction : EntityBase
             CharacterId = characterId,
             ActorUserId = actorUserId,
             Type = type,
-            ItemName = itemName.Length > ItemLimits.NameMaxLength ? itemName[..ItemLimits.NameMaxLength] : itemName,
+            TemplateId = item.TemplateId,
+            ItemName = item.Name.Length > ItemLimits.NameMaxLength ? item.Name[..ItemLimits.NameMaxLength] : item.Name,
             Quantity = quantity,
             Total = (int)total,
             At = now,

@@ -12,13 +12,13 @@ namespace OpenTrpg.Core.Api.Tests.Schema;
 public sealed class SchemaBootstrapTests
 {
     [PostgresFact]
-    public async Task A_new_database_gets_both_baselines()
+    public async Task A_new_database_gets_both_baselines_and_every_later_migration()
     {
         var connection = await PostgresDatabase.CreateAsync();
 
         await MigrateAsync(connection);
 
-        Assert.Equal([CoreSchemaContext.BaselineMigrationId], await PostgresDatabase.HistoryAsync(connection, CoreSchemaContext.HistoryTable));
+        Assert.Equal([CoreSchemaContext.BaselineMigrationId, "20261205000000_AddTransactionItemTemplate"], await PostgresDatabase.HistoryAsync(connection, CoreSchemaContext.HistoryTable));
         Assert.Equal([Dnd5eSchemaContext.BaselineMigrationId], await PostgresDatabase.HistoryAsync(connection, Dnd5eSchemaContext.HistoryTable));
     }
 

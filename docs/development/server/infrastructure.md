@@ -14,7 +14,8 @@
   item template). Every other mapped column travels as it is, so a table must account for every
   `Guid` column; a test checks it so a new reference cannot point at another campaign.
 - Catalog items (SRD or content pack) travel by source and index (`$template`), never by content.
-  When the target server lacks them the entry keeps its overrides and the item name.
+  When the target server lacks them the entry keeps its overrides and the item name; a transaction just
+  loses the reference and keeps its stored name.
 - `CoreArchiveTables` lists the tables in build order. Not archived: members (they travel as names),
   invitations, ownership transfers, reminders (regenerated), RSVPs, pending change and rest requests
   (a DM of the new server would apply them without context), enabled content packs (named in the

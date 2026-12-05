@@ -38,7 +38,7 @@ public sealed class AddStashItemHandler(
         var now = clock.UtcNow;
 
         var item = await support.PutAsync(campaignId, template?.Id, overrides, effective, request.Quantity, request.Notes, null, null, currentUserId, now, cancellationToken);
-        support.Record(campaignId, null, currentUserId, TransactionType.StashAdd, effective.Name, request.Quantity, 0, now);
+        support.Record(campaignId, null, currentUserId, TransactionType.StashAdd, TransactionItem.Of(template?.Id, overrides, effective), request.Quantity, 0, now);
 
         await unitOfWork.SaveChangesAsync(cancellationToken);
         await notifier.StashUpdatedAsync(campaignId, now, cancellationToken);
@@ -81,7 +81,7 @@ public sealed class DeleteStashItemHandler(
         var now = clock.UtcNow;
 
         stash.Remove(item);
-        support.Record(campaignId, null, currentUserId, TransactionType.StashRemove, effective.Name, item.Quantity, 0, now);
+        support.Record(campaignId, null, currentUserId, TransactionType.StashRemove, TransactionItem.Of(item.TemplateId, item.Overrides, effective), item.Quantity, 0, now);
 
         await unitOfWork.SaveChangesAsync(cancellationToken);
         await notifier.StashUpdatedAsync(campaignId, now, cancellationToken);
@@ -123,7 +123,7 @@ public sealed class TakeStashItemHandler(
             stash.Remove(item);
         }
 
-        support.Record(campaignId, character.Id, currentUserId, TransactionType.StashTake, effective.Name, request.Quantity, 0, now);
+        support.Record(campaignId, character.Id, currentUserId, TransactionType.StashTake, TransactionItem.Of(item.TemplateId, item.Overrides, effective), request.Quantity, 0, now);
 
         await unitOfWork.SaveChangesAsync(cancellationToken);
         await notifier.StashUpdatedAsync(campaignId, now, cancellationToken);

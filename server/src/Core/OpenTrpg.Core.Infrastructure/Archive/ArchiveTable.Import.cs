@@ -128,6 +128,11 @@ public sealed partial class ArchiveTable<T>
         }
 
         scope.Codec.Set(entity, column.Property, null);
+        if (!scope.Codec.HasNavigation(entity, "Overrides"))
+        {
+            return true;
+        }
+
         if (scope.Codec.GetOwned(entity, "Overrides", nameof(ItemOverrides.Name)) is null)
         {
             var name = reference is null ? null : ArchiveJson.OptionalString(reference, "name", 4096);

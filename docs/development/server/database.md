@@ -14,8 +14,9 @@
   migration the owner does not know, with one message, before any change; otherwise it runs every
   registered migrator in order. A refused database is replaced by a new one. The archive formats
   are at version 2 ([ADR 0012](../../ADR/0012-export-import-between-servers.md)).
-- While no `v1.0.0` release exists, schema changes are folded into the two baselines (regenerate
-  them, no new migration file).
+- The two baselines are the schema of `v1.0.0`. Every later schema change is a new migration of its
+  owner's context with a descriptive PascalCase name (`20261205000000_AddTransactionItemTemplate`);
+  existing rows get what the migration gives them, without compatibility code.
 - `scripts/check-schema.sh` migrates an empty PostgreSQL database and compares columns, defaults,
   indexes and constraints with `server/schema/expected-schema.txt`; `update` rewrites the snapshot
   after a reviewed migration. Pull requests run it plus the `Category=Postgres` tests

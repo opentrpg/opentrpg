@@ -89,6 +89,8 @@ internal sealed class TransactionConfiguration : IEntityTypeConfiguration<Transa
 
         builder.HasOne<User>().WithMany().HasForeignKey(x => x.ActorUserId).IsRequired(false).OnDelete(DeleteBehavior.Restrict);
         builder.HasIndex(x => x.ActorUserId);
+        builder.HasOne<ItemTemplate>().WithMany().HasForeignKey(x => x.TemplateId).IsRequired(false).OnDelete(DeleteBehavior.SetNull);
+        builder.HasIndex(x => x.TemplateId);
     }
 }
 

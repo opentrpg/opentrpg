@@ -59,7 +59,9 @@
   request. Equipping or attuning recalculates the sheet and caps current hit points.
 - Party stash: shared loot and money of a campaign. Every member sees it, the DM manages it, and
   characters take items and give them back (players only when the campaign allows it, and only with
-  their own characters). Every movement is recorded as a transaction. Taking is atomic and the
+  their own characters). Every movement is recorded as a transaction, which stores the item name and,
+  when that name comes from the template (no name override), the template reference
+  (`Transaction.TemplateId`, set to null if the template is deleted). Taking is atomic and the
   versions of the entry and the character make concurrent takes fail with 409. Attuned items cannot
   be given back; money is never withdrawn below 0; splitting money leaves the remainder in the stash.
   Money movements are `StashMoneyAdd` and `StashMoneySplit` transactions; their names and the stash money

@@ -51,7 +51,7 @@ public sealed class ReturnStashItemHandler(
         }
 
         await support.PutAsync(campaignId, templateId, overrides, effective, request.Quantity, null, charges, chargesMax, currentUserId, now, cancellationToken);
-        support.Record(campaignId, character.Id, currentUserId, TransactionType.StashReturn, effective.Name, request.Quantity, 0, now);
+        support.Record(campaignId, character.Id, currentUserId, TransactionType.StashReturn, TransactionItem.Of(templateId, overrides, effective), request.Quantity, 0, now);
 
         await unitOfWork.SaveChangesAsync(cancellationToken);
         await notifier.StashUpdatedAsync(campaignId, now, cancellationToken);
@@ -83,7 +83,7 @@ public sealed class StashMoneyHandler(
             null,
             currentUserId,
             TransactionType.StashMoneyAdd,
-            request.Delta > 0 ? MoneyLimits.StashAddedName(currency) : MoneyLimits.StashWithdrawnName(currency),
+            TransactionItem.Named(request.Delta > 0 ? MoneyLimits.StashAddedName(currency) : MoneyLimits.StashWithdrawnName(currency)),
             1,
             Math.Abs((long)request.Delta),
             now);
@@ -116,7 +116,7 @@ public sealed class SplitStashMoneyHandler(
         {
             MoneyLimits.EnsureCharacterCanReceive(character, share, currency);
             character.AdjustMoney(share, now);
-            support.Record(campaignId, character.Id, currentUserId, TransactionType.StashMoneySplit, MoneyLimits.StashShareName(currency), 1, share, now);
+            support.Record(campaignId, character.Id, currentUserId, TransactionType.StashMoneySplit, TransactionItem.Named(MoneyLimits.StashShareName(currency)), 1, share, now);
         }
 
         await unitOfWork.SaveChangesAsync(cancellationToken);

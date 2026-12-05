@@ -84,7 +84,7 @@ public sealed class BuyHandler(
         character.AdjustMoney(-total, now);
         var added = character.AddItem(shopItem.TemplateId, shopItem.Overrides.Copy(), request.Quantity, (await inventory.ItemsAsync(character.CampaignId, cancellationToken)).IsStackable(effective), now);
         await hooks.ChangedAsync(character, InventoryChangeKinds.Added, added.Id, cancellationToken);
-        var transaction = Transaction.Record(shop.CampaignId, shop.Id, character.Id, currentUserId, TransactionType.Purchase, effective.Name, request.Quantity, total, now);
+        var transaction = Transaction.Record(shop.CampaignId, shop.Id, character.Id, currentUserId, TransactionType.Purchase, TransactionItem.Of(shopItem.TemplateId, shopItem.Overrides, effective), request.Quantity, total, now);
         transactions.Add(transaction);
 
         await unitOfWork.SaveChangesAsync(cancellationToken);
@@ -135,7 +135,7 @@ public sealed class SellHandler(
             await hooks.ChangedAsync(character, InventoryChangeKinds.Sold, item.Id, cancellationToken);
         }
 
-        var transaction = Transaction.Record(shop.CampaignId, shop.Id, character.Id, currentUserId, TransactionType.Sale, effective.Name, request.Quantity, total, now);
+        var transaction = Transaction.Record(shop.CampaignId, shop.Id, character.Id, currentUserId, TransactionType.Sale, TransactionItem.Of(item.TemplateId, item.Overrides, effective), request.Quantity, total, now);
         transactions.Add(transaction);
 
         await unitOfWork.SaveChangesAsync(cancellationToken);

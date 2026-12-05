@@ -38,6 +38,8 @@ public sealed class ArchiveRowCodec(IModel model)
         (EntityType(entity.GetType()).FindProperty(propertyName) ?? throw new InvalidOperationException($"{entity.GetType().Name}.{propertyName} is not mapped."))
             .GetGetter().GetClrValue(entity);
 
+    public bool HasNavigation(object owner, string navigationName) => EntityType(owner.GetType()).FindNavigation(navigationName) is not null;
+
     public object? GetOwned(object owner, string navigationName, string propertyName)
     {
         var navigation = EntityType(owner.GetType()).FindNavigation(navigationName)!;

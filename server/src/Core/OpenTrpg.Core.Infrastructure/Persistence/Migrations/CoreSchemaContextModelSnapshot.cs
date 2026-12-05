@@ -830,6 +830,9 @@ namespace OpenTrpg.Core.Infrastructure.Persistence.Migrations
                     b.Property<Guid?>("ShopId")
                         .HasColumnType("uuid");
 
+                    b.Property<Guid?>("TemplateId")
+                        .HasColumnType("uuid");
+
                     b.Property<int>("Total")
                         .HasColumnType("integer");
 
@@ -847,6 +850,8 @@ namespace OpenTrpg.Core.Infrastructure.Persistence.Migrations
                     b.HasIndex("CharacterId");
 
                     b.HasIndex("ShopId");
+
+                    b.HasIndex("TemplateId");
 
                     b.ToTable("Transactions", (string)null);
                 });
@@ -1866,6 +1871,11 @@ namespace OpenTrpg.Core.Infrastructure.Persistence.Migrations
                         .WithMany()
                         .HasForeignKey("ShopId")
                         .OnDelete(DeleteBehavior.Cascade);
+
+                    b.HasOne("OpenTrpg.Core.Domain.Catalog.ItemTemplate", null)
+                        .WithMany()
+                        .HasForeignKey("TemplateId")
+                        .OnDelete(DeleteBehavior.SetNull);
                 });
 
             modelBuilder.Entity("OpenTrpg.Core.Domain.Library.CampaignDocument", b =>
