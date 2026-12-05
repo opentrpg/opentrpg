@@ -44,7 +44,8 @@
 - `BreakdownSheet` takes an optional `icon`, `subtitle` (which moves the total, large, under it) and
   `note` (one explanatory sentence after the lines).
 - `StatValue` opens the `BreakdownSheet`; a gold dot marks values an item or override contributes to.
-  The sheet reads the game system's icon from the enclosing `ProviderScope` when there is one (it is
+  The sheet reads the game system's icon (`breakdownIcon`; D&D 5e gives an ability line its ability's
+  icon, `abilityIconOfLabel`) from the enclosing `ProviderScope` when there is one (it is
   also shown by widgets pumped without it).
 - Requirements: the four states read apart without colour (check, cross, question mark, dash). An
   unknown requirement never reads as unmet. An entry with an unmet requirement is dimmed, not hidden,
