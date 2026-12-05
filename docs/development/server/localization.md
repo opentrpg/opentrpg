@@ -156,3 +156,8 @@
   language from its `localized`.
 - The attunement class error ("Only characters of these classes can attune…") names the classes in the
   request language (`SheetCatalog.NameOf`), pack classes from their `localized`.
+- The equipment category picker (`GetEquipmentCategoryHandler`) and the starting equipment category picks
+  (`StartingCategoryPickDto`) name pack items and pack categories in the request language (the category
+  from the `localized` of its `reference.equipmentCategories` entry) and send `originalName` when they
+  translated. SRD items without `localized` and SRD categories keep their name, so the app's glossary
+  translates them by index.

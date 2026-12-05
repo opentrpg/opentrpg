@@ -28,10 +28,11 @@ String equipmentItemName(StartingItem item) =>
     item.originalName != null ? item.name : itemTerm(item.name, index: item.item);
 
 String equipmentCategoryItemName(EquipmentCategoryItem item) =>
-    itemTerm(item.name, index: item.index);
+    item.originalName != null ? item.name : itemTerm(item.name, index: item.index);
 
-String equipmentCategoryName(StartingCategoryPick pick) =>
-    localizedTerm(GlossaryGroup.equipmentCategories, pick.name, index: pick.category);
+String equipmentCategoryName(StartingCategoryPick pick) => pick.originalName != null
+    ? pick.name
+    : localizedTerm(GlossaryGroup.equipmentCategories, pick.name, index: pick.category);
 
 String summaryItemName(ItemSummary item, {String? language}) {
   final rawIndex = item.raw['index'];

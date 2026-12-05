@@ -59,9 +59,9 @@ equipment, spells and a review). A DM can preselect the owner (`ownerUserId`).
   ("a martial weapon and a shield"), otherwise the label as the content gives it. The
   composed title keeps the original label under it.
 - Item and category names (`catalog/domain/equipment_names.dart`) go through the glossary by
-  SRD index wherever the step shows them: the category picker (its title and its items, which
-  the server sends untranslated), the starting lines, the items added by hand and the review.
-  A starting item the server already translated (`originalName`) keeps its name. Every SRD
+  SRD index wherever the step shows them: the category picker (its title and its items), the
+  starting lines, the items added by hand and the review. A starting item, category or category
+  item the server already translated (`originalName`, pack content) keeps its name. Every SRD
   equipment category has a Spanish name (`artisans-tools`, `gaming-sets`...).
 - Gold: the player rolls the class wealth dice and types the result; the preview multiplies it.
   The background kit can be kept with the gold.

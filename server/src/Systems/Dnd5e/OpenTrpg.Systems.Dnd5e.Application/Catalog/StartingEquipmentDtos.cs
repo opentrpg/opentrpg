@@ -27,13 +27,22 @@ public sealed record StartingEquipmentOptionDto(string Label, IReadOnlyList<Star
     public IReadOnlyList<string> Proficiencies { get; init; } = [];
 }
 
-public sealed record StartingCategoryPickDto(string Category, string Name, int Choose, bool ProficientOnly = false);
+public sealed record StartingCategoryPickDto(string Category, string Name, int Choose, bool ProficientOnly = false)
+{
+    public string? OriginalName { get; init; }
+}
 
 public sealed record StartingGoldDto(string Dice, int Multiplier);
 
-public sealed record EquipmentCategoryDto(string Index, string Name, IReadOnlyList<EquipmentCategoryItemDto> Items);
+public sealed record EquipmentCategoryDto(string Index, string Name, IReadOnlyList<EquipmentCategoryItemDto> Items)
+{
+    public string? OriginalName { get; init; }
+}
 
-public sealed record EquipmentCategoryItemDto(Guid TemplateId, string Index, string Name);
+public sealed record EquipmentCategoryItemDto(Guid TemplateId, string Index, string Name)
+{
+    public string? OriginalName { get; init; }
+}
 
 internal static class StartingEquipmentResolver
 {
@@ -51,8 +60,9 @@ internal static class StartingEquipmentResolver
             .OrderBy(t => t.Source == Dnd5eCatalogSources.Srd ? 0 : 1)
             .GroupBy(t => t.Index!, StringComparer.Ordinal)
             .ToDictionary(g => g.Key, g => g.First(), StringComparer.Ordinal);
-        var categories = (await catalog.ListEquipmentCategoriesByIndexAsync(categoryIndexes, cancellationToken))
-            .ToDictionary(c => c.Index, c => c.Name, StringComparer.Ordinal);
+        var stored = await catalog.ListEquipmentCategoriesByIndexAsync(categoryIndexes, cancellationToken);
+        var categoryName = await EquipmentCategoryNames.LoadAsync(catalog, stored, texts, cancellationToken);
+        var categories = stored.ToDictionary(c => c.Index, categoryName, StringComparer.Ordinal);
 
         StartingItemDto Item(StartingItem item, string? source)
         {
@@ -75,6 +85,9 @@ internal static class StartingEquipmentResolver
             ? ProficiencyKeys.ForItem(index, template.Category == ItemCategory.Armor.Key(), template.Subcategory, template.Dnd5e.Properties)
             : ProficiencyKeys.ForItem(index, false, null, null);
 
+        static StartingCategoryPickDto CategoryPick(StartingCategoryPick pick, ResolvedName? name) =>
+            new(pick.Category, name?.Name ?? pick.Category, pick.Choose, pick.ProficientOnly) { OriginalName = name?.OriginalName };
+
         string Label(StartingEquipmentOption option, string? source) => texts.For(source, option.Localized).Text("label", option.Label);
 
         return (stored, source) => stored is null
@@ -91,7 +104,7 @@ internal static class StartingEquipmentResolver
                             .Select(o => new StartingEquipmentOptionDto(
                                 Label(o, source),
                                 o.Items.Select(i => Item(i, source)).ToList(),
-                                o.Categories.Select(k => new StartingCategoryPickDto(k.Category, categories.GetValueOrDefault(k.Category) ?? k.Category, k.Choose, k.ProficientOnly)).ToList())
+                                o.Categories.Select(k => CategoryPick(k, categories.GetValueOrDefault(k.Category))).ToList())
                             {
                                 Proficiencies = o.IfProficient ? o.Items.SelectMany(i => ProficiencyKeysOf(i.Item)).Distinct(StringComparer.Ordinal).ToList() : [],
                             })
@@ -99,22 +112,5 @@ internal static class StartingEquipmentResolver
                     .ToList(),
                 stored.Gold is { } gold ? new StartingGoldDto(gold.Dice, gold.Multiplier) : null,
                 stored.FixedGoldCp);
-    }
-}
-
-public sealed class GetEquipmentCategoryHandler(ICatalogRepository catalog)
-{
-    public async Task<EquipmentCategoryDto> HandleAsync(string index, CancellationToken cancellationToken = default)
-    {
-        var category = await catalog.GetEquipmentCategoryAsync(index, cancellationToken) ?? throw CatalogErrors.EquipmentCategoryNotFound();
-        var items = (await catalog.ListCatalogItemsByIndexAsync(category.ItemIndexes, cancellationToken))
-            .OrderBy(t => t.Source == Dnd5eCatalogSources.Srd ? 0 : 1)
-            .GroupBy(t => t.Index!, StringComparer.Ordinal)
-            .Select(g => g.First())
-            .OrderBy(t => t.Name, StringComparer.CurrentCultureIgnoreCase)
-            .ThenBy(t => t.Index, StringComparer.Ordinal)
-            .Select(t => new EquipmentCategoryItemDto(t.Id, t.Index!, t.Name))
-            .ToList();
-        return new EquipmentCategoryDto(category.Index, category.Name, items);
     }
 }

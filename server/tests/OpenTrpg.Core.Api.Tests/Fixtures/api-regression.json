@@ -872,7 +872,8 @@
                     "category": "arcane-foci",
                     "name": "Arcane Foci",
                     "choose": 1,
-                    "proficientOnly": false
+                    "proficientOnly": false,
+                    "originalName": null
                   }
                 ],
                 "proficiencies": []
@@ -3870,7 +3871,8 @@
                       "category": "holy-symbols",
                       "name": "Holy Symbols",
                       "choose": 1,
-                      "proficientOnly": false
+                      "proficientOnly": false,
+                      "originalName": null
                     }
                   ],
                   "proficiencies": []
@@ -4066,29 +4068,35 @@
         {
           "templateId": "<id31>",
           "index": "crystal",
-          "name": "Crystal"
+          "name": "Crystal",
+          "originalName": null
         },
         {
           "templateId": "<id32>",
           "index": "orb",
-          "name": "Orb"
+          "name": "Orb",
+          "originalName": null
         },
         {
           "templateId": "<id33>",
           "index": "rod",
-          "name": "Rod"
+          "name": "Rod",
+          "originalName": null
         },
         {
           "templateId": "<id34>",
           "index": "staff",
-          "name": "Staff"
+          "name": "Staff",
+          "originalName": null
         },
         {
           "templateId": "<id35>",
           "index": "wand",
-          "name": "Wand"
+          "name": "Wand",
+          "originalName": null
         }
-      ]
+      ],
+      "originalName": null
     }
   },
   {

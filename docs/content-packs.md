@@ -1792,7 +1792,9 @@ Vocabularies that the SRD ships with and that a pack can extend: an object with 
 the `spellTags` entries also accept `spells` (`string[]?`) to tag spells of the SRD or of
 other packs (see [spell tags](#spell-tags)). The `equipmentCategories` entries also accept `items` (`string[]?`, indices of items of the catalog or of the
 pack): the category can then be used in starting equipment (`category`) and
-`GET .../equipment-categories/{index}` lists those items. A pack's damage types
+`GET .../equipment-categories/{index}` lists those items. That list and the starting equipment
+`categories` name a pack category and its pack items in the request language, with `originalName` when
+translated. A pack's damage types
 are valid wherever a damage type is requested (e.g. origin resistances).
 `GET /api/v1/systems/dnd5e/catalog/reference/{kind}` (`languages`, `weaponProperties`...) returns
 `[{ kind, index, name, description, source }]`.

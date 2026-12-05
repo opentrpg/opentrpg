@@ -38,6 +38,7 @@ class StartingCategoryPick {
     required this.name,
     this.choose = 1,
     this.proficientOnly = false,
+    this.originalName,
   });
 
   factory StartingCategoryPick.fromJson(Map<String, dynamic> json) => StartingCategoryPick(
@@ -45,11 +46,13 @@ class StartingCategoryPick {
     name: jsonStr(json['name'], jsonStr(json['category'])),
     choose: jsonInt(json['choose']) ?? 1,
     proficientOnly: jsonBool(json['proficientOnly']),
+    originalName: jsonStrOrNull(json['originalName']),
   );
 
   final String category;
   final String name;
   final int choose;
+  final String? originalName;
 
   final bool proficientOnly;
 }
@@ -134,17 +137,24 @@ class StartingEquipment {
 }
 
 class EquipmentCategoryItem {
-  const EquipmentCategoryItem({required this.templateId, required this.index, required this.name});
+  const EquipmentCategoryItem({
+    required this.templateId,
+    required this.index,
+    required this.name,
+    this.originalName,
+  });
 
   factory EquipmentCategoryItem.fromJson(Map<String, dynamic> json) => EquipmentCategoryItem(
     templateId: jsonStr(json['templateId']),
     index: jsonStr(json['index']),
     name: jsonStr(json['name'], jsonStr(json['index'])),
+    originalName: jsonStrOrNull(json['originalName']),
   );
 
   final String templateId;
   final String index;
   final String name;
+  final String? originalName;
 }
 
 class EquipmentCategory {
