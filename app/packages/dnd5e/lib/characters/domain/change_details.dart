@@ -1,5 +1,6 @@
 import 'package:opentrpg_core/core/characters/change_detail.dart';
 
+import '../../catalog/domain/equipment_names.dart';
 import '../../l10n/dnd5e_l10n.dart';
 import '../models.dart';
 import 'character_format.dart';
@@ -22,12 +23,12 @@ ChangeDetail? describeDnd5eChange(ChangeRequest request) {
   return switch (request.type) {
     ChangeRequestType.editSheet => SheetChangeDetail(_sheetFields(strings, payload, before)),
     ChangeRequestType.addItem ||
-    ChangeRequestType.customItem => describeItemChange(strings, payload, before),
+    ChangeRequestType.customItem => describeItemChange(strings, payload, before, request.item),
     Dnd5eChangeRequestType.companion => SheetChangeDetail(
       _companionFields(strings, payload, before),
     ),
     Dnd5eChangeRequestType.itemEnhancement => SheetChangeDetail(
-      _enhancementFields(strings, payload, before),
+      _enhancementFields(strings, payload, before, request.item),
     ),
     Dnd5eChangeRequestType.retrainChoice => SheetChangeDetail([
       (
@@ -38,7 +39,8 @@ ChangeDetail? describeDnd5eChange(ChangeRequest request) {
         after: payload['summary'] is String ? payload['summary'] as String : '—',
       ),
     ]),
-    ChangeRequestType.removeItem || ChangeRequestType.adjustMoney => null,
+    ChangeRequestType.removeItem => _removeItem(request),
+    ChangeRequestType.adjustMoney => null,
     _ => PlainChangeDetail(describePayload(strings, payload)),
   };
 }
@@ -81,10 +83,21 @@ List<FieldChange> _companionFields(
   ];
 }
 
+RemoveItemDetail? _removeItem(ChangeRequest request) {
+  final core = describeCoreChange(request);
+  if (core is! RemoveItemDetail) return null;
+  return RemoveItemDetail(
+    name: changeItemName(request.item) ?? itemTerm(core.name),
+    quantity: core.quantity,
+    had: core.had,
+  );
+}
+
 List<FieldChange> _enhancementFields(
   Dnd5eLocalizations l,
   Map<String, dynamic> payload,
   Map<String, dynamic>? before,
+  ChangeRequestItem? shown,
 ) {
   String list(Object? value) {
     final options = [
@@ -95,9 +108,11 @@ List<FieldChange> _enhancementFields(
     return options.isEmpty ? '—' : options.join(', ');
   }
 
-  final item = payload['itemName'] is String
-      ? payload['itemName'] as String
-      : l.changeDetailsItemFallback;
+  final item =
+      changeItemName(shown) ??
+      (payload['itemName'] is String
+          ? itemTerm(payload['itemName'] as String)
+          : l.changeDetailsItemFallback);
   return [
     (
       label: l.changeDetailsEnhancements(item),

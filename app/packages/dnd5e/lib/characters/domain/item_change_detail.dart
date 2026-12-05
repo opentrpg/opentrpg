@@ -1,7 +1,9 @@
 import 'package:opentrpg_core/core/characters/change_detail.dart';
+import 'package:opentrpg_core/core/characters/change_request.dart' show ChangeRequestItem;
 import 'package:opentrpg_core/features/items/data/models.dart' show ItemOverrides;
 
 import '../../catalog/data/json_readers.dart';
+import '../../catalog/domain/equipment_names.dart';
 import '../../catalog/domain/item_modifier_format.dart';
 import '../../items/dnd5e_item.dart';
 import '../../items/money_format.dart';
@@ -14,14 +16,18 @@ int? scoreAsInt(Object? value) => value is num ? value.toInt() : int.tryParse('$
 ItemChangeDetail describeItemChange(
   Dnd5eLocalizations l,
   Map<String, dynamic> payload,
-  Map<String, dynamic>? before,
-) {
+  Map<String, dynamic>? before, [
+  ChangeRequestItem? shown,
+]) {
   final overrides = ItemOverrides.fromJson(payload['overrides']);
   final template = before?['template'] is Map
       ? Map<String, dynamic>.from(before!['template'] as Map)
       : null;
   final templateSystem = jsonMap(template?['system']) ?? const <String, dynamic>{};
-  final name = overrides.name ?? (template?['name'] as String?) ?? l.changeDetailsItemName;
+  final templateName = template?['name'] is String
+      ? itemTerm(template!['name'] as String, index: template['index'] as String?)
+      : null;
+  final name = changeItemName(shown) ?? overrides.name ?? templateName ?? l.changeDetailsItemName;
   final lines = <PayloadLine>[];
   void add(String label, Object? value) {
     if (value == null) return;
@@ -32,7 +38,9 @@ ItemChangeDetail describeItemChange(
 
   final templateDamage = jsonMap(templateSystem['damage']);
   final templateArmor = jsonMap(templateSystem['armor']);
-  if (template != null) add(l.changeDetailsCatalogItem, template['name']);
+  if (template != null) {
+    add(l.changeDetailsCatalogItem, overrides.name == null ? name : templateName);
+  }
   add(l.changeDetailsCategory, overrides.category ?? template?['category']);
   final damageDice = overrides.damageDice ?? templateDamage?['dice'];
   if (damageDice != null) {

@@ -8,3 +8,7 @@
   column shows `—` when other fields have a snapshot and `?` when none has), a card for an item,
   the balance for money. The game system of the campaign describes its own types
   (`GameSystemUi.describeChangeRequest`); the core describes the rest.
+- A request that names an item carries `item` (`ChangeRequest.item`: name, originalName, index). The
+  core detail of a removal uses its name; the D&D 5e detail of a removal, an added or custom item and an
+  item enhancement shows it as sent when translated (`originalName`) and otherwise through the item
+  glossary by index (`changeItemName`), falling back to the payload's stored name.

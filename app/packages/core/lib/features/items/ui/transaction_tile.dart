@@ -34,6 +34,9 @@ class TransactionTile extends StatelessWidget {
     final isTrade = t.type == TransactionType.purchase || t.type == TransactionType.sale;
     final isGold =
         t.type == TransactionType.stashMoneyAdd || t.type == TransactionType.stashMoneySplit;
+    final name = isGold || t.itemOriginalName != null
+        ? t.itemName
+        : system.itemDisplayName(t.itemName, index: t.itemIndex);
 
     final String? amount = switch (t.type) {
       TransactionType.purchase => '-${system.formatPrice(t.total)}',
@@ -52,7 +55,7 @@ class TransactionTile extends StatelessWidget {
     return ListTile(
       key: Key('transaction-${t.id}'),
       leading: Icon(_icon(t.type)),
-      title: Text(isGold ? t.itemName : '${t.itemName} ×${t.quantity}'),
+      title: Text(isGold ? name : '$name ×${t.quantity}'),
       subtitle: Text(subtitle),
       trailing: amount == null
           ? null

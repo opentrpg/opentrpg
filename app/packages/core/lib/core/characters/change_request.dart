@@ -2,6 +2,27 @@ import 'character_detail.dart';
 import 'character_enums.dart';
 import 'json_parsing.dart';
 
+class ChangeRequestItem {
+  const ChangeRequestItem({required this.name, this.originalName, this.index});
+
+  static ChangeRequestItem? fromJson(Object? json) {
+    if (json is! Map) return null;
+    final name = jsonStrOrNull(json['name']);
+    if (name == null) return null;
+    return ChangeRequestItem(
+      name: name,
+      originalName: jsonStrOrNull(json['originalName']),
+      index: jsonStrOrNull(json['index']),
+    );
+  }
+
+  final String name;
+
+  final String? originalName;
+
+  final String? index;
+}
+
 class ChangeRequest {
   const ChangeRequest({
     required this.id,
@@ -14,6 +35,7 @@ class ChangeRequest {
     required this.typeLabel,
     this.payload = const {},
     this.before,
+    this.item,
     required this.status,
     this.resolvedByDisplayName,
     this.resolvedAt,
@@ -32,6 +54,7 @@ class ChangeRequest {
     typeLabel: jsonStr(json['typeLabel']),
     payload: jsonMap(json['payload']) ?? const {},
     before: jsonMap(json['before']),
+    item: ChangeRequestItem.fromJson(json['item']),
     status: ChangeRequestStatus.fromApi(json['status']),
     resolvedByDisplayName: jsonStrOrNull(json['resolvedByDisplayName']),
     resolvedAt: jsonDate(json['resolvedAt']),
@@ -52,6 +75,8 @@ class ChangeRequest {
   final Map<String, dynamic> payload;
 
   final Map<String, dynamic>? before;
+
+  final ChangeRequestItem? item;
   final ChangeRequestStatus status;
   final String? resolvedByDisplayName;
   final DateTime? resolvedAt;

@@ -32,6 +32,8 @@ class Transaction {
     this.actorDisplayName = '',
     required this.type,
     required this.itemName,
+    this.itemOriginalName,
+    this.itemIndex,
     this.quantity = 1,
     this.total = 0,
     this.at,
@@ -47,6 +49,8 @@ class Transaction {
     actorDisplayName: jsonStr(json['actorDisplayName']),
     type: TransactionType.fromApi(json['type']),
     itemName: jsonStr(json['itemName']),
+    itemOriginalName: jsonStrOrNull(json['itemOriginalName']),
+    itemIndex: jsonStrOrNull(json['itemIndex']),
     quantity: jsonInt(json['quantity']) ?? 1,
     total: jsonInt(json['total']) ?? 0,
     at: jsonDate(json['at']),
@@ -62,6 +66,10 @@ class Transaction {
   final String actorDisplayName;
   final TransactionType type;
   final String itemName;
+
+  final String? itemOriginalName;
+
+  final String? itemIndex;
   final int quantity;
   final int total;
   final DateTime? at;

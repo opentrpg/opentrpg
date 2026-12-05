@@ -1,4 +1,5 @@
 import 'package:opentrpg_core/core/catalog/content_original.dart';
+import 'package:opentrpg_core/core/characters/change_request.dart' show ChangeRequestItem;
 import 'package:opentrpg_core/features/items/data/models.dart' show ItemSummary;
 
 import '../../i18n/glossary.dart';
@@ -24,6 +25,9 @@ String itemTerm(
   );
 }
 
+String sentItemName(String name, {String? originalName, String? index}) =>
+    originalName != null ? name : itemTerm(name, index: index);
+
 String equipmentItemName(StartingItem item) =>
     item.originalName != null ? item.name : itemTerm(item.name, index: item.item);
 
@@ -44,3 +48,7 @@ String summaryItemName(ItemSummary item, {String? language}) {
     language: language,
   );
 }
+
+String? changeItemName(ChangeRequestItem? item) => item == null
+    ? null
+    : sentItemName(item.name, originalName: item.originalName, index: item.index);

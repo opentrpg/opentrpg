@@ -65,6 +65,7 @@ Map<String, dynamic> makeChangeRequestJson({
   String type = 'EditSheet',
   Map<String, dynamic> payload = const {'name': 'Thorin II'},
   Map<String, dynamic>? before,
+  Map<String, dynamic>? item,
   String status = 'Pending',
   String? comment,
 }) => {
@@ -78,6 +79,7 @@ Map<String, dynamic> makeChangeRequestJson({
   'typeLabel': changeRequestTypeLabels[type] ?? type,
   'payload': payload,
   'before': ?before,
+  'item': ?item,
   'status': status,
   'comment': ?comment,
   'createdAt': '2026-10-01T10:00:00Z',
@@ -89,6 +91,7 @@ ChangeRequest makeChangeRequest({
   String type = 'EditSheet',
   Map<String, dynamic> payload = const {'name': 'Thorin II'},
   Map<String, dynamic>? before,
+  Map<String, dynamic>? item,
   String status = 'Pending',
   String? comment,
 }) => ChangeRequest.fromJson(
@@ -98,6 +101,7 @@ ChangeRequest makeChangeRequest({
     type: type,
     payload: payload,
     before: before,
+    item: item,
     status: status,
     comment: comment,
   ),

@@ -75,6 +75,8 @@
   breakdown (`GameSystemUi.moneyBreakdown`) in the breakdown sheet. A system without coins returns no
   breakdown and the value is plain text.
 - Money in the transactions list: a character pays (-) or gets (+) in a trade or gold split, the
-  stash gold shows as is and loot moves have no amount.
+  stash gold shows as is and loot moves have no amount. An item row shows the server's name when it sent
+  `itemOriginalName` (it translated a pack item); otherwise `GameSystemUi.itemDisplayName` with
+  `itemIndex`, so the glossary translates SRD items. Gold rows show their name as sent.
 - The item picker shows filters as chips that combine: category (or magic items), subcategory,
   rarity of magic items and the order (name or price).
