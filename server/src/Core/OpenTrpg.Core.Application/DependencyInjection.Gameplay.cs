@@ -32,6 +32,7 @@ public static partial class DependencyInjection
         services.AddSingleton<IDiceRoller>(RandomDiceRoller.Instance);
         services.AddScoped<CharacterLoader>();
         services.AddScoped<CharacterViews>();
+        services.AddScoped<CharacterEventPublisher>();
         services.AddScoped<CharacterActivation>();
         services.AddScoped<InventoryHooks>();
         services.AddScoped<ListCharactersHandler>();

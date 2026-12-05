@@ -63,7 +63,8 @@ as `?access_token=`, accepted only on the hub paths.
   invitation sent, accepted, declined or cancelled, a role change and an ownership transfer publish
   `members.updated` to the campaign. Content that players may not see publishes only to the DMs
   (`NotifyVisibleAsync`), and a change that hides it from players still reaches them so their
-  screens drop it: `lore.updated` (see maps-lore-library.md), `map.updated`, `shop.updated` (items.md). The campaign's name,
+  screens drop it: `lore.updated` (see maps-lore-library.md), `map.updated`, `shop.updated` (items.md),
+  `character.updated` for a created, deleted or portrait change (characters.md). The campaign's name,
   description, settings (time zone, reminders, players taking from the stash) and enabled packs
   publish `campaign.updated` to the campaign. Deleting the campaign sends `campaign.deleted` to every
   member's user, after taking them out of its stream.

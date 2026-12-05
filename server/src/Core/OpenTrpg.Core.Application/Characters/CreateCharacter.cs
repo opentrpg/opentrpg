@@ -39,6 +39,7 @@ public sealed class CreateCharacterHandler(
     ICharacterRepository characters,
     CampaignSystems systems,
     CharacterViews views,
+    CharacterEventPublisher events,
     IUnitOfWork unitOfWork,
     IDateTimeProvider clock)
 {
@@ -77,6 +78,7 @@ public sealed class CreateCharacterHandler(
         var creation = request.System is null ? (JsonElement?)null : JsonSerializer.SerializeToElement(request.System);
         await system.Creation.InitializeAsync(reference, creation, cancellationToken);
         await unitOfWork.SaveChangesAsync(cancellationToken);
+        await events.UpdatedAsync(character, cancellationToken);
 
         return await views.BuildDetailAsync(reference, cancellationToken);
     }

@@ -87,7 +87,7 @@ public sealed class ActivateCharacterHandler(
     }
 }
 
-public sealed class DeleteCharacterHandler(CharacterLoader loader, ICharacterRepository characters, IUnitOfWork unitOfWork)
+public sealed class DeleteCharacterHandler(CharacterLoader loader, ICharacterRepository characters, CharacterEventPublisher events, IUnitOfWork unitOfWork)
 {
     public async Task HandleAsync(Guid currentUserId, Guid characterId, CancellationToken cancellationToken = default)
     {
@@ -95,5 +95,6 @@ public sealed class DeleteCharacterHandler(CharacterLoader loader, ICharacterRep
         loaded.Character.EnsureCanDelete(currentUserId, loaded.IsDm);
         characters.Remove(loaded.Character);
         await unitOfWork.SaveChangesAsync(cancellationToken);
+        await events.UpdatedAsync(loaded.Character, cancellationToken);
     }
 }

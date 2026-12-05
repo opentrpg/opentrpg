@@ -26,6 +26,10 @@
 - One roster entry: `GET /campaigns/{campaignId}/characters/{characterId}` builds the same entry the
   list gives the caller (same visibility rules, any campaign member); 404 when the character is not in
   that campaign. The app uses it to refresh one line of the list on `character.updated`.
+- Creating a character, setting its portrait and deleting it publish `character.updated` with its id
+  (`CharacterEventPublisher`): to the campaign for an active player character, otherwise (a draft, an
+  NPC) to its owner and the DMs only, the users whose list holds it. A deleted one answers 404 to the
+  line request, so the app reloads the whole list.
 - Detail, roster entries and the 5e party carry `version` (`Character.Version`, raised by every
   `Touch`): realtime tracking deltas say which version they follow, so the app knows whether it can
   patch what it holds.

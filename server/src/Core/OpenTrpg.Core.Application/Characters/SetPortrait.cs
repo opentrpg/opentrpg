@@ -14,6 +14,7 @@ public sealed class SetPortraitHandler(
     IFileRepository files,
     CharacterViews views,
     FileCleanup cleanup,
+    CharacterEventPublisher events,
     IUnitOfWork unitOfWork,
     IDateTimeProvider clock)
 {
@@ -38,6 +39,7 @@ public sealed class SetPortraitHandler(
         var previous = character.PortraitFileId;
         character.SetPortrait(request.FileId, clock.UtcNow);
         await unitOfWork.SaveChangesAsync(cancellationToken);
+        await events.UpdatedAsync(character, cancellationToken);
 
         if (previous != request.FileId)
         {
