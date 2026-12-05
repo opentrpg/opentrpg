@@ -89,7 +89,7 @@ public static partial class CombatCalculator
 
     private static IEnumerable<string> WeaponKeys(EquippedWeapon weapon)
     {
-        foreach (var key in new[] { weapon.ProficiencyAs, weapon.TemplateIndex, weapon.Item.Name }.Where(k => !string.IsNullOrWhiteSpace(k)).Select(k => Slug(k!)))
+        foreach (var key in new[] { weapon.ProficiencyAs, weapon.TemplateIndex, weapon.Item.StoredName }.Where(k => !string.IsNullOrWhiteSpace(k)).Select(k => Slug(k!)))
         {
             yield return key;
             yield return key + "s";
@@ -104,7 +104,7 @@ public static partial class CombatCalculator
     private static bool IsMonkWeapon(EquippedWeapon weapon, MartialArtsRule rule)
     {
         var item = weapon.Item;
-        if (rule.Weapons.Contains(weapon.TemplateIndex ?? string.Empty, StringComparer.Ordinal) || rule.Weapons.Contains(Slug(item.Name), StringComparer.Ordinal))
+        if (rule.Weapons.Contains(weapon.TemplateIndex ?? string.Empty, StringComparer.Ordinal) || rule.Weapons.Contains(Slug(item.StoredName), StringComparer.Ordinal))
         {
             return true;
         }

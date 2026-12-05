@@ -51,6 +51,17 @@ public partial class CombatCalculatorTests
     }
 
     [Fact]
+    public void A_weapon_shown_by_a_translated_name_keeps_the_proficiency_of_its_stored_name()
+    {
+        var character = NewCharacter(Scores(str: 10, dex: 16), [new ClassEntry("rogue", null, 1)], [WeaponProficiency("rapiers")]);
+        var shown = TestItems.Effective(Rapier) with { Name = "Estoque" };
+
+        var rapier = CombatCalculator.Attacks(character, Sheet(character), [new EquippedWeapon(Guid.NewGuid(), null, shown)])[0];
+
+        Assert.Equal(("Estoque", 5), (rapier.Name, rapier.AttackBonus));
+    }
+
+    [Fact]
     public void Finesse_keeps_Str_when_it_is_higher()
     {
         var character = NewCharacter(Scores(str: 16, dex: 12), [new ClassEntry("fighter", null, 1)], [WeaponProficiency("martial-weapons")]);

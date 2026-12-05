@@ -43,6 +43,36 @@ public partial class LocalizedItemNamesTests(CatalogApiFactory factory) : IClass
         Assert.Equal("Hoja centelleante", BladeEntry(sheet.GetProperty("inventory").GetProperty("items")).GetProperty("effective").GetProperty("name").GetString());
     }
 
+    [Fact]
+    public async Task Attacks_and_bonus_labels_name_pack_items_in_the_request_language()
+    {
+        var (s, hero) = await HeroAsync();
+        await EquipAsync(s, hero, Blade);
+        await EquipAsync(s, hero, Charm);
+
+        var es = await GetAsync(s.Player, ItemTestHelpers.CharacterUrl(hero), "es");
+        var attack = BladeAttack(es);
+        Assert.Equal(("Hoja centelleante", Blade), (attack.GetProperty("name").GetString(), attack.GetProperty("originalName").GetString()));
+        Assert.Contains(attack.GetProperty("attackBreakdown").GetProperty("parts").EnumerateArray(), p => p.GetProperty("label").GetString() == "Hoja centelleante");
+        var sheet = es.GetProperty("sheet").GetRawText();
+        Assert.Contains("\"Amuleto centelleante\"", sheet, StringComparison.Ordinal);
+        Assert.DoesNotContain(Charm, sheet, StringComparison.Ordinal);
+        var en = await GetAsync(s.Player, ItemTestHelpers.CharacterUrl(hero), "en");
+        Assert.Equal(Blade, BladeAttack(en).GetProperty("name").GetString());
+        Assert.Equal(attack.GetProperty("attackBonus").GetInt32(), BladeAttack(en).GetProperty("attackBonus").GetInt32());
+        Assert.Contains($"\"{Charm}\"", en.GetProperty("sheet").GetRawText(), StringComparison.Ordinal);
+    }
+
+    private static JsonElement BladeAttack(JsonElement detail) =>
+        detail.GetProperty("combat").GetProperty("attacks").EnumerateArray().Single(a => a.GetProperty("name").GetString() is "Hoja centelleante" or Blade);
+
+    private static async Task EquipAsync(CampaignScenario s, Guid hero, string name)
+    {
+        var item = await s.Dm.AddItemAsync(hero, new { templateId = await ItemIdAsync(s, name), quantity = 1 });
+        var equipped = await s.Player.PatchItemAsync(hero, item.Id, new { equipped = true });
+        Assert.True(equipped.StatusCode == HttpStatusCode.OK, await equipped.Content.ReadAsStringAsync());
+    }
+
     private static JsonElement BladeEntry(JsonElement items) =>
         items.EnumerateArray().Single(i => i.GetProperty("templateIndex").GetString() == "example-gleam-blade");
 

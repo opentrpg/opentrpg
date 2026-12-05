@@ -4,6 +4,7 @@ using OpenTrpg.Core.Application.Abstractions.Persistence;
 using OpenTrpg.Core.Domain.Characters;
 using OpenTrpg.Core.Application;
 using OpenTrpg.Core.Application.Items;
+using OpenTrpg.Core.Application.ContentPacks;
 using OpenTrpg.Systems.Dnd5e.Application;
 using OpenTrpg.Systems.Dnd5e.Application.Abstractions;
 using OpenTrpg.Systems.Dnd5e.Application.Abstractions.Persistence;
@@ -12,7 +13,7 @@ using OpenTrpg.Systems.Dnd5e.Domain.Characters;
 
 namespace OpenTrpg.Systems.Dnd5e.Application.Items;
 
-public sealed class InventoryEquippedGearProvider(ICharacterRepository characters, IItemTemplateRepository templates) : IEquippedGearProvider
+public sealed class InventoryEquippedGearProvider(ICharacterRepository characters, IItemTemplateRepository templates, IContentTextSource texts) : IEquippedGearProvider
 {
     public async Task<IReadOnlyDictionary<Guid, EquippedGear>> GetAsync(
         IReadOnlyCollection<Guid> characterIds,
@@ -31,10 +32,11 @@ public sealed class InventoryEquippedGearProvider(ICharacterRepository character
         }
 
         var loaded = await InventoryView.LoadTemplatesAsync(templates, equipped.Select(i => i.TemplateId), cancellationToken);
+        var resolved = await texts.GetAsync(cancellationToken);
         return equipped
             .GroupBy(i => i.CharacterId)
             .ToDictionary(
                 g => g.Key,
-                g => Dnd5eInventory.Gear(g, loaded, enhancements?.GetValueOrDefault(g.Key)));
+                g => Dnd5eInventory.Gear(g, loaded, resolved, enhancements?.GetValueOrDefault(g.Key)));
     }
 }

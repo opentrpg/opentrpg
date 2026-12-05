@@ -141,3 +141,9 @@
   the request texts and resolves the template's `localized`; a name or description the entry overrides
   stays as written. SRD items without `localized` keep their original name, so the app's glossary still
   finds them by name.
+- Sheet and combat labels built from items (weapon attack names, the item parts of attack, damage, armor
+  class and other breakdowns, "<enhancement> (<item>)", item effects, grafts) name pack items in the
+  request language: `Dnd5eInventory.Gear` and `Enhance` take the request texts (`SheetCatalog.Texts`).
+  A weapon attack whose name is translated carries `originalName`, like a natural weapon. Rules that match
+  an item by name (weapon proficiencies, martial arts weapons) read `EffectiveItem.StoredName`, so the
+  sheet does not depend on the language.

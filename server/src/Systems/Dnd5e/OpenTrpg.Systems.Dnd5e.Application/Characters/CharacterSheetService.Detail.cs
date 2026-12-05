@@ -87,7 +87,7 @@ public sealed partial class CharacterSheetService
         var enhancementGrant = sheetCatalog.ItemEnhancement(character);
         var enhancementsOf = sheetCatalog.Enhancements(character);
         var enhancedItems = character.Items
-            .Select(i => (Entry: i, Enhanced: Dnd5eInventory.Enhance(i, templates, enhancementsOf)))
+            .Select(i => (Entry: i, Enhanced: Dnd5eInventory.Enhance(i, templates, resolved, enhancementsOf)))
             .Where(i => i.Enhanced.Enhancements.Count > 0)
             .OrderBy(i => i.Entry.SortOrder)
             .ThenBy(i => i.Entry.Id)
@@ -99,7 +99,7 @@ public sealed partial class CharacterSheetService
             .Where(i => i.Slot is not null)
             .OrderBy(i => i.Slot, StringComparer.Ordinal)
             .ThenBy(i => i.Entry.SortOrder)
-            .Select(i => new Items.CharacterGraftDto(i.Entry.Id, InventoryView.Resolve(templates, i.Entry).Name, i.Slot!, i.Entry.Equipped))
+            .Select(i => new Items.CharacterGraftDto(i.Entry.Id, InventoryView.Resolve(templates, i.Entry, resolved).Name, i.Slot!, i.Entry.Equipped))
             .ToList();
         var entityParts = await entityViews.ForCharacterAsync(character, sheet, cancellationToken);
         return new Dnd5eCharacterDetailDto

@@ -25,7 +25,7 @@ public static class CombatSummaryBuilder
     {
         var enhancementsOf = catalog.Enhancements(character);
         var items = character.Items
-            .Select(i => (Entry: i, Template: InventoryView.TemplateOf(templates, i.TemplateId), Enhanced: Dnd5eInventory.Enhance(i, templates, enhancementsOf)))
+            .Select(i => (Entry: i, Template: InventoryView.TemplateOf(templates, i.TemplateId), Enhanced: Dnd5eInventory.Enhance(i, templates, catalog.Texts, enhancementsOf)))
             .Select(i => (i.Entry, i.Template, i.Enhanced, Effective: i.Enhanced.Item))
             .OrderBy(i => i.Entry.SortOrder)
             .ThenBy(i => i.Effective.Name, StringComparer.InvariantCultureIgnoreCase)
@@ -39,6 +39,12 @@ public static class CombatSummaryBuilder
             var name = ItemTexts.Mode(texts, itemId is { } id ? sources.GetValueOrDefault(id)?.Source : null, mode.Localized, mode.Name);
             return new AttackModeDto(mode.Key, name.Name) { OriginalName = name.OriginalName };
         }
+
+        var shown = items.ToDictionary(i => i.Entry.Id, i => i.Effective);
+        ResolvedName WeaponName(Guid? itemId, string name) =>
+            itemId is { } id && shown.GetValueOrDefault(id) is { } item && item.Name == name && item.StoredName != name
+                ? new ResolvedName(name, item.StoredName)
+                : new ResolvedName(name, null);
 
         string? SwitchText(Guid? itemId, string? text) =>
             text is null || itemId is not { } id || sources.GetValueOrDefault(id) is not { } template
@@ -58,7 +64,7 @@ public static class CombatSummaryBuilder
                 PanelResolver.StateModifiers(character, sheet, catalog))
             .Select(a =>
             {
-                var name = a.Natural ? texts.Name(null, a.Localized, a.Name) : new ResolvedName(a.Name, null);
+                var name = a.Natural ? texts.Name(null, a.Localized, a.Name) : WeaponName(a.ItemId, a.Name);
                 return new AttackDto(
                     a.ItemId, name.Name, a.AttackBonus, a.Damage, a.DamageType, a.VersatileDamage, a.Range, a.Properties, a.Notes,
                     ValueBreakdownDto.From(a.AttackBreakdown), ValueBreakdownDto.From(a.DamageBreakdown))

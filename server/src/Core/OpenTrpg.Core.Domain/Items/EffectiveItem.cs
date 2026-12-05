@@ -8,7 +8,11 @@ public sealed record EffectiveItem
 {
     public static string UnnamedItem => Strings.UnnamedItem;
 
+    private readonly string? _storedName;
+
     public required string Name { get; init; }
+
+    public string StoredName { get => _storedName ?? Name; init => _storedName = value; }
 
     public string? Category { get; init; }
 
@@ -30,6 +34,7 @@ public sealed record EffectiveItem
         return new EffectiveItem
         {
             Name = overrides.Name ?? (template is null ? UnnamedItem : shown?.Text("name", template.Name) ?? template.Name),
+            StoredName = overrides.Name ?? template?.Name ?? UnnamedItem,
             Category = overrides.Category ?? template?.Category,
             Subcategory = string.IsNullOrEmpty(template?.Subcategory) ? null : template.Subcategory,
             Weight = overrides.Weight ?? template?.Weight,

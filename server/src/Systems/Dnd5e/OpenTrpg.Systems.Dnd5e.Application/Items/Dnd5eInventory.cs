@@ -27,6 +27,7 @@ public static class Dnd5eInventory
     public static EquippedGear Gear(
         IEnumerable<CharacterItem> items,
         IReadOnlyDictionary<Guid, ItemTemplate> templates,
+        ContentTexts texts,
         Func<CharacterItem, IReadOnlyList<AppliedEnhancement>>? enhancements = null)
     {
         var entries = items
@@ -34,7 +35,7 @@ public static class Dnd5eInventory
             .OrderBy(i => i.SortOrder)
             .ThenBy(i => i.CreatedAt)
             .ThenBy(i => i.Id)
-            .Select(i => (Entry: i, Enhanced: Enhance(i, templates, enhancements)))
+            .Select(i => (Entry: i, Enhanced: Enhance(i, templates, texts, enhancements)))
             .ToList();
         var gear = EquippedGear.FromEquipped(entries.Select(e => (e.Enhanced.Item, e.Entry.Attuned)));
         if (gear.WearsArmor && entries.FirstOrDefault(e => e.Enhanced.Item.Kind == ItemCategory.Armor) is { Entry: { } armor })
@@ -49,6 +50,10 @@ public static class Dnd5eInventory
         return bonuses.Count == 0 ? gear : gear with { Modifiers = [.. gear.Modifiers, .. bonuses] };
     }
 
-    public static EnhancedItem Enhance(CharacterItem item, IReadOnlyDictionary<Guid, ItemTemplate> templates, Func<CharacterItem, IReadOnlyList<AppliedEnhancement>>? enhancements) =>
-        ItemEnhancer.Apply(ItemModes.Apply(InventoryView.Resolve(templates, item), item.ActiveMode), enhancements?.Invoke(item) ?? []);
+    public static EnhancedItem Enhance(
+        CharacterItem item,
+        IReadOnlyDictionary<Guid, ItemTemplate> templates,
+        ContentTexts texts,
+        Func<CharacterItem, IReadOnlyList<AppliedEnhancement>>? enhancements) =>
+        ItemEnhancer.Apply(ItemModes.Apply(InventoryView.Resolve(templates, item, texts), item.ActiveMode), enhancements?.Invoke(item) ?? []);
 }

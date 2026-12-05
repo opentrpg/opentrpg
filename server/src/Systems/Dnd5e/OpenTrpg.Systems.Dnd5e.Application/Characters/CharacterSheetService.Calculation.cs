@@ -37,7 +37,7 @@ public sealed partial class CharacterSheetService
         var seat = inside is null
             ? (await occupancies.FactsAsync([character.Id], cancellationToken)).GetValueOrDefault(character.Id)
             : new EntityOccupancyFacts(inside.View.Entity.EntityKey, inside.View.Entity.Kind, inside.Seat.Role);
-        var input = sheetCatalog.InputFor(character, Dnd5eInventory.Gear(equipped, templates, sheetCatalog.Enhancements(character))) with { Occupancy = seat };
+        var input = sheetCatalog.InputFor(character, Dnd5eInventory.Gear(equipped, templates, sheetCatalog.Texts, sheetCatalog.Enhancements(character))) with { Occupancy = seat };
         return inside is null
             ? SheetCalculator.Calculate(input)
             : EntityMerge.Apply(SheetCalculator.Calculate(EntityMerge.Suspend(input, inside.Inside, inside.Block.Name)), inside.Block, inside.Inside.Merge);
@@ -56,7 +56,7 @@ public sealed partial class CharacterSheetService
         return characters.ToDictionary(
             c => c.Id,
             c => SheetCalculator.Calculate(
-                sheetCatalog.InputFor(c, Dnd5eInventory.Gear(c.Items.Where(i => i.Equipped), templates, sheetCatalog.Enhancements(c))) with { Occupancy = seats.GetValueOrDefault(c.Id) }));
+                sheetCatalog.InputFor(c, Dnd5eInventory.Gear(c.Items.Where(i => i.Equipped), templates, sheetCatalog.Texts, sheetCatalog.Enhancements(c))) with { Occupancy = seats.GetValueOrDefault(c.Id) }));
     }
 
     private async Task<Dictionary<Guid, CharacterSheet>> MergedAsync(
