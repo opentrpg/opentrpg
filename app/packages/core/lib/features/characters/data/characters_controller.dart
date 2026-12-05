@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/characters/models.dart';
 import '../../../core/realtime/character_delta.dart';
+import 'character_refresh.dart';
 import 'character_list_entries.dart';
 import 'characters_repository.dart';
 
@@ -56,6 +57,7 @@ class CharacterController extends AsyncNotifier<CharacterDetail> {
   void _invalidateLists(String campaignId) {
     ref.invalidate(campaignCharactersControllerProvider(campaignId));
     ref.invalidate(changeRequestsControllerProvider);
+    ref.invalidate(campaignCharactersChangedProvider(campaignId));
   }
 
   Future<void> reload() async {

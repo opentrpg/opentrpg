@@ -1,6 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:opentrpg_core/core/network/api_error.dart';
-import 'package:opentrpg_core/features/characters/data/characters_controller.dart';
+import 'package:opentrpg_core/features/characters/data/character_refresh.dart';
 import 'package:opentrpg_core/features/characters/data/characters_repository.dart';
 
 import '../dnd5e_characters_repository.dart';
@@ -141,8 +141,7 @@ class LevelUpController extends Notifier<LevelUpState>
       if (!ref.mounted) return true;
       state = state.copyWith(submitting: false, completed: detail);
       clearDraft();
-      ref.invalidate(characterControllerProvider(characterId));
-      ref.invalidate(campaignCharactersControllerProvider(detail.campaignId));
+      refreshCampaignCharacters(ref, detail.campaignId, characterId);
       return true;
     } catch (error) {
       if (!ref.mounted) return false;

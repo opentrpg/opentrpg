@@ -4,7 +4,8 @@
   routes of each game system live in its own repository. The cache key of a character is the root
   of everything cached for it (sheet and inventory).
 - `campaignCharactersChangedProvider` changes whenever the characters of the campaign may have
-  changed (a realtime event, a resolved rest request). Views of a game system that derive from
+  changed (a realtime event, a resolved rest request, a write of this device applied to a sheet
+  or a completed level up, so the party and the encounter follow it while the hub reconnects). Views of a game system that derive from
   the characters (the party of the DM table) watch it, so the core refreshes them without
   knowing them.
 - `characterRefreshFeedProvider` publishes, while something listens to it, the id of each
