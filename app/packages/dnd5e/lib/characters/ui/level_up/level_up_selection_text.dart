@@ -2,6 +2,7 @@ import '../../../l10n/dnd5e_l10n.dart';
 import '../../data/level_up_controller.dart';
 import '../../domain/character_format.dart' show abilityAbbreviation;
 import '../../models.dart';
+import '../choice_item_names.dart';
 
 String? describeSelection(Dnd5eLocalizations l, LevelUpState state, LevelUpChoice choice) {
   final selection = state.selectionOf(choice.key);
@@ -26,13 +27,17 @@ String? describeSelection(Dnd5eLocalizations l, LevelUpState state, LevelUpChoic
   }
   final names = [
     for (final s in selection.selected)
-      if (s.trim().isNotEmpty) choice.freeText ? s.trim() : (choice.option(s)?.name ?? s),
+      if (s.trim().isNotEmpty) choice.freeText ? s.trim() : describeOption(l, choice, s),
   ];
   final replaced = selection.replaced.isEmpty
       ? null
       : [
           for (final index in selection.replaced)
-            choice.known.where((k) => k.index == index).map((k) => k.name).firstOrNull ?? index,
+            choice.known
+                    .where((k) => k.index == index)
+                    .map((k) => choiceItemName(l, choice.kind.apiValue, k.index, k.name))
+                    .firstOrNull ??
+                index,
         ].join(', ');
   if (names.isEmpty && replaced == null) return null;
   return [
@@ -40,6 +45,12 @@ String? describeSelection(Dnd5eLocalizations l, LevelUpState state, LevelUpChoic
     if (replaced != null) l.levelUpReviewReplaces(replaced),
   ].join(' · ');
 }
+
+String describeOption(Dnd5eLocalizations l, LevelUpChoice choice, String index) =>
+    switch (choice.option(index)) {
+      final o? => choiceOptionForDisplay(l, choice.kind.apiValue, o).name,
+      null => index,
+    };
 
 String replacePolicyText(Dnd5eLocalizations l, ChoiceReplace replace) =>
     l.levelUpChoiceReplacePolicy(

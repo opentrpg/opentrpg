@@ -1,7 +1,7 @@
 import '../../l10n/dnd5e_l10n.dart';
-import '../../i18n/glossary.dart';
 import '../domain/character_format.dart' show damageTypeLabel, skillLabel;
 import '../models.dart';
+import 'choice_item_names.dart';
 
 const originSearchThreshold = 8;
 
@@ -27,32 +27,30 @@ LevelUpOption originOptionForDisplay(
 ) {
   final type = option.damageType;
   final cantrip = choice.kind == OriginChoiceKind.cantrip && option.spellLevel == null;
-  final name = originItemName(l, choice.kind, option.index, option.name);
+  final name = originItemName(
+    l,
+    choice.kind,
+    option.index,
+    option.name,
+    originalName: option.originalName,
+  );
   if (type == null && !cantrip && name == option.name) return option;
-  return LevelUpOption(
-    index: option.index,
+  return option.copyWith(
     name: name,
     description: [
       if (type != null) l.originChoicesResistance(damageTypeLabel(type)),
       ...option.description,
     ],
-    prerequisitesText: option.prerequisitesText,
-    eligible: option.eligible,
-    reason: option.reason,
     spellLevel: cantrip ? 0 : option.spellLevel,
-    spellCategory: option.spellCategory,
-    effectsPreview: option.effectsPreview,
-    abilityIncrease: option.abilityIncrease,
-    damageType: type,
-    removeSavingThrows: option.removeSavingThrows,
-    skillChoicesDelta: option.skillChoicesDelta,
-    itemId: option.itemId,
   );
 }
 
-String originItemName(Dnd5eLocalizations l, OriginChoiceKind kind, String index, String name) =>
-    switch (kind) {
-      OriginChoiceKind.skill => skillLabel(l, index, name),
-      OriginChoiceKind.tool => localizedTerm(GlossaryGroup.items, name, index: index, capitalize: true),
-      _ => name,
-    };
+String originItemName(
+  Dnd5eLocalizations l,
+  OriginChoiceKind kind,
+  String index,
+  String name, {
+  String? originalName,
+}) => kind == OriginChoiceKind.skill && originalName == null
+    ? skillLabel(l, index, name)
+    : choiceItemName(l, kind.apiValue, index, name, originalName: originalName);

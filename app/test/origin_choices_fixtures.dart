@@ -97,6 +97,7 @@ Future<FakeCharactersRepository> originToBackground(
   String race = 'half-elf',
   bool pushed = false,
   CampaignRules? rules,
+  String background = 'Acolyte',
 }) async {
   final characters = FakeCharactersRepository()
     ..originPlan = makeOriginChoicesJson(choices ?? halfElfChoicesJson());
@@ -124,7 +125,7 @@ Future<FakeCharactersRepository> originToBackground(
   await typeWizardScores(tester);
   await originNext(tester);
   await originTap(tester, find.byKey(const Key('wizard-background')));
-  await originTap(tester, find.text('Acolyte').last);
+  await originTap(tester, find.text(background).last);
   await originTap(tester, find.byKey(const Key('skill-athletics')));
   await originTap(tester, find.byKey(const Key('skill-survival')));
   return characters;

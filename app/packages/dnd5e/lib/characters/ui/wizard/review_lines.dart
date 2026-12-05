@@ -4,6 +4,7 @@ import '../../data/character_wizard_controller.dart';
 import '../../domain/character_format.dart';
 import '../../domain/class_theme.dart';
 import '../../models.dart';
+import '../origin_choice_support.dart';
 
 List<String> reviewNameLines(Dnd5eLocalizations l, WizardState state, String owner) => [
   state.name.trim(),
@@ -89,14 +90,19 @@ List<String> reviewSpellLines(Dnd5eLocalizations l, WizardState state) => [
 
 List<String> reviewOriginLines(Dnd5eLocalizations l, WizardState state) => [
   for (final c in state.originChoices)
-    if (!state.originAnswerOf(c).isEmpty) l.wizardReviewOriginLine(c.name, _originPicks(state, c)),
+    if (!state.originAnswerOf(c).isEmpty)
+      l.wizardReviewOriginLine(c.name, _originPicks(l, state, c)),
 ];
 
-String _originPicks(WizardState state, OriginChoice c) {
+String _originPicks(Dnd5eLocalizations l, WizardState state, OriginChoice c) {
   final answer = state.originAnswerOf(c);
+  String name(String p) => switch (c.option(p)) {
+    final o? => originItemName(l, c.kind, o.index, o.name, originalName: o.originalName),
+    null => c.freeText ? p : originItemName(l, c.kind, p, p),
+  };
   return [
     for (final p in answer.picks)
-      if (p.trim().isNotEmpty) c.option(p)?.name ?? p,
+      if (p.trim().isNotEmpty) name(p),
     if (answer.feat != null) c.option(answer.feat!)?.name ?? answer.feat!,
   ].join(', ');
 }

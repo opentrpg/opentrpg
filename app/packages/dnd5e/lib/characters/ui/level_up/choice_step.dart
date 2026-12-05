@@ -7,6 +7,7 @@ import '../../../l10n/dnd5e_l10n.dart';
 import '../../data/level_up_controller.dart';
 import '../../models.dart';
 import '../choice_grant_line.dart';
+import '../choice_item_names.dart';
 import '../linked_choice_line.dart';
 import 'level_up_feat_panel.dart';
 import 'level_up_improvement_picker.dart';
@@ -71,14 +72,14 @@ class LevelUpChoiceStep extends ConsumerWidget {
             label: choice.label,
             fixed: choice.fixed.isEmpty
                 ? null
-                : l.levelUpChoiceFixed(choice.fixed.map((f) => f.name).join(', ')),
+                : l.levelUpChoiceFixed(choiceItemsText(l, choice.kind.apiValue, choice.fixed)),
           ),
         if (link != null)
           LinkedChoiceLine(
             key: Key('levelup-linked-${choice.key}'),
             link: link,
             source: state.linkedChoice(choice)?.displayName ?? link.choiceKey,
-            value: same && linked != null ? choice.option(linked)?.name ?? linked : linked,
+            value: same && linked != null ? describeOption(l, choice, linked) : linked,
           ),
         if (same)
           const SizedBox.shrink()
@@ -135,7 +136,7 @@ class LevelUpChoiceStep extends ConsumerWidget {
               for (final known in choice.known)
                 ChoiceChip(
                   key: Key('levelup-replace-${choice.key}-${known.index}'),
-                  label: Text(known.name),
+                  label: Text(choiceItemName(l, choice.kind.apiValue, known.index, known.name)),
                   selected: selection.replaced.contains(known.index),
                   onSelected: (_) => controller.toggleReplaced(choice, known.index),
                 ),

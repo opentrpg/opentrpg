@@ -5,6 +5,7 @@ import '../../../catalog/domain/catalog_format.dart' show spellLevelLabel;
 import '../../../l10n/dnd5e_l10n.dart';
 import '../../data/level_up_controller.dart';
 import '../../models.dart';
+import '../choice_item_names.dart';
 import 'level_up_widgets.dart';
 
 const levelUpSearchThreshold = 8;
@@ -47,7 +48,10 @@ class _LevelUpOptionListState extends State<LevelUpOptionList> {
         : const <int>[];
     final query = _query.trim().toLowerCase();
     final visible = [
-      for (final o in state.availableOptions(choice))
+      for (final o
+          in state
+              .availableOptions(choice)
+              .map((o) => choiceOptionForDisplay(l, choice.kind.apiValue, o)))
         if ((query.isEmpty || o.name.toLowerCase().contains(query)) &&
             (_level == null || o.spellLevel == _level) &&
             (!_availableOnly || o.availableNow))

@@ -72,6 +72,30 @@ class LevelUpOption {
       originalName: jsonStrOrNull(json['originalName']),
     );
   }
+  LevelUpOption copyWith({String? name, List<String>? description, int? spellLevel}) =>
+      LevelUpOption(
+        index: index,
+        name: name ?? this.name,
+        description: description ?? this.description,
+        prerequisitesText: prerequisitesText,
+        eligible: eligible,
+        reason: reason,
+        spellLevel: spellLevel ?? this.spellLevel,
+        spellCategory: spellCategory,
+        effectsPreview: effectsPreview,
+        abilityIncrease: abilityIncrease,
+        damageType: damageType,
+        cost: cost,
+        requires: requires,
+        setId: setId,
+        removeSavingThrows: removeSavingThrows,
+        skillChoicesDelta: skillChoicesDelta,
+        itemId: itemId,
+        trigger: trigger,
+        requirements: requirements,
+        parent: parent,
+        originalName: originalName,
+      );
   final String? trigger;
   final String? parent;
   final String? originalName;
