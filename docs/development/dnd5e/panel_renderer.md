@@ -134,4 +134,6 @@ over `CombatActionRow` with its `RowIcon`) and the active stripe is `PanelStripe
 - `critical_damage_roll.dart` (die rows with `crit`) and `lay_on_hands_target_sheet.dart` are
   generic pieces shared by the panels; `panel_targets.dart` opens that sheet for a target row (campaign
   characters, the character's companions, or a free name) and resolves `restoreFor` and `recharge` from the
-  character's automatic resources (`canRestoreResource`).
+  character's automatic resources (`canRestoreResource`). `resourceDetail` gives `PanelFrame` the
+  "Uses and recovery" button of the row's resource (`PanelContext.detailResourceOf`: its `resource`, or
+  the cost of an action row whose resource no other row shows), which opens the full `ResourceRow`.

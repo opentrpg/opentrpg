@@ -5,10 +5,12 @@
   one row of tabs that scrolls sideways, the last tab chosen remembered per character in the local
   preferences (a convenience: without storage it is not kept).
 - Tabs (`CombatSection`, keyed `combat-tab-<section>`): Actions (the class panels first, since
-  what the class spends goes on top, then the entity's group, attacks and castable spells), Spells (slots, spells by level, class rows, "Prepare spells"), Resources (every limited
-  use), Status (conditions, the six stats, inspiration), More (companions,
-  consumables or combat items, class reminders, rests). A section with nothing to show loses its tab
-  (`combatSectionsOf`).
+  what the class spends goes on top, then the limited uses no panel shows, the entity's group,
+  attacks and castable spells), Spells (slots, spells by level, class rows, "Prepare spells"),
+  Status (conditions, counters, the six stats, inspiration), More (companions, consumables or
+  combat items, class reminders, rests). A section with nothing to show loses its tab
+  (`combatSectionsOf`). There is no resources tab: every limited use is shown once, in its panel
+  block or as a row of Actions.
 - Portrait: header and tabs never scroll. On a short screen (`isShortScreen`) only the tabs stay
   pinned; the header scrolls away and snaps back (`FixedExtentHeader`, `MeasuredBox`). From
   `wideCombatWidth` the view has two columns: hit points and states fixed on the left
@@ -92,14 +94,23 @@
   matched by key) and a restore button per `RestoreResource` effect the character holds.
 
 ## Resources and rests
+- `ResourceUsesSection` (Actions, `combat-resource-uses`, "Limited uses") has one `ResourceRow` per
+  resource no class panel shows: race traits, feats, features without a panel block, manual resources.
+  The row reads like a spell row: name, action chip from the resource's `timing` (`Reaction` the
+  reaction chip, `OutOfTurn` an "Another's turn" chip, `Any` none), uses, spend and the origin button.
 - `ResourceRow`: pips up to `maxPipResource`, a pool meter (`AmountMeter`) above it. A tap spends,
   a long press restores when allowed (`canRestoreResource`: automatic class resources only come back with rests
   or by the DM, except those whose pack resource has `playerRestore`). The origin button opens the feature,
   the spell or the text of the trait (never the whole race).
-- A resource a class panel block spends (`panelOwnedResources`: the `cost` of a row with effects,
-  a state or a target, and the resource of a `pool` row) is spent only from the panel, so its
-  effects run: its `ResourceRow` keeps the uses and the restore but no spend control, and says
-  "Spent from the class panel".
+- A resource a class panel block shows (`panelOwnedResources`: the `resource` of any row and the
+  `cost` of any row) is never listed in Actions. The panel row that shows it (or, for a cost no other
+  row shows, the action row) has a "Uses and recovery" button (`<row>-resource`,
+  `panel_resource_sheet.dart`) that opens its `ResourceRow` in a sheet without spend control ("Spent
+  from the class panel"): restore, the DM's pool edit, recharge roll, maximum breakdown, source and
+  rolls stay there. Spending only happens in the panel, so its effects run.
+- `Initiative`, `RoundStart` and `TurnStart` resources come back by themselves when the character's
+  initiative is set in a fight and at the start of its turn or of a round (server); the sheet follows
+  through `character.updated`.
 - Slot rows: a tap spends a slot, a long press or right click restores one; the pact slots go
   last (level 0 in the endpoints).
 - `RestSection`: the DM rests the character directly; a player asks the DM, choosing the hit dice
@@ -122,12 +133,12 @@
 - `CompanionOrders` shows, once for the group, the declared turn, command cost and spell channel,
   the behaviour text while `withoutOrders.active`, and the counters shared per round with a spend
   button. The counters are the owner's resources (`sharedPerRound[].resourceId`): uses come from
-  the resource list, so the resources section and the companion block stay in step.
+  the resource list, so the Actions rows and the companion block stay in step.
 - `SpellChannelToggle` adds a "Through <companion>" chip per companion to the owner's spell rows
   while the feature has `spellChannel`; with `excludeTouch` it is left out of spells whose range
   starts with "Touch". It only marks the spell; nothing is computed from it.
 
-- Counters (`counter_row.dart`) sit above the resources: value over the maximum, a bar with a mark
+- Counters (`CountersGroup`, `counter_row.dart`) sit in Status above the stats: value over the maximum, a bar with a mark
   per threshold (`AmountMeter` with `marks:`), the active row labels and the reset rule; +/− and
   the set dialog send `PUT …/counters/{key}`. After a damage roll the attack row offers "Add to <counter>" when some
   counter counts damage dealt, and the HP block shows a "Prevented" field only when one counts

@@ -21,6 +21,7 @@ class PanelContext {
     this.hitPoints,
     this.restoreFor,
     this.recharge,
+    this.resourceDetail,
     this.pickTarget,
     this.castSpells = const [],
   });
@@ -40,6 +41,7 @@ class PanelContext {
   final int? hitPoints;
   final Future<void> Function(BuildContext context)? Function(String resource)? restoreFor;
   final String? Function(String resource)? recharge;
+  final Widget? Function(String resource, Key key)? resourceDetail;
   final Future<String?> Function(BuildContext context, String title)? pickTarget;
   final List<({String name, int level})> castSpells;
 
@@ -48,6 +50,13 @@ class PanelContext {
 
   Future<bool> run(PanelRow row, Map<String, Object?> params) async =>
       await runForResults(row, params) != null;
+
+  String? detailResourceOf(PanelRow row) => switch (row) {
+    PanelRow(:final resource?) => resource,
+    ActionRow(header: RowHeader(:final costResource?)) when !uses.containsKey(costResource) =>
+      costResource,
+    _ => null,
+  };
 
   String titleOf(PanelRow row) => switch (row.feature) {
     final feature? => featureTitle(feature),

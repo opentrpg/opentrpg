@@ -3925,9 +3925,6 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
   String get combatSectionSpells => 'Conjuros';
 
   @override
-  String get combatSectionResources => 'Recursos';
-
-  @override
   String get combatSectionStatus => 'Estado';
 
   @override
@@ -3977,22 +3974,10 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
       'Toca para gastar un espacio; mantén pulsado para recuperarlo.';
 
   @override
-  String get resourcesInitiativeDone => 'Recursos recuperados al tirar iniciativa.';
+  String get resourcesTitle => 'Usos limitados';
 
   @override
-  String get resourcesInitiative => 'Recuperar al tirar iniciativa';
-
-  @override
-  String get resourcesTitle => 'Recursos';
-
-  @override
-  String get resourcesBetweenTurns => 'Entre turnos';
-
-  @override
-  String get resourceTimingOutOfTurn => 'Se gasta al final del turno de otra criatura';
-
-  @override
-  String get resourceTimingReaction => 'Reacción';
+  String get resourceTimingOutOfTurn => 'Turno ajeno';
 
   @override
   String get resourceAllowsOwnAction => 'Acción propia';
@@ -6720,6 +6705,9 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
 
   @override
   String get panelPoolSelf => 'Usar en ti';
+
+  @override
+  String get panelResourceDetail => 'Usos y recuperación';
 
   @override
   String get panelPoolOther => 'Usar en otro';

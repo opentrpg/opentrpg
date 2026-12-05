@@ -12,7 +12,7 @@ void main() {
     testWidgets('the status header stays in view on every tab', (tester) async {
       await layoutPump(tester, characters: layoutRepo());
       final header = find.byKey(const Key('combat-status'));
-      for (final section in ['actions', 'spells', 'resources', 'status', 'more']) {
+      for (final section in ['actions', 'spells', 'status', 'more']) {
         await openCombatSection(tester, section);
         expect(header, findsOneWidget, reason: section);
         expect(find.byKey(const Key('hp-adjust')), findsOneWidget, reason: section);
@@ -93,13 +93,13 @@ void main() {
       final prefs = await layoutPump(tester, characters: layoutRepo());
       expect(layoutSelected(tester, 'actions'), isTrue);
 
-      await openCombatSection(tester, 'resources');
-      expect(prefs.getString('character.ch1.combatSection'), 'resources');
+      await openCombatSection(tester, 'status');
+      expect(prefs.getString('character.ch1.combatSection'), 'status');
 
       await tester.pumpWidget(const SizedBox());
       await layoutPump(tester, characters: layoutRepo(), prefs: prefs);
-      expect(layoutSelected(tester, 'resources'), isTrue);
-      expect(find.byKey(const Key('resource-r1-pips')), findsOneWidget);
+      expect(layoutSelected(tester, 'status'), isTrue);
+      expect(find.byKey(const Key('combat-stats-grid')), findsOneWidget);
     });
 
     testWidgets('a tab without content loses its chip and goes back to Actions', (tester) async {
@@ -116,7 +116,6 @@ void main() {
         ),
       );
       expect(find.byKey(const Key('combat-tab-spells')), findsNothing);
-      expect(find.byKey(const Key('combat-tab-resources')), findsNothing);
       expect(find.byKey(const Key('combat-tab-more')), findsOneWidget);
       expect(layoutSelected(tester, 'actions'), isTrue);
       expect(find.byKey(const Key('attack-roll-0')), findsOneWidget);

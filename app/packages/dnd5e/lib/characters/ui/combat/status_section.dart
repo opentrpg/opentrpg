@@ -12,6 +12,7 @@ import '../../dnd5e_characters_controller.dart';
 import '../../models.dart';
 import 'combat_rows.dart';
 import 'combat_stat_row.dart';
+import 'counters_group.dart';
 import 'combat_support.dart';
 import 'points_row.dart';
 import 'vitals_section.dart' show ConditionsPanel;
@@ -57,6 +58,7 @@ class CombatStatusSection extends ConsumerWidget {
               ),
             ],
           ),
+        CountersGroup(character: character, canEdit: canEdit),
         _StatsGroup(character: character, canEdit: canEdit, isDm: isDm),
       ],
     );

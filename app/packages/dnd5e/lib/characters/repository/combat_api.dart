@@ -27,10 +27,6 @@ mixin CharacterCombatApi on Dnd5eRepositoryBase {
         ),
       );
 
-  Future<CharacterDetail> rechargeOnInitiative(String id) async => CharacterDetail.fromJson(
-    await jsonRequest('POST', '$dnd5eRoot/characters/$id/resources/initiative'),
-  );
-
   Future<({CharacterDetail character, bool recharged})> rechargeRoll(
     String id,
     String resourceId,

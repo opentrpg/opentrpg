@@ -3912,9 +3912,6 @@ class Dnd5eLocalizationsEn extends Dnd5eLocalizations {
   String get combatSectionSpells => 'Spells';
 
   @override
-  String get combatSectionResources => 'Resources';
-
-  @override
   String get combatSectionStatus => 'Status';
 
   @override
@@ -3962,22 +3959,10 @@ class Dnd5eLocalizationsEn extends Dnd5eLocalizations {
   String get resourcesSlotsHintTouch => 'Tap to spend a slot; long press to recover it.';
 
   @override
-  String get resourcesInitiativeDone => 'Resources recovered on rolling initiative.';
+  String get resourcesTitle => 'Limited uses';
 
   @override
-  String get resourcesInitiative => 'Recover on rolling initiative';
-
-  @override
-  String get resourcesTitle => 'Resources';
-
-  @override
-  String get resourcesBetweenTurns => 'Between turns';
-
-  @override
-  String get resourceTimingOutOfTurn => 'Spent at the end of another creature\'s turn';
-
-  @override
-  String get resourceTimingReaction => 'Reaction';
+  String get resourceTimingOutOfTurn => 'Another\'s turn';
 
   @override
   String get resourceAllowsOwnAction => 'Own action';
@@ -6708,6 +6693,9 @@ class Dnd5eLocalizationsEn extends Dnd5eLocalizations {
 
   @override
   String get panelPoolSelf => 'Use on self';
+
+  @override
+  String get panelResourceDetail => 'Uses and recovery';
 
   @override
   String get panelPoolOther => 'Use on another';

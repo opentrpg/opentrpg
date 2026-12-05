@@ -72,7 +72,7 @@ void main() {
 
     testWidgets('a class feature opens its detail', (tester) async {
       await layoutPump(tester, characters: repo(), catalog: catalog);
-      await openCombatSection(tester, 'resources');
+      await openCombatSection(tester, 'actions');
       await layoutTap(tester, 'resource-f1-info');
       expect(find.byType(FeatureDetailPage), findsOneWidget);
       expect(find.textContaining('Texto ficticio del rasgo.'), findsOneWidget);
@@ -80,14 +80,14 @@ void main() {
 
     testWidgets('a spell with uses opens the spell', (tester) async {
       await layoutPump(tester, characters: repo(), catalog: catalog);
-      await openCombatSection(tester, 'resources');
+      await openCombatSection(tester, 'actions');
       await layoutTap(tester, 'resource-s1-info');
       expect(find.byType(SpellDetailPage), findsOneWidget);
     });
 
     testWidgets('an option or a feat shows its description in a sheet', (tester) async {
       await layoutPump(tester, characters: repo(), catalog: catalog);
-      await openCombatSection(tester, 'resources');
+      await openCombatSection(tester, 'actions');
       await layoutTap(tester, 'resource-o1-info');
       final sheet = find.byKey(const Key('rules-text-sheet'));
       expect(sheet, findsOneWidget);
@@ -100,7 +100,7 @@ void main() {
       'a racial trait opens the trait itself, not the race; without an origin there is no button',
       (tester) async {
         await layoutPump(tester, characters: repo(), catalog: catalog);
-        await openCombatSection(tester, 'resources');
+        await openCombatSection(tester, 'actions');
         expect(find.byKey(const Key('resource-m1-info')), findsNothing);
 
         await layoutTap(tester, 'resource-t1-info');

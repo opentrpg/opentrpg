@@ -3034,8 +3034,8 @@ resources) and only change how the app shows the resource; the server computes n
 | `OwnAction` | the character take an action of its own. |
 | `AllyAction` | an ally who can hear or see the character take an action (the ally uses its own features, such as extra attacks). |
 
-The combat view shows `OutOfTurn` and `Reaction` resources in a **Between turns** group, also during other creatures'
-turns, with what `allows` gives on each row. The character's resource (and the catalog class resource) carries
+The combat view shows the timing as the row's action chip (`Reaction` as a reaction, `OutOfTurn` as
+**Another's turn**), with what `allows` gives on each row. The character's resource (and the catalog class resource) carries
 `timing` and `allows`.
 
 ```json

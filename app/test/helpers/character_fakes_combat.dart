@@ -89,20 +89,7 @@ mixin FakeCombatTrackingOps on FakeCharactersBase {
     });
   }
 
-  int initiativeRecharges = 0;
   final List<({String id, int value})> rechargeRolls = [];
-
-  @override
-  Future<CharacterDetail> rechargeOnInitiative(String id) async {
-    failIfConfigured();
-    initiativeRecharges++;
-    changeCombat(id, (combat) {
-      for (final r in (combat['resources'] as List? ?? const [])) {
-        if (r['recharge'] == 'Initiative') r['used'] = 0;
-      }
-    });
-    return get(id);
-  }
 
   @override
   Future<({CharacterDetail character, bool recharged})> rechargeRoll(

@@ -8,12 +8,6 @@ enum ResourceTiming {
 
   const ResourceTiming(this.apiValue);
   final String apiValue;
-  bool get betweenTurns => this != any;
-  String? labelOf(Dnd5eLocalizations l) => switch (this) {
-    any => null,
-    outOfTurn => l.resourceTimingOutOfTurn,
-    reaction => l.resourceTimingReaction,
-  };
   static ResourceTiming fromApi(Object? value) =>
       enumFromApi(values, (e) => e.apiValue, value, ResourceTiming.any);
 }

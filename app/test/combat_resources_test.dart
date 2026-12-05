@@ -14,12 +14,18 @@ void main() {
           resources: [
             {'id': 'r1', 'name': 'Second Wind', 'max': 1, 'used': 0, 'recharge': 'ShortRest'},
             {'id': 'r2', 'name': 'Lay on Hands', 'max': 25, 'used': 5, 'recharge': 'LongRest'},
-            {'id': 'r3', 'name': 'Relentless Endurance', 'max': 1, 'used': 0, 'recharge': 'LongRest'},
+            {
+              'id': 'r3',
+              'name': 'Relentless Endurance',
+              'max': 1,
+              'used': 0,
+              'recharge': 'LongRest',
+            },
           ],
         ),
       );
       await pumpCombat(tester, characters: repo);
-      await openCombatSection(tester, 'resources');
+      await openCombatSection(tester, 'actions');
       expect(find.byKey(const Key('resource-r1-pips')), findsOneWidget);
       expect(find.byKey(const Key('resource-r2-pool')), findsOneWidget);
       expect(find.text('20 / 25'), findsOneWidget);
@@ -39,9 +45,7 @@ void main() {
       expect(repo.resourceSpends.last, (id: 'r2', amount: 10));
     });
 
-    testWidgets('recovering on rolling initiative and rolling the recharge of a resource', (
-      tester,
-    ) async {
+    testWidgets('rolling the recharge of a resource', (tester) async {
       final repo = repoCombat(
         combat: makeCombatJson(
           resources: [
@@ -64,12 +68,8 @@ void main() {
         ),
       );
       await pumpCombat(tester, characters: repo);
-      await openCombatSection(tester, 'resources');
-      expect(find.text('Recover on rolling initiative'), findsOneWidget);
+      await openCombatSection(tester, 'actions');
       expect(find.text('Roll recharge (d6 ≥ 5)'), findsOneWidget);
-
-      await tapCombat(tester, 'resources-initiative');
-      expect(repo.initiativeRecharges, 1);
 
       await tapCombat(tester, 'resource-r2-recharge-roll');
       await tester.enterText(find.byKey(const Key('number-field')), '3');
@@ -86,7 +86,7 @@ void main() {
       expect(find.text('Aliento de ejemplo recharges.'), findsOneWidget);
     });
 
-    testWidgets('without initiative resources the button does not appear', (tester) async {
+    testWidgets('a resource without a recharge roll shows its recharge text', (tester) async {
       final repo = repoCombat(
         combat: makeCombatJson(
           resources: [
@@ -104,8 +104,7 @@ void main() {
         ),
       );
       await pumpCombat(tester, characters: repo);
-      await openCombatSection(tester, 'resources');
-      expect(find.byKey(const Key('resources-initiative')), findsNothing);
+      await openCombatSection(tester, 'actions');
       expect(find.byKey(const Key('resource-r1-recharge-roll')), findsNothing);
       expect(find.text('Each scene'), findsOneWidget);
       expect(find.text('Al subir la marea'), findsOneWidget);
@@ -144,7 +143,7 @@ void main() {
         ),
       );
       await pumpCombat(tester, characters: repo);
-      await openCombatSection(tester, 'resources');
+      await openCombatSection(tester, 'actions');
       expect(find.byKey(const Key('resource-r1-option-golpe-sereno')), findsOneWidget);
       expect(find.text('Golpe sereno'), findsOneWidget);
       expect(find.text('2 Ki'), findsOneWidget);

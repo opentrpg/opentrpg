@@ -43,7 +43,7 @@ void main() {
   testWidgets('the counter row shows marks and labels and sets the value', (tester) async {
     final repo = _repo(counter: _counter());
     await pumpCombat(tester, characters: repo);
-    await openCombatSection(tester, 'resources');
+    await openCombatSection(tester, 'status');
 
     expect(find.text('25 / 100'), findsOneWidget);
     expect(find.text('Counts damage taken · damage dealt · damage prevented'), findsOneWidget);

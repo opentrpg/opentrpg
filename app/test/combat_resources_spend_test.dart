@@ -45,7 +45,7 @@ void main() {
     ) async {
       final repo = repoCombat(combat: makeCombatJson(resources: resources));
       await pumpCombat(tester, characters: repo, face: 5);
-      await openCombatSection(tester, 'resources');
+      await openCombatSection(tester, 'actions');
 
       expect(find.text('Roll 1d8+3'), findsOneWidget);
       expect(
@@ -66,7 +66,7 @@ void main() {
     ) async {
       final repo = repoCombat(combat: makeCombatJson(resources: resources));
       await pumpCombat(tester, characters: repo);
-      await openCombatSection(tester, 'resources');
+      await openCombatSection(tester, 'actions');
 
       await tapCombat(tester, 'resource-r2-spend');
       expect(find.text('Points to spend (1 to 15)'), findsOneWidget);

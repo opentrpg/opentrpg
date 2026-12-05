@@ -21,12 +21,12 @@ mixin CombatSectionChildren on ConsumerState<CombatView> {
     return switch (section) {
       CombatSection.actions => [
         ClassPanelGroups(character: c, canEdit: canEdit, isDm: isDm),
+        ResourceUsesSection(character: c, canEdit: canEdit, isDm: isDm),
         EntityCombatGroup(character: c, canEdit: canEdit),
         AttacksSection(character: c),
         SpellsSection(character: c, canEdit: canEdit),
       ],
       CombatSection.spells => [SpellListSection(character: c, canEdit: canEdit, isDm: isDm)],
-      CombatSection.resources => [ResourcesSection(character: c, canEdit: canEdit, isDm: isDm)],
       CombatSection.status => [
         CombatStatusSection(character: c, canEdit: canEdit, isDm: isDm, conditions: !wide),
       ],

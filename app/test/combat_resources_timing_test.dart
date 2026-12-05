@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart' hide Page;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:opentrpg_dnd5e/characters/models.dart';
+import 'package:opentrpg_dnd5e/ui/action_type.dart';
 
 import 'helpers/character_fakes.dart';
 import 'helpers/combat_tabs.dart';
@@ -22,7 +23,9 @@ void main() {
     expect(CharacterResource.fromJson({'id': 'r2', 'name': 'X'}).timing, ResourceTiming.any);
   });
 
-  testWidgets('out of turn and reaction resources go to the between turns group', (tester) async {
+  testWidgets('out of turn and reaction resources show their timing as the action chip', (
+    tester,
+  ) async {
     final repo = repoCombat(
       combat: makeCombatJson(
         resources: [
@@ -48,35 +51,22 @@ void main() {
       ),
     );
     await pumpCombat(tester, characters: repo);
-    await openCombatSection(tester, 'resources');
+    await openCombatSection(tester, 'actions');
 
-    Finder inGroup(String group, String row) =>
-        find.descendant(of: find.byKey(Key(group)), matching: find.byKey(Key(row)));
-    expect(find.text('BETWEEN TURNS'), findsOneWidget);
-    expect(inGroup('combat-between-turns', 'resource-r2'), findsOneWidget);
-    expect(inGroup('combat-between-turns', 'resource-r3'), findsOneWidget);
-    expect(inGroup('combat-between-turns', 'resource-r1'), findsNothing);
-    expect(inGroup('combat-resources', 'resource-r1'), findsOneWidget);
-    expect(inGroup('combat-resources', 'resource-r2'), findsNothing);
-    expect(
-      find.text("Spent at the end of another creature's turn · Own action · Ally's action"),
-      findsOneWidget,
-    );
-    expect(find.text('Reaction'), findsOneWidget);
-    expect(find.byKey(const Key('resource-r1-timing')), findsNothing);
-  });
-
-  testWidgets('without between turns resources the group is not shown', (tester) async {
-    final repo = repoCombat(
-      combat: makeCombatJson(
-        resources: [
-          {'id': 'r1', 'name': 'Brío de ejemplo', 'max': 2, 'used': 0, 'recharge': 'ShortRest'},
-        ],
-      ),
-    );
-    await pumpCombat(tester, characters: repo);
-    await openCombatSection(tester, 'resources');
+    Finder inRow(String row, String text) =>
+        find.descendant(of: find.byKey(Key(row)), matching: find.text(text));
     expect(find.text('BETWEEN TURNS'), findsNothing);
-    expect(find.byKey(const Key('resource-r1')), findsOneWidget);
+    expect(inRow('resource-r2', "Another's turn"), findsOneWidget);
+    expect(inRow('resource-r3', 'Reaction'), findsOneWidget);
+    expect(
+      find.descendant(
+        of: find.byKey(const Key('combat-resource-uses')),
+        matching: find.byType(ActionTypeChip),
+      ),
+      findsNWidgets(2),
+    );
+    expect(find.text("Own action · Ally's action"), findsOneWidget);
+    expect(find.byKey(const Key('resource-r1-timing')), findsNothing);
+    expect(find.byKey(const Key('resource-r3-timing')), findsNothing);
   });
 }

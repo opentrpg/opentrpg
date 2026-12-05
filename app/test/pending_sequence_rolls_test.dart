@@ -43,7 +43,7 @@ void main() {
       expect(characters.rollSaves.single.resourceId, 'r-portent');
       expect(characters.rollSaves.single.values, [14, 3]);
       expect(locationOf(router), sequencePlayerRoute);
-      await openCombatSection(tester, 'resources');
+      await openCombatSection(tester, 'actions');
       expect(find.byKey(const Key('resource-r-portent-rolls')), findsOneWidget);
       expect(find.text('Rolls: 14 · 3'), findsOneWidget);
     });
@@ -80,7 +80,7 @@ void main() {
         );
         expect(locationOf(router), sequencePlayerRoute);
         expect(find.byKey(const Key('todo-tray')), findsNothing);
-        await openCombatSection(tester, 'resources');
+        await openCombatSection(tester, 'actions');
         expect(find.text('Rolls: 7 · 18'), findsOneWidget);
       },
     );

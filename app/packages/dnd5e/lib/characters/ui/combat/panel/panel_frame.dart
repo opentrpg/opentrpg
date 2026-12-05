@@ -57,6 +57,11 @@ class PanelFrame extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final feature = row.feature;
+    final featureInfo = feature == null ? null : panel.featureInfo?.call(feature);
+    final resource = panel.detailResourceOf(row);
+    final detail = resource == null
+        ? null
+        : panel.resourceDetail?.call(resource, Key('${row.id}-resource'));
     return CombatActionRow(
       icon: row.icon ?? blockIconOf(row),
       title: title ?? panel.titleOf(row),
@@ -65,7 +70,9 @@ class PanelFrame extends StatelessWidget {
       costKey: Key('${row.id}-uses'),
       subtitle: subtitle ?? _recharge(),
       subtitleKey: Key('${row.id}-recharge'),
-      info: feature == null ? null : panel.featureInfo?.call(feature),
+      info: detail == null
+          ? featureInfo
+          : Row(mainAxisSize: MainAxisSize.min, children: [?featureInfo, detail]),
       action: action,
       actions: actions,
       details: details,

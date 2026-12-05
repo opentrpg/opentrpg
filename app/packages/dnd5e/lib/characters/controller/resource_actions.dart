@@ -9,9 +9,6 @@ mixin ResourceActions on CharacterControllerBase, CharacterActivityLog {
   Future<void> saveResourceRolls(String resourceId, List<int> values) async =>
       core.apply(await repository.saveResourceRolls(id, resourceId, values));
 
-  Future<void> rechargeOnInitiative() async =>
-      core.apply(await repository.rechargeOnInitiative(id));
-
   Future<bool> rechargeRoll(String resourceId, int value) async {
     final result = await repository.rechargeRoll(id, resourceId, value);
     core.apply(result.character);

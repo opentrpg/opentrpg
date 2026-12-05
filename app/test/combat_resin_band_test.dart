@@ -143,7 +143,7 @@ void main() {
         );
         expect(resinFullyShown(tester, text), isTrue, reason: label);
       }
-      for (final section in ['actions', 'spells', 'resources', 'status', 'more']) {
+      for (final section in ['actions', 'spells', 'status', 'more']) {
         final tab = find.descendant(
           of: find.byKey(Key('combat-tab-$section')),
           matching: find.byType(Text),

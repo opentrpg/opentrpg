@@ -61,7 +61,7 @@ void main() {
 
   testWidgets('the counter row shows its actions with timing and uses', (tester) async {
     await pumpCombat(tester, characters: _repo());
-    await openCombatSection(tester, 'resources');
+    await openCombatSection(tester, 'status');
 
     expect(find.text('Golpe de ejemplo · Bonus action · 1/1 uses'), findsOneWidget);
     expect(find.text('Calma de ejemplo · Free'), findsOneWidget);
@@ -70,7 +70,7 @@ void main() {
   testWidgets('tapping an action with dice rolls it and sends the total', (tester) async {
     final repo = _repo();
     await pumpCombat(tester, characters: repo, face: 4);
-    await openCombatSection(tester, 'resources');
+    await openCombatSection(tester, 'status');
 
     await tapCombat(tester, 'counter-action-golpe-ejemplo');
 
@@ -83,7 +83,7 @@ void main() {
   testWidgets('a fixed action sends no value and a spent one is disabled', (tester) async {
     final repo = _repo(strike: _strike(current: 0));
     await pumpCombat(tester, characters: repo);
-    await openCombatSection(tester, 'resources');
+    await openCombatSection(tester, 'status');
 
     await tapCombat(tester, 'counter-action-calma-ejemplo');
     final strike = tester.widget<FilledButton>(

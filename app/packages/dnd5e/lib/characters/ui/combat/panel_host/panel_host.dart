@@ -23,6 +23,7 @@ import '../panel/panel_rows.dart';
 import '../panel/panel_view.dart';
 import 'class_action_runner_impl.dart';
 import 'panel_support.dart' show panelFeatureTitle;
+import 'panel_resource_sheet.dart';
 import 'panel_targets.dart';
 import 'panel_uses.dart';
 
@@ -101,6 +102,8 @@ class ServerPanelGroup extends ConsumerWidget {
     hitPoints: character.hitPointsCurrent,
     restoreFor: (key) => restorePanelResource(ref, character, key, canEdit: canEdit, isDm: isDm),
     recharge: (key) => panelResourceOf(character, key)?.rechargeLabel(context.l10n),
+    resourceDetail: (key, buttonKey) =>
+        panelResourceButton(context, character, key, buttonKey, canEdit: canEdit, isDm: isDm),
     pickTarget: (context, title) => pickPanelTarget(context, character, title),
     castSpells: [
       for (final s in character.spells)

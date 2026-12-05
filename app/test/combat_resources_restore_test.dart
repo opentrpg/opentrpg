@@ -46,7 +46,7 @@ void main() {
       ];
       final repo = repoCombat(combat: makeCombatJson(resources: resources));
       await pumpCombat(tester, characters: repo);
-      await openCombatSection(tester, 'resources');
+      await openCombatSection(tester, 'actions');
 
       await tester.longPress(find.byKey(const Key('resource-r1-pips')));
       await tester.pumpAndSettle();
@@ -77,7 +77,7 @@ void main() {
         ),
       );
       await pumpCombat(tester, characters: repo, role: CampaignRole.dm);
-      await openCombatSection(tester, 'resources');
+      await openCombatSection(tester, 'actions');
       await tester.longPress(find.byKey(const Key('resource-r1-pips')));
       await tester.pumpAndSettle();
       expect(repo.resourceRestores, [(id: 'r1', amount: 1)]);
@@ -123,7 +123,7 @@ void main() {
         ),
       );
       await pumpCombat(tester, characters: repo, face: 5);
-      await openCombatSection(tester, 'resources');
+      await openCombatSection(tester, 'actions');
 
       expect(find.text('Roll 1d8'), findsOneWidget);
       expect(find.byKey(const Key('resource-r3-roll')), findsNothing);

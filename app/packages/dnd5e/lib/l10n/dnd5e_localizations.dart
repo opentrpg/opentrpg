@@ -6369,12 +6369,6 @@ abstract class Dnd5eLocalizations {
   /// **'Spells'**
   String get combatSectionSpells;
 
-  /// No description provided for @combatSectionResources.
-  ///
-  /// In en, this message translates to:
-  /// **'Resources'**
-  String get combatSectionResources;
-
   /// No description provided for @combatSectionStatus.
   ///
   /// In en, this message translates to:
@@ -6453,41 +6447,17 @@ abstract class Dnd5eLocalizations {
   /// **'Tap to spend a slot; long press to recover it.'**
   String get resourcesSlotsHintTouch;
 
-  /// No description provided for @resourcesInitiativeDone.
-  ///
-  /// In en, this message translates to:
-  /// **'Resources recovered on rolling initiative.'**
-  String get resourcesInitiativeDone;
-
-  /// No description provided for @resourcesInitiative.
-  ///
-  /// In en, this message translates to:
-  /// **'Recover on rolling initiative'**
-  String get resourcesInitiative;
-
   /// No description provided for @resourcesTitle.
   ///
   /// In en, this message translates to:
-  /// **'Resources'**
+  /// **'Limited uses'**
   String get resourcesTitle;
-
-  /// No description provided for @resourcesBetweenTurns.
-  ///
-  /// In en, this message translates to:
-  /// **'Between turns'**
-  String get resourcesBetweenTurns;
 
   /// No description provided for @resourceTimingOutOfTurn.
   ///
   /// In en, this message translates to:
-  /// **'Spent at the end of another creature\'s turn'**
+  /// **'Another\'s turn'**
   String get resourceTimingOutOfTurn;
-
-  /// No description provided for @resourceTimingReaction.
-  ///
-  /// In en, this message translates to:
-  /// **'Reaction'**
-  String get resourceTimingReaction;
 
   /// No description provided for @resourceAllowsOwnAction.
   ///
@@ -10899,6 +10869,12 @@ abstract class Dnd5eLocalizations {
   /// In en, this message translates to:
   /// **'Use on self'**
   String get panelPoolSelf;
+
+  /// No description provided for @panelResourceDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'Uses and recovery'**
+  String get panelResourceDetail;
 
   /// No description provided for @panelPoolOther.
   ///

@@ -8,6 +8,7 @@ import 'package:opentrpg_core/core/theme/app_icon.dart';
 
 import '../../../catalog/ui/catalog_detail_links.dart';
 import '../../../l10n/dnd5e_l10n.dart';
+import '../../../ui/action_type.dart';
 import '../../models.dart';
 import 'combat_rows.dart';
 import 'combat_support.dart';
@@ -52,7 +53,6 @@ class ResourceRow extends ConsumerWidget {
     final origin = resourceOriginOpener(context, character, r);
     final dice = r.dice;
     final timing = [
-      ?r.timing.labelOf(l),
       for (final a in r.allows) a.labelOf(l),
       if (!spendable) l.resourcesSpentFromPanel,
     ];
@@ -65,6 +65,12 @@ class ResourceRow extends ConsumerWidget {
           : AppIcons.blockUses,
       title: r.name,
       original: r.originalName,
+      actionKind: switch (r.timing) {
+        ResourceTiming.any => null,
+        ResourceTiming.outOfTurn => ActionKind.other,
+        ResourceTiming.reaction => ActionKind.reaction,
+      },
+      actionLabel: r.timing == ResourceTiming.outOfTurn ? l.resourceTimingOutOfTurn : null,
       cost: isPool ? null : '$remaining / ${r.max}',
       costKey: Key('resource-${r.id}-count'),
       subtitle: [r.rechargeLabel(context.l10n), ?regainLabelOf(l, r.regain)].join(' · '),
