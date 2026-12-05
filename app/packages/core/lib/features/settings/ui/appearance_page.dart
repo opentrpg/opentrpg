@@ -1,0 +1,141 @@
+import 'package:material_ui/material_ui.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../../core/motion/motion_settings.dart';
+import '../../../core/theme/app_theme.dart';
+import '../../../core/systems/system_registry.dart';
+import '../../../core/ui/app_message.dart';
+import '../../../l10n/core_l10n.dart';
+import '../data/appearance_controller.dart';
+import 'appearance_choices.dart';
+import 'appearance_font_option.dart';
+import 'appearance_meanings.dart';
+import 'appearance_motion.dart';
+import 'appearance_palette.dart';
+import 'appearance_preview.dart';
+import 'appearance_style.dart';
+import 'appearance_units.dart';
+
+class AppearancePage extends ConsumerWidget {
+  const AppearancePage({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final strings = context.l10n;
+    final settings = ref.watch(appearanceProvider);
+    final appearance = ref.read(appearanceProvider.notifier);
+    final brightness = _effectiveBrightness(context, settings.themeMode);
+    final system = ref.watch(defaultGameSystemUiProvider);
+    final accent = system.accentColorTexts(context);
+    return Scaffold(
+      key: const Key('settings-appearance'),
+      appBar: AppBar(
+        title: Text(strings.appearanceTitle),
+        actions: [
+          TextButton(
+            key: const Key('appearance-reset'),
+            style: TextButton.styleFrom(foregroundColor: context.tokens.bone),
+            onPressed: () {
+              appearance.reset();
+              ref.read(motionSettingsProvider.notifier).reset();
+              showAppMessage(context, strings.appearanceResetDone);
+            },
+            child: Text(strings.appearanceReset),
+          ),
+        ],
+      ),
+      body: StyleBackground(
+        child: Material(
+          type: MaterialType.transparency,
+          child: Column(
+            children: [
+              AppearancePreview(settings: settings, brightness: brightness, system: system),
+              Expanded(
+                child: ListView(
+                  key: const Key('appearance-options'),
+                  padding: const EdgeInsets.only(bottom: 24),
+                  children: [
+                    SectionHeader(strings.appearanceSectionMode),
+                    AppearanceModeChoice(
+                      selected: settings.themeMode,
+                      onChanged: appearance.selectThemeMode,
+                    ),
+                    SectionHeader(strings.appearanceSectionPalette),
+                    AppearancePaletteGrid(
+                      selected: settings.palette,
+                      brightness: brightness,
+                      onChanged: appearance.selectPalette,
+                    ),
+                    SectionHeader(strings.appearanceSectionStyle),
+                    AppearanceStyleChoice(
+                      settings: settings,
+                      brightness: brightness,
+                      onChanged: appearance.selectStyle,
+                    ),
+                    SectionHeader(strings.appearanceSectionMeanings),
+                    const AppearanceMeanings(),
+                    SectionHeader(strings.appearanceSectionTitleFont),
+                    for (final font in TitleFont.values)
+                      AppearanceFontOption(
+                        key: Key('title-font-${font.name}'),
+                        label: font.label,
+                        sample: strings.appearanceTitleFontSample,
+                        style: AppTypography.title(
+                          fonts: AppFontSet(title: font, body: settings.bodyFont),
+                        ),
+                        selected: settings.titleFont == font,
+                        onTap: () => appearance.selectTitleFont(font),
+                      ),
+                    SectionHeader(strings.appearanceSectionBodyFont),
+                    for (final font in BodyFont.values)
+                      AppearanceFontOption(
+                        key: Key('body-font-${font.name}'),
+                        label: font.label,
+                        sample: system.bodyFontSample(context),
+                        style: AppTypography.sans(
+                          fonts: AppFontSet(title: settings.titleFont, body: font),
+                        ),
+                        selected: settings.bodyFont == font,
+                        onTap: () => appearance.selectBodyFont(font),
+                      ),
+                    if (accent != null) ...[
+                      SectionHeader(accent.section),
+                      SwitchListTile(
+                        key: const Key('appearance-class-colors'),
+                        value: settings.classColors,
+                        onChanged: appearance.setClassColors,
+                        title: Text(accent.title),
+                        subtitle: Text(accent.hint),
+                      ),
+                    ],
+                    SectionHeader(strings.appearanceSectionTextSize),
+                    AppearanceTextSizeChoice(
+                      selected: settings.textSize,
+                      onChanged: appearance.selectTextSize,
+                    ),
+                    SectionHeader(strings.appearanceSectionSurfaces),
+                    SwitchListTile(
+                      key: const Key('appearance-textures'),
+                      value: settings.textures,
+                      onChanged: appearance.setTextures,
+                      title: Text(strings.appearanceTextures),
+                      subtitle: Text(strings.appearanceTexturesHint),
+                    ),
+                    const AppearanceMotionSection(),
+                    const AppearanceUnitsSection(),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+Brightness _effectiveBrightness(BuildContext context, ThemeMode mode) => switch (mode) {
+  ThemeMode.dark => Brightness.dark,
+  ThemeMode.light => Brightness.light,
+  ThemeMode.system => MediaQuery.platformBrightnessOf(context),
+};

@@ -1,0 +1,200 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:opentrpg_core/core/cache/cached_result.dart';
+import 'package:opentrpg_core/core/network/api_client.dart';
+
+import 'beast_models.dart';
+import 'models.dart';
+import 'npc_name_models.dart';
+
+class CatalogRepository {
+  CatalogRepository(this._client);
+  final ApiClient _client;
+  static const rootPath = '/api/v1/systems/dnd5e/catalog';
+
+  Future<List<T>> _list<T>(
+    String path,
+    T Function(Map<String, dynamic>) parse, {
+    String? campaignId,
+    Map<String, Object?> query = const {},
+  }) async => (await _client.getCached(
+    '$rootPath/$path',
+    query: {
+      for (final e in query.entries)
+        if (e.value != null && e.value != '') e.key: e.value,
+      'campaignId': ?campaignId,
+    },
+    parse: parseList(parse),
+  )).data;
+
+  Future<T> _one<T>(String path, T Function(Map<String, dynamic>) parse) async =>
+      (await _client.getCached('$rootPath/$path', parse: parseObject(parse))).data;
+
+  Future<Page<T>> _page<T>(
+    String path,
+    Map<String, Object?> query,
+    T Function(Map<String, dynamic>) parse,
+  ) async {
+    final result = await _client.getCached(
+      '$rootPath/$path',
+      query: {
+        for (final e in query.entries)
+          if (e.value != null && e.value != '') e.key: e.value,
+      },
+      parse: (json) => Page.fromJson(json as Map<String, dynamic>, parse),
+    );
+    return result.data;
+  }
+
+  Future<List<CatalogSource>> sources({String? campaignId}) =>
+      _list('sources', CatalogSource.fromJson, campaignId: campaignId);
+
+  Future<Attribution> attribution() => _one('attribution', Attribution.fromJson);
+
+  Future<List<ClassSummary>> classes({String? campaignId}) =>
+      _list('classes', ClassSummary.fromJson, campaignId: campaignId);
+
+  Future<ClassDetail> classDetail(String index) =>
+      _one('classes/${Uri.encodeComponent(index)}', ClassDetail.fromJson);
+
+  Future<List<RaceSummary>> races({String? campaignId}) =>
+      _list('races', RaceSummary.fromJson, campaignId: campaignId);
+
+  Future<List<NpcNameTable>> npcNames({String? campaignId}) =>
+      _list('npc-names', NpcNameTable.fromJson, campaignId: campaignId);
+
+  Future<RaceDetail> raceDetail(String index) =>
+      _one('races/${Uri.encodeComponent(index)}', RaceDetail.fromJson);
+
+  Future<Page<SpellSummary>> spells({
+    String? search,
+    int? level,
+    String? classIndex,
+    String? school,
+    bool? ritual,
+    bool? concentration,
+    String? tag,
+    int page = 1,
+    int pageSize = 50,
+    String? campaignId,
+  }) => _page('spells', {
+    'campaignId': campaignId,
+    'tag': tag,
+    'search': search?.trim(),
+    'level': level,
+    'class': classIndex,
+    'school': school,
+    'ritual': ritual,
+    'concentration': concentration,
+    'page': page,
+    'pageSize': pageSize,
+  }, SpellSummary.fromJson);
+
+  Future<SpellDetail> spellDetail(String index) =>
+      _one('spells/${Uri.encodeComponent(index)}', SpellDetail.fromJson);
+
+  Future<Page<ItemSummary>> items({
+    String? search,
+    List<String> alsoIndexes = const [],
+    String? category,
+    String? rarity,
+    String? group,
+    int page = 1,
+    int pageSize = 50,
+    String? campaignId,
+  }) => _page('items', {
+    'campaignId': campaignId,
+    'search': search?.trim(),
+    if (alsoIndexes.isNotEmpty) 'alsoIndexes': alsoIndexes.join(','),
+    'category': category,
+    'rarity': rarity,
+    'group': group,
+    'page': page,
+    'pageSize': pageSize,
+  }, ItemSummary.fromJson);
+
+  Future<ItemDetail> itemDetail(String id) =>
+      _one('items/${Uri.encodeComponent(id)}', ItemDetail.fromJson);
+
+  Future<List<BeastSummary>> creatures({
+    double? maxCr,
+    bool? fly,
+    bool? swim,
+    String? search,
+    String? type,
+    bool? companionOnly,
+    String? campaignId,
+  }) => _list(
+    'creatures',
+    BeastSummary.fromJson,
+    campaignId: campaignId,
+    query: {
+      'maxCr': maxCr,
+      'fly': fly,
+      'swim': swim,
+      'q': search?.trim(),
+      'type': type,
+      'companionOnly': companionOnly,
+    },
+  );
+
+  Future<Beast> creature(String index) =>
+      _one('creatures/${Uri.encodeComponent(index)}', Beast.fromJson);
+
+  Future<List<Condition>> conditions({String? campaignId}) =>
+      _list('conditions', Condition.fromJson, campaignId: campaignId);
+
+  Future<List<RuleSummary>> rules({String? search, String? category, String? campaignId}) => _list(
+    'rules',
+    RuleSummary.fromJson,
+    campaignId: campaignId,
+    query: {'q': search?.trim(), 'category': category},
+  );
+
+  Future<Rule> rule(String index) => _one('rules/${Uri.encodeComponent(index)}', Rule.fromJson);
+
+  Future<List<ReferenceEntry>> reference(String kind, {String? campaignId}) => _list(
+    'reference/${Uri.encodeComponent(kind)}',
+    ReferenceEntry.fromJson,
+    campaignId: campaignId,
+  );
+
+  Future<List<Skill>> skills() => _list('skills', Skill.fromJson);
+
+  Future<List<Background>> backgrounds({String? campaignId}) =>
+      _list('backgrounds', Background.fromJson, campaignId: campaignId);
+
+  Future<EquipmentCategory> equipmentCategory(String index, {String? campaignId}) async =>
+      (await _client.getCached(
+        '$rootPath/equipment-categories/${Uri.encodeComponent(index)}',
+        query: {'campaignId': ?campaignId},
+        parse: parseObject(EquipmentCategory.fromJson),
+      )).data;
+
+  Future<List<Trinket>> trinkets({String? campaignId}) =>
+      _list('trinkets', Trinket.fromJson, campaignId: campaignId);
+
+  Future<List<RollTable>> rollTables({String? subclass, String? campaignId}) => _list(
+    'roll-tables',
+    RollTable.fromJson,
+    campaignId: campaignId,
+    query: {'subclass': subclass},
+  );
+
+  Future<List<AbilityScoreMethod>> abilityScoreMethods({String? campaignId}) async => [
+    ...(await _list(
+      'ability-score-methods',
+      AbilityScoreMethod.tryParse,
+      campaignId: campaignId,
+    )).nonNulls,
+  ];
+
+  Future<Feature> feature(String index) =>
+      _one('features/${Uri.encodeComponent(index)}', Feature.fromJson);
+
+  Future<OptionDetail> option(String index) =>
+      _one('options/${Uri.encodeComponent(index)}', OptionDetail.fromJson);
+}
+
+final catalogRepositoryProvider = Provider<CatalogRepository>(
+  (ref) => CatalogRepository(ref.watch(apiClientProvider)),
+);

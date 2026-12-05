@@ -1,0 +1,79 @@
+import 'dart:convert';
+import 'dart:typed_data';
+
+import 'package:dio/dio.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../../core/auth/user_dto.dart';
+import '../../../core/network/api_client.dart';
+import '../domain/paged_users.dart';
+import '../domain/user_import_report.dart';
+
+class AdminUsersRepository {
+  AdminUsersRepository(this._client);
+
+  final ApiClient _client;
+
+  Future<PagedUsers> list({String search = '', int page = 1, int pageSize = 50}) async {
+    final response = await _client.dio.get<Map<String, dynamic>>(
+      '/api/v1/admin/users',
+      queryParameters: {'search': search, 'page': page, 'pageSize': pageSize},
+    );
+    return PagedUsers.fromJson(response.data!);
+  }
+
+  Future<UserDto> create({
+    required String email,
+    required String displayName,
+    required UserRole role,
+  }) async {
+    final response = await _client.dio.post<Map<String, dynamic>>(
+      '/api/v1/admin/users',
+      data: {'email': email, 'displayName': displayName, 'role': role.apiValue},
+    );
+    return UserDto.fromJson(response.data!);
+  }
+
+  Future<UserDto> update(String id, {String? displayName, UserRole? role, bool? isActive}) async {
+    final response = await _client.dio.patch<Map<String, dynamic>>(
+      '/api/v1/admin/users/$id',
+      data: {
+        'displayName': ?displayName,
+        if (role != null) 'role': role.apiValue,
+        'isActive': ?isActive,
+      },
+    );
+    return UserDto.fromJson(response.data!);
+  }
+
+  Future<void> resendSetupEmail(String id) async {
+    await _client.dio.post<void>('/api/v1/admin/users/$id/setup-email');
+  }
+
+  Future<Uint8List> exportUsers({String? campaignId}) async {
+    final response = await _client.dio.get<List<int>>(
+      '/api/v1/admin/users/export',
+      queryParameters: {'campaignId': ?campaignId},
+      options: Options(responseType: ResponseType.bytes),
+    );
+    return Uint8List.fromList(response.data ?? const []);
+  }
+
+  Future<UserImportReport> importUsers(
+    Uint8List content, {
+    required bool dryRun,
+    bool sendEmails = true,
+  }) async {
+    final response = await _client.dio.post<Map<String, dynamic>>(
+      '/api/v1/admin/users/import',
+      queryParameters: {'dryRun': dryRun, 'sendEmails': sendEmails},
+      data: utf8.decode(content, allowMalformed: true),
+      options: Options(contentType: 'application/json'),
+    );
+    return UserImportReport.fromJson(response.data!);
+  }
+}
+
+final adminUsersRepositoryProvider = Provider<AdminUsersRepository>(
+  (ref) => AdminUsersRepository(ref.watch(apiClientProvider)),
+);

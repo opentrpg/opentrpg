@@ -1,0 +1,14 @@
+using MailKit.Security;
+
+namespace OpenTrpg.Core.Infrastructure.Email;
+
+public static class SmtpSecurityMapper
+{
+    public static SecureSocketOptions ToSecureSocketOptions(SmtpSecurity security) => security switch
+    {
+        SmtpSecurity.None => SecureSocketOptions.None,
+        SmtpSecurity.StartTls => SecureSocketOptions.StartTls,
+        SmtpSecurity.SslOnConnect => SecureSocketOptions.SslOnConnect,
+        _ => SecureSocketOptions.Auto,
+    };
+}

@@ -1,0 +1,29 @@
+using OpenTrpg.Core.Domain.Catalog;
+
+namespace OpenTrpg.Core.Application.Common;
+
+public static class CatalogQueryDefaults
+{
+    public const int DefaultPageSize = 50;
+    public const int MaxPageSize = 200;
+    public const int SearchMaxLength = 100;
+
+    public static string? NormalizeSearch(string? search) =>
+        string.IsNullOrWhiteSpace(search) ? null : search.Trim().ToLowerInvariant();
+
+    public static string? SearchTerm(string? search) =>
+        SearchFolding.Fold(search) is { Length: > 0 } folded ? folded : null;
+
+    public static bool TryParseEnum<TEnum>(string? value, out TEnum result)
+        where TEnum : struct, Enum
+    {
+        result = default;
+        if (string.IsNullOrWhiteSpace(value))
+        {
+            return false;
+        }
+
+        var compact = new string(value.Where(ch => ch is not (' ' or '-' or '_')).ToArray());
+        return !compact.All(char.IsDigit) && Enum.TryParse(compact, ignoreCase: true, out result) && Enum.IsDefined(result);
+    }
+}

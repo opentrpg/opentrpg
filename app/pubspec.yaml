@@ -1,0 +1,116 @@
+name: opentrpg
+description: OpenTRPG, companion app para campañas de rol de mesa en sesiones presenciales.
+publish_to: 'none'
+version: 1.0.0+1000000
+
+environment:
+  sdk: ^3.13.5
+
+# Miembro del workspace de pub de la raíz del repositorio (ADR 0014): un solo pubspec.lock para
+# este anfitrión, el de escritorio (desktop/) y los paquetes core y dnd5e.
+resolution: workspace
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  flutter_riverpod: ^3.4.3
+  material_ui: ^1.5.0
+  opentrpg_core: any
+  opentrpg_dnd5e: any
+  shared_preferences: ^2.5.5
+
+dev_dependencies:
+  dio: ^5.11.1
+  drift: ^2.35.1
+  flutter_local_notifications: ^23.0.4
+  flutter_svg: ^2.3.0
+  flutter_test:
+    sdk: flutter
+  go_router: ^18.0.2
+  image: ^4.10.1
+  image_picker: ^1.2.3
+  signalr_netcore: ^1.4.4
+  table_calendar: ^3.3.0
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/brand/
+    - assets/icons/
+    - assets/licenses/
+    - assets/sounds/
+  fonts:
+    # SIL OFL, see assets/licenses. Almendra ships static Regular and Bold
+    # files and IM Fell English a static Regular; Source Sans 3, Cinzel,
+    # Atkinson Hyperlegible Next and Lora are variable fonts (one file serves
+    # every weight, selected with fontVariations). Chosen on "Personalización".
+    - family: Almendra
+      fonts:
+        - asset: assets/fonts/Almendra-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/Almendra-Bold.ttf
+          weight: 700
+    - family: SourceSans3
+      fonts:
+        - asset: assets/fonts/SourceSans3.ttf
+          weight: 400
+        - asset: assets/fonts/SourceSans3.ttf
+          weight: 600
+        - asset: assets/fonts/SourceSans3.ttf
+          weight: 700
+        - asset: assets/fonts/SourceSans3-Italic.ttf
+          weight: 400
+          style: italic
+        - asset: assets/fonts/SourceSans3-Italic.ttf
+          weight: 600
+          style: italic
+        - asset: assets/fonts/SourceSans3-Italic.ttf
+          weight: 700
+          style: italic
+    - family: Cinzel
+      fonts:
+        - asset: assets/fonts/Cinzel.ttf
+          weight: 400
+        - asset: assets/fonts/Cinzel.ttf
+          weight: 700
+    - family: IMFellEnglish
+      fonts:
+        - asset: assets/fonts/IMFellEnglish-Regular.ttf
+          weight: 400
+    - family: AtkinsonHyperlegibleNext
+      fonts:
+        - asset: assets/fonts/AtkinsonHyperlegibleNext.ttf
+          weight: 400
+        - asset: assets/fonts/AtkinsonHyperlegibleNext.ttf
+          weight: 600
+        - asset: assets/fonts/AtkinsonHyperlegibleNext.ttf
+          weight: 700
+        - asset: assets/fonts/AtkinsonHyperlegibleNext-Italic.ttf
+          weight: 400
+          style: italic
+        - asset: assets/fonts/AtkinsonHyperlegibleNext-Italic.ttf
+          weight: 600
+          style: italic
+        - asset: assets/fonts/AtkinsonHyperlegibleNext-Italic.ttf
+          weight: 700
+          style: italic
+    - family: Lora
+      fonts:
+        - asset: assets/fonts/Lora.ttf
+          weight: 400
+        - asset: assets/fonts/Lora.ttf
+          weight: 600
+        - asset: assets/fonts/Lora.ttf
+          weight: 700
+        - asset: assets/fonts/Lora-Italic.ttf
+          weight: 400
+          style: italic
+        - asset: assets/fonts/Lora-Italic.ttf
+          weight: 600
+          style: italic
+        - asset: assets/fonts/Lora-Italic.ttf
+          weight: 700
+          style: italic

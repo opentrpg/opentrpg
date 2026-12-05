@@ -1,0 +1,182 @@
+import 'package:material_ui/material_ui.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:opentrpg_core/core/content/content_visibility.dart';
+import 'package:opentrpg_core/features/characters/ui/character_page.dart';
+import 'package:opentrpg_core/features/lore/data/lore_repository.dart';
+import 'package:opentrpg_core/features/lore/ui/lore_entry_page.dart';
+import 'package:opentrpg_core/features/maps/data/maps_repository.dart';
+
+import 'helpers/app_pump.dart';
+import 'helpers/character_fakes.dart';
+import 'helpers/content_fakes.dart';
+
+void main() {
+  const phone = Size(400, 860);
+  const tablet = Size(900, 1200);
+  const desktop = Size(1400, 900);
+
+  group('app bar', () {
+    testWidgets('at 400 dp, bottom bar and no rail', (tester) async {
+      await pumpRealApp(tester, location: '/', size: phone);
+      expect(find.byKey(const Key('app-nav-bar')), findsOneWidget);
+      expect(find.byKey(const Key('app-nav-rail')), findsNothing);
+    });
+
+    testWidgets('at 900 dp, rail with the same destinations', (tester) async {
+      final router = await pumpRealApp(tester, location: '/', size: tablet);
+      expect(find.byKey(const Key('app-nav-rail')), findsOneWidget);
+      expect(find.byKey(const Key('app-nav-bar')), findsNothing);
+      expect(find.byType(NavigationRail), findsOneWidget);
+
+      await tester.tap(find.byKey(const Key('nav-dice')));
+      await tester.pumpAndSettle();
+      expect(locationOf(router), '/dice');
+    });
+
+    testWidgets('at 1400 dp the DM campaign also uses the rail', (tester) async {
+      await pumpRealApp(tester, location: '/campaigns/c1', size: desktop);
+      expect(find.byKey(const Key('campaign-mode-rail')), findsOneWidget);
+      expect(find.byKey(const Key('campaign-mode-bar')), findsNothing);
+      expect(find.byKey(const Key('nav-dm')), findsOneWidget);
+    });
+
+    testWidgets('at 400 dp the campaign keeps the bottom bar', (tester) async {
+      await pumpRealApp(tester, location: '/campaigns/c1', size: phone);
+      expect(find.byKey(const Key('campaign-mode-bar')), findsOneWidget);
+      expect(find.byKey(const Key('campaign-mode-rail')), findsNothing);
+    });
+  });
+
+  group('dos paneles', () {
+    AppFakes fakes() => AppFakes(
+      characters: FakeCharactersRepository(
+        isDm: true,
+        characters: [
+          makeCharacterJson(status: 'Active'),
+          makeCharacterJson(id: 'ch2', name: 'Elara', status: 'Active', ownerUserId: 'p2'),
+        ],
+      ),
+    );
+
+    testWidgets('at 1400 dp the sheet opens next to the character list', (tester) async {
+      final router = await pumpRealApp(
+        tester,
+        location: '/campaigns/c1/characters',
+        size: desktop,
+        fakes: fakes(),
+        overrides: [fakeImageLoaderOverride()],
+      );
+      expect(find.byKey(const Key('two-panes')), findsOneWidget);
+      expect(find.byKey(const Key('detail-pane-empty')), findsOneWidget);
+
+      await tester.tap(find.byKey(const Key('character-ch2')));
+      await tester.pumpAndSettle();
+      expect(locationOf(router), '/campaigns/c1/characters');
+      expect(find.byKey(const Key('character-ch1')), findsOneWidget);
+      expect(
+        find.descendant(
+          of: find.byKey(const Key('detail-pane')),
+          matching: find.byType(CharacterPage),
+        ),
+        findsOneWidget,
+      );
+    });
+
+    testWidgets('in the detail pane the tabs go to the start and without repeated identity', (
+      tester,
+    ) async {
+      await pumpRealApp(
+        tester,
+        location: '/campaigns/c1/characters',
+        size: desktop,
+        fakes: fakes(),
+        overrides: [fakeImageLoaderOverride()],
+      );
+      await tester.tap(find.byKey(const Key('character-ch1')));
+      await tester.pumpAndSettle();
+      final tabs = tester.widget<TabBar>(find.byKey(const Key('character-tabs')));
+      expect(tabs.isScrollable, isTrue);
+      expect(tabs.tabAlignment, TabAlignment.start);
+      expect(find.byKey(const Key('character-compact-subtitle')), findsOneWidget);
+      expect(find.byKey(const Key('character-subtitle')), findsNothing);
+      expect(find.byKey(const Key('character-avatar-ring')), findsOneWidget);
+    });
+
+    testWidgets('on the phone the sheet does not change: full-width tabs and identity', (
+      tester,
+    ) async {
+      await pumpRealApp(
+        tester,
+        location: '/characters/ch1',
+        size: phone,
+        fakes: fakes(),
+        overrides: [fakeImageLoaderOverride()],
+      );
+      final tabs = tester.widget<TabBar>(find.byKey(const Key('character-tabs')));
+      expect(tabs.isScrollable, isFalse);
+      expect(tabs.tabAlignment, isNull);
+      expect(find.byKey(const Key('character-subtitle')), findsOneWidget);
+    });
+
+    testWidgets('at 900 dp opening a character goes to its sheet', (tester) async {
+      final router = await pumpRealApp(
+        tester,
+        location: '/campaigns/c1/characters',
+        size: tablet,
+        fakes: fakes(),
+        overrides: [fakeImageLoaderOverride()],
+      );
+      expect(find.byKey(const Key('two-panes')), findsNothing);
+      await tester.tap(find.byKey(const Key('character-ch2')));
+      await tester.pumpAndSettle();
+      expect(locationOf(router), '/characters/ch2');
+    });
+
+    testWidgets('at 1400 dp the lore and the maps also have two panes', (tester) async {
+      await pumpRealApp(
+        tester,
+        location: '/campaigns/c1/general/lore',
+        size: desktop,
+        overrides: [
+          fakeImageLoaderOverride(),
+          loreRepositoryProvider.overrideWithValue(
+            FakeLoreRepository(
+              isDm: true,
+              entries: [makeLore(id: 'l1', title: 'Valle del Norte')],
+            ),
+          ),
+        ],
+      );
+      expect(find.byKey(const Key('two-panes')), findsOneWidget);
+      await tester.tap(find.byKey(const Key('lore-l1')));
+      await tester.pumpAndSettle();
+      expect(
+        find.descendant(
+          of: find.byKey(const Key('detail-pane')),
+          matching: find.byType(LoreEntryPage),
+        ),
+        findsOneWidget,
+      );
+    });
+
+    testWidgets('at 1400 dp the map opens next to the list with "Full screen"', (tester) async {
+      final router = await pumpRealApp(
+        tester,
+        location: '/campaigns/c1/general/maps',
+        size: desktop,
+        overrides: [
+          fakeImageLoaderOverride(),
+          mapsRepositoryProvider.overrideWithValue(
+            FakeMapsRepository(isDm: true, maps: [makeMap(visibility: ContentVisibility.players)]),
+          ),
+        ],
+      );
+      await tester.tap(find.byKey(const Key('map-m1')));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('map-canvas')), findsOneWidget);
+      await tester.tap(find.byKey(const Key('map-full-screen')));
+      await tester.pumpAndSettle();
+      expect(locationOf(router), '/campaigns/c1/maps/m1');
+    });
+  });
+}

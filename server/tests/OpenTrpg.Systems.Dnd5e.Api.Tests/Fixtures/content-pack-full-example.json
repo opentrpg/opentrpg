@@ -1,0 +1,255 @@
+{
+  "$schema": "./content-pack.schema.json",
+  "formatVersion": 1,
+  "system": "dnd5e",
+  "id": "sample-echoes",
+  "name": "Sample Echoes",
+  "version": "3.0.0",
+  "edition": "First",
+  "releasedOn": "2026-03-14",
+  "defaultProvenance": { "book": "Sample Echoes", "edition": "1" },
+  "classes": [
+    {
+      "index": "sample-echoes-echo-weaver",
+      "name": "Echo Weaver",
+      "hitDie": 8,
+      "savingThrows": ["int", "cha"],
+      "proficiencies": {"armor": ["Light Armor"], "weapons": ["Simple Weapons"], "tools": []},
+      "skillChoices": {"choose": 2, "from": ["arcana", "history", "insight", "perception", "performance"]},
+      "startingEquipmentText": "A dagger, a flute and an explorer's pack.",
+      "multiclassing": {"prerequisites": {"int": 13}, "proficiencies": {"armor": ["Light Armor"], "skills": 1, "skillsFrom": "class"}},
+      "spellcasting": {
+        "ability": "int",
+        "progression": "table",
+        "preparation": "prepared",
+        "ritual": true,
+        "focus": "A tuning fork",
+        "cantripsKnown": {"1": 2, "4": 3, "10": 4},
+        "slots": {
+          "1": [2],
+          "2": [3],
+          "3": [4, 2],
+          "5": [4, 3, 2],
+          "7": [4, 3, 3, 1],
+          "9": [4, 3, 3, 2, 1],
+          "11": [4, 3, 3, 3, 2],
+          "13": [4, 3, 3, 3, 2, 1],
+          "15": [4, 3, 3, 3, 2, 1, 1],
+          "17": [4, 3, 3, 3, 2, 1, 1, 1],
+          "19": [4, 3, 3, 3, 3, 2, 1, 1, 1]
+        }
+      },
+      "spellList": ["sample-echoes-whisper", "sample-echoes-wave", {"class": "wizard"}],
+      "subclassFlavor": "Choir",
+      "subclassLevel": 2,
+      "description": ["Fictitious class: musicians who keep echoes and give them back as magic."],
+      "levels": [
+        {
+          "level": 1,
+          "classSpecific": {"echoes": 2},
+          "features": [
+            {
+              "index": "sample-echoes-resonant-echo",
+              "name": "Resonant Echo",
+              "description": ["Sample text: you repeat the last sound you heard in your own voice."]
+            }
+          ]
+        },
+        {
+          "level": 2,
+          "classSpecific": {"echoes": 2},
+          "features": [
+            {
+              "index": "sample-echoes-harmony",
+              "name": "Harmony",
+              "description": ["Sample text: you choose the choir you resonate with."]
+            }
+          ]
+        },
+        {
+          "level": 3,
+          "classSpecific": {"echoes": 2},
+          "features": [
+            {
+              "index": "sample-echoes-pulse",
+              "name": "Pulse",
+              "description": ["Sample text: you feel the pulse of combat: +1 to initiative."],
+              "modifiers": [{"kind": "InitiativeBonus", "value": 1}]
+            }
+          ]
+        },
+        {"level": 4, "classSpecific": {"echoes": 2}},
+        {"level": 5, "classSpecific": {"echoes": 3}},
+        {
+          "level": 6,
+          "classSpecific": {"echoes": 3},
+          "features": [{"index": "sample-echoes-double-echo", "name": "Double Echo", "description": ["Sample text."]}]
+        },
+        {"level": 7, "classSpecific": {"echoes": 3}},
+        {"level": 8, "classSpecific": {"echoes": 3}},
+        {"level": 9, "classSpecific": {"echoes": 3}},
+        {"level": 10, "classSpecific": {"echoes": 3}},
+        {
+          "level": 11,
+          "classSpecific": {"echoes": 4},
+          "features": [{"index": "sample-echoes-greater-echo", "name": "Greater Echo", "description": ["Sample text."]}]
+        },
+        {"level": 12, "classSpecific": {"echoes": 4}},
+        {"level": 13, "classSpecific": {"echoes": 4}},
+        {"level": 14, "classSpecific": {"echoes": 4}},
+        {"level": 15, "classSpecific": {"echoes": 4}},
+        {"level": 16, "classSpecific": {"echoes": 4}},
+        {"level": 17, "classSpecific": {"echoes": 5}},
+        {"level": 18, "classSpecific": {"echoes": 5}},
+        {"level": 19, "classSpecific": {"echoes": 5}},
+        {
+          "level": 20,
+          "classSpecific": {"echoes": 5},
+          "features": [{"index": "sample-echoes-eternal-voice", "name": "Eternal Voice", "description": ["Sample text."]}]
+        }
+      ],
+      "resources": [{"key": "sample-echoes-echoes", "name": "Echoes", "max": "classSpecific:echoes", "recharge": "ShortRest"}],
+      "subclasses": [
+        {
+          "index": "sample-echoes-dawn-choir",
+          "name": "Dawn Choir",
+          "description": ["Fictitious subclass."],
+          "levels": [
+            {
+              "level": 2,
+              "features": [
+                {
+                  "index": "sample-echoes-dawn-voice",
+                  "name": "Dawn Voice",
+                  "description": ["Sample text."]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "feats": [
+    {
+      "index": "sample-echoes-keen-ear",
+      "name": "Keen Ear",
+      "category": "Senses",
+      "description": ["Sample text: +2 to initiative."],
+      "modifiers": [{"kind": "InitiativeBonus", "value": 2}]
+    }
+  ],
+  "optionalRules": [
+    {
+      "index": "sample-echoes-inspiration",
+      "kind": "inspirationStack",
+      "name": "Stacked inspiration",
+      "description": ["Inspiration points stack."],
+      "parameters": [{ "index": "max", "name": "Maximum", "min": 2, "max": 5, "default": 3 }]
+    }
+  ],
+  "races": [
+    {
+      "index": "sample-echoes-resonant",
+      "name": "Resonant",
+      "speed": 30,
+      "size": "Medium",
+      "abilityBonuses": [{"ability": "int", "bonus": 2}],
+      "languages": ["Common"],
+      "traits": [
+        {
+          "index": "sample-echoes-glass-ear",
+          "name": "Glass Ear",
+          "description": ["Sample text."]
+        }
+      ]
+    }
+  ],
+  "items": [
+    {
+      "index": "sample-echoes-hand-thunder",
+      "name": "Hand Thunder",
+      "rarity": "Common",
+      "costCp": 25000,
+      "weightLb": 3,
+      "description": ["Fictitious firearm."],
+      "weapon": {
+        "category": "martial",
+        "range": "ranged",
+        "damage": "1d10",
+        "damageType": "piercing",
+        "properties": ["loading"],
+        "rangeNormal": 30,
+        "rangeLong": 90,
+        "special": "Sample text: it jams on a 1 or a 2."
+      },
+      "firearm": {"reload": 1, "misfire": 2}
+    },
+    {"index": "sample-echoes-echo-bullet", "name": "Echo Bullet", "costCp": 20, "weightLb": 0.1, "ammunition": true}
+  ],
+  "spells": [
+    {
+      "index": "sample-echoes-whisper",
+      "name": "Whisper",
+      "level": 0,
+      "school": "enchantment",
+      "castingTime": "1 action",
+      "range": "30 feet",
+      "components": ["V"],
+      "duration": "Instantaneous",
+      "description": ["Fictitious cantrip: your voice reaches a creature of your choice."]
+    },
+    {
+      "index": "sample-echoes-wave",
+      "name": "Wave",
+      "level": 1,
+      "school": "evocation",
+      "castingTime": "1 action",
+      "range": "Self (15-foot cone)",
+      "components": ["V", "S"],
+      "duration": "Instantaneous",
+      "description": ["Fictitious spell: a sound wave pushes the creatures in the cone."]
+    }
+  ],
+  "creatures": [
+    {
+      "index": "sample-echoes-echo-bat",
+      "name": "Echo Bat",
+      "size": "Tiny",
+      "type": "beast",
+      "alignment": "unaligned",
+      "armorClass": 12,
+      "hitPoints": 3,
+      "hitDice": "1d4+1",
+      "speed": {"walk": 5, "fly": {"value": 30, "tags": ["hover"]}},
+      "abilities": {"str": 2, "dex": 15, "con": 12, "int": 2, "wis": 12, "cha": 4},
+      "senses": {"blindsight": "60 ft."},
+      "passivePerception": 11,
+      "challengeRating": 0,
+      "xp": 10,
+      "traits": [{"name": "Echolocation", "description": "Sample text."}],
+      "actions": [
+        {
+          "name": "Bite",
+          "description": "Sample text.",
+          "attackBonus": 0,
+          "damage": [{"dice": "1", "type": "piercing"}]
+        }
+      ]
+    }
+  ],
+  "conditions": [{"index": "sample-echoes-resonating", "name": "Resonating", "description": ["Fictitious condition."]}],
+  "rules": [
+    {
+      "index": "sample-echoes-resonance",
+      "title": "Resonance",
+      "category": "variant",
+      "body": ["Fictitious rule: echoes come back with a short rest."],
+      "tags": ["echoes"]
+    }
+  ],
+  "reference": {
+    "languages": [{"index": "sample-echoes-echo-tongue", "name": "Echo Tongue", "description": ["Fictitious language."]}],
+    "damageTypes": [{"index": "sample-echoes-sonic", "name": "Sonic", "description": ["Fictitious damage type."]}]
+  }
+}

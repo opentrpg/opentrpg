@@ -1,0 +1,1455 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="CatalogConditionCantrip" xml:space="preserve">
+    <value>en los trucos</value>
+  </data>
+  <data name="CatalogConditionNoArmor" xml:space="preserve">
+    <value>sin armadura</value>
+  </data>
+  <data name="CatalogConditionWearingArmor" xml:space="preserve">
+    <value>con armadura</value>
+  </data>
+  <data name="CatalogConjunctionAnd" xml:space="preserve">
+    <value>y</value>
+  </data>
+  <data name="CatalogConjunctionOr" xml:space="preserve">
+    <value>o</value>
+  </data>
+  <data name="CatalogDamageAcid" xml:space="preserve">
+    <value>Ácido</value>
+  </data>
+  <data name="CatalogDamageBludgeoning" xml:space="preserve">
+    <value>Contundente</value>
+  </data>
+  <data name="CatalogDamageCold" xml:space="preserve">
+    <value>Frío</value>
+  </data>
+  <data name="CatalogDamageFire" xml:space="preserve">
+    <value>Fuego</value>
+  </data>
+  <data name="CatalogDamageForce" xml:space="preserve">
+    <value>Fuerza</value>
+  </data>
+  <data name="CatalogDamageLightning" xml:space="preserve">
+    <value>Relámpago</value>
+  </data>
+  <data name="CatalogDamageNecrotic" xml:space="preserve">
+    <value>Necrótico</value>
+  </data>
+  <data name="CatalogDamagePiercing" xml:space="preserve">
+    <value>Perforante</value>
+  </data>
+  <data name="CatalogDamagePoison" xml:space="preserve">
+    <value>Veneno</value>
+  </data>
+  <data name="CatalogDamagePsychic" xml:space="preserve">
+    <value>Psíquico</value>
+  </data>
+  <data name="CatalogDamageRadiant" xml:space="preserve">
+    <value>Radiante</value>
+  </data>
+  <data name="CatalogDamageSlashing" xml:space="preserve">
+    <value>Cortante</value>
+  </data>
+  <data name="CatalogDamageThunder" xml:space="preserve">
+    <value>Trueno</value>
+  </data>
+  <data name="CatalogHeightBaseRange" xml:space="preserve">
+    <value>La altura base debe estar entre {0} y {1} pulgadas.</value>
+  </data>
+  <data name="CatalogHeightModifierInvalid" xml:space="preserve">
+    <value>El modificador de altura '{0}' no es una expresión de dados válida (NdM o un entero).</value>
+  </data>
+  <data name="CatalogPreparedFormulaEmpty" xml:space="preserve">
+    <value>La fórmula está vacía.</value>
+  </data>
+  <data name="CatalogPreparedFormulaTooLong" xml:space="preserve">
+    <value>La fórmula admite como máximo {0} caracteres.</value>
+  </data>
+  <data name="CatalogPreparedFormulaUnknownTerm" xml:space="preserve">
+    <value>Término desconocido: «{0}». Usa mod:&lt;característica&gt;, classLevel, halfClassLevel, thirdClassLevel o números, separados por +.</value>
+  </data>
+  <data name="CatalogProficiencyAllArmor" xml:space="preserve">
+    <value>todas las armaduras</value>
+  </data>
+  <data name="CatalogProficiencyBombs" xml:space="preserve">
+    <value>bombas</value>
+  </data>
+  <data name="CatalogProficiencyExoticArmor" xml:space="preserve">
+    <value>armaduras exóticas</value>
+  </data>
+  <data name="CatalogProficiencyExoticFirearms" xml:space="preserve">
+    <value>armas de fuego exóticas</value>
+  </data>
+  <data name="CatalogProficiencyExoticWeapons" xml:space="preserve">
+    <value>armas exóticas</value>
+  </data>
+  <data name="CatalogProficiencyHeavyArmor" xml:space="preserve">
+    <value>armadura pesada</value>
+  </data>
+  <data name="CatalogProficiencyLightArmor" xml:space="preserve">
+    <value>armadura ligera</value>
+  </data>
+  <data name="CatalogProficiencyMartialFirearms" xml:space="preserve">
+    <value>armas de fuego marciales</value>
+  </data>
+  <data name="CatalogProficiencyMartialWeapons" xml:space="preserve">
+    <value>armas marciales</value>
+  </data>
+  <data name="CatalogProficiencyMediumArmor" xml:space="preserve">
+    <value>armadura intermedia</value>
+  </data>
+  <data name="CatalogProficiencyShields" xml:space="preserve">
+    <value>escudos</value>
+  </data>
+  <data name="CatalogProficiencySimpleFirearms" xml:space="preserve">
+    <value>armas de fuego sencillas</value>
+  </data>
+  <data name="CatalogProficiencySimpleWeapons" xml:space="preserve">
+    <value>armas sencillas</value>
+  </data>
+  <data name="CatalogSchoolAbjuration" xml:space="preserve">
+    <value>abjuración</value>
+  </data>
+  <data name="CatalogSchoolConjuration" xml:space="preserve">
+    <value>conjuración</value>
+  </data>
+  <data name="CatalogSchoolDivination" xml:space="preserve">
+    <value>adivinación</value>
+  </data>
+  <data name="CatalogSchoolEnchantment" xml:space="preserve">
+    <value>encantamiento</value>
+  </data>
+  <data name="CatalogSchoolEvocation" xml:space="preserve">
+    <value>evocación</value>
+  </data>
+  <data name="CatalogSchoolIllusion" xml:space="preserve">
+    <value>ilusión</value>
+  </data>
+  <data name="CatalogSchoolNecromancy" xml:space="preserve">
+    <value>nigromancia</value>
+  </data>
+  <data name="CatalogSchoolsExceptAtLevel" xml:space="preserve">
+    <value>{0} salvo en el nivel {1}</value>
+  </data>
+  <data name="CatalogSchoolsExceptAtLevels" xml:space="preserve">
+    <value>{0} salvo en los niveles {1}</value>
+  </data>
+  <data name="CatalogSchoolsOnly" xml:space="preserve">
+    <value>Solo {0}</value>
+  </data>
+  <data name="CatalogSchoolTransmutation" xml:space="preserve">
+    <value>transmutación</value>
+  </data>
+  <data name="CatalogWeaponRequirementUnmet" xml:space="preserve">
+    <value>Requiere {0} {1}; tienes {2}.</value>
+  </data>
+  <data name="CatalogWeightBaseRange" xml:space="preserve">
+    <value>El peso base debe estar entre {0} y {1} libras.</value>
+  </data>
+  <data name="CatalogWeightModifierInvalid" xml:space="preserve">
+    <value>El modificador de peso '{0}' no es una expresión de dados válida (NdM o un entero).</value>
+  </data>
+  <data name="CharacterAttuneDropNotAttuned" xml:space="preserve">
+    <value>El objeto que quieres dejar no está sintonizado.</value>
+  </data>
+  <data name="CharacterAttuneDropOnlyWhenAttuning" xml:space="preserve">
+    <value>Solo se puede dejar otro objeto sintonizado al sintonizar este.</value>
+  </data>
+  <data name="CharacterAttunementLimit" xml:space="preserve">
+    <value>Ya tienes {0} objetos sintonizados: elige cuál dejar para sintonizar este.</value>
+  </data>
+  <data name="CharacterItemNoAttunement" xml:space="preserve">
+    <value>Este objeto no requiere sintonización.</value>
+  </data>
+  <data name="ConditionAtomArmor" xml:space="preserve">
+    <value>Armadura puesta</value>
+  </data>
+  <data name="ConditionAtomAttackAbility" xml:space="preserve">
+    <value>Característica del ataque</value>
+  </data>
+  <data name="ConditionAtomAttackRange" xml:space="preserve">
+    <value>Alcance del ataque</value>
+  </data>
+  <data name="ConditionAtomAttackWith" xml:space="preserve">
+    <value>Ataque hecho con</value>
+  </data>
+  <data name="ConditionAtomCantrip" xml:space="preserve">
+    <value>Truco</value>
+  </data>
+  <data name="ConditionAtomEntity" xml:space="preserve">
+    <value>Dentro de una entidad</value>
+  </data>
+  <data name="ConditionAtomEntityKind" xml:space="preserve">
+    <value>Tipo de entidad</value>
+  </data>
+  <data name="ConditionAtomGrip" xml:space="preserve">
+    <value>Empuñadura</value>
+  </data>
+  <data name="ConditionAtomHasCondition" xml:space="preserve">
+    <value>Tiene un estado</value>
+  </data>
+  <data name="ConditionAtomItemMode" xml:space="preserve">
+    <value>Modo del objeto</value>
+  </data>
+  <data name="ConditionAtomOffHand" xml:space="preserve">
+    <value>Ataque con la otra mano</value>
+  </data>
+  <data name="ConditionAtomOtherWeapon" xml:space="preserve">
+    <value>Otra arma empuñada</value>
+  </data>
+  <data name="ConditionAtomResource" xml:space="preserve">
+    <value>Usos restantes de un recurso</value>
+  </data>
+  <data name="ConditionAtomSeatRole" xml:space="preserve">
+    <value>Papel en la plaza</value>
+  </data>
+  <data name="ConditionAtomShield" xml:space="preserve">
+    <value>Escudo</value>
+  </data>
+  <data name="ConditionAtomState" xml:space="preserve">
+    <value>Estado activo</value>
+  </data>
+  <data name="ConditionAtomWeaponCategory" xml:space="preserve">
+    <value>Categoría del arma</value>
+  </data>
+  <data name="ConditionAtomWeaponProperty" xml:space="preserve">
+    <value>Propiedad del arma</value>
+  </data>
+  <data name="ConditionTextAnyEntity" xml:space="preserve">
+    <value>dentro de un vehículo o forma</value>
+  </data>
+  <data name="ConditionTextArmorHeavy" xml:space="preserve">
+    <value>armadura pesada</value>
+  </data>
+  <data name="ConditionTextArmorLight" xml:space="preserve">
+    <value>armadura ligera</value>
+  </data>
+  <data name="ConditionTextArmorMedium" xml:space="preserve">
+    <value>armadura intermedia</value>
+  </data>
+  <data name="ConditionTextArmorNone" xml:space="preserve">
+    <value>ninguna armadura</value>
+  </data>
+  <data name="ConditionTextAttackAbility" xml:space="preserve">
+    <value>usando {0}</value>
+  </data>
+  <data name="ConditionTextCondition" xml:space="preserve">
+    <value>mientras sufra {0}</value>
+  </data>
+  <data name="ConditionTextEntityKind" xml:space="preserve">
+    <value>dentro de {0}</value>
+  </data>
+  <data name="ConditionTextGripOneHanded" xml:space="preserve">
+    <value>empuñada a una mano</value>
+  </data>
+  <data name="ConditionTextGripTwoHanded" xml:space="preserve">
+    <value>empuñada a dos manos</value>
+  </data>
+  <data name="ConditionTextInEntity" xml:space="preserve">
+    <value>dentro de {0}</value>
+  </data>
+  <data name="ConditionTextItemMode" xml:space="preserve">
+    <value>con el arma en su modo {0}</value>
+  </data>
+  <data name="ConditionTextKindForm" xml:space="preserve">
+    <value>una forma</value>
+  </data>
+  <data name="ConditionTextKindVehicle" xml:space="preserve">
+    <value>un vehículo</value>
+  </data>
+  <data name="ConditionTextMelee" xml:space="preserve">
+    <value>cuerpo a cuerpo</value>
+  </data>
+  <data name="ConditionTextNatural" xml:space="preserve">
+    <value>con un arma natural</value>
+  </data>
+  <data name="ConditionTextNoCondition" xml:space="preserve">
+    <value>mientras no sufra {0}</value>
+  </data>
+  <data name="ConditionTextNoEntity" xml:space="preserve">
+    <value>fuera de cualquier vehículo o forma</value>
+  </data>
+  <data name="ConditionTextNoItemMode" xml:space="preserve">
+    <value>salvo con el arma en su modo {0}</value>
+  </data>
+  <data name="ConditionTextNoOtherWeapon" xml:space="preserve">
+    <value>sin otra arma</value>
+  </data>
+  <data name="ConditionTextNoShield" xml:space="preserve">
+    <value>sin escudo</value>
+  </data>
+  <data name="ConditionTextNoState" xml:space="preserve">
+    <value>mientras {0} no esté activo</value>
+  </data>
+  <data name="ConditionTextNot" xml:space="preserve">
+    <value>no ({0})</value>
+  </data>
+  <data name="ConditionTextNotEntityKind" xml:space="preserve">
+    <value>no dentro de {0}</value>
+  </data>
+  <data name="ConditionTextNotInEntity" xml:space="preserve">
+    <value>no dentro de {0}</value>
+  </data>
+  <data name="ConditionTextNotPassenger" xml:space="preserve">
+    <value>mientras no va de pasajero</value>
+  </data>
+  <data name="ConditionTextNotPiloting" xml:space="preserve">
+    <value>mientras no pilota</value>
+  </data>
+  <data name="ConditionTextNotWearing" xml:space="preserve">
+    <value>sin llevar {0}</value>
+  </data>
+  <data name="ConditionTextOffHand" xml:space="preserve">
+    <value>con el arma de la otra mano</value>
+  </data>
+  <data name="ConditionTextOtherWeapon" xml:space="preserve">
+    <value>con otra arma</value>
+  </data>
+  <data name="ConditionTextPassenger" xml:space="preserve">
+    <value>mientras va de pasajero</value>
+  </data>
+  <data name="ConditionTextPiloting" xml:space="preserve">
+    <value>mientras pilota</value>
+  </data>
+  <data name="ConditionTextRanged" xml:space="preserve">
+    <value>a distancia</value>
+  </data>
+  <data name="ConditionTextResourceAtLeast" xml:space="preserve">
+    <value>con al menos {1} usos de {0}</value>
+  </data>
+  <data name="ConditionTextResourceAtMost" xml:space="preserve">
+    <value>con como mucho {1} usos de {0}</value>
+  </data>
+  <data name="ConditionTextResourceBetween" xml:space="preserve">
+    <value>con entre {1} y {2} usos de {0}</value>
+  </data>
+  <data name="ConditionTextShield" xml:space="preserve">
+    <value>con escudo</value>
+  </data>
+  <data name="ConditionTextSpell" xml:space="preserve">
+    <value>con un conjuro</value>
+  </data>
+  <data name="ConditionTextState" xml:space="preserve">
+    <value>mientras {0} esté activo</value>
+  </data>
+  <data name="ConditionTextUnarmed" xml:space="preserve">
+    <value>sin armas</value>
+  </data>
+  <data name="ConditionTextWeapon" xml:space="preserve">
+    <value>con un arma</value>
+  </data>
+  <data name="ConditionTextWeaponCategory" xml:space="preserve">
+    <value>con un arma {0}</value>
+  </data>
+  <data name="ConditionTextWeaponProperty" xml:space="preserve">
+    <value>con un arma con la propiedad {0}</value>
+  </data>
+  <data name="ConditionTextWearing" xml:space="preserve">
+    <value>llevando {0}</value>
+  </data>
+  <data name="ConditionValueArmor" xml:space="preserve">
+    <value>Debe ser None, Light, Medium, Heavy, un índice de objeto o una lista de 1 a {0} de ellos sin repetir.</value>
+  </data>
+  <data name="ConditionValueBoolean" xml:space="preserve">
+    <value>Debe ser true o false.</value>
+  </data>
+  <data name="ConditionValueEntity" xml:space="preserve">
+    <value>Usa una clave de entidad o Any.</value>
+  </data>
+  <data name="ConditionValueExotic" xml:space="preserve">
+    <value>Exótica</value>
+  </data>
+  <data name="ConditionValueForm" xml:space="preserve">
+    <value>Forma</value>
+  </data>
+  <data name="ConditionValueHeavy" xml:space="preserve">
+    <value>Armadura pesada</value>
+  </data>
+  <data name="ConditionValueIndex" xml:space="preserve">
+    <value>Debe ser un índice (minúsculas, dígitos y guiones, hasta 100 caracteres).</value>
+  </data>
+  <data name="ConditionValueLight" xml:space="preserve">
+    <value>Armadura ligera</value>
+  </data>
+  <data name="ConditionValueMartial" xml:space="preserve">
+    <value>Marcial</value>
+  </data>
+  <data name="ConditionValueMedium" xml:space="preserve">
+    <value>Armadura intermedia</value>
+  </data>
+  <data name="ConditionValueMelee" xml:space="preserve">
+    <value>Cuerpo a cuerpo</value>
+  </data>
+  <data name="ConditionValueNatural" xml:space="preserve">
+    <value>Arma natural</value>
+  </data>
+  <data name="ConditionValueNoArmor" xml:space="preserve">
+    <value>Sin armadura</value>
+  </data>
+  <data name="ConditionValueOneHanded" xml:space="preserve">
+    <value>Una mano</value>
+  </data>
+  <data name="ConditionValueOneOf" xml:space="preserve">
+    <value>Debe ser uno de: {0}.</value>
+  </data>
+  <data name="ConditionValuePassenger" xml:space="preserve">
+    <value>Pasajero</value>
+  </data>
+  <data name="ConditionValuePilot" xml:space="preserve">
+    <value>Piloto</value>
+  </data>
+  <data name="ConditionValueRange" xml:space="preserve">
+    <value>Debe ser un objeto con key (índice del recurso) y min, max o ambos (0 a {0}, min no mayor que max).</value>
+  </data>
+  <data name="ConditionValueRanged" xml:space="preserve">
+    <value>A distancia</value>
+  </data>
+  <data name="ConditionValueSimple" xml:space="preserve">
+    <value>Sencilla</value>
+  </data>
+  <data name="ConditionValueSpell" xml:space="preserve">
+    <value>Conjuro</value>
+  </data>
+  <data name="ConditionValueTrue" xml:space="preserve">
+    <value>Debe ser true.</value>
+  </data>
+  <data name="ConditionValueTwoHanded" xml:space="preserve">
+    <value>Dos manos</value>
+  </data>
+  <data name="ConditionValueUnarmed" xml:space="preserve">
+    <value>Sin armas</value>
+  </data>
+  <data name="ConditionValueVehicle" xml:space="preserve">
+    <value>Vehículo</value>
+  </data>
+  <data name="ConditionValueWeapon" xml:space="preserve">
+    <value>Arma</value>
+  </data>
+  <data name="EncounterAddCombatantsFirst" xml:space="preserve">
+    <value>Añade combatientes antes de empezar.</value>
+  </data>
+  <data name="EncounterCharacterAlreadyPresent" xml:space="preserve">
+    <value>Ese personaje ya está en el combate.</value>
+  </data>
+  <data name="EncounterCharacterHitPointsOnSheet" xml:space="preserve">
+    <value>Los puntos de golpe de un personaje están en su hoja.</value>
+  </data>
+  <data name="EncounterCombatantNotFound" xml:space="preserve">
+    <value>Ese combatiente no está en el combate.</value>
+  </data>
+  <data name="EncounterInitiativeRange" xml:space="preserve">
+    <value>La iniciativa debe estar entre {0} y {1}.</value>
+  </data>
+  <data name="EncounterNameRequired" xml:space="preserve">
+    <value>Indica un nombre.</value>
+  </data>
+  <data name="EncounterTooManyCombatants" xml:space="preserve">
+    <value>Un combate no admite más de {0} combatientes.</value>
+  </data>
+  <data name="ItemModifierNeedsAbility" xml:space="preserve">
+    <value>El modificador necesita una característica: str, dex, con, int, wis o cha.</value>
+  </data>
+  <data name="ItemModifierNoTarget" xml:space="preserve">
+    <value>Este tipo de modificador no admite objetivo.</value>
+  </data>
+  <data name="ItemModifierSaveInvalid" xml:space="preserve">
+    <value>La salvación del modificador debe ser str, dex, con, int, wis, cha o ninguna (todas).</value>
+  </data>
+  <data name="ItemModifierSkillTooLong" xml:space="preserve">
+    <value>La habilidad del modificador no puede superar los {0} caracteres.</value>
+  </data>
+  <data name="ItemModifiersTooMany" xml:space="preserve">
+    <value>Un objeto admite como máximo {0} modificadores.</value>
+  </data>
+  <data name="ItemModifierTypeInvalid" xml:space="preserve">
+    <value>El tipo de modificador no es válido.</value>
+  </data>
+  <data name="ItemModifierTypeNotForItems" xml:space="preserve">
+    <value>Este tipo de modificador solo se admite en opciones, dotes y rasgos de clase.</value>
+  </data>
+  <data name="ItemModifierValueRange" xml:space="preserve">
+    <value>El valor del modificador debe estar entre {0} y {1}.</value>
+  </data>
+  <data name="ItemRarityInvalid" xml:space="preserve">
+    <value>La rareza del objeto no es válida.</value>
+  </data>
+  <data name="LabelArmorClassBase" xml:space="preserve">
+    <value>La CA base</value>
+  </data>
+  <data name="LabelAttackBonus" xml:space="preserve">
+    <value>El bono de ataque</value>
+  </data>
+  <data name="LabelDamageBonus" xml:space="preserve">
+    <value>El bono de daño</value>
+  </data>
+  <data name="LabelDamageDice" xml:space="preserve">
+    <value>El dado de daño</value>
+  </data>
+  <data name="LabelDamageType" xml:space="preserve">
+    <value>El tipo de daño</value>
+  </data>
+  <data name="LabelEffects" xml:space="preserve">
+    <value>Los efectos</value>
+  </data>
+  <data name="LabelListTooLong" xml:space="preserve">
+    <value>{0} admiten como máximo {1} entradas de {2} caracteres.</value>
+  </data>
+  <data name="LabelMaxDexBonus" xml:space="preserve">
+    <value>El máximo de Destreza</value>
+  </data>
+  <data name="LabelProperties" xml:space="preserve">
+    <value>Las propiedades</value>
+  </data>
+  <data name="LabelRange" xml:space="preserve">
+    <value>{0} debe estar entre {1} y {2}.</value>
+  </data>
+  <data name="LabelRangeLong" xml:space="preserve">
+    <value>El alcance largo</value>
+  </data>
+  <data name="LabelRangeNormal" xml:space="preserve">
+    <value>El alcance normal</value>
+  </data>
+  <data name="LabelStrengthMinimum" xml:space="preserve">
+    <value>La Fuerza mínima</value>
+  </data>
+  <data name="LabelTextTooLong" xml:space="preserve">
+    <value>{0} no puede superar los {1} caracteres.</value>
+  </data>
+  <data name="LabelVersatileDice" xml:space="preserve">
+    <value>El dado de daño a dos manos</value>
+  </data>
+  <data name="SheetAbilityCha" xml:space="preserve">
+    <value>Carisma</value>
+  </data>
+  <data name="SheetAbilityCon" xml:space="preserve">
+    <value>Constitución</value>
+  </data>
+  <data name="SheetAbilityDex" xml:space="preserve">
+    <value>Destreza</value>
+  </data>
+  <data name="SheetAbilityInt" xml:space="preserve">
+    <value>Inteligencia</value>
+  </data>
+  <data name="SheetAbilityScoreImprovement" xml:space="preserve">
+    <value>Mejora de característica</value>
+  </data>
+  <data name="SheetAbilityScoresRange" xml:space="preserve">
+    <value>Las puntuaciones de característica deben estar entre {0} y {1}.</value>
+  </data>
+  <data name="SheetAbilityStr" xml:space="preserve">
+    <value>Fuerza</value>
+  </data>
+  <data name="SheetAbilityWis" xml:space="preserve">
+    <value>Sabiduría</value>
+  </data>
+  <data name="SheetAlreadyMaxLevel" xml:space="preserve">
+    <value>El personaje ya está en el nivel {0}.</value>
+  </data>
+  <data name="SheetAmountAtLeastOne" xml:space="preserve">
+    <value>La cantidad debe ser al menos 1.</value>
+  </data>
+  <data name="SheetAutoResourceNotRemovable" xml:space="preserve">
+    <value>Los recursos automáticos de clase no se pueden borrar.</value>
+  </data>
+  <data name="SheetBackgroundDetailsLabel" xml:space="preserve">
+    <value>Los detalles del trasfondo</value>
+  </data>
+  <data name="SheetCharacterLacksClass" xml:space="preserve">
+    <value>El personaje no tiene la clase '{0}'.</value>
+  </data>
+  <data name="SheetCharacterLacksResource" xml:space="preserve">
+    <value>El personaje no tiene el recurso {0}.</value>
+  </data>
+  <data name="SheetChoiceNotOrigin" xml:space="preserve">
+    <value>La elección '{0}' no es de raza ni de trasfondo.</value>
+  </data>
+  <data name="SheetClassBarbarian" xml:space="preserve">
+    <value>Bárbaro</value>
+  </data>
+  <data name="SheetClassBard" xml:space="preserve">
+    <value>Bardo</value>
+  </data>
+  <data name="SheetClassCleric" xml:space="preserve">
+    <value>Clérigo</value>
+  </data>
+  <data name="SheetClassDruid" xml:space="preserve">
+    <value>Druida</value>
+  </data>
+  <data name="SheetClassDuplicated" xml:space="preserve">
+    <value>La clase '{0}' está repetida.</value>
+  </data>
+  <data name="SheetClassFighter" xml:space="preserve">
+    <value>Guerrero</value>
+  </data>
+  <data name="SheetClassLevelRange" xml:space="preserve">
+    <value>El nivel de clase debe estar entre {0} y {1}.</value>
+  </data>
+  <data name="SheetClassMonk" xml:space="preserve">
+    <value>Monje</value>
+  </data>
+  <data name="SheetClassPaladin" xml:space="preserve">
+    <value>Paladín</value>
+  </data>
+  <data name="SheetClassRanger" xml:space="preserve">
+    <value>Explorador</value>
+  </data>
+  <data name="SheetClassRogue" xml:space="preserve">
+    <value>Pícaro</value>
+  </data>
+  <data name="SheetClassSorcerer" xml:space="preserve">
+    <value>Hechicero</value>
+  </data>
+  <data name="SheetClassWarlock" xml:space="preserve">
+    <value>Brujo</value>
+  </data>
+  <data name="SheetClassWizard" xml:space="preserve">
+    <value>Mago</value>
+  </data>
+  <data name="SheetCompanionBeastArmorClassLabel" xml:space="preserve">
+    <value>CA de la bestia</value>
+  </data>
+  <data name="SheetCompanionBeastAttackLabel" xml:space="preserve">
+    <value>Ataque de la bestia</value>
+  </data>
+  <data name="SheetCompanionBeastBonusLabel" xml:space="preserve">
+    <value>Bonificador de la bestia</value>
+  </data>
+  <data name="SheetCompanionBeastDamageLabel" xml:space="preserve">
+    <value>Daño de la bestia</value>
+  </data>
+  <data name="SheetCompanionBeastHitPointsLabel" xml:space="preserve">
+    <value>PG de la bestia</value>
+  </data>
+  <data name="SheetCompanionBeastRequired" xml:space="preserve">
+    <value>Indica la bestia del compañero.</value>
+  </data>
+  <data name="SheetCompanionCharacterAbility" xml:space="preserve">
+    <value>{0} del personaje</value>
+  </data>
+  <data name="SheetCompanionCharacterArmorClass" xml:space="preserve">
+    <value>CA del personaje</value>
+  </data>
+  <data name="SheetCompanionCharacterHitPoints" xml:space="preserve">
+    <value>PG máximos del personaje</value>
+  </data>
+  <data name="SheetCompanionCharacterLevel" xml:space="preserve">
+    <value>Nivel de personaje</value>
+  </data>
+  <data name="SheetCompanionCharacterProficiencyLabel" xml:space="preserve">
+    <value>Competencia del personaje</value>
+  </data>
+  <data name="SheetCompanionCharacterSpellAttack" xml:space="preserve">
+    <value>Ataque de conjuro del personaje</value>
+  </data>
+  <data name="SheetCompanionCharacterSpellDc" xml:space="preserve">
+    <value>CD de conjuros del personaje</value>
+  </data>
+  <data name="SheetCompanionClassLevel" xml:space="preserve">
+    <value>Nivel de {0}</value>
+  </data>
+  <data name="SheetCompanionCreatureAbility" xml:space="preserve">
+    <value>{0} de la criatura</value>
+  </data>
+  <data name="SheetCompanionCreatureModifierLabel" xml:space="preserve">
+    <value>Modificador de la criatura</value>
+  </data>
+  <data name="SheetCompanionCreatureProficiency" xml:space="preserve">
+    <value>Competencia de la criatura</value>
+  </data>
+  <data name="SheetCompanionCreatureSpeed" xml:space="preserve">
+    <value>Velocidad de la criatura</value>
+  </data>
+  <data name="SheetCompanionFeatureBonusLabel" xml:space="preserve">
+    <value>Bonificador del rasgo</value>
+  </data>
+  <data name="SheetCompanionHalfClassLevel" xml:space="preserve">
+    <value>Mitad del nivel de {0}</value>
+  </data>
+  <data name="SheetCompanionHitDiceAverage" xml:space="preserve">
+    <value>Dados de golpe {0} (media)</value>
+  </data>
+  <data name="SheetCompanionHitDiceRolled" xml:space="preserve">
+    <value>Dados de golpe {0} (tirados)</value>
+  </data>
+  <data name="SheetCompanionHitPointsInput" xml:space="preserve">
+    <value>Indica un cambio (delta) o el valor actual (current) de los puntos de golpe.</value>
+  </data>
+  <data name="SheetCompanionHitPointsRange" xml:space="preserve">
+    <value>Los puntos de golpe del compañero deben estar entre 0 y {0}.</value>
+  </data>
+  <data name="SheetCompanionNameRequired" xml:space="preserve">
+    <value>Indica el nombre del compañero.</value>
+  </data>
+  <data name="SheetCompanionNameTooLong" xml:space="preserve">
+    <value>El nombre del compañero no puede superar los {0} caracteres.</value>
+  </data>
+  <data name="SheetConcentrationAtZeroHitPoints" xml:space="preserve">
+    <value>No se puede mantener la concentración a 0 puntos de golpe.</value>
+  </data>
+  <data name="SheetConditionDuplicated" xml:space="preserve">
+    <value>La condición '{0}' está repetida.</value>
+  </data>
+  <data name="SheetContentChangedReason" xml:space="preserve">
+    <value>Este contenido cambió en una versión nueva de su paquete después de elegirlo.</value>
+  </data>
+  <data name="SheetContentRemovedReason" xml:space="preserve">
+    <value>Este contenido se quitó de su paquete en una versión nueva.</value>
+  </data>
+  <data name="SheetContentUpdatedReason" xml:space="preserve">
+    <value>Este contenido cambió en una versión nueva de su paquete.</value>
+  </data>
+  <data name="SheetCurrentHitPointsRange" xml:space="preserve">
+    <value>Los puntos de golpe actuales deben estar entre 0 y {0}.</value>
+  </data>
+  <data name="SheetDamageNegative" xml:space="preserve">
+    <value>El daño no puede ser negativo.</value>
+  </data>
+  <data name="SheetDeathSaveFailuresRange" xml:space="preserve">
+    <value>Los fallos de salvación contra muerte deben estar entre 0 y {0}.</value>
+  </data>
+  <data name="SheetDeathSavesRange" xml:space="preserve">
+    <value>Las salvaciones contra muerte deben estar entre 0 y {0}.</value>
+  </data>
+  <data name="SheetEntityAttackAbilityUnknown" xml:space="preserve">
+    <value>Elige una de estas características: {0}.</value>
+  </data>
+  <data name="SheetEntityEnhancementUnknown" xml:space="preserve">
+    <value>{0} no es una mejora que potencie un objeto instalado.</value>
+  </data>
+  <data name="SheetEntityFormCannotBeLost" xml:space="preserve">
+    <value>Una forma no se puede perder; hay que salir de ella.</value>
+  </data>
+  <data name="SheetEntityInside" xml:space="preserve">
+    <value>{0} (dentro)</value>
+  </data>
+  <data name="SheetEntityItemAlreadyInstalled" xml:space="preserve">
+    <value>{0} ya está instalado.</value>
+  </data>
+  <data name="SheetEntityItemNotInstalled" xml:space="preserve">
+    <value>Ese objeto no está instalado en ese hueco.</value>
+  </data>
+  <data name="SheetEntityLost" xml:space="preserve">
+    <value>{0} está perdido; primero hay que reemplazarlo.</value>
+  </data>
+  <data name="SheetEntityNameRequired" xml:space="preserve">
+    <value>El nombre es obligatorio.</value>
+  </data>
+  <data name="SheetEntityNameTooLong" xml:space="preserve">
+    <value>El nombre no puede superar los {0} caracteres.</value>
+  </data>
+  <data name="SheetEntityNoQuickRepair" xml:space="preserve">
+    <value>{0} no tiene reparación rápida.</value>
+  </data>
+  <data name="SheetEntityNotInactive" xml:space="preserve">
+    <value>{0} no está a 0 puntos de golpe.</value>
+  </data>
+  <data name="SheetEntityNotLost" xml:space="preserve">
+    <value>{0} no está perdido.</value>
+  </data>
+  <data name="SheetEntityNotPilot" xml:space="preserve">
+    <value>Solo quien pilota elige cómo ataca el vehículo.</value>
+  </data>
+  <data name="SheetEntityOrderDistance" xml:space="preserve">
+    <value>La distancia de seguimiento debe estar entre 0 y {0} pies.</value>
+  </data>
+  <data name="SheetEntityOrderUnknown" xml:space="preserve">
+    <value>{0} no acepta esa orden. Órdenes: {1}.</value>
+  </data>
+  <data name="SheetEntitySlotFull" xml:space="preserve">
+    <value>El hueco {0} está lleno ({1}).</value>
+  </data>
+  <data name="SheetEntitySlotLimit" xml:space="preserve">
+    <value>Solo se pueden instalar {0} objeto(s) de tipo {1}.</value>
+  </data>
+  <data name="SheetEntitySlotNotAllowed" xml:space="preserve">
+    <value>{0} no cabe en el hueco {1}.</value>
+  </data>
+  <data name="SheetEntitySlotUnknown" xml:space="preserve">
+    <value>Este vehículo no tiene el hueco {0}.</value>
+  </data>
+  <data name="SheetEntitySlotWindowClosed" xml:space="preserve">
+    <value>El equipo de {0} solo puede cambiarse en su momento de cambio.</value>
+  </data>
+  <data name="SheetEntityToggleOccupied" xml:space="preserve">
+    <value>{0} no puede activarse con alguien dentro.</value>
+  </data>
+  <data name="SheetEntityToggleUnknown" xml:space="preserve">
+    <value>Este vehículo no tiene el interruptor {0}.</value>
+  </data>
+  <data name="SheetExhaustionRange" xml:space="preserve">
+    <value>El nivel de agotamiento debe estar entre 0 y {0}.</value>
+  </data>
+  <data name="SheetExpertiseOnlySkillsAndTools" xml:space="preserve">
+    <value>Solo las habilidades y herramientas admiten pericia.</value>
+  </data>
+  <data name="SheetFieldNotOverridable" xml:space="preserve">
+    <value>El campo '{0}' no admite sobrescritura.</value>
+  </data>
+  <data name="SheetFieldOverriddenTwice" xml:space="preserve">
+    <value>El campo '{0}' está sobrescrito más de una vez.</value>
+  </data>
+  <data name="SheetGrantArmor" xml:space="preserve">
+    <value>Armaduras</value>
+  </data>
+  <data name="SheetGrantCantrips" xml:space="preserve">
+    <value>Trucos</value>
+  </data>
+  <data name="SheetGrantedOption" xml:space="preserve">
+    <value>Opción concedida</value>
+  </data>
+  <data name="SheetGrantLanguages" xml:space="preserve">
+    <value>Idiomas</value>
+  </data>
+  <data name="SheetGrantSavingThrows" xml:space="preserve">
+    <value>Salvaciones</value>
+  </data>
+  <data name="SheetGrantSkills" xml:space="preserve">
+    <value>Habilidades</value>
+  </data>
+  <data name="SheetGrantSpells" xml:space="preserve">
+    <value>Conjuros</value>
+  </data>
+  <data name="SheetGrantTools" xml:space="preserve">
+    <value>Herramientas</value>
+  </data>
+  <data name="SheetGrantWeapons" xml:space="preserve">
+    <value>Armas</value>
+  </data>
+  <data name="SheetHealingNegative" xml:space="preserve">
+    <value>La curación no puede ser negativa.</value>
+  </data>
+  <data name="SheetHeavyWeaponSmallSize" xml:space="preserve">
+    <value>Desventaja: arma pesada y tamaño pequeño.</value>
+  </data>
+  <data name="SheetHeightRange" xml:space="preserve">
+    <value>La altura debe estar entre {0} y {1} pulgadas.</value>
+  </data>
+  <data name="SheetHitDiceNegative" xml:space="preserve">
+    <value>El número de dados de golpe no puede ser negativo.</value>
+  </data>
+  <data name="SheetHitDicePerClassRange" xml:space="preserve">
+    <value>Cada clase debe indicar entre 0 y {0} dados de golpe.</value>
+  </data>
+  <data name="SheetHitDieClassRequired" xml:space="preserve">
+    <value>Indica la clase de cada dado de golpe.</value>
+  </data>
+  <data name="SheetHitDieRollsText" xml:space="preserve">
+    <value>; tiradas {0}</value>
+  </data>
+  <data name="SheetHitPointsClassPart" xml:space="preserve">
+    <value>{0} {1} (d{2}{3})</value>
+  </data>
+  <data name="SheetHpModeInvalid" xml:space="preserve">
+    <value>El modo de puntos de golpe no es válido.</value>
+  </data>
+  <data name="SheetIndexLength" xml:space="preserve">
+    <value>El índice de {0} debe tener entre 1 y {1} caracteres.</value>
+  </data>
+  <data name="SheetItemNotInInventory" xml:space="preserve">
+    <value>El objeto no está en el inventario del personaje.</value>
+  </data>
+  <data name="SheetJoinAnd" xml:space="preserve">
+    <value> y </value>
+  </data>
+  <data name="SheetJoinOr" xml:space="preserve">
+    <value> o </value>
+  </data>
+  <data name="SheetLabelAlignment" xml:space="preserve">
+    <value>alineamiento</value>
+  </data>
+  <data name="SheetLabelBackground" xml:space="preserve">
+    <value>trasfondo</value>
+  </data>
+  <data name="SheetLabelBonds" xml:space="preserve">
+    <value>Los vínculos</value>
+  </data>
+  <data name="SheetLabelChoice" xml:space="preserve">
+    <value>elección</value>
+  </data>
+  <data name="SheetLabelClass" xml:space="preserve">
+    <value>clase</value>
+  </data>
+  <data name="SheetLabelCondition" xml:space="preserve">
+    <value>condición</value>
+  </data>
+  <data name="SheetLabelFlaws" xml:space="preserve">
+    <value>Los defectos</value>
+  </data>
+  <data name="SheetLabelIdeals" xml:space="preserve">
+    <value>Los ideales</value>
+  </data>
+  <data name="SheetLabelNote" xml:space="preserve">
+    <value>la nota</value>
+  </data>
+  <data name="SheetLabelPersonalityTraits" xml:space="preserve">
+    <value>Los rasgos de personalidad</value>
+  </data>
+  <data name="SheetLabelProficiency" xml:space="preserve">
+    <value>competencia</value>
+  </data>
+  <data name="SheetLabelRace" xml:space="preserve">
+    <value>raza</value>
+  </data>
+  <data name="SheetLabelSpell" xml:space="preserve">
+    <value>conjuro</value>
+  </data>
+  <data name="SheetLabelSubclass" xml:space="preserve">
+    <value>subclase</value>
+  </data>
+  <data name="SheetLabelSubrace" xml:space="preserve">
+    <value>subraza</value>
+  </data>
+  <data name="SheetLabelTooLong" xml:space="preserve">
+    <value>{0} no pueden superar los {1} caracteres.</value>
+  </data>
+  <data name="SheetLabelWithLevel" xml:space="preserve">
+    <value>{0} (nivel {1})</value>
+  </data>
+  <data name="SheetLevelUpNotGranted" xml:space="preserve">
+    <value>El DM todavía no ha concedido una subida de nivel a este personaje.</value>
+  </data>
+  <data name="SheetLongRestNoHitDice" xml:space="preserve">
+    <value>El descanso largo no gasta dados de golpe.</value>
+  </data>
+  <data name="SheetManualHpModeNeedsOverride" xml:space="preserve">
+    <value>El modo de puntos de golpe tirados exige sobrescribir los puntos de golpe máximos.</value>
+  </data>
+  <data name="SheetMulticlassLeaveRequires" xml:space="preserve">
+    <value>Para salir de {0} hace falta {1}.</value>
+  </data>
+  <data name="SheetMulticlassRequires" xml:space="preserve">
+    <value>{0} requiere {1}.</value>
+  </data>
+  <data name="SheetNoPactSlotsToRestore" xml:space="preserve">
+    <value>No hay espacios de conjuro de pacto gastados que recuperar.</value>
+  </data>
+  <data name="SheetNoResourceUsesToRestore" xml:space="preserve">
+    <value>No hay usos gastados de {0} que recuperar.</value>
+  </data>
+  <data name="SheetNoSpellSlotsToRestore" xml:space="preserve">
+    <value>No hay espacios de conjuro de nivel {0} gastados que recuperar.</value>
+  </data>
+  <data name="SheetNotEnoughHitDice" xml:space="preserve">
+    <value>No quedan suficientes dados de golpe de '{0}'.</value>
+  </data>
+  <data name="SheetNotEnoughHitPoints" xml:space="preserve">
+    <value>Hacen falta {0} PG y solo tienes {1}.</value>
+  </data>
+  <data name="SheetNotEnoughSlotsToRecover" xml:space="preserve">
+    <value>No hay suficientes espacios de conjuro de nivel {0} gastados que recuperar.</value>
+  </data>
+  <data name="SheetOriginChoiceName" xml:space="preserve">
+    <value>{0} ({1})</value>
+  </data>
+  <data name="SheetOriginStarterFeat" xml:space="preserve">
+    <value>dote inicial</value>
+  </data>
+  <data name="SheetOverrideValueRange" xml:space="preserve">
+    <value>El valor de '{0}' debe estar entre {1} y {2}.</value>
+  </data>
+  <data name="SheetPackDisabledReason" xml:space="preserve">
+    <value>Este contenido pertenece a un paquete desactivado en la campaña.</value>
+  </data>
+  <data name="SheetPactSlotsExhausted" xml:space="preserve">
+    <value>No quedan espacios de conjuro de pacto.</value>
+  </data>
+  <data name="SheetPrereqAbility" xml:space="preserve">
+    <value>Requiere {0} {1}{2}.</value>
+  </data>
+  <data name="SheetPrereqAbilityScore" xml:space="preserve">
+    <value>{0} {1}</value>
+  </data>
+  <data name="SheetPrereqAnyOf" xml:space="preserve">
+    <value>Requiere una de estas opciones: {0}.</value>
+  </data>
+  <data name="SheetPrereqCantrip" xml:space="preserve">
+    <value>Requiere el truco {0}{1}.</value>
+  </data>
+  <data name="SheetPrereqCharacterLevel" xml:space="preserve">
+    <value>Requiere nivel de personaje {0}{1}.</value>
+  </data>
+  <data name="SheetPrereqCheckCharacterLevel" xml:space="preserve">
+    <value>Nivel de personaje {0}</value>
+  </data>
+  <data name="SheetPrereqCheckClassLevel" xml:space="preserve">
+    <value>Nivel {0} de {1}</value>
+  </data>
+  <data name="SheetPrereqCheckHave" xml:space="preserve">
+    <value>Tener «{0}»</value>
+  </data>
+  <data name="SheetPrereqCheckKnow" xml:space="preserve">
+    <value>Conocer «{0}»</value>
+  </data>
+  <data name="SheetPrereqCheckLevel" xml:space="preserve">
+    <value>Nivel {0}</value>
+  </data>
+  <data name="SheetPrereqCheckProficiency" xml:space="preserve">
+    <value>Competencia con {0}</value>
+  </data>
+  <data name="SheetPrereqCheckRace" xml:space="preserve">
+    <value>Ser {0}</value>
+  </data>
+  <data name="SheetPrereqCheckSize" xml:space="preserve">
+    <value>Tamaño {0}</value>
+  </data>
+  <data name="SheetPrereqCheckSpellcasting" xml:space="preserve">
+    <value>Lanzar al menos un conjuro</value>
+  </data>
+  <data name="SheetPrereqCheckSpellcastingAbility" xml:space="preserve">
+    <value>Característica de lanzamiento {0}</value>
+  </data>
+  <data name="SheetPrereqCheckSubclass" xml:space="preserve">
+    <value>Subclase {0}</value>
+  </data>
+  <data name="SheetPrereqClassFeature" xml:space="preserve">
+    <value>Requiere {0}.</value>
+  </data>
+  <data name="SheetPrereqDescCantrip" xml:space="preserve">
+    <value>el truco {0}</value>
+  </data>
+  <data name="SheetPrereqDescCharacterLevel" xml:space="preserve">
+    <value>nivel de personaje {0}</value>
+  </data>
+  <data name="SheetPrereqDescClassLevel" xml:space="preserve">
+    <value>nivel {0} de {1}</value>
+  </data>
+  <data name="SheetPrereqDescLevel" xml:space="preserve">
+    <value>nivel {0}</value>
+  </data>
+  <data name="SheetPrereqDescProficiency" xml:space="preserve">
+    <value>competencia con {0}</value>
+  </data>
+  <data name="SheetPrereqDescRace" xml:space="preserve">
+    <value>ser {0}</value>
+  </data>
+  <data name="SheetPrereqDescSize" xml:space="preserve">
+    <value>tamaño {0}</value>
+  </data>
+  <data name="SheetPrereqDescSpellcasting" xml:space="preserve">
+    <value>poder lanzar al menos un conjuro</value>
+  </data>
+  <data name="SheetPrereqDescSpellcastingAbility" xml:space="preserve">
+    <value>{0} en la característica de lanzamiento</value>
+  </data>
+  <data name="SheetPrereqDescSubclass" xml:space="preserve">
+    <value>la subclase {0}</value>
+  </data>
+  <data name="SheetPrereqFeaturePactMagic" xml:space="preserve">
+    <value>el rasgo Magia de pacto</value>
+  </data>
+  <data name="SheetPrereqFeaturePactMagicOf" xml:space="preserve">
+    <value>el rasgo Magia de pacto de {0}</value>
+  </data>
+  <data name="SheetPrereqFeatureSpellcasting" xml:space="preserve">
+    <value>el rasgo Lanzamiento de conjuros</value>
+  </data>
+  <data name="SheetPrereqFeatureSpellcastingOf" xml:space="preserve">
+    <value>el rasgo Lanzamiento de conjuros de {0}</value>
+  </data>
+  <data name="SheetPrereqHave" xml:space="preserve">
+    <value>Tienes {0}</value>
+  </data>
+  <data name="SheetPrereqLevelOf" xml:space="preserve">
+    <value>un nivel de {0}</value>
+  </data>
+  <data name="SheetPrereqMinClassLevel" xml:space="preserve">
+    <value>Requiere nivel {0} de {1}{2}.</value>
+  </data>
+  <data name="SheetPrereqMinLevel" xml:space="preserve">
+    <value>Requiere nivel {0}{1}.</value>
+  </data>
+  <data name="SheetPrereqNoCasting" xml:space="preserve">
+    <value>No lanzas conjuros</value>
+  </data>
+  <data name="SheetPrereqNoPactBoon" xml:space="preserve">
+    <value>Aún no tienes don del pacto</value>
+  </data>
+  <data name="SheetPrereqNoRace" xml:space="preserve">
+    <value>No tienes raza</value>
+  </data>
+  <data name="SheetPrereqNotHaveF" xml:space="preserve">
+    <value>No la tienes</value>
+  </data>
+  <data name="SheetPrereqNotHaveM" xml:space="preserve">
+    <value>No lo tienes</value>
+  </data>
+  <data name="SheetPrereqNotKnown" xml:space="preserve">
+    <value>No lo conoces</value>
+  </data>
+  <data name="SheetPrereqOption" xml:space="preserve">
+    <value>Requiere {0}{1}.</value>
+  </data>
+  <data name="SheetPrereqPactBoon" xml:space="preserve">
+    <value>Requiere {0}.</value>
+  </data>
+  <data name="SheetPrereqPactBoonHave" xml:space="preserve">
+    <value>Requiere {0}; tienes {1}.</value>
+  </data>
+  <data name="SheetPrereqPactBoonNone" xml:space="preserve">
+    <value>Requiere {0}; aún no tienes don del pacto.</value>
+  </data>
+  <data name="SheetPrereqProficiency" xml:space="preserve">
+    <value>Requiere competencia con {0}{1}.</value>
+  </data>
+  <data name="SheetPrereqQuoted" xml:space="preserve">
+    <value>«{0}»</value>
+  </data>
+  <data name="SheetPrereqRace" xml:space="preserve">
+    <value>Requiere ser {0}.</value>
+  </data>
+  <data name="SheetPrereqRaceAre" xml:space="preserve">
+    <value>Requiere ser {0}; eres {1}.</value>
+  </data>
+  <data name="SheetPrereqRaceNone" xml:space="preserve">
+    <value>Requiere ser {0}; no tienes raza.</value>
+  </data>
+  <data name="SheetPrereqSize" xml:space="preserve">
+    <value>Requiere tamaño {0}{1}.</value>
+  </data>
+  <data name="SheetPrereqSpellcasting" xml:space="preserve">
+    <value>Requiere poder lanzar al menos un conjuro.</value>
+  </data>
+  <data name="SheetPrereqSpellcastingAbility" xml:space="preserve">
+    <value>Requiere {0} en tu característica de lanzamiento{1}.</value>
+  </data>
+  <data name="SheetPrereqSpellcastingNone" xml:space="preserve">
+    <value>Requiere poder lanzar al menos un conjuro; no lanzas conjuros.</value>
+  </data>
+  <data name="SheetPrereqSubclass" xml:space="preserve">
+    <value>Requiere la subclase {0}.</value>
+  </data>
+  <data name="SheetPrereqSuffixAre" xml:space="preserve">
+    <value>; eres {0}</value>
+  </data>
+  <data name="SheetPrereqSuffixHave" xml:space="preserve">
+    <value>; tienes {0}</value>
+  </data>
+  <data name="SheetPrereqSuffixNoCasting" xml:space="preserve">
+    <value>; no lanzas conjuros</value>
+  </data>
+  <data name="SheetPrereqSuffixNotHaveF" xml:space="preserve">
+    <value>; no la tienes</value>
+  </data>
+  <data name="SheetPrereqSuffixNotHaveM" xml:space="preserve">
+    <value>; no lo tienes</value>
+  </data>
+  <data name="SheetPrereqSuffixNotKnown" xml:space="preserve">
+    <value>; no lo conoces</value>
+  </data>
+  <data name="SheetPrereqSuffixRising" xml:space="preserve">
+    <value>; subes al {0}</value>
+  </data>
+  <data name="SheetPrereqYouAre" xml:space="preserve">
+    <value>Eres {0}</value>
+  </data>
+  <data name="SheetProficiencyDuplicated" xml:space="preserve">
+    <value>La competencia '{0}' está repetida.</value>
+  </data>
+  <data name="SheetProficiencyTypeInvalid" xml:space="preserve">
+    <value>El tipo u origen de la competencia no es válido.</value>
+  </data>
+  <data name="SheetRechargeRollRange" xml:space="preserve">
+    <value>La tirada de {0} debe estar entre 1 y {1}.</value>
+  </data>
+  <data name="SheetRechargeTypeInvalid" xml:space="preserve">
+    <value>El tipo de recarga no es válido.</value>
+  </data>
+  <data name="SheetRecoverAtLeastOneSlot" xml:space="preserve">
+    <value>Indica al menos un espacio de conjuro que recuperar.</value>
+  </data>
+  <data name="SheetRecoveryMaxLevels" xml:space="preserve">
+    <value>{0} recupera como máximo {1} niveles de espacios de conjuro.</value>
+  </data>
+  <data name="SheetRecoveryMaxSlotLevel" xml:space="preserve">
+    <value>{0} no recupera espacios de nivel superior a {1}.</value>
+  </data>
+  <data name="SheetResourceExhausted" xml:space="preserve">
+    <value>No quedan usos de {0}.</value>
+  </data>
+  <data name="SheetResourceMaxUsesRange" xml:space="preserve">
+    <value>Los usos máximos deben estar entre 1 y {0}.</value>
+  </data>
+  <data name="SheetResourceNameExhausted" xml:space="preserve">
+    <value>No quedan usos de {0}.</value>
+  </data>
+  <data name="SheetResourceNameLength" xml:space="preserve">
+    <value>El nombre del recurso debe tener entre 1 y {0} caracteres.</value>
+  </data>
+  <data name="SheetResourceNoRestRolls" xml:space="preserve">
+    <value>{0} no pide tiradas al descansar.</value>
+  </data>
+  <data name="SheetResourceNotFound" xml:space="preserve">
+    <value>El recurso no existe.</value>
+  </data>
+  <data name="SheetResourceRestRollRange" xml:space="preserve">
+    <value>Cada tirada de {0} debe estar entre 1 y {1}.</value>
+  </data>
+  <data name="SheetResourceRestRollsExact" xml:space="preserve">
+    <value>{0} necesita exactamente {1} {2} de {3}.</value>
+  </data>
+  <data name="SheetResourceSpendCap" xml:space="preserve">
+    <value>Solo puedes gastar {1} de {0} a la vez.</value>
+  </data>
+  <data name="SheetRollPlural" xml:space="preserve">
+    <value>tiradas</value>
+  </data>
+  <data name="SheetRollSingular" xml:space="preserve">
+    <value>tirada</value>
+  </data>
+  <data name="SheetSizeGargantuan" xml:space="preserve">
+    <value>Gargantuesco</value>
+  </data>
+  <data name="SheetSizeHuge" xml:space="preserve">
+    <value>Enorme</value>
+  </data>
+  <data name="SheetSizeLarge" xml:space="preserve">
+    <value>Grande</value>
+  </data>
+  <data name="SheetSizeMedium" xml:space="preserve">
+    <value>Mediano</value>
+  </data>
+  <data name="SheetSizeSmall" xml:space="preserve">
+    <value>Pequeño</value>
+  </data>
+  <data name="SheetSizeTiny" xml:space="preserve">
+    <value>Diminuto</value>
+  </data>
+  <data name="SheetSlotLevelAtLeastOne" xml:space="preserve">
+    <value>El nivel del espacio de conjuro debe ser al menos 1.</value>
+  </data>
+  <data name="SheetSlotLevelOneToNine" xml:space="preserve">
+    <value>El nivel del espacio de conjuro debe estar entre 1 y 9.</value>
+  </data>
+  <data name="SheetSlotLevelRange" xml:space="preserve">
+    <value>El nivel del espacio de conjuro debe estar entre 1 y 9 (0 para los de pacto).</value>
+  </data>
+  <data name="SheetSourceAbilityMax" xml:space="preserve">
+    <value>Máximo {0} ({1})</value>
+  </data>
+  <data name="SheetSourceArmorStrength" xml:space="preserve">
+    <value>{0} (Fuerza menor que {1})</value>
+  </data>
+  <data name="SheetSourceArmor" xml:space="preserve">
+    <value>Armadura</value>
+  </data>
+  <data name="SheetSourceBackground" xml:space="preserve">
+    <value>Trasfondo</value>
+  </data>
+  <data name="SheetSourceBase" xml:space="preserve">
+    <value>Base</value>
+  </data>
+  <data name="SheetSourceBaseScore" xml:space="preserve">
+    <value>Puntuación base</value>
+  </data>
+  <data name="SheetSourceBaseSpeed" xml:space="preserve">
+    <value>Velocidad base</value>
+  </data>
+  <data name="SheetSourceByLevel" xml:space="preserve">
+    <value>{0}, tabla desde el nivel {1}</value>
+  </data>
+  <data name="SheetSourceCharacterLevel" xml:space="preserve">
+    <value>nivel de personaje</value>
+  </data>
+  <data name="SheetSourceClassLevel" xml:space="preserve">
+    <value>Nivel de clase</value>
+  </data>
+  <data name="SheetSourceExpertise" xml:space="preserve">
+    <value>Pericia</value>
+  </data>
+  <data name="SheetSourceHalfCharacterLevel" xml:space="preserve">
+    <value>mitad del nivel de personaje</value>
+  </data>
+  <data name="SheetSourceHalfClassLevel" xml:space="preserve">
+    <value>Mitad del nivel de clase</value>
+  </data>
+  <data name="SheetSourceImprovementLimit" xml:space="preserve">
+    <value>Límite de las mejoras (20)</value>
+  </data>
+  <data name="SheetSourceImprovementLimitOf" xml:space="preserve">
+    <value>Límite de las mejoras ({0})</value>
+  </data>
+  <data name="SheetSourceLevel" xml:space="preserve">
+    <value>Nivel {0}</value>
+  </data>
+  <data name="SheetSourceManualAdjustment" xml:space="preserve">
+    <value>Ajuste manual</value>
+  </data>
+  <data name="SheetSourceManualAdjustmentNote" xml:space="preserve">
+    <value>Ajuste manual: {0}</value>
+  </data>
+  <data name="SheetSourceMinimumOf" xml:space="preserve">
+    <value>Mínimo {0}</value>
+  </data>
+  <data name="SheetSourceMinimumZero" xml:space="preserve">
+    <value>Mínimo 0</value>
+  </data>
+  <data name="SheetSourceProficiency" xml:space="preserve">
+    <value>Competencia</value>
+  </data>
+  <data name="SheetSourceRace" xml:space="preserve">
+    <value>Raza</value>
+  </data>
+  <data name="SheetSourceScoreLimit" xml:space="preserve">
+    <value>Límite de puntuación (1-30)</value>
+  </data>
+  <data name="SheetSourceShield" xml:space="preserve">
+    <value>Escudo</value>
+  </data>
+  <data name="SheetSourceSize" xml:space="preserve">
+    <value>Tamaño</value>
+  </data>
+  <data name="SheetSourceSubrace" xml:space="preserve">
+    <value>Subraza</value>
+  </data>
+  <data name="SheetSourceTableBy" xml:space="preserve">
+    <value>Tabla por {0} ({1})</value>
+  </data>
+  <data name="SheetSourceUnarmored" xml:space="preserve">
+    <value>Sin armadura</value>
+  </data>
+  <data name="SheetSourceUsesLimit" xml:space="preserve">
+    <value>Límite de usos (999)</value>
+  </data>
+  <data name="SheetSourceWalkingSpeed" xml:space="preserve">
+    <value>velocidad caminando</value>
+  </data>
+  <data name="SheetSpellDuplicated" xml:space="preserve">
+    <value>El conjuro '{0}' está repetido.</value>
+  </data>
+  <data name="SheetSpellSlotsExhausted" xml:space="preserve">
+    <value>No quedan espacios de conjuro de nivel {0}.</value>
+  </data>
+  <data name="SheetSubraceWithoutRace" xml:space="preserve">
+    <value>No se puede elegir una subraza sin raza.</value>
+  </data>
+  <data name="SheetTemporaryHitPointsRange" xml:space="preserve">
+    <value>Los puntos de golpe temporales deben estar entre 0 y {0}.</value>
+  </data>
+  <data name="SheetTooManyConditions" xml:space="preserve">
+    <value>Un personaje no puede tener más de {0} condiciones.</value>
+  </data>
+  <data name="SheetTotalLevelExceeded" xml:space="preserve">
+    <value>El nivel total no puede superar {0}.</value>
+  </data>
+  <data name="SheetUnarmedStrikeName" xml:space="preserve">
+    <value>Ataque sin armas</value>
+  </data>
+  <data name="SheetUnclassedNpcHitPointsNote" xml:space="preserve">
+    <value>PNJ sin clase, con los PG de un plebeyo.</value>
+  </data>
+  <data name="SheetValueTooLong" xml:space="preserve">
+    <value>El valor de {0} no puede superar los {1} caracteres.</value>
+  </data>
+  <data name="SheetWeightRange" xml:space="preserve">
+    <value>El peso debe estar entre {0} y {1} libras.</value>
+  </data>
+  <data name="SheetLinkedChoiceChangedReason" xml:space="preserve">
+    <value>La elección de la que depende cambió y esta opción no está bajo la nueva respuesta.</value>
+  </data>
+  <data name="ConditionAtomTargetRoll" xml:space="preserve">
+    <value>Tirada del objetivo</value>
+  </data>
+  <data name="ConditionValueTargetRoll" xml:space="preserve">
+    <value>Debe ser {{ "roll": Save o Attack, "against": Spell, Weapon o Any, "natural": {{ "max": 1 a {0} o {{ "byLevel": {{ "&lt;clave&gt;": 1 a {0} }}, "scale"? }} }} }}.</value>
+  </data>
+  <data name="ConditionTextTargetRoll" xml:space="preserve">
+    <value>el objetivo saca un resultado natural de {0} en {1} {2}</value>
+  </data>
+  <data name="ConditionTextTargetRollRange" xml:space="preserve">
+    <value>1-{0}</value>
+  </data>
+  <data name="ConditionTextTargetRollTable" xml:space="preserve">
+    <value>1 hasta un valor según nivel</value>
+  </data>
+  <data name="ConditionAtomSlotSpent" xml:space="preserve">
+    <value>Espacio de conjuro gastado</value>
+  </data>
+  <data name="ConditionValueSlotSpent" xml:space="preserve">
+    <value>Debe ser {{ "minLevel": {0} a {1} }}.</value>
+  </data>
+  <data name="ConditionTextSlotSpent" xml:space="preserve">
+    <value>gastas un espacio de conjuro de nivel {0} o superior</value>
+  </data>
+  <data name="ConditionTextRollSave" xml:space="preserve">
+    <value>una tirada de salvación</value>
+  </data>
+  <data name="ConditionTextRollAttack" xml:space="preserve">
+    <value>una tirada de ataque</value>
+  </data>
+  <data name="ConditionTextAgainstSpell" xml:space="preserve">
+    <value>contra tu conjuro</value>
+  </data>
+  <data name="ConditionTextAgainstWeapon" xml:space="preserve">
+    <value>contra tu arma</value>
+  </data>
+  <data name="ConditionTextAgainstAny" xml:space="preserve">
+    <value>contra ti</value>
+  </data>
+  <data name="SheetTriggerAutoFail" xml:space="preserve">
+    <value>La tirada falla automáticamente</value>
+  </data>
+  <data name="SheetTriggerAutoSucceed" xml:space="preserve">
+    <value>La tirada tiene éxito automáticamente</value>
+  </data>
+  <data name="SheetTriggerRepeatDamageDice" xml:space="preserve">
+    <value>Tira otra vez los dados de daño</value>
+  </data>
+  <data name="SheetTriggerExtraDamage" xml:space="preserve">
+    <value>Daño extra: {0}</value>
+  </data>
+  <data name="SheetTriggerRollTable" xml:space="preserve">
+    <value>Tira en la tabla {0}</value>
+  </data>
+  <data name="SheetTriggerRestoreResource" xml:space="preserve">
+    <value>Recupera {1} uso(s) de {0}</value>
+  </data>
+  <data name="ConditionAtomCounter" xml:space="preserve">
+    <value>Valor de un contador</value>
+  </data>
+  <data name="ConditionTextCounterAtLeast" xml:space="preserve">
+    <value>con {0} en {1} o más</value>
+  </data>
+  <data name="ConditionTextCounterAtMost" xml:space="preserve">
+    <value>con {0} en {1} o menos</value>
+  </data>
+  <data name="ConditionTextCounterBetween" xml:space="preserve">
+    <value>con {0} entre {1} y {2}</value>
+  </data>
+  <data name="SheetCounterRowLabel" xml:space="preserve">
+    <value>{0}: {1}</value>
+  </data>
+  <data name="SheetCounterRowFrom" xml:space="preserve">
+    <value>{0} ({1}+)</value>
+  </data>
+  <data name="SheetCounterValueRange" xml:space="preserve">
+    <value>{0} debe estar entre 0 y {1}.</value>
+  </data>
+  <data name="SheetStateTargetLength" xml:space="preserve">
+    <value>El nombre del objetivo debe tener entre 1 y {0} caracteres.</value>
+  </data>
+  <data name="SheetResourceRollNotStored" xml:space="preserve">
+    <value>{0} no tiene guardada una tirada de {1}.</value>
+  </data>
+  <data name="SheetDeadNoDeathSaves" xml:space="preserve">
+    <value>Este personaje ha muerto: las salvaciones contra muerte ya no cambian.</value>
+  </data>
+  <data name="SheetDeadNoHealing" xml:space="preserve">
+    <value>Este personaje ha muerto: la curación no lo devuelve. Solo el DM puede devolverlo a la vida.</value>
+  </data>
+  <data name="SheetReviveNotDead" xml:space="preserve">
+    <value>Este personaje no ha muerto.</value>
+  </data>
+</root>

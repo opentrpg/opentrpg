@@ -1,0 +1,29 @@
+namespace OpenTrpg.Core.Application.Items;
+
+public sealed record ItemFilter(string? Search, string? Category)
+{
+    public IReadOnlyList<string>? Categories { get; init; }
+
+    public string? SubcategoryPrefix { get; init; }
+
+    public IReadOnlyList<string>? Tags { get; init; }
+
+    public string? Tag { get; init; }
+
+    public bool TagOrSubcategory { get; init; }
+
+    public IReadOnlyList<string>? Indexes { get; init; }
+
+    public IReadOnlyList<string>? SearchIndexes { get; init; }
+
+    public ItemSort Sort { get; init; } = ItemSort.Name;
+}
+
+public enum ItemSort
+{
+    Name,
+
+    Price,
+
+    PriceDescending,
+}

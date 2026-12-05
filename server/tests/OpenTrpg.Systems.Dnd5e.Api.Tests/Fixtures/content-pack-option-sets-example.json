@@ -1,0 +1,78 @@
+{
+  "formatVersion": 1,
+  "id": "sample-lands",
+  "name": "Sample Lands",
+  "version": "2.0.0",
+  "optionSets": [
+    {
+      "setId": "feats",
+      "options": [
+        {
+          "index": "sample-lands-tireless-lookout",
+          "name": "Tireless Lookout",
+          "description": ["Sample text: you never let your guard down. You gain +1 to Wisdom and +2 to initiative."],
+          "prerequisitesText": "Prerequisite: Wisdom 13 or higher",
+          "prerequisites": { "abilities": { "wis": 13 } },
+          "modifiers": [{ "kind": "InitiativeBonus", "value": 2 }],
+          "abilityIncrease": { "amount": 1, "from": ["wis"] }
+        }
+      ]
+    },
+    {
+      "setId": "sample-lands-oaths",
+      "name": "Oaths of the Guard",
+      "options": [
+        {
+          "index": "sample-lands-oath-of-the-wall",
+          "name": "Oath of the Wall",
+          "description": ["Sample text: while you wear armor, you gain +1 to AC."],
+          "modifiers": [{ "kind": "ArmorClassBonus", "value": 1, "condition": { "not": { "armor": "None" } } }]
+        },
+        {
+          "index": "sample-lands-oath-of-the-beacon",
+          "name": "Oath of the Beacon",
+          "description": ["Sample text: you know the light cantrip and can cast a flash a number of times equal to your proficiency bonus."],
+          "grants": { "cantrips": ["light"] },
+          "resource": { "key": "sample-lands-flash", "name": "Flash", "max": "prof", "recharge": "LongRest" }
+        }
+      ]
+    }
+  ],
+  "classes": [
+    {
+      "extends": "fighter",
+      "subclasses": [
+        {
+          "index": "sample-lands-guard",
+          "name": "Guard of the Lands",
+          "flavor": "Martial Archetype",
+          "description": ["Fictitious guardians sworn to protect the roads of the Sample Lands."],
+          "levels": [
+            {
+              "level": 3,
+              "features": [
+                {
+                  "index": "sample-lands-oath",
+                  "name": "Oath",
+                  "description": ["Sample text: on joining the Guard you swear an oath."]
+                }
+              ],
+              "grants": { "skills": ["perception"] }
+            }
+          ],
+          "levelChoices": [
+            {
+              "level": 3,
+              "key": "oath",
+              "name": "Oath",
+              "kind": "OptionSet",
+              "setId": "sample-lands-oaths",
+              "choose": 1,
+              "note": "Choose the oath of your Guard."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

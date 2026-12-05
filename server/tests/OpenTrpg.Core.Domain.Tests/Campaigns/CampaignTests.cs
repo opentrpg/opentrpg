@@ -1,0 +1,114 @@
+using OpenTrpg.Core.Domain.Campaigns;
+using OpenTrpg.Core.Domain.Common;
+
+namespace OpenTrpg.Core.Domain.Tests.Campaigns;
+
+public partial class CampaignTests
+{
+    private static readonly DateTimeOffset Now = new(2026, 1, 1, 12, 0, 0, TimeSpan.Zero);
+
+    private readonly Guid _owner = Guid.NewGuid();
+    private readonly Guid _dm = Guid.NewGuid();
+    private readonly Guid _player = Guid.NewGuid();
+    private readonly Guid _outsider = Guid.NewGuid();
+
+    [Fact]
+    public void Create_registers_the_creator_as_owner_member()
+    {
+        var campaign = Campaign.Create("  Nombre  ", null, _owner, "test-system", Now);
+
+        Assert.Equal("Nombre", campaign.Name);
+        Assert.Equal(string.Empty, campaign.Description);
+        Assert.Equal(_owner, campaign.OwnerId);
+        Assert.Equal("test-system", campaign.SystemId);
+        Assert.Equal(Now, campaign.UpdatedAt);
+        var member = Assert.Single(campaign.Members);
+        Assert.Equal((campaign.Id, _owner, CampaignRole.Owner, Now), (member.CampaignId, member.UserId, member.Role, member.JoinedAt));
+    }
+
+    [Theory]
+    [InlineData("other", "other")]
+    [InlineData("  OtHer5 ", "other5")]
+    [InlineData("my-system-2", "my-system-2")]
+    public void Create_normalizes_the_game_system(string systemId, string expected)
+    {
+        var campaign = Campaign.Create("Nombre", null, _owner, systemId, Now);
+
+        Assert.Equal(expected, campaign.SystemId);
+    }
+
+    [Theory]
+    [InlineData("")]
+    [InlineData("   ")]
+    [InlineData("sys 5")]
+    [InlineData("sys_5")]
+    [InlineData("sÿs5")]
+    [InlineData("a234567890123456789012345678901234")]
+    public void Create_rejects_malformed_game_systems(string systemId)
+    {
+        var error = Assert.Throws<DomainException>(() => Campaign.Create("Nombre", null, _owner, systemId, Now));
+        Assert.Equal(DomainErrorKind.RuleViolation, error.Kind);
+    }
+
+    [Fact]
+    public void Create_accepts_a_game_system_of_the_maximum_length()
+    {
+        var systemId = new string('a', Campaign.SystemIdMaxLength);
+
+        Assert.Equal(systemId, Campaign.Create("Nombre", null, _owner, systemId, Now).SystemId);
+    }
+
+    [Theory]
+    [InlineData("")]
+    [InlineData("   ")]
+    public void Create_rejects_empty_names(string name)
+    {
+        var error = Assert.Throws<DomainException>(() => Campaign.Create(name, null, _owner, "test-system", Now));
+        Assert.Equal(DomainErrorKind.RuleViolation, error.Kind);
+    }
+
+    [Fact]
+    public void Create_rejects_too_long_name_or_description()
+    {
+        Assert.Throws<DomainException>(() => Campaign.Create(new string('n', Campaign.NameMaxLength + 1), null, _owner, "test-system", Now));
+        Assert.Throws<DomainException>(() => Campaign.Create("ok", new string('d', Campaign.DescriptionMaxLength + 1), _owner, "test-system", Now));
+    }
+
+    [Theory]
+    [InlineData(CampaignRole.Owner, CampaignRole.Player, true)]
+    [InlineData(CampaignRole.Owner, CampaignRole.Owner, true)]
+    [InlineData(CampaignRole.DM, CampaignRole.Player, true)]
+    [InlineData(CampaignRole.DM, CampaignRole.DM, true)]
+    [InlineData(CampaignRole.DM, CampaignRole.Owner, false)]
+    [InlineData(CampaignRole.Player, CampaignRole.Player, true)]
+    [InlineData(CampaignRole.Player, CampaignRole.DM, false)]
+    public void IsAtLeast_follows_the_rank(CampaignRole role, CampaignRole minimum, bool expected) =>
+        Assert.Equal(expected, role.IsAtLeast(minimum));
+
+    [Fact]
+    public void UpdateDetails_requires_at_least_dm_and_keeps_null_fields()
+    {
+        var campaign = Campaign.Create("Nombre", "Descripción", _owner, "test-system", Now);
+        campaign.AddMember(_owner, _dm, CampaignRole.DM, Now);
+        campaign.AddMember(_owner, _player, CampaignRole.Player, Now);
+
+        AssertKind(DomainErrorKind.Forbidden, () => campaign.UpdateDetails(_player, "x", null, Now));
+
+        campaign.UpdateDetails(_dm, "Otro", null, Now.AddMinutes(1));
+        Assert.Equal(("Otro", "Descripción", Now.AddMinutes(1)), (campaign.Name, campaign.Description, campaign.UpdatedAt));
+    }
+
+    private Campaign NewCampaign()
+    {
+        var campaign = Campaign.Create("Campaña", "", _owner, "test-system", Now);
+        campaign.AddMember(_owner, _dm, CampaignRole.DM, Now);
+        campaign.AddMember(_owner, _player, CampaignRole.Player, Now);
+        return campaign;
+    }
+
+    private static void AssertKind(DomainErrorKind expected, Action action) =>
+        Assert.Equal(expected, Assert.Throws<DomainException>(action).Kind);
+
+    private static void AssertKind(DomainErrorKind expected, Func<object> action) =>
+        Assert.Equal(expected, Assert.Throws<DomainException>(action).Kind);
+}

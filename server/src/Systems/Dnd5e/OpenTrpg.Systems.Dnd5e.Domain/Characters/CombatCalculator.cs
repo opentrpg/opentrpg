@@ -1,0 +1,165 @@
+using System.Globalization;
+using System.Text;
+using OpenTrpg.Core.Domain.Catalog;
+using OpenTrpg.Core.Domain.Items;
+using OpenTrpg.Core.Domain.Characters;
+using OpenTrpg.Systems.Dnd5e.Domain.Catalog;
+using OpenTrpg.Systems.Dnd5e.Domain.Characters;
+using OpenTrpg.Systems.Dnd5e.Domain.Resources;
+using OpenTrpg.Systems.Dnd5e.Domain.Items;
+
+namespace OpenTrpg.Systems.Dnd5e.Domain.Characters;
+
+public static partial class CombatCalculator
+{
+    public static string UnarmedStrikeName => Strings.SheetUnarmedStrikeName;
+    public const string UnarmedDamageType = "Bludgeoning";
+
+    public const string SimpleWeapons = "simple-weapons";
+    public const string MartialWeapons = "martial-weapons";
+
+    private const string Finesse = "finesse";
+    private const string Ammunition = "ammunition";
+    private const string Heavy = "heavy";
+    private const string TwoHanded = "two-handed";
+    private const string FirearmProperty = "firearm";
+    private const string Reach = "reach";
+
+    private static readonly HashSet<string> SmallSizes = new(StringComparer.OrdinalIgnoreCase) { "tiny", "small" };
+
+    public static IReadOnlyList<AttackValue> Attacks(
+        Dnd5eCharacter character,
+        CharacterSheet sheet,
+        IEnumerable<EquippedWeapon> weapons,
+        IReadOnlyList<StateAttackModifier>? states = null)
+    {
+        ArgumentNullException.ThrowIfNull(character);
+        ArgumentNullException.ThrowIfNull(sheet);
+        ArgumentNullException.ThrowIfNull(weapons);
+        return new AttackRun(character, sheet, weapons).Build().Select(a => a.With(states ?? [])).ToList();
+    }
+    public static string FormatDamage(string dice, int bonus) => bonus switch
+    {
+        0 => dice,
+        > 0 => $"{dice}+{bonus.ToString(CultureInfo.InvariantCulture)}",
+        _ => $"{dice}{bonus.ToString(CultureInfo.InvariantCulture)}",
+    };
+
+    public static (int? Die, MartialArtsRule? Rule) MartialArtsOf(Dnd5eCharacter character, CharacterSheet sheet)
+    {
+        ArgumentNullException.ThrowIfNull(character);
+        ArgumentNullException.ThrowIfNull(sheet);
+        var variables = SheetVariables.Of(sheet, character);
+        return sheet.FeatureModifiers
+            .Where(m => m.Kind == ItemModifierKind.MartialArts && m.MartialArts is not null && ConditionEvaluator.Holds(m.Condition, sheet.Conditions))
+            .Select(m => (Die: m.MartialArts!.DieAt(variables.ForClass(m.ClassIndex)), Rule: m.MartialArts))
+            .Where(m => m.Die is not null)
+            .OrderByDescending(m => m.Die)
+            .Select(m => ((int?)m.Die, (MartialArtsRule?)m.Rule))
+            .FirstOrDefault();
+    }
+
+    public static int ClassLevel(Dnd5eCharacter character, string classIndex)
+    {
+        ArgumentNullException.ThrowIfNull(character);
+        return character.Classes.FirstOrDefault(c => c.ClassIndex == classIndex)?.Level ?? 0;
+    }
+
+    public static bool IsRanged(EffectiveItem item)
+    {
+        ArgumentNullException.ThrowIfNull(item);
+        return HasProperty(item, Ammunition)
+            || (item.Subcategory?.Contains("Ranged", StringComparison.OrdinalIgnoreCase) ?? false);
+    }
+
+    private static bool IsProficient(HashSet<string> weaponKeys, EquippedWeapon weapon)
+    {
+        if (weaponKeys.Count == 0)
+        {
+            return false;
+        }
+
+        if (ProficiencyKeys.WeaponGroups(weapon.Item.Subcategory, weapon.Item.Dnd5e.Properties).Any(weaponKeys.Contains))
+        {
+            return true;
+        }
+
+        return WeaponKeys(weapon).Any(weaponKeys.Contains);
+    }
+
+    private static IEnumerable<string> WeaponKeys(EquippedWeapon weapon)
+    {
+        foreach (var key in new[] { weapon.ProficiencyAs, weapon.TemplateIndex, weapon.Item.Name }.Where(k => !string.IsNullOrWhiteSpace(k)).Select(k => Slug(k!)))
+        {
+            yield return key;
+            yield return key + "s";
+            var dash = key.IndexOf('-', StringComparison.Ordinal);
+            if (dash > 0)
+            {
+                yield return key[..dash] + "s" + key[dash..];
+            }
+        }
+    }
+
+    private static bool IsMonkWeapon(EquippedWeapon weapon, MartialArtsRule rule)
+    {
+        var item = weapon.Item;
+        if (rule.Weapons.Contains(weapon.TemplateIndex ?? string.Empty, StringComparer.Ordinal) || rule.Weapons.Contains(Slug(item.Name), StringComparer.Ordinal))
+        {
+            return true;
+        }
+
+        return rule.SimpleMelee
+            && string.Equals(item.Subcategory, "Simple Melee", StringComparison.OrdinalIgnoreCase)
+            && !HasProperty(item, Heavy)
+            && !HasProperty(item, TwoHanded);
+    }
+
+    private static string? AtLeastDie(string? dice, int die)
+    {
+        if (string.IsNullOrWhiteSpace(dice))
+        {
+            return $"1d{die}";
+        }
+
+        var parts = dice.Trim().Split('d');
+        return parts.Length == 2 && parts[0] == "1" && int.TryParse(parts[1], NumberStyles.None, CultureInfo.InvariantCulture, out var sides) && sides < die
+            ? $"1d{die}"
+            : dice;
+    }
+
+    private static List<BreakdownPart> ItemBonuses(IEnumerable<AppliedItemEffect> effects) =>
+        effects
+            .GroupBy(e => e.ItemName, StringComparer.Ordinal)
+            .Select(g => new BreakdownPart(BreakdownSources.Item, g.Key, g.Sum(e => e.Value)))
+            .Where(p => p.Value != 0)
+            .ToList();
+
+    private static string? FormatRange(int? normal, int? @long) => (normal, @long) switch
+    {
+        ({ } n, { } l) => $"{n}/{l}",
+        ({ } n, null) => n.ToString(CultureInfo.InvariantCulture),
+        _ => null,
+    };
+
+    private static bool HasProperty(EffectiveItem item, string property) =>
+        item.Dnd5e.Properties.Any(p => Slug(p) == property);
+
+    private static string Slug(string value)
+    {
+        var builder = new StringBuilder(value.Length);
+        foreach (var c in value.Trim().ToLowerInvariant())
+        {
+            if (char.IsLetterOrDigit(c))
+            {
+                builder.Append(c);
+            }
+            else if (builder.Length > 0 && builder[^1] != '-')
+            {
+                builder.Append('-');
+            }
+        }
+
+        return builder.ToString().TrimEnd('-');
+    }
+}

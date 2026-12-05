@@ -1,0 +1,46 @@
+import 'dart:io';
+
+import 'package:material_ui/material_ui.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:opentrpg_core/core/theme/app_theme.dart';
+
+Future<void> _loadFonts() async {
+  for (final (family, file) in [
+    ('AtkinsonHyperlegibleNext', 'AtkinsonHyperlegibleNext.ttf'),
+    ('Cinzel', 'Cinzel.ttf'),
+  ]) {
+    final bytes = File('assets/fonts/$file').readAsBytesSync();
+    await (FontLoader(family)..addFont(Future.value(ByteData.view(bytes.buffer)))).load();
+  }
+}
+
+void main() {
+  for (final scale in [1.0, 1.3]) {
+    testWidgets('"tabletop RPG" is a ruby centered over TRPG and no wider (x$scale)', (
+      tester,
+    ) async {
+      await tester.runAsync(_loadFonts);
+      tester.platformDispatcher.textScaleFactorTestValue = scale;
+      addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: AppTheme.dark(),
+          home: const Scaffold(body: Center(child: BrandLockup(size: 34, showMark: false))),
+        ),
+      );
+      expect(tester.takeException(), isNull);
+      final ruby = find.byKey(const Key('brand-ruby'));
+      final text = tester.widget<Text>(ruby);
+      expect(text.data, 'tabletop RPG');
+      expect(text.style?.letterSpacing ?? 0, 0);
+      expect(find.text('ROL DE MESA'), findsNothing);
+
+      final rubyRect = tester.getRect(ruby);
+      final trpg = tester.getRect(find.byKey(const Key('brand-trpg')));
+      expect(rubyRect.width, lessThanOrEqualTo(trpg.width + 0.5));
+      expect(rubyRect.center.dx, closeTo(trpg.center.dx, 0.5));
+      expect(rubyRect.bottom, lessThanOrEqualTo(trpg.top));
+    });
+  }
+}

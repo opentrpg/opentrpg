@@ -1,0 +1,31 @@
+using OpenTrpg.Core.Application.Abstractions;
+using OpenTrpg.Core.Application.Systems;
+using OpenTrpg.Core.Infrastructure.Catalog;
+using OpenTrpg.Core.Infrastructure.Persistence.Schema;
+using Microsoft.Extensions.Options;
+
+namespace OpenTrpg.Core.Api.Hosting;
+
+public static class StartupTasks
+{
+    public static async Task InitializeAsync(this WebApplication app, CancellationToken cancellationToken = default)
+    {
+        using var scope = app.Services.CreateScope();
+        var services = scope.ServiceProvider;
+
+        if (app.Configuration.GetValue<bool>("Database:AutoMigrate"))
+        {
+            await services.GetRequiredService<SchemaInitializer>().MigrateAsync(cancellationToken);
+        }
+
+        if (services.GetRequiredService<IOptions<CatalogOptions>>().Value.SeedOnStartup)
+        {
+            foreach (var system in services.GetRequiredService<IGameSystemRegistry>().All)
+            {
+                await system.Catalog.LoadBasePackAsync(cancellationToken);
+            }
+        }
+
+        await services.GetRequiredService<ICatalogTranslationCache>().ReloadAsync(cancellationToken);
+    }
+}

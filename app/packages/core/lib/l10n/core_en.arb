@@ -1,0 +1,3964 @@
+{
+  "@@locale": "en",
+  "emailValidatorRequired": "Enter your email",
+  "emailValidatorInvalid": "Enter a valid email",
+  "loginEmailLabel": "Email",
+  "loginPasswordLabel": "Password",
+  "loginShowPassword": "Show password",
+  "loginHidePassword": "Hide password",
+  "loginPasswordRequired": "Enter your password",
+  "loginWrongCredentials": "Wrong email or password.",
+  "loginSubmit": "Sign in",
+  "loginForgotPassword": "Forgot your password?",
+  "loginChangeServer": "Change server · {url}",
+  "@loginChangeServer": {
+    "placeholders": {
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+  "forgotPasswordTitle": "Recover password",
+  "forgotPasswordIntro": "Enter your email and we will send you a link to reset your password.",
+  "forgotPasswordEmailLabel": "Email",
+  "forgotPasswordSubmit": "Send link",
+  "forgotPasswordConfirmation": "If the email exists, you will receive a link to reset your password.",
+  "forgotPasswordBackToLogin": "Back to sign in",
+  "createUserTitle": "New user",
+  "createUserEmailLabel": "Email",
+  "createUserNameLabel": "Name",
+  "createUserNameRequired": "Enter a name",
+  "createUserCancel": "Cancel",
+  "createUserSubmit": "Create",
+  "serverPageTitle": "Server",
+  "serverPageUrlLabel": "Server address",
+  "serverPageUrlHelper": "IP or domain, with port if needed. Without a scheme, http:// is used.",
+  "serverPageUserCerts": "Recognized user certificates: {count}",
+  "@serverPageUserCerts": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "serverPageTest": "Test connection",
+  "serverPageDiagnose": "Diagnose connection",
+  "serverPageDiagnoseHint": "Checks the saved server, your session and the live connection.",
+  "serverPageLiveTitle": "Live connection",
+  "serverPageLiveConnected": "Connected",
+  "serverPageLiveReconnecting": "Reconnecting…",
+  "serverPageLiveOffline": "No connection",
+  "serverPageLiveIdle": "It connects when you open a campaign",
+  "serverPageLiveLastConnected": "Last connected {age}",
+  "@serverPageLiveLastConnected": {
+    "placeholders": {
+      "age": {
+        "type": "String"
+      }
+    }
+  },
+  "serverPageConnected": "Connected to {name} v{version}",
+  "@serverPageConnected": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "serverPageCaHint": "If your server uses its own CA, install it under Settings → Security → User credentials and reopen the app, or trust this certificate.",
+  "serverPageFingerprintLabel": "SHA-256 fingerprint of the certificate:",
+  "serverPageTrustWarning": "Trust it only if it matches your server's fingerprint.",
+  "serverPageTrust": "Trust this certificate",
+  "serverPageSave": "Save and continue",
+  "serverPageRecentTitle": "Recent servers",
+  "serverPageRecentHint": "Tap to select; swipe to remove.",
+  "serverProbeTimeout": "The server did not answer in time. Check the address and that you are on the right network or VPN.",
+  "serverProbeDns": "The server was not found. Check the name or IP address.",
+  "serverProbeCertificateChanged": "The server certificate has changed and does not match the one you accepted.",
+  "serverProbeCertificateUntrusted": "The server certificate is not trusted.",
+  "serverProbeNotAServer": "This does not look like an OpenTRPG server.",
+  "serverProbeUnreachable": "Could not connect to the server. Check that it is on and that you are on the same network or VPN.",
+  "serverUrlEmpty": "Enter the server address.",
+  "serverUrlSpaces": "The address cannot contain spaces.",
+  "serverUrlInvalid": "The address is not valid.",
+  "serverUrlScheme": "Only http:// or https:// addresses are supported.",
+  "serverUrlUserInfo": "Do not include a user or password in the address.",
+  "serverUrlHost": "The server name or IP is not valid.",
+  "serverUrlPort": "The port must be between 1 and 65535.",
+  "contentVisibilityPlayers": "Players",
+  "contentVisibilityDmOnly": "{gm} only",
+  "@contentVisibilityDmOnly": {
+    "placeholders": {
+      "gm": {
+        "type": "String"
+      }
+    }
+  },
+  "compendiumSearchHint": "Search the compendium",
+  "compendiumSearchClear": "Clear search",
+  "compendiumSourceLabel": "Source",
+  "compendiumSourceAll": "All",
+  "compendiumCampaignOnly": "Only what the campaign enables",
+  "apiErrorNetwork": "Could not connect to the server. Check your connection.",
+  "apiErrorUnexpected": "An unexpected error occurred. Try again.",
+  "apiErrorServerNotConfigured": "You have not set up the server yet.",
+  "apiErrorBadRequest": "The data sent is not valid.",
+  "apiErrorSessionExpired": "Your session has expired. Sign in again.",
+  "apiErrorForbidden": "You do not have permission to perform this action.",
+  "apiErrorNotFound": "The requested resource was not found.",
+  "apiErrorConflict": "The operation conflicts with existing data.",
+  "apiErrorServer": "The server had a problem. Try again later.",
+  "apiErrorCampaignBadRequest": "The operation is not valid for this member.",
+  "apiErrorCampaignForbidden": "You do not have permission to do that in this campaign.",
+  "apiErrorCampaignNotFound": "The campaign or the user does not exist, or you have no access.",
+  "apiErrorCampaignConflict": "They are already a member of this campaign.",
+  "apiErrorCharacterBadRequest": "The data sent is not valid for this character.",
+  "apiErrorCharacterForbidden": "You do not have permission to do that with this character.",
+  "apiErrorCharacterNotFound": "The character or the request does not exist, or you have no access.",
+  "apiErrorCharacterConflict": "The request is no longer pending.",
+  "apiErrorItemBadRequest": "The operation is not valid for this item.",
+  "apiErrorForbiddenShort": "You do not have permission to do that.",
+  "apiErrorItemNotFound": "The item, the shop or the character does not exist, or you have no access.",
+  "apiErrorContentNotFound": "The content does not exist or you have no access.",
+  "apiErrorContentTooLarge": "The file exceeds the maximum allowed size.",
+  "networkKindWifi": "Wi-Fi",
+  "networkKindMobile": "mobile data",
+  "networkKindEthernet": "Ethernet",
+  "networkKindVpn": "VPN",
+  "networkKindOther": "other",
+  "networkNone": "no network",
+  "realtimeTooltipConnected": "Live",
+  "realtimeTooltipConnecting": "Realtime: connecting…",
+  "realtimeTooltipReconnecting": "Realtime: reconnecting…",
+  "realtimeTooltipDisconnected": "Realtime: no connection to the server",
+  "realtimeTooltipOffline": "Realtime: no network",
+  "connectionBannerRetry": "Retry",
+  "connectionBannerReadOnly": "Offline · read only",
+  "sessionEndedTitle": "Your session ended",
+  "sessionEndedBody": "Sign in again to keep playing. What you see is not lost.",
+  "sessionEndedSignIn": "Sign in again",
+  "sessionEndedViewOffline": "View offline",
+  "diagnosticStepHealth": "API reachable",
+  "diagnosticStepSession": "Session",
+  "diagnosticStepNegotiate": "Hub negotiation",
+  "diagnosticStepHub": "Live connection",
+  "diagnosticsSkipped": "Skipped",
+  "diagnosticsSignInHint": "Sign in to run steps 2-4",
+  "diagnosticsLiveTransport": "In use by the campaign: {transport}",
+  "@diagnosticsLiveTransport": {
+    "placeholders": {
+      "transport": {
+        "type": "String"
+      }
+    }
+  },
+  "diagnosticsProxyHint": "Your proxy does not forward Upgrade/Connection: it works, but slower.",
+  "diagnosticsTimeout": "Timed out",
+  "diagnosticsBadCertificate": "Invalid certificate",
+  "diagnosticsCouldNotConnect": "Could not connect",
+  "diagnosticsCauseHealthUnreachable": "The server is not reachable: check the address, the network or the VPN.",
+  "diagnosticsCauseHealthNotApi": "Something answers, but it is not the API (or it is down): check the proxy and that the container is running.",
+  "diagnosticsCauseSessionExpired": "The session expired: sign in again.",
+  "diagnosticsCauseSessionInvalid": "The API answers but does not validate the session: check the server logs.",
+  "diagnosticsCauseNegotiateToken": "The server rejects the token: sign in again.",
+  "diagnosticsCauseNegotiateRateLimit": "Too many requests: wait a minute and try again.",
+  "diagnosticsCauseNegotiateProxy": "The proxy does not forward /hubs/: add that route to the reverse proxy configuration.",
+  "diagnosticsCauseNegotiateOther": "The hub does not answer as expected: check the proxy and the server logs.",
+  "diagnosticsCauseHub": "The hub negotiates but the connection cannot be opened: check that the proxy forwards Upgrade/Connection and does not cut long connections.",
+  "diagnosticsNetworkLine": "Current network: {network}",
+  "@diagnosticsNetworkLine": {
+    "placeholders": {
+      "network": {
+        "type": "String"
+      }
+    }
+  },
+  "diagnosticsResolveFailed": "{host} → could not resolve ({error})",
+  "@diagnosticsResolveFailed": {
+    "placeholders": {
+      "host": {
+        "type": "String"
+      },
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "diagnosticsNoAddresses": "no addresses",
+  "diagnosticsResolved": "{host} → {addresses}",
+  "@diagnosticsResolved": {
+    "placeholders": {
+      "host": {
+        "type": "String"
+      },
+      "addresses": {
+        "type": "String"
+      }
+    }
+  },
+  "diagnosticsPrivateIpHint": "On mobile data the server resolves to a private IP: it cannot be reached outside your network. Check the DNS (it must give the public IP away from home).",
+  "diagnosticsNotApi": "The API does not answer: {response}",
+  "@diagnosticsNotApi": {
+    "placeholders": {
+      "response": {
+        "type": "String"
+      }
+    }
+  },
+  "diagnosticsSessionValid": "Valid session ({name})",
+  "@diagnosticsSessionValid": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "diagnosticsInvalidResponse": "Invalid response ({reason}): {response}",
+  "@diagnosticsInvalidResponse": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      },
+      "response": {
+        "type": "String"
+      }
+    }
+  },
+  "diagnosticsNotJson": "not JSON: {message}",
+  "@diagnosticsNotJson": {
+    "placeholders": {
+      "message": {
+        "type": "String"
+      }
+    }
+  },
+  "diagnosticsEmptyBody": "empty body",
+  "diagnosticsNoContentType": "no content-type",
+  "diagnosticsNoTransports": "Response without availableTransports",
+  "diagnosticsTransports": "HTTP {status} · transports: {names}",
+  "@diagnosticsTransports": {
+    "placeholders": {
+      "status": {
+        "type": "int"
+      },
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "characterStatusDraft": "Draft",
+  "characterStatusActive": "Active",
+  "changeRequestStatusPending": "Pending",
+  "changeRequestStatusApproved": "Approved",
+  "changeRequestStatusRejected": "Rejected",
+  "changeRequestStatusCancelled": "Cancelled",
+  "changeSummaryMore": "+{count} more",
+  "@changeSummaryMore": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "changeSummaryAddItem": "Add {name}{quantity}",
+  "@changeSummaryAddItem": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "quantity": {
+        "type": "String"
+      }
+    }
+  },
+  "changeSummaryRemoveItem": "Remove {name}{quantity}",
+  "@changeSummaryRemoveItem": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "quantity": {
+        "type": "String"
+      }
+    }
+  },
+  "changeSummaryReceive": "Receives {amount}",
+  "@changeSummaryReceive": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "changeSummaryGive": "Hands over {amount}",
+  "@changeSummaryGive": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "changeSummaryActivate": "Goes from draft to active",
+  "userRoleAdmin": "Administrator",
+  "userRoleUser": "User",
+  "imageUploadTitle": "Uploading file",
+  "updateOpenFailed": "Could not open the download.",
+  "updateVersion": "Version {version}",
+  "@updateVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "updateVersionSize": "Version {version} · {size}",
+  "@updateVersionSize": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "updateTitleInstalled": "Update installed",
+  "updateTitleAvailable": "New version available",
+  "updateReady": "The new version has replaced this one. Restart to use it.",
+  "updateDownloading": "Downloading… {percent} %",
+  "@updateDownloading": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "updateDownloadIncomplete": "Incomplete download: {received} of {expected} bytes.",
+  "@updateDownloadIncomplete": {
+    "placeholders": {
+      "received": {
+        "type": "int"
+      },
+      "expected": {
+        "type": "int"
+      }
+    }
+  },
+  "updateFailed": "Could not install. Try again or download it from GitHub.",
+  "updateKeepInBackground": "Continue in background",
+  "updateLater": "Later",
+  "updateRestartNow": "Restart now",
+  "updateInstall": "Install",
+  "updateViewOnGithub": "View on GitHub",
+  "updateDownload": "Download",
+  "updateUpToDate": "You have the latest version.",
+  "updateCannotCheck": "The installed version cannot be checked.",
+  "updateCheckFailed": "Could not reach GitHub.",
+  "updateTilesNotifyTitle": "Notify about new versions",
+  "updateTilesNotifySubtitle": "Checks GitHub when the app opens, once a day",
+  "updateTilesInstallTitle": "Install updates automatically",
+  "updateTilesInstallSubtitle": "Downloads the new version and installs it without asking",
+  "updateTilesCheckTitle": "Check for updates",
+  "updateTilesCheckSubtitle": "Checks GitHub now",
+  "rollHistoryLoadFailed": "Could not load the rolls. Retry",
+  "rollHistoryEmpty": "Nobody has rolled yet. Rolls made from character sheets appear here.",
+  "attributionPageTitle": "Attributions",
+  "attributionPageRules": "Rules",
+  "attributionPageFonts": "Typefaces",
+  "attributionPageFontsText": "Almendra, Cinzel, IM Fell English, Source Sans 3, Atkinson Hyperlegible Next and Lora are distributed under the SIL Open Font License 1.1.",
+  "attributionPageLicense": "{font} license",
+  "@attributionPageLicense": {
+    "placeholders": {
+      "font": {
+        "type": "String"
+      }
+    }
+  },
+  "attributionPageLoadFailed": "Could not load the text.",
+  "appShellCampaigns": "Campaigns",
+  "appShellCompendium": "Codex",
+  "appShellDice": "Dice",
+  "appShellLibrary": "Library",
+  "appShellProfile": "Profile",
+  "editNameTitle": "Edit name",
+  "editNameLabel": "Display name",
+  "editNameRequired": "The name cannot be empty.",
+  "editNameCancel": "Cancel",
+  "editNameSave": "Save",
+  "homeImportCampaign": "Import campaign",
+  "profileTitle": "Profile",
+  "profileNameUpdated": "Name updated.",
+  "profileNameInvalid": "The name is not valid.",
+  "profileNotificationsOn": "You will receive campaign emails.",
+  "profileNotificationsOff": "You will not receive campaign emails.",
+  "profileClearCacheTitle": "Clear cache",
+  "profileClearCacheMessage": "Data saved for offline use and downloaded images will be deleted. Downloaded library PDFs are kept.",
+  "profileClearCacheConfirm": "Clear",
+  "profileCacheCleared": "Cache cleared.",
+  "profileSectionAccount": "Account",
+  "profileEditName": "Edit name",
+  "profileNotifications": "Receive emails",
+  "profileNotificationsSubtitle": "Notices about your campaigns’ sessions",
+  "profileSectionApp": "App",
+  "profileAppearance": "Appearance",
+  "profileAppearanceSubtitle": "Palette, dark mode and fonts",
+  "profileServer": "Server",
+  "profileSectionAdmin": "Administration",
+  "profileAdminUsers": "Users",
+  "profileAdminContent": "Packs",
+  "profileAdminContentSubtitle": "Content packs and app versions",
+  "profileSectionAbout": "About",
+  "profileAttributions": "Attributions",
+  "profileLogout": "Sign out",
+  "profileServerChecking": "Checking the server…",
+  "profileServerConnected": "Connected to {name} v{version}",
+  "@profileServerConnected": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "profileServerUnreachable": "Could not connect to the server.",
+  "profileServerRetry": "Retry",
+  "contentPacksSaved": "Campaign packs saved.",
+  "contentPacksTitleEditable": "Content and rules",
+  "contentPacksTitle": "Content packs",
+  "contentPacksIntroEditable": "Choose which packs the campaign uses. Character creation and advancement, shops and the campaign compendium only offer their content.",
+  "contentPacksIntro": "Packs the campaign uses. Only the owner or a {gm} can change them.",
+  "@contentPacksIntro": {
+    "placeholders": {
+      "gm": {
+        "type": "String"
+      }
+    }
+  },
+  "contentPacksRetry": "Retry",
+  "contentPacksCompendium": "View the campaign compendium",
+  "contentPacksRequires": "Requires: {names}",
+  "@contentPacksRequires": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "contentPacksEmpty": "No packs imported on the server: only the base content.",
+  "contentPacksQuoted": "“{name}”",
+  "@contentPacksQuoted": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "contentPacksMissing": "{pack} requires {required}: enable it too.",
+  "@contentPacksMissing": {
+    "placeholders": {
+      "pack": {
+        "type": "String"
+      },
+      "required": {
+        "type": "String"
+      }
+    }
+  },
+  "contentPacksDiscard": "Discard",
+  "contentPacksSave": "Save",
+  "contentPacksVersion": "Version {version}",
+  "@contentPacksVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "contentPacksAlwaysOn": "Always on",
+  "contentPacksOn": "On",
+  "contentPacksOff": "Off",
+  "contentPacksEnable": "Enable",
+  "contentPacksBase": "Base",
+  "contentPacksTranslation": "Translation · {language}",
+  "@contentPacksTranslation": {
+    "placeholders": {
+      "language": {
+        "type": "String"
+      }
+    }
+  },
+  "contentPacksTranslates": "Translates: {names}",
+  "@contentPacksTranslates": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "contentSetupTitle": "Packs",
+  "contentSetupIntro": "Choose the content and rules of the campaign. You can change them any time in Settings.",
+  "contentSetupContinue": "Continue to the campaign",
+  "contentPacksErrorMissingRequirement": "A pack needs another one that is not enabled.",
+  "contentPacksErrorUnknownPack": "One of the packs no longer exists.",
+  "contentPacksErrorInvalid": "The pack selection is not valid.",
+  "contentPacksErrorForbidden": "Only the owner or a {gm} can change the campaign packs.",
+  "@contentPacksErrorForbidden": {
+    "placeholders": {
+      "gm": {
+        "type": "String"
+      }
+    }
+  },
+  "contentPacksErrorNotFound": "The campaign does not exist or you have no access.",
+  "unsupportedSystemNotice": "This app does not include the system {systemId}.",
+  "@unsupportedSystemNotice": {
+    "placeholders": {
+      "systemId": {
+        "type": "String"
+      }
+    }
+  },
+  "unsupportedSystemSheetTab": "Sheet",
+  "unsupportedSystemWeight": "Weight",
+  "unsupportedSystemMoneyUnit": "units",
+  "systemTermGameMaster": "Game Master",
+  "systemTermGameMasterShort": "GM",
+  "systemTermCurrency": "money",
+  "systemTermCurrencyCapitalized": "Money",
+  "contentPackCountItems": "{count, plural, =1{1 item} other{{count} items}}",
+  "@contentPackCountItems": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "contentPackCountCreatures": "{count, plural, =1{1 creature} other{{count} creatures}}",
+  "@contentPackCountCreatures": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "contentPackCountRules": "{count, plural, =1{1 rule} other{{count} rules}}",
+  "@contentPackCountRules": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "contentPackCountReference": "{count, plural, =1{1 glossary entry} other{{count} glossary entries}}",
+  "@contentPackCountReference": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "mapsPinIconPlace": "Place",
+  "mapsPinIconCity": "City",
+  "mapsPinIconDungeon": "Dungeon",
+  "mapsPinIconQuest": "Quest",
+  "mapsPinIconNpc": "NPC",
+  "mapsPinIconDanger": "Danger",
+  "mapsPinIconCustom": "Other",
+  "mapsPinNewTitle": "New pin",
+  "mapsPinAdded": "Pin added.",
+  "mapsPinEditTitle": "Edit pin",
+  "mapsPinUpdated": "Pin updated.",
+  "mapsPinDeleteTitle": "Delete pin",
+  "mapsPinDeleteMessage": "Are you sure you want to delete \"{title}\"?",
+  "@mapsPinDeleteMessage": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "mapsPinDeleteConfirm": "Delete",
+  "mapsPinDeleted": "Pin deleted.",
+  "mapsPinMissingEntry": "There is no entry \"{slug}\".",
+  "@mapsPinMissingEntry": {
+    "placeholders": {
+      "slug": {
+        "type": "String"
+      }
+    }
+  },
+  "mapsPinSheetNoNote": "No note.",
+  "mapsPinSheetLoreLink": "View lore entry",
+  "mapsPinSheetLoreLinkTitled": "View \"{title}\"",
+  "@mapsPinSheetLoreLinkTitled": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "mapsPinSheetOpenMap": "Open map",
+  "mapsPinSheetEdit": "Edit",
+  "mapsPinSheetDelete": "Delete",
+  "mapsPinFormTitleLabel": "Title",
+  "mapsPinFormTitleRequired": "Enter a title.",
+  "mapsPinFormNoteLabel": "Note (markdown)",
+  "mapsPinFormIcon": "Icon",
+  "mapsPinFormColor": "Color",
+  "mapsPinFormLoreLabel": "Lore entry",
+  "mapsPinFormNoLore": "None",
+  "mapsPinFormLinkedMapLabel": "Leads to map",
+  "mapsPinFormNoMap": "None",
+  "mapsPinFormVisibility": "Visibility",
+  "mapsPinFormCancel": "Cancel",
+  "mapsPinFormSave": "Save",
+  "mapsTabNewTitle": "New map",
+  "mapsTabCreated": "Map created.",
+  "mapsTabEditTitle": "Edit map",
+  "mapsTabUpdated": "Map updated.",
+  "mapsTabDeleteTitle": "Delete map",
+  "mapsTabDeleteMessage": "Are you sure you want to delete \"{name}\" and all its pins?",
+  "@mapsTabDeleteMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "mapsTabDeleteConfirm": "Delete",
+  "mapsTabDeleted": "Map deleted.",
+  "mapsTabUpload": "Upload map",
+  "mapsTabEmptyDm": "There are no maps in this campaign yet",
+  "mapsTabEmptyPlayer": "The {gm} has not published any maps yet",
+  "@mapsTabEmptyPlayer": {
+    "placeholders": {
+      "gm": {
+        "type": "String"
+      }
+    }
+  },
+  "mapsTabMenuEdit": "Edit",
+  "mapsTabMenuDelete": "Delete",
+  "mapsFormNameLabel": "Name",
+  "mapsFormNameRequired": "Enter a name.",
+  "mapsFormVisibility": "Visibility",
+  "mapsFormCancel": "Cancel",
+  "mapsFormSave": "Save",
+  "mapsFormStartCovered": "Start covered",
+  "mapsFormStartCoveredHint": "Players see nothing until you reveal parts of it.",
+  "mapsFogShapeRectangle": "Rectangle",
+  "mapsFogShapeBrush": "Brush",
+  "mapsFogCoverAll": "Cover all",
+  "mapsTableLoadError": "The maps could not be loaded",
+  "mapsTableRetry": "Retry",
+  "mapsTableTitle": "Combat and map",
+  "mapsTableNoMaps": "There are no maps yet",
+  "mapsTableNoMapsMessage": "The table shows a campaign map and takes it to the TV or the projector. Upload one in Maps.",
+  "mapsTableGoMaps": "Go to Maps",
+  "mapsToolMove": "Move",
+  "mapsToolPin": "New point",
+  "mapsToolReveal": "Reveal",
+  "mapsToolCover": "Cover",
+  "mapsShortcutMove": "Move: drag the map or a point",
+  "mapsShortcutNewPin": "New point: click where it goes",
+  "mapsShortcutReveal": "Reveal: drag a rectangle or paint to remove the fog",
+  "mapsShortcutCover": "Cover: drag a rectangle or paint to add fog",
+  "mapsShortcutUndo": "Undo the last fog change",
+  "mapsShortcutBrushSmaller": "Smaller brush",
+  "mapsShortcutBrushBigger": "Bigger brush",
+  "mapsShortcutViewAsPlayers": "View as players",
+  "mapsShortcutBringToTable": "Bring what you see to the table",
+  "mapsShortcutPauseTable": "Pause the table or show it again",
+  "mapsShortcutHelp": "This sheet of shortcuts",
+  "mapsShortcutGroupTools": "Tools",
+  "mapsShortcutGroupFog": "Fog",
+  "mapsShortcutGroupTable": "The table",
+  "mapsShortcutGroupHelp": "Help",
+  "mapsShortcutsTitle": "Shortcuts",
+  "mapsShortcutsTitleWithHints": "Table tools",
+  "mapsShortcutsTypingNote": "Single-letter keys do nothing while you type in a field.",
+  "mapsShortcutsClose": "Close",
+  "mapsShortcutHelpKeys": "? or F1",
+  "mapsViewerFogConflict": "Someone else changed this map's fog: theirs was loaded.",
+  "mapsFogSaveError": "The fog could not be saved. It will be retried with the next stroke.",
+  "mapsViewerTitle": "Map",
+  "mapsViewerFullScreen": "Full screen",
+  "mapsViewerFogEnd": "Finish with the fog",
+  "mapsViewerFogStart": "Cover or reveal parts of the map",
+  "mapsViewerFog": "Fog",
+  "mapsViewerViewAsDm": "View as {gm}",
+  "@mapsViewerViewAsDm": {
+    "placeholders": {
+      "gm": {
+        "type": "String"
+      }
+    }
+  },
+  "mapsViewerViewAsPlayers": "View as players",
+  "mapsViewerAddPin": "Add pin",
+  "mapsFogBarUnsaved": "Unsaved changes",
+  "mapsFogBarSaving": "Saving…",
+  "mapsFogBarSaved": "Fog saved",
+  "mapsFogBarCover": "Cover",
+  "mapsFogBarReveal": "Reveal",
+  "mapsFogBarSmaller": "Smaller brush",
+  "mapsFogBarBigger": "Bigger brush",
+  "mapsFogBarUndo": "Undo",
+  "mapsFogBarDone": "Done",
+  "mapsTableFogConflict": "The fog changed on another device: the latest version was reloaded.",
+  "mapsTableWindowError": "The table window could not be opened or updated.",
+  "mapsTableBrought": "On the table: {name}",
+  "@mapsTableBrought": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "mapsTableBringError": "The map could not be brought to the table.",
+  "mapsParentTitle": "Which map does {name} hang from?",
+  "@mapsParentTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "mapsParentAuto": "By its points (automatic)",
+  "mapsParentTop": "At the very top",
+  "mapsParentShow": "Show to players",
+  "mapsParentHide": "Hide from players",
+  "mapsParentNowDmOnly": "Now it is {gm} only",
+  "@mapsParentNowDmOnly": {
+    "placeholders": {
+      "gm": {
+        "type": "String"
+      }
+    }
+  },
+  "mapsParentNowPlayers": "Now players see it",
+  "mapsVisibilityShowTitle": "Show «{name}» to players",
+  "@mapsVisibilityShowTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "mapsVisibilityHideTitle": "Hide «{name}» from players",
+  "@mapsVisibilityHideTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "mapsVisibilityShowMessage": "Players will be able to see this map and its visible points on their devices. Make sure it does not show anything they should not discover yet.",
+  "mapsVisibilityHideMessage": "Players will no longer see this map and its points on their devices. The table (TV or projector) does not change: it only shows what you bring with \"Bring to the table\".",
+  "mapsVisibilityShowConfirm": "Show",
+  "mapsVisibilityHideConfirm": "Hide",
+  "mapsVisibilityShown": "Players now see «{name}».",
+  "@mapsVisibilityShown": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "mapsVisibilityHidden": "«{name}» is now {gm} only.",
+  "@mapsVisibilityHidden": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "gm": {
+        "type": "String"
+      }
+    }
+  },
+  "mapsTableStatusOff": "The table is off.",
+  "mapsTableStatusPaused": "Paused: the table shows nothing.",
+  "mapsTableStatusWaiting": "The table is waiting: you have not brought anything yet.",
+  "mapsTableStatusLive": "Live on the table: {name}",
+  "@mapsTableStatusLive": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "mapsTableStatusLiveReframed": "Live on the table: {name} (the TV has a different framing; L brings yours)",
+  "@mapsTableStatusLiveReframed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "mapsTableStatusOn": "On the table: {name} (not what you see)",
+  "@mapsTableStatusOn": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "mapsTableViewAsPlayers": "View as players",
+  "mapsTableViewAsPlayersTooltip": "View as players (J)",
+  "mapsTableBringTooltip": "Bring to the table (L)",
+  "mapsTableBring": "Bring to the table",
+  "mapsTableResumeTooltip": "Resume (B)",
+  "mapsTablePauseTooltip": "Pause (B)",
+  "mapsTableResume": "Resume",
+  "mapsTablePause": "Pause",
+  "mapsTableCloseTooltip": "Close the table window",
+  "mapsTableOpenTooltip": "Open the table window on standby, showing nothing",
+  "mapsTableTurnOff": "Turn off",
+  "mapsTableTurnOn": "Turn on",
+  "mapsTableLive": "Live on the table",
+  "mapsWorkbenchShowPanel": "Show the maps panel",
+  "mapsWorkbenchHidePanel": "Hide the maps panel",
+  "mapsWorkbenchBack": "Back",
+  "mapsWorkbenchHideList": "Hide the list of maps",
+  "mapsWorkbenchShowList": "Show the list of maps",
+  "mapsWorkbenchSearch": "Search map",
+  "mapsWorkbenchNoMaps": "There are no maps yet.",
+  "mapsWorkbenchNoMatch": "No map has that name.",
+  "mapsToolsUnsaved": "Unsaved changes",
+  "mapsToolsSaving": "Saving the fog…",
+  "mapsToolsSaved": "Fog saved",
+  "mapsToolsSmallerTooltip": "Smaller brush ([)",
+  "mapsToolsBiggerTooltip": "Bigger brush (])",
+  "mapsToolsUndoTooltip": "Undo (Ctrl+Z)",
+  "mapsToolsUndo": "Undo",
+  "mapsToolsHelp": "Shortcuts (?)",
+  "loreCategoryWorld": "World",
+  "loreCategoryRegion": "Regions",
+  "loreCategoryPlace": "Places",
+  "loreCategoryNpc": "NPCs",
+  "loreCategoryFaction": "Factions",
+  "loreCategoryEvent": "Events",
+  "loreCategoryQuest": "Quests",
+  "loreCategoryNote": "Notes",
+  "loreCategoryOther": "Other",
+  "loreTabNew": "New entry",
+  "loreTabSearch": "Search the lore",
+  "loreTabEmptyDm": "There are no lore entries in this campaign yet",
+  "loreTabEmptyPlayer": "The {gm} has not published any lore yet",
+  "@loreTabEmptyPlayer": {
+    "placeholders": {
+      "gm": {
+        "type": "String"
+      }
+    }
+  },
+  "loreTabNoMatch": "No entry matches the search",
+  "loreTabIn": "In {parent}",
+  "@loreTabIn": {
+    "placeholders": {
+      "parent": {
+        "type": "String"
+      }
+    }
+  },
+  "loreEntryTitle": "Lore",
+  "loreEntryEdit": "Edit",
+  "loreEntryDelete": "Delete",
+  "loreEntryDeleteTitle": "Delete entry",
+  "loreEntryDeleteMessage": "Are you sure you want to delete \"{title}\"? Its sub-entries will move to the root level.",
+  "@loreEntryDeleteMessage": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "loreEntryDeleteConfirm": "Delete",
+  "loreEntryDeleted": "Entry deleted.",
+  "loreEntryMissing": "There is no entry \"{slug}\".",
+  "@loreEntryMissing": {
+    "placeholders": {
+      "slug": {
+        "type": "String"
+      }
+    }
+  },
+  "loreEntryEmpty": "This entry has no content.",
+  "loreEntryChildren": "Sub-entries",
+  "loreEntryGallery": "Gallery",
+  "loreEntryFiles": "Attached files",
+  "loreEntryClose": "Close",
+  "loreEditorNewTitle": "New entry",
+  "loreEditorEditTitle": "Edit entry",
+  "loreEditorDmOnly": "Only the {gm} can edit the lore.",
+  "@loreEditorDmOnly": {
+    "placeholders": {
+      "gm": {
+        "type": "String"
+      }
+    }
+  },
+  "loreEditorCreated": "Entry created.",
+  "loreEditorSaved": "Entry saved.",
+  "loreEditorSave": "Save",
+  "loreEditorTabEdit": "Edit",
+  "loreEditorTabPreview": "Preview",
+  "loreEditorTitleLabel": "Title",
+  "loreEditorTitleRequired": "Enter a title.",
+  "loreEditorCategory": "Category",
+  "loreEditorVisibility": "Visibility",
+  "loreEditorParent": "Parent entry",
+  "loreEditorNoParent": "None (root)",
+  "loreEditorContent": "Content (markdown)",
+  "loreEditorContentHelp": "Link other entries with [[slug]].",
+  "loreEditorUntitled": "Untitled",
+  "loreEditorImages": "Attached images",
+  "loreEditorCoverHint": "Tap the star on an image to use it as the cover.",
+  "loreEditorAttach": "Attach image",
+  "loreEditorCoverRemove": "Remove cover",
+  "loreEditorCoverSet": "Use as cover",
+  "loreEditorImageRemove": "Remove image",
+  "adminImportEntry": "Entry",
+  "adminImportEntryNumber": "Entry {number}",
+  "@adminImportEntryNumber": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "adminContentTitle": "Packs",
+  "adminContentImportButton": "Import pack",
+  "adminContentImporting": "Importing pack",
+  "adminContentReportTitle": "Replace {pack} {previous} with {version}",
+  "@adminContentReportTitle": {
+    "placeholders": {
+      "pack": {
+        "type": "String"
+      },
+      "previous": {
+        "type": "String"
+      },
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "adminContentReportSummary": "{added} added · {changed} changed · {removed} removed · {renamed} renamed",
+  "@adminContentReportSummary": {
+    "placeholders": {
+      "added": {
+        "type": "int"
+      },
+      "changed": {
+        "type": "int"
+      },
+      "removed": {
+        "type": "int"
+      },
+      "renamed": {
+        "type": "int"
+      }
+    }
+  },
+  "adminContentReportNoCharacters": "No character uses the changed content.",
+  "adminContentReportAffected": "{count, plural, =1{1 character uses what changed:} other{{count} characters use what changed:}}",
+  "@adminContentReportAffected": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "adminContentReportAdded": "New: {names}",
+  "@adminContentReportAdded": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "adminContentReportChanged": "Changed: {names}",
+  "@adminContentReportChanged": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "adminContentReportRemoved": "Removed: {names}",
+  "@adminContentReportRemoved": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "adminContentReportMore": "{names} and {count} more",
+  "@adminContentReportMore": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "adminContentReportCharacter": "{character} · {player}",
+  "@adminContentReportCharacter": {
+    "placeholders": {
+      "character": {
+        "type": "String"
+      },
+      "player": {
+        "type": "String"
+      }
+    }
+  },
+  "adminContentReportNoPlayer": "no player",
+  "adminContentReportRemovedUse": "{type, select, races{Has to choose another race instead of {name}.} subraces{Has to choose another subrace instead of {name}.} backgrounds{Has to choose another background instead of {name}.} classes{Has to choose another class instead of {name}.} subclasses{Has to choose another subclass instead of {name}.} spells{Has to choose another spell instead of {name}.} feats{Has to choose another feat instead of {name}.} options{Has to choose another option instead of {name}.} creatures{Has to choose another companion instead of {name}.} items{Has to replace or drop the item {name}.} other{Has to replace {name}.}}",
+  "@adminContentReportRemovedUse": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "adminContentReportChangedUse": "Has to review what changed in {name}.",
+  "@adminContentReportChangedUse": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "adminContentReportRenamedUse": "Nothing to do: {name} moves over by itself.",
+  "@adminContentReportRenamedUse": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "adminContentReportCancel": "Cancel",
+  "adminContentReportConfirm": "Replace",
+  "adminContentReportImportTitle": "Import {pack} {version}",
+  "@adminContentReportImportTitle": {
+    "placeholders": {
+      "pack": {
+        "type": "String"
+      },
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "adminContentReportImport": "Import",
+  "adminContentReportTranslated": "Translated elements:",
+  "adminContentReportWithoutTarget": "{count, plural, =1{1 translation will be left without its element:} other{{count} translations will be left without their element:}}",
+  "@adminContentReportWithoutTarget": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "adminContentReportElement": "{name} ({type})",
+  "@adminContentReportElement": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "type": {
+        "type": "String"
+      }
+    }
+  },
+  "adminContentImported": "Pack \"{name}\" imported.",
+  "@adminContentImported": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "adminContentImportedWithCounts": "Pack \"{name}\" imported: {summary}.",
+  "@adminContentImportedWithCounts": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "summary": {
+        "type": "String"
+      }
+    }
+  },
+  "adminContentErrorForbidden": "Only an administrator can manage content packs.",
+  "adminContentErrorTooLarge": "The pack exceeds the maximum allowed size (20 MB).",
+  "adminContentRetry": "Retry",
+  "adminContentEmpty": "There are no content packs. The {source} content is always available.",
+  "@adminContentEmpty": {
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "adminContentDeleteTitle": "Delete pack",
+  "adminContentDeleteMessage": "Are you sure you want to delete \"{name}\"? Its content will no longer be available; characters that use it will mark it as unavailable.",
+  "@adminContentDeleteMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "adminContentDeleteConfirm": "Delete",
+  "adminContentDeleted": "Pack deleted.",
+  "adminContentDeleteBasePack": "The base pack of the system cannot be deleted.",
+  "adminContentDeleteRequired": "Other packs require it: delete them first.",
+  "adminContentDeleteGone": "The pack no longer exists.",
+  "adminContentSystem": "System {id}",
+  "@adminContentSystem": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "adminContentVersion": "Version {version}",
+  "@adminContentVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "adminContentFormat": "Format {version}",
+  "@adminContentFormat": {
+    "placeholders": {
+      "version": {
+        "type": "int"
+      }
+    }
+  },
+  "adminContentBuiltIn": "Built in",
+  "adminContentImportedOn": "Imported on {date}",
+  "@adminContentImportedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "adminContentEdition": "Edition {edition}",
+  "@adminContentEdition": {
+    "placeholders": {
+      "edition": {
+        "type": "String"
+      }
+    }
+  },
+  "adminContentReleasedOn": "Released on {date}",
+  "@adminContentReleasedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "adminContentRequires": "Requires: {packs}",
+  "@adminContentRequires": {
+    "placeholders": {
+      "packs": {
+        "type": "String"
+      }
+    }
+  },
+  "adminContentInvalidTitle": "The pack is not valid",
+  "adminContentClose": "Close",
+  "adminCancel": "Cancel",
+  "adminExportTitle": "Export users",
+  "adminExportIntro": "The file carries the email, name, role and status of each user. It never carries passwords: on the other server each user receives the setup email.",
+  "adminExportUsersLabel": "Users",
+  "adminExportAll": "All users",
+  "adminExportMembersOf": "Members of {name}",
+  "@adminExportMembersOf": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "adminExportSubmit": "Export",
+  "adminImportTitle": "Import users",
+  "adminImportCreateTitle": "To be created ({count})",
+  "@adminImportCreateTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "adminImportCreateEmpty": "No new users.",
+  "adminImportInactive": "{email} · inactive",
+  "@adminImportInactive": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "adminImportSkipTitle": "Skipped ({count})",
+  "@adminImportSkipTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "adminImportInvalidTitle": "Invalid ({count})",
+  "@adminImportInvalidTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "adminImportNone": "None.",
+  "adminImportSendEmails": "Send the setup emails",
+  "adminImportSendEmailsHint": "If not, resend them later from the list.",
+  "adminImportConfirm": "{count, plural, =1{Import 1 user} other{Import {count} users}}",
+  "@adminImportConfirm": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "adminUsersTitle": "Users",
+  "adminUsersExportTooltip": "Export users",
+  "adminUsersImportTooltip": "Import users",
+  "adminUsersContentTooltip": "Packs",
+  "adminUsersNewUser": "New user",
+  "adminUsersSearchHint": "Search by name or email",
+  "adminUsersRetry": "Retry",
+  "adminUsersEmpty": "No users found.",
+  "adminUsersCreated": "User created. The setup email has been sent.",
+  "adminUsersErrorDuplicate": "A user with that email already exists.",
+  "adminUsersErrorInvalid": "Invalid data. Check the email and the name.",
+  "adminUsersExported": "Users exported.",
+  "adminUsersErrorCampaignGone": "The campaign no longer exists.",
+  "adminUsersErrorBadFile": "The file is not a valid OpenTRPG users file.",
+  "adminUsersErrorFileTooLarge": "The file exceeds 5 MB.",
+  "adminUsersImportCreated": "{count, plural, =1{1 user created} other{{count} users created}}",
+  "@adminUsersImportCreated": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "adminUsersImportEmailsSent": "{count, plural, =1{1 email sent} other{{count} emails sent}}",
+  "@adminUsersImportEmailsSent": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "adminUsersImportEmailsFailed": "{count} emails not sent (resend them from the list)",
+  "@adminUsersImportEmailsFailed": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "adminUsersSetupResent": "Setup email resent to {email}.",
+  "@adminUsersSetupResent": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "adminUsersDeactivated": "User deactivated.",
+  "adminUsersActivated": "User activated.",
+  "adminUsersErrorSelfDeactivate": "You cannot deactivate yourself.",
+  "adminUsersRoleDialogTitle": "Role of {name}",
+  "@adminUsersRoleDialogTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "adminUsersRoleUpdated": "Role updated.",
+  "adminUsersErrorSelfDemote": "You cannot remove your own administrator role.",
+  "adminUsersInactive": "Inactive",
+  "adminUsersPendingSetup": "Pending setup",
+  "adminUsersResendSetup": "Resend setup email",
+  "adminUsersDeactivate": "Deactivate",
+  "adminUsersActivate": "Activate",
+  "adminUsersChangeRole": "Change role",
+  "changeRequestsTitle": "Change requests",
+  "changeRequestsTitleToApprove": "To approve",
+  "changeRequestsFilterPending": "Pending",
+  "changeRequestsFilterApproved": "Approved",
+  "changeRequestsFilterRejected": "Rejected",
+  "changeRequestsFilterCancelled": "Cancelled",
+  "changeRequestsFilterAll": "All",
+  "changeRequestsRetry": "Retry",
+  "changeRequestsEmpty": "There are no requests in this list",
+  "changeRequestsApproveTitle": "Approve request",
+  "changeRequestsApproveLabel": "Comment (optional)",
+  "changeRequestsApprove": "Approve",
+  "changeRequestsApproved": "Request approved.",
+  "changeRequestsRejectTitle": "Reject request",
+  "changeRequestsRejectLabel": "Reason for rejection",
+  "changeRequestsReject": "Reject",
+  "changeRequestsRejected": "Request rejected.",
+  "changeRequestsCancelTitle": "Cancel request",
+  "changeRequestsCancelMessage": "Are you sure you want to cancel this request?",
+  "changeRequestsCancelled": "Request cancelled.",
+  "changeRequestsCharacter": "Character",
+  "changeRequestsRequestedBy": "Requested by {name}",
+  "@changeRequestsRequestedBy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "changeRequestsResolvedBy": "Resolved by {name}",
+  "@changeRequestsResolvedBy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "changeRequestsComment": "Comment: {comment}",
+  "@changeRequestsComment": {
+    "placeholders": {
+      "comment": {
+        "type": "String"
+      }
+    }
+  },
+  "changeRequestsCommentRequired": "Enter a comment",
+  "changeRequestsBack": "Back",
+  "changeRequestsNoDetails": "This request includes no detailed changes.",
+  "changeRequestsActivateDetail": "The character will go from draft to active and enter play.",
+  "changeRequestsItem": "Item",
+  "changeRequestsQuantityToRemove": "Quantity to remove",
+  "changeRequestsHad": "Had",
+  "changeRequestsHadLeft": "{had}; {left} will remain",
+  "@changeRequestsHadLeft": {
+    "placeholders": {
+      "had": {
+        "type": "int"
+      },
+      "left": {
+        "type": "int"
+      }
+    }
+  },
+  "changeRequestsReceives": "Receives",
+  "changeRequestsGives": "Gives",
+  "changeRequestsWillHave": "Will have",
+  "changeRequestsReason": "Reason",
+  "changeRequestsFieldColumn": "Field",
+  "changeRequestsBeforeColumn": "Before",
+  "changeRequestsAfterColumn": "After",
+  "changeRequestsNoBefore": "? = previous value not saved",
+  "changeRequestsCustom": "Custom",
+  "changeRequestsCatalog": "Catalog",
+  "changeRequestsModifiers": "Modifiers to the character",
+  "appearanceTitle": "Customization",
+  "appearanceReset": "Reset",
+  "appearanceResetDone": "Customization reset.",
+  "appearanceSectionPalette": "Palette",
+  "appearanceSectionMode": "Mode",
+  "appearanceModeDark": "Dark",
+  "appearanceModeLight": "Light",
+  "appearanceModeSystem": "System",
+  "appearanceSectionTitleFont": "Title font",
+  "appearanceSectionBodyFont": "Text font",
+  "appearanceTitleFontSample": "The crypt of the forgotten king",
+  "appearanceBodyFontSampleGeneric": "Roll 2d6 + 3: the result is 11.",
+  "appearanceSectionTextSize": "Text size",
+  "appearanceTextSizeNormal": "Normal",
+  "appearanceTextSizeLarge": "Large",
+  "appearanceTextSizeExtraLarge": "Extra large",
+  "appearanceSectionSurfaces": "Surfaces",
+  "appearanceTextures": "Textures",
+  "appearanceTexturesHint": "A very subtle grain on the backgrounds.",
+  "appearanceSectionMotion": "Animations",
+  "appearanceMotionAll": "All",
+  "appearanceMotionReduced": "Reduced",
+  "appearanceMotionHint": "With “Reduced” effects are not animated: their result is shown directly.",
+  "appearanceSectionUnits": "Units",
+  "appearanceUnitsMetric": "Metric (m, kg)",
+  "appearanceUnitsImperial": "Imperial (ft, lb)",
+  "appearancePaletteSemantics": "Palette {name}",
+  "@appearancePaletteSemantics": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "appearancePaletteSample": "Aa",
+  "appearancePaletteOk": "OK",
+  "appearanceSectionStyle": "Style",
+  "appearanceStyleNotebook": "Notebook",
+  "appearanceStyleNotebookHint": "A faint grid, framed cards and boxes you cross out.",
+  "appearanceStyleSignage": "Signage",
+  "appearanceStyleSignageHint": "Filled cards, large numbers and icons in their meaning color.",
+  "appearanceSectionMeanings": "Meaning colors",
+  "appearanceMeaningDamage": "Damage",
+  "appearanceMeaningHealing": "Healing",
+  "appearanceMeaningMagic": "Magic",
+  "appearanceMeaningPending": "Pending",
+  "appearanceMeaningsHint": "They mean the same in every palette.",
+  "libraryCategoryRules": "Rules",
+  "libraryCategoryAdventure": "Adventures",
+  "libraryCategorySupplement": "Supplements",
+  "libraryCategoryHomebrew": "Homebrew",
+  "libraryCategoryOther": "Other",
+  "libraryTitle": "Library",
+  "libraryUpload": "Upload PDF",
+  "libraryAdded": "Document added to the library.",
+  "libraryDeleteTitle": "Delete document",
+  "libraryDeleteMessage": "Are you sure you want to delete \"{title}\" from the library for everyone?",
+  "@libraryDeleteMessage": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "libraryDelete": "Delete",
+  "libraryDeleted": "Document deleted.",
+  "libraryDownloaded": "\"{title}\" is now available offline.",
+  "@libraryDownloaded": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "libraryOpenNoApp": "There is no app to open PDFs on this device.",
+  "libraryOpenFailed": "The document could not be opened with another app.",
+  "libraryViewInApp": "View in the app",
+  "libraryDownloadRemoved": "Download removed.",
+  "libraryRecommended": "Document recommended.",
+  "libraryUnrecommended": "No longer recommended.",
+  "libraryOfflineBanner": "Offline: only downloaded documents are shown.",
+  "librarySearchHint": "Search documents",
+  "libraryFilterRecommended": "Recommended",
+  "libraryFilterAll": "All",
+  "libraryEmptyLibrary": "The library has no documents yet",
+  "libraryEmptyFilter": "No document matches the filter",
+  "libraryPagesShort": "{count} pp.",
+  "@libraryPagesShort": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "libraryStatusIdle": "Not downloaded",
+  "libraryStatusDownloading": "Downloading…",
+  "libraryStatusAvailable": "Available offline",
+  "libraryDmNote": "{gm} note: {note}",
+  "@libraryDmNote": {
+    "placeholders": {
+      "note": {
+        "type": "String"
+      },
+      "gm": {
+        "type": "String"
+      }
+    }
+  },
+  "libraryRemoveRecommended": "Remove from recommended",
+  "libraryRecommendInCampaign": "Recommend in the campaign",
+  "libraryDownload": "Download",
+  "libraryCancelDownload": "Cancel download",
+  "libraryRemoveDownload": "Remove download",
+  "libraryFormTitle": "New document",
+  "libraryFormTitleField": "Title",
+  "libraryFormTitleRequired": "Enter a title.",
+  "libraryFormDescription": "Description (optional)",
+  "libraryFormCategory": "Category",
+  "libraryCancel": "Cancel",
+  "libraryFormSubmit": "Upload",
+  "libraryDocumentDefaultTitle": "Document",
+  "libraryPanelLoadFailed": "Could not load. Retry",
+  "libraryPanelEmptyTitle": "No documents",
+  "libraryPanelEmptyMessage": "Upload PDFs to the library to read them from the table.",
+  "libraryPanelSearchHint": "Search document",
+  "libraryPanelRecommendedHeading": "Recommended for the campaign",
+  "libraryPanelLibraryHeading": "Library",
+  "libraryPanelNoMatches": "No document matches the search.",
+  "libraryPanelPages": "{count} pages",
+  "@libraryPanelPages": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "libraryGoToPage": "Go to page",
+  "libraryPageRange": "From 1 to {count}",
+  "@libraryPageRange": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "libraryGo": "Go",
+  "libraryBackToList": "Back to the list",
+  "libraryPreviousPage": "Previous page",
+  "libraryJumpToPage": "Go to a page",
+  "libraryNextPage": "Next page",
+  "libraryZoomOut": "Zoom out",
+  "libraryZoomIn": "Zoom in",
+  "libraryOpenInTab": "Open in a tab",
+  "libraryPdfOpenFailed": "The document could not be opened.",
+  "libraryPdfSearchTooltip": "Search in the document (Ctrl+F)",
+  "libraryPdfOpening": "Opening…",
+  "libraryPdfSearching": "Searching…",
+  "libraryPdfNoResults": "No results",
+  "libraryPdfSearchHint": "Search in the document",
+  "libraryPdfPrevious": "Previous (Shift+Enter)",
+  "libraryPdfNext": "Next (Enter)",
+  "libraryPdfClose": "Close (Esc)",
+  "levelUpContinue": "Continue",
+  "titleFontSameAsBody": "Same as the text",
+  "bodyFontSystem": "System font",
+  "paletteEmberName": "Nebula",
+  "paletteEmberDescription": "Graphite with a hint of violet and a lavender accent.",
+  "paletteGraphiteName": "Onyx",
+  "paletteGraphiteDescription": "Neutral grey with a bone white accent. The most sober.",
+  "paletteGoldName": "Amber",
+  "paletteGoldDescription": "Warm brown with a copper accent.",
+  "paletteForestName": "Abyss",
+  "paletteForestDescription": "Very dark green with a turquoise accent.",
+  "paletteArcaneName": "Glacier",
+  "paletteArcaneDescription": "Night blue with an ice accent.",
+  "paletteBloodName": "Dragon blood",
+  "paletteBloodDescription": "Dark wine with a rosy ruby accent.",
+  "brandSemantics": "OpenTRPG, tabletop RPG",
+  "brandRuby": "tabletop RPG",
+  "contentErrorRetry": "Retry",
+  "dmOnlyBadge": "{gm} only",
+  "@dmOnlyBadge": {
+    "placeholders": {
+      "gm": {
+        "type": "String"
+      }
+    }
+  },
+  "floatingPanelHelp": "Help",
+  "floatingPanelUnpin": "Unpin",
+  "floatingPanelPin": "Pin to the side",
+  "floatingPanelClose": "Close",
+  "infiniteScrollRetry": "Retry",
+  "offlineNeedsConnection": "You need a connection",
+  "offlineAgeMoment": "a moment ago",
+  "offlineAgeMinutes": "{count} min ago",
+  "@offlineAgeMinutes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "offlineAgeHours": "{count} h ago",
+  "@offlineAgeHours": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "offlineAgeDays": "{count, plural, =1{1 day ago} other{{count} days ago}}",
+  "@offlineAgeDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "offlineBanner": "Offline · data from {age}",
+  "@offlineBanner": {
+    "placeholders": {
+      "age": {
+        "type": "String"
+      }
+    }
+  },
+  "selectionGridDetail": "View details",
+  "sourceChipHomebrew": "Campaign",
+  "catalogProvenancePage": "p. {page}",
+  "@catalogProvenancePage": {
+    "placeholders": {
+      "page": {
+        "type": "String"
+      }
+    }
+  },
+  "breakdownEmpty": "No breakdown available.",
+  "breakdownTotal": "Total",
+  "statValueHint": "View breakdown",
+  "moneyBreakdownTitle": "Coins",
+  "moneyBreakdownHint": "View the coins",
+  "requirementUnmet": "Missing: {label}",
+  "@requirementUnmet": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "requirementUnmetReason": "Missing: {label} ({reason})",
+  "@requirementUnmetReason": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "requirementJudged": "{label} · The {gm} decides",
+  "@requirementJudged": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "gm": {
+        "type": "String"
+      }
+    }
+  },
+  "requirementUnknown": "{label} · No data",
+  "@requirementUnknown": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "requirementMetSemantics": "Met: {label}",
+  "@requirementMetSemantics": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "requirementJudgedSemantics": "The {gm} decides: {label}",
+  "@requirementJudgedSemantics": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "gm": {
+        "type": "String"
+      }
+    }
+  },
+  "requirementUnknownSemantics": "No data: {label}",
+  "@requirementUnknownSemantics": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "triggerLinePrefix": "Triggers: ",
+  "elementUsesPrefix": "Uses: {current} of ",
+  "@elementUsesPrefix": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      }
+    }
+  },
+  "sessionsStatusScheduled": "Scheduled",
+  "sessionsStatusCancelled": "Cancelled",
+  "sessionsStatusDone": "Done",
+  "sessionsRsvpYes": "Yes",
+  "sessionsRsvpNo": "No",
+  "sessionsRsvpMaybe": "Maybe",
+  "sessionsReminderPending": "Pending",
+  "sessionsReminderSent": "Sent",
+  "sessionsReminderFailed": "Failed",
+  "sessionsMinutes": "{minutes} min",
+  "@sessionsMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "sessionsHours": "{hours} h",
+  "@sessionsHours": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
+  "sessionsHoursMinutes": "{hours} h {minutes} min",
+  "@sessionsHoursMinutes": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "sessionsDays": "{days} days",
+  "@sessionsDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "sessionsOffsetBefore": "{duration} before",
+  "@sessionsOffsetBefore": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionsNumber": "Session {number}",
+  "@sessionsNumber": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "sessionsHeading": "Session {number} · {title}",
+  "@sessionsHeading": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      },
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionsTitle": "Session",
+  "sessionsErrorBadRequest": "The session data is not valid.",
+  "sessionsErrorForbidden": "You do not have permission to do that in this session.",
+  "sessionsErrorNotFound": "The session does not exist or you do not have access.",
+  "sessionsErrorConflict": "There was a conflict while saving. Try again.",
+  "sessionsRetry": "Retry",
+  "sessionsCountChip": "{status} {count}",
+  "@sessionsCountChip": {
+    "placeholders": {
+      "status": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sessionsCountPending": "Pending {count}",
+  "@sessionsCountPending": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sessionsMyRsvpNone": "No answer yet",
+  "sessionsMyRsvp": "Your answer: {answer}",
+  "@sessionsMyRsvp": {
+    "placeholders": {
+      "answer": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionsNew": "New session",
+  "sessionsViewList": "List",
+  "sessionsViewCalendar": "Calendar",
+  "sessionsUpcoming": "Upcoming",
+  "sessionsPast": "Past",
+  "sessionsNoneUpcoming": "No sessions scheduled.",
+  "sessionsNonePast": "No past sessions yet.",
+  "sessionsCalendarMonth": "Month",
+  "sessionsCalendarHint": "Tap a day to see its sessions. Time zone: {zone}.",
+  "@sessionsCalendarHint": {
+    "placeholders": {
+      "zone": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionsDayEmpty": "No sessions on {date}.",
+  "@sessionsDayEmpty": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionsJournalSearch": "Search the journal",
+  "sessionsJournalEmpty": "The journal is empty: there are no session summaries yet.",
+  "sessionsJournalNoResults": "No session matches the search.",
+  "sessionsSummaryNone": "No summary yet",
+  "sessionsSummaryEdit": "Edit summary",
+  "sessionsSummaryWrite": "Write summary",
+  "sessionsNoticeSent": "Notice sent to the members.",
+  "sessionsDeleteTitle": "Delete session",
+  "sessionsDeleteMessage": "Are you sure you want to delete \"{title}\"? Its answers and summary will be deleted.",
+  "@sessionsDeleteMessage": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionsDelete": "Delete",
+  "sessionsDeleted": "Session deleted.",
+  "sessionsActionsTooltip": "Session actions",
+  "sessionsMarkedDone": "Session marked as done.",
+  "sessionsCancelled": "Session cancelled.",
+  "sessionsRescheduled": "Session rescheduled.",
+  "sessionsEdit": "Edit",
+  "sessionsMarkDone": "Mark as done",
+  "sessionsCancel": "Cancel session",
+  "sessionsReschedule": "Schedule again",
+  "sessionsNotify": "Send notice",
+  "sessionsTimeZone": "Time zone: {zone}",
+  "@sessionsTimeZone": {
+    "placeholders": {
+      "zone": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionsDuration": "Duration: {duration}",
+  "@sessionsDuration": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionsNotes": "Notes",
+  "sessionsRsvpSaved": "Answer saved.",
+  "sessionsIsCancelled": "The session is cancelled.",
+  "sessionsRsvpQuestion": "Are you coming?",
+  "sessionsCommentLabel": "Comment (optional)",
+  "sessionsCommentHelper": "Sent along with your answer.",
+  "sessionsCommentSave": "Save comment",
+  "sessionsResponses": "Responses",
+  "sessionsMemberPending": "Pending",
+  "sessionsReminders": "Email reminders",
+  "sessionsRemindersEmpty": "There are no pending reminders.",
+  "sessionsReminderDelivery": "Delivery: {when}",
+  "@sessionsReminderDelivery": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionsSummary": "Summary",
+  "sessionsSummaryEmptyDm": "No summary yet.",
+  "sessionsSummaryEmptyPlayer": "There is no summary of this session yet.",
+  "sessionsNextTitle": "Next session",
+  "sessionsConfirmed": "{count, plural, =1{1 confirmed} other{{count} confirmed}}",
+  "@sessionsConfirmed": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sessionsOpenTable": "Open the table",
+  "sessionsOpenCampaign": "Open the campaign",
+  "sessionsOpenCharacter": "Open {name}",
+  "@sessionsOpenCharacter": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionsNoticeIntro": "An email will be sent now to the members who have it enabled.",
+  "sessionsNoticeSubject": "Subject",
+  "sessionsNoticeSubjectRequired": "Enter the subject.",
+  "sessionsNoticeMessage": "Message",
+  "sessionsNoticeMessageRequired": "Write the message.",
+  "sessionsNoticeSend": "Send",
+  "sessionsDialogCancel": "Cancel",
+  "sessionsSave": "Save",
+  "sessionsEditTitle": "Edit session",
+  "sessionsFormDmOnly": "Only the {gm} can schedule sessions.",
+  "@sessionsFormDmOnly": {
+    "placeholders": {
+      "gm": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionsPickDateHelp": "Session date",
+  "sessionsPickTimeHelp": "Session time ({zone})",
+  "@sessionsPickTimeHelp": {
+    "placeholders": {
+      "zone": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionsZoneUnknown": "The time zone {zone} is not recognized.",
+  "@sessionsZoneUnknown": {
+    "placeholders": {
+      "zone": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionsScheduled": "Session scheduled.",
+  "sessionsSaved": "Session saved.",
+  "sessionsPreview": "Preview",
+  "sessionsFieldTitle": "Title",
+  "sessionsTitleRequired": "Enter a title.",
+  "sessionsPickDate": "Pick a date",
+  "sessionsPickTime": "Pick a time",
+  "sessionsCampaignZone": "Campaign time zone: {zone}",
+  "@sessionsCampaignZone": {
+    "placeholders": {
+      "zone": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionsDateRequired": "Pick the date and time.",
+  "sessionsFieldDuration": "Duration in minutes (optional)",
+  "sessionsDurationRange": "Between 1 and 1440 minutes.",
+  "sessionsFieldLocation": "Place (optional)",
+  "sessionsFieldNotes": "Notes beforehand (markdown)",
+  "sessionsUntitled": "Untitled",
+  "sessionsSummaryTitle": "Session summary",
+  "sessionsSummaryDmOnly": "Only the {gm} can edit the summary.",
+  "@sessionsSummaryDmOnly": {
+    "placeholders": {
+      "gm": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionsSummaryRemoved": "Summary removed.",
+  "sessionsSummarySaved": "Summary saved.",
+  "sessionsSummaryField": "Summary (markdown)",
+  "sessionsSummaryHelper": "All the members can read it. Leave it empty to delete it.",
+  "sessionsSummaryPreviewEmpty": "No content.",
+  "sessionsSettingsTitle": "Calendar settings",
+  "sessionsSettingsZone": "Time zone",
+  "sessionsUnitHours": "hours",
+  "sessionsUnitMinutes": "minutes",
+  "sessionsOffsetInvalid": "Enter a number greater than 0.",
+  "sessionsOffsetMax": "At most 30 days (720 hours).",
+  "sessionsOffsetDuplicate": "That reminder already exists.",
+  "sessionsOffsetLimit": "At most {count} reminders.",
+  "@sessionsOffsetLimit": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sessionsZoneInvalid": "Unrecognized zone. Use an IANA identifier, e.g. Europe/Madrid.",
+  "sessionsZoneCustom": "Other zone (optional)",
+  "sessionsZoneCustomHint": "For example Asia/Tokyo",
+  "sessionsRemindersHint": "They are sent before each scheduled session.",
+  "sessionsNoOffsets": "No reminders.",
+  "sessionsOffsetBeforeLabel": "Before",
+  "sessionsOffsetAdd": "Add reminder",
+  "sessionErrorForbidden": "You do not have permission to do that in this campaign.",
+  "sessionErrorNotFound": "The character or the item no longer exists, or you do not have access.",
+  "sessionPickerEmpty": "There are no active characters in the campaign.",
+  "sessionCancel": "Cancel",
+  "sessionSave": "Save",
+  "sessionRetry": "Retry",
+  "sessionShopsError": "The shops could not be loaded. Retry",
+  "sessionStashLootAdded": "Loot added.",
+  "sessionStashAddTitle": "Add loot",
+  "sessionStashCatalog": "Catalog",
+  "sessionStashCustom": "Custom",
+  "sessionStashQuantity": "Quantity",
+  "sessionStashPickItem": "Pick an item",
+  "sessionStashAddItem": "Add {name}",
+  "@sessionStashAddItem": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionStashAddToLoot": "Add to the loot",
+  "sessionComposerTitle": "Secret message",
+  "sessionComposerIntro": "Only the player of each chosen character will see it.",
+  "sessionComposerNoCharacters": "There are no active characters.",
+  "sessionComposerMessage": "Message",
+  "sessionComposerMarkdown": "Markdown is supported",
+  "sessionComposerSend": "Send",
+  "sessionInboxTo": "To {name}",
+  "@sessionInboxTo": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionInboxClose": "Close",
+  "sessionInboxFrom": "From {name}",
+  "@sessionInboxFrom": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionInboxTitle": "Messages from the {gm}",
+  "@sessionInboxTitle": {
+    "placeholders": {
+      "gm": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionInboxRetry": "{error} Retry",
+  "@sessionInboxRetry": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionInboxEmpty": "The {gm} has not sent you any messages yet.",
+  "@sessionInboxEmpty": {
+    "placeholders": {
+      "gm": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionInboxItem": "To {name} · {from}",
+  "@sessionInboxItem": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "from": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionStashMoneyAdded": "{Currency} added to the loot.",
+  "@sessionStashMoneyAdded": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      },
+      "Currency": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionStashMoneyWithdrawn": "{Currency} withdrawn from the loot.",
+  "@sessionStashMoneyWithdrawn": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      },
+      "Currency": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionStashSplitTitle": "Split {currency}",
+  "@sessionStashSplitTitle": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      },
+      "Currency": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionStashSplit": "Split",
+  "sessionStashMoneySplit": "{Currency} split.",
+  "@sessionStashMoneySplit": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      },
+      "Currency": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionStashPlayersCanTake": "Players can now take items from the loot.",
+  "sessionStashDmOnly": "Only the {gm} splits the loot.",
+  "@sessionStashDmOnly": {
+    "placeholders": {
+      "gm": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionStashTakeTitle": "Take from the loot",
+  "sessionStashTakeMessage": "Move \"{name}\" to your inventory?",
+  "@sessionStashTakeMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionStashTake": "Take",
+  "sessionStashTaken": "Added to your inventory.",
+  "sessionStashGiveTitle": "Give to…",
+  "sessionStashPick": "Choose",
+  "sessionStashGiveMessage": "How many units of \"{name}\"?",
+  "@sessionStashGiveMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionStashGive": "Give",
+  "sessionStashGiven": "Given to {name}.",
+  "@sessionStashGiven": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionStashUpdated": "Loot updated.",
+  "sessionStashRemoveTitle": "Remove from the loot",
+  "sessionStashRemoveMessage": "Remove \"{name}\" from the party loot?",
+  "@sessionStashRemoveMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionStashRemove": "Remove",
+  "sessionStashRemoved": "Removed from the loot.",
+  "sessionStashTitle": "Party loot",
+  "sessionStashMoneyAdd": "Add {currency}",
+  "@sessionStashMoneyAdd": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      },
+      "Currency": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionStashPlayersTake": "Players can take items",
+  "sessionStashEmpty": "The loot is empty.",
+  "sessionStashCharges": "Charges {current}/{max}",
+  "@sessionStashCharges": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "sessionStashEdit": "Edit",
+  "sessionStashMoneyTitle": "Party {currency}",
+  "@sessionStashMoneyTitle": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      },
+      "Currency": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionStashGoldInvalid": "Enter an amount in {unit}",
+  "@sessionStashGoldInvalid": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionStashGoldAmount": "Amount ({unit})",
+  "@sessionStashGoldAmount": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionStashGoldNegative": "Negative to withdraw",
+  "sessionStashQuantityInvalid": "Enter a number from 1 up.",
+  "sessionStashNotes": "Notes",
+  "sessionDmRollsHistory": "Roll history",
+  "sessionDmRolls": "Rolls",
+  "sessionDmRollsAll": "See all",
+  "sessionDmSent": "Sent to the table",
+  "sessionDmSentEmpty": "What you send to the table shows up here.",
+  "sessionDmSentLine": "{title} → {character}",
+  "@sessionDmSentLine": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "character": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionDmSentAt": "Sent {time}",
+  "@sessionDmSentAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionDmSeenAt": "Seen {time}",
+  "@sessionDmSeenAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionDmReadAt": "Read {time}",
+  "@sessionDmReadAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionDmCompletedAt": "Completed {time}",
+  "@sessionDmCompletedAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionDmShopOpened": "{name} is open.",
+  "@sessionDmShopOpened": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionDmShopClosed": "{name} is closed.",
+  "@sessionDmShopClosed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionDmShops": "Shops",
+  "sessionDmNoShops": "There are no shops in this campaign yet.",
+  "sessionDmShopOpen": "Open",
+  "sessionDmShopClosedState": "Closed",
+  "sessionDmShopOpenTooltip": "Open shop",
+  "sessionDmRestApproved": "Rest approved for {name}.",
+  "@sessionDmRestApproved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionDmRestRejected": "Rest rejected for {name}.",
+  "@sessionDmRestRejected": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionDmReject": "Reject",
+  "sessionDmApprove": "Approve",
+  "sessionDmRequestApproved": "Request approved.",
+  "sessionDmPending": "Pending approval",
+  "sessionDmChangeRequests": "See change requests ({count})",
+  "@sessionDmChangeRequests": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sessionDmSeeLess": "See less",
+  "sessionDmSeeAll": "See all ({count})",
+  "@sessionDmSeeAll": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sessionDmReview": "Review",
+  "sessionPlayerCombat": "Combat",
+  "sessionPlayerDetail": "Detail",
+  "sessionPlayerCharacter": "Character",
+  "sessionPlayerNoCharacter": "You have no character in this campaign",
+  "sessionPlayerCreateHint": "Create one and send it to the {gm} to activate it.",
+  "@sessionPlayerCreateHint": {
+    "placeholders": {
+      "gm": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionPlayerDraftsHint": "Your drafts will appear here when the {gm} activates them.",
+  "@sessionPlayerDraftsHint": {
+    "placeholders": {
+      "gm": {
+        "type": "String"
+      }
+    }
+  },
+  "sessionPlayerCreate": "Create character",
+  "sessionPlayerDrafts": "Drafts",
+  "sessionPlayerOpenShops": "Open shops",
+  "sessionPlayerNoShops": "There are no open shops.",
+  "elementUsesTitle": "Uses of {title}",
+  "@elementUsesTitle": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "availableNowFilter": "Available now",
+  "conditionedEntryUnavailable": "Not available now",
+  "expandableEntryEmpty": "No description.",
+  "campaignRoleOwner": "Owner",
+  "campaignRoleDm": "{gm}",
+  "@campaignRoleDm": {
+    "placeholders": {
+      "gm": {
+        "type": "String"
+      }
+    }
+  },
+  "campaignRolePlayer": "Player",
+  "campaignConfirmCancel": "Cancel",
+  "campaignCharactersPlaceholder": "Pick a character to see their sheet.",
+  "addMemberTitle": "Add member",
+  "addMemberSearchHint": "Search by email or name",
+  "addMemberMinChars": "Type at least 2 characters to search.",
+  "addMemberNoResults": "No users found.",
+  "addMemberAsRole": "They will be added as {role}.",
+  "@addMemberAsRole": {
+    "placeholders": {
+      "role": {
+        "type": "String"
+      }
+    }
+  },
+  "addMemberCancel": "Cancel",
+  "archiveErrorForbidden": "Only the campaign owner or an administrator can export it.",
+  "archiveErrorTooLarge": "The file is too large for this server.",
+  "archiveProgressPreparing": "Preparing…",
+  "archiveExportTitle": "Exporting the campaign",
+  "archiveExported": "Campaign exported ({size}).",
+  "@archiveExported": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "archiveReadingTitle": "Reading the file",
+  "archiveImportingTitle": "Importing the campaign",
+  "archiveImported": "Campaign “{name}” imported.",
+  "@archiveImported": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "archivePreviewTitle": "Import “{name}”",
+  "@archivePreviewTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "archivePreviewIntro": "A new campaign is created and you become its owner. Users do not travel: you assign each character to a member afterwards.",
+  "archivePreviewContent": "Content",
+  "archivePreviewUnassigned": "{count, plural, =1{1 character will be left unassigned.} other{{count} characters will be left unassigned.}}",
+  "@archivePreviewUnassigned": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "archivePreviewPacks": "Content packs",
+  "archivePreviewMissingPacks": "This server does not have every content pack of the campaign. You can import it anyway: what depends on them will appear for you to replace.",
+  "archivePreviewCancel": "Cancel",
+  "archivePreviewImportWithoutPacks": "Import without those packs",
+  "archivePreviewImport": "Import",
+  "archivePackInstalled": "Installed",
+  "archivePackMissing": "Missing on this server",
+  "archivePackVersion": "This server has version {version}",
+  "@archivePackVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "archiveCountCharacters": "Characters",
+  "archiveCountCharacterItems": "Character items",
+  "archiveCountItemTemplates": "Custom items",
+  "archiveCountShops": "Shops",
+  "archiveCountStashItems": "Stash items",
+  "archiveCountTransactions": "Transactions",
+  "archiveCountLore": "Lore entries",
+  "archiveCountMaps": "Maps",
+  "archiveCountMapPins": "Map pins",
+  "archiveCountSessions": "Sessions",
+  "archiveCountMessages": "Secret messages",
+  "archiveCountCampaignDocuments": "Recommended documents",
+  "archiveCountFiles": "Files",
+  "assignCharactersTitle": "Assign characters",
+  "assignCharactersNpc": "{name} stays as an NPC.",
+  "@assignCharactersNpc": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "assignCharactersAssigned": "{name} assigned.",
+  "@assignCharactersAssigned": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "assignCharactersOnlyPlayers": "Only a player of the campaign can be assigned.",
+  "assignCharactersIntro": "Choose which player runs each character. Whoever ran it on the other server appears only as a hint.",
+  "assignCharactersNoPlayers": "There are no players in the campaign yet: invite them from Members and come back here.",
+  "assignCharactersInvite": "Invite players",
+  "assignCharactersAllAssigned": "Every character has a player.",
+  "assignCharactersPrevious": "Previously played by {name}",
+  "@assignCharactersPrevious": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "assignCharactersPlayerLabel": "Player",
+  "assignCharactersLeaveNpc": "Leave as NPC",
+  "assignCharactersFinish": "Go to the campaign",
+  "unassignedBannerText": "{count, plural, =1{1 character unassigned} other{{count} characters unassigned}}",
+  "@unassignedBannerText": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "unassignedBannerAction": "Assign",
+  "transferOwnershipTitle": "Transfer ownership",
+  "transferOwnershipNoMembers": "Add another campaign member first so you can transfer ownership to them.",
+  "transferOwnershipClose": "Close",
+  "transferOwnershipBadTarget": "The target must be another member of the campaign.",
+  "transferOwnershipNewOwner": "New owner",
+  "transferOwnershipMyRole": "Your role after transferring",
+  "transferOwnershipCancel": "Cancel",
+  "transferOwnershipSubmit": "Transfer",
+  "membersInvitationSent": "Invitation sent to {name} as {role}.",
+  "@membersInvitationSent": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "role": {
+        "type": "String"
+      }
+    }
+  },
+  "membersAlreadyMember": "That person is already a member or has a pending invitation.",
+  "membersInvitationCancelled": "Invitation to {name} cancelled.",
+  "@membersInvitationCancelled": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "membersRoleUpdated": "Role updated.",
+  "membersRemoved": "{name} is no longer a member of the campaign.",
+  "@membersRemoved": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "membersCannotRemoveOwner": "The campaign owner cannot be removed.",
+  "membersInvite": "Invite",
+  "membersPendingInvitations": "Pending invitations",
+  "membersInvitedBy": "{role} · invited by {name}",
+  "@membersInvitedBy": {
+    "placeholders": {
+      "role": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "membersCancelInvitation": "Cancel invitation",
+  "membersYou": "{name} (you)",
+  "@membersYou": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "membersChangeRole": "Change role",
+  "membersRemove": "Remove",
+  "membersRoleOf": "{name}’s role",
+  "@membersRoleOf": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "campaignFormSystem": "Game system: {name}",
+  "@campaignFormSystem": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "campaignFormSystemLabel": "Game system",
+  "campaignFormName": "Name",
+  "campaignFormNameRequired": "Enter a name",
+  "campaignFormDescription": "Description",
+  "campaignFormCancel": "Cancel",
+  "campaignInvalidData": "Invalid data. Check the name and description.",
+  "campaignsNew": "New campaign",
+  "campaignsCreate": "Create",
+  "campaignsCreated": "Campaign created.",
+  "campaignsRetry": "Retry",
+  "campaignsEmptyTitle": "You have no campaigns yet",
+  "campaignsEmptyMessage": "Create one to run it or import one you already have. If your {gm} invites you, you will see it here.",
+  "@campaignsEmptyMessage": {
+    "placeholders": {
+      "gm": {
+        "type": "String"
+      }
+    }
+  },
+  "campaignsImport": "Import campaign",
+  "campaignsYours": "Your campaigns",
+  "campaignCardToApprove": "{count, plural, =1{1 to approve} other{{count} to approve}}",
+  "@campaignCardToApprove": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "campaignCardToDo": "{count, plural, =1{1 to do} other{{count} to do}}",
+  "@campaignCardToDo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "campaignCardDm": "You run it",
+  "campaignCardDmPlayers": "You run it · {count, plural, =1{1 player} other{{count} players}}",
+  "@campaignCardDmPlayers": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "campaignCardPlayer": "Player",
+  "campaignCardPlayerNoCharacter": "Player · no character",
+  "campaignInvitationJoined": "You joined {name}.",
+  "@campaignInvitationJoined": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "campaignInvitationGone": "The invitation no longer exists.",
+  "campaignInvitationAlreadyMember": "You are already a member of this campaign.",
+  "campaignInvitationDeclined": "Invitation declined.",
+  "campaignInvitationTitle": "Invitation to {name}",
+  "@campaignInvitationTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "campaignInvitationBody": "{name} invites you as {role}.",
+  "@campaignInvitationBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "role": {
+        "type": "String"
+      }
+    }
+  },
+  "campaignInvitationDecline": "Decline",
+  "campaignInvitationAccept": "Accept",
+  "campaignGeneralMeta": "Owner: {owner} · Your role: {role}",
+  "@campaignGeneralMeta": {
+    "placeholders": {
+      "owner": {
+        "type": "String"
+      },
+      "role": {
+        "type": "String"
+      }
+    }
+  },
+  "campaignGeneralSystem": "Game system: {name}",
+  "@campaignGeneralSystem": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "campaignGeneralSections": "Sections",
+  "campaignSectionCharacters": "Characters",
+  "campaignSectionLore": "Lore",
+  "campaignSectionMaps": "Maps",
+  "campaignSectionSessions": "Sessions",
+  "campaignSectionJournal": "Journal",
+  "campaignSectionMembers": "Members",
+  "campaignSectionShops": "Shops",
+  "campaignSectionLibrary": "Library",
+  "campaignSectionItems": "Items",
+  "campaignSectionSettings": "Settings",
+  "campaignSectionLorePlaceholder": "Pick an entry to read it.",
+  "campaignSectionMapsPlaceholder": "Pick a map to view it.",
+  "campaignSectionRetry": "Retry",
+  "campaignSettingsEditTitle": "Edit campaign",
+  "campaignSettingsSave": "Save",
+  "campaignSettingsUpdated": "Campaign updated.",
+  "campaignSettingsCalendarSaved": "Calendar settings saved.",
+  "campaignSettingsCalendarInvalid": "Invalid time zone or reminders.",
+  "campaignSettingsOwnershipTransferred": "Ownership transferred to {name}.",
+  "@campaignSettingsOwnershipTransferred": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "campaignSettingsLeaveTitle": "Leave the campaign",
+  "campaignSettingsLeaveMessage": "Are you sure you want to leave \"{name}\"? You will lose access to it.",
+  "@campaignSettingsLeaveMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "campaignSettingsLeaveConfirm": "Leave",
+  "campaignSettingsLeft": "You left the campaign.",
+  "campaignSettingsOwnerMustTransfer": "The owner must transfer ownership before leaving.",
+  "campaignSettingsDeleteTitle": "Delete campaign",
+  "campaignSettingsDeleteMessage": "Are you sure you want to delete \"{name}\"? All its data will be erased and this cannot be undone.",
+  "@campaignSettingsDeleteMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "campaignSettingsDeleteConfirm": "Delete",
+  "campaignSettingsDeleted": "Campaign deleted.",
+  "campaignSettingsMeta": "Owner: {owner} · Your role: {role}",
+  "@campaignSettingsMeta": {
+    "placeholders": {
+      "owner": {
+        "type": "String"
+      },
+      "role": {
+        "type": "String"
+      }
+    }
+  },
+  "campaignSettingsNoDescription": "This campaign has no description.",
+  "campaignSettingsTimeZone": "Time zone: {zone}",
+  "@campaignSettingsTimeZone": {
+    "placeholders": {
+      "zone": {
+        "type": "String"
+      }
+    }
+  },
+  "campaignSettingsNoReminders": "No email reminders.",
+  "campaignSettingsReminders": "Reminders: {list}.",
+  "@campaignSettingsReminders": {
+    "placeholders": {
+      "list": {
+        "type": "String"
+      }
+    }
+  },
+  "campaignSettingsCalendarTooltip": "Calendar settings",
+  "campaignSettingsDocuments": "Recommended documents",
+  "campaignSettingsEdit": "Edit",
+  "campaignSettingsExport": "Export campaign",
+  "campaignSettingsTransfer": "Transfer ownership",
+  "campaignSettingsDelete": "Delete campaign",
+  "campaignSettingsLeave": "Leave the campaign",
+  "campaignShellRemoved": "You are no longer part of {campaign}",
+  "campaignShellView": "View",
+  "campaignShellDmMessage": "Message from the {gm}",
+  "@campaignShellDmMessage": {
+    "placeholders": {
+      "gm": {
+        "type": "String"
+      }
+    }
+  },
+  "campaignShellActivateAccepted": "The {gm} accepted your character {character}{suffix}",
+  "@campaignShellActivateAccepted": {
+    "placeholders": {
+      "character": {
+        "type": "String"
+      },
+      "suffix": {
+        "type": "String"
+      },
+      "gm": {
+        "type": "String"
+      }
+    }
+  },
+  "campaignShellActivateRejected": "The {gm} rejected your character {character}{suffix}",
+  "@campaignShellActivateRejected": {
+    "placeholders": {
+      "character": {
+        "type": "String"
+      },
+      "suffix": {
+        "type": "String"
+      },
+      "gm": {
+        "type": "String"
+      }
+    }
+  },
+  "campaignShellRequestAccepted": "The {gm} accepted your request ({type}) for {character}{suffix}",
+  "@campaignShellRequestAccepted": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      },
+      "character": {
+        "type": "String"
+      },
+      "suffix": {
+        "type": "String"
+      },
+      "gm": {
+        "type": "String"
+      }
+    }
+  },
+  "campaignShellRequestRejected": "The {gm} rejected your request ({type}) for {character}{suffix}",
+  "@campaignShellRequestRejected": {
+    "placeholders": {
+      "type": {
+        "type": "String"
+      },
+      "character": {
+        "type": "String"
+      },
+      "suffix": {
+        "type": "String"
+      },
+      "gm": {
+        "type": "String"
+      }
+    }
+  },
+  "campaignShellMenuChangeRequests": "Change requests",
+  "campaignShellMenuTransactions": "Transactions",
+  "campaignShellMenuSettings": "Campaign settings",
+  "campaignShellMenuDocuments": "Recommended documents",
+  "campaignShellDefaultName": "Campaign",
+  "campaignShellHomeTooltip": "Campaigns",
+  "campaignShellMoreOptions": "More options",
+  "campaignShellRetry": "Retry",
+  "campaignShellRoleDm": "{gm} table",
+  "@campaignShellRoleDm": {
+    "placeholders": {
+      "gm": {
+        "type": "String"
+      }
+    }
+  },
+  "campaignShellRolePlayer": "Player",
+  "campaignShellMessages": "Messages",
+  "campaignShellToApprove": "To approve",
+  "campaignShellNavDm": "{gm} table",
+  "@campaignShellNavDm": {
+    "placeholders": {
+      "gm": {
+        "type": "String"
+      }
+    }
+  },
+  "campaignShellNavPlayer": "My session",
+  "campaignShellNavCharacters": "Characters",
+  "campaignShellNavGeneral": "Campaign",
+  "sheetEditorTitle": "Edit sheet",
+  "sheetEditorRetry": "Retry",
+  "notesTabNotes": "Notes",
+  "notesTabNoNotes": "No notes.",
+  "notesTabBackstory": "Character backstory",
+  "notesTabNoBackstory": "No backstory.",
+  "changeOwnerCurrent": "Current",
+  "changeOwnerTitle": "{name}’s player",
+  "@changeOwnerTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "changeOwnerNoPlayers": "There are no players in the campaign.",
+  "changeOwnerNpc": "Turn into NPC",
+  "changeOwnerCancel": "Cancel",
+  "measuresError": "{label} must be a whole number between {min} and {max} {unit}",
+  "@measuresError": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "min": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      },
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "measuresHeightLabel": "The height",
+  "measuresWeightLabel": "The weight",
+  "heightWeightTitle": "Height and weight",
+  "newCharacterTitle": "New character",
+  "newCharacterName": "Name",
+  "newCharacterNameRequired": "Enter a name",
+  "newCharacterFor": "For",
+  "newCharacterNpc": "NPC (no player)",
+  "newCharacterCancel": "Cancel",
+  "newCharacterCreate": "Create",
+  "characterAvatarPick": "Choose from gallery",
+  "characterAvatarRemove": "Remove portrait",
+  "characterAvatarUpdated": "Portrait updated.",
+  "characterAvatarRemoved": "Portrait removed.",
+  "characterAvatarChange": "Change portrait",
+  "characterDetailInventory": "Inventory",
+  "characterDetailNotes": "Notes",
+  "characterDetailSession": "Session",
+  "charactersTabNew": "New character",
+  "charactersTabRetry": "Retry",
+  "charactersTabCreated": "Character created.",
+  "charactersTabEmptyTitle": "There are no characters in this campaign yet",
+  "charactersTabEmptyMessage": "Create yours with \"New character\": the wizard guides you step by step.",
+  "charactersTabMore": "More options",
+  "charactersTabQuick": "Quick create (NPC)",
+  "charactersTabMine": "Your characters",
+  "charactersTabParty": "The party",
+  "charactersTabNpcs": "NPCs",
+  "characterCardNpc": "NPC",
+  "characterCardNoPlayer": "No player",
+  "characterCardPlayer": "Player: {name}",
+  "@characterCardPlayer": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "characterCardUnknown": "Unknown",
+  "characterPageTitle": "Character",
+  "characterPageRetry": "Retry",
+  "characterPageDeleteTitle": "Delete character",
+  "characterPageDeleteMessage": "Are you sure you want to delete \"{name}\"? This cannot be undone.",
+  "@characterPageDeleteMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "characterPageDeleteConfirm": "Delete",
+  "characterPageDeleted": "Character deleted.",
+  "characterPageOwnerNpc": "{name} is now an NPC.",
+  "@characterPageOwnerNpc": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "characterPageOwnerChanged": "{name} now belongs to {owner}.",
+  "@characterPageOwnerChanged": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "owner": {
+        "type": "String"
+      }
+    }
+  },
+  "characterPageSubmitted": "Sent to the {gm} for approval",
+  "@characterPageSubmitted": {
+    "placeholders": {
+      "gm": {
+        "type": "String"
+      }
+    }
+  },
+  "characterPageActivated": "Character activated.",
+  "characterPageTabCombat": "Combat",
+  "characterPageTabDetail": "Detail",
+  "characterPageMenuOwner": "Change player",
+  "characterPageMenuDelete": "Delete",
+  "characterHeaderNpc": "NPC",
+  "characterHeaderPlayer": "Player",
+  "characterHeaderPending": "{count, plural, =1{1 pending request} other{{count} pending requests}}",
+  "@characterHeaderPending": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "characterHeaderEdit": "Edit sheet",
+  "characterHeaderSubmit": "Send to {gm}",
+  "@characterHeaderSubmit": {
+    "placeholders": {
+      "gm": {
+        "type": "String"
+      }
+    }
+  },
+  "characterHeaderActivate": "Activate",
+  "characterDiceTooltip": "Dice",
+  "desktopLocationApp": "OpenTRPG",
+  "desktopLocationCampaigns": "Campaigns",
+  "desktopLocationCompendium": "Codex",
+  "desktopLocationDice": "Dice",
+  "desktopLocationDocument": "Document",
+  "desktopLocationLibrary": "Library",
+  "desktopLocationProfile": "Profile",
+  "desktopLocationCustomization": "Customization",
+  "desktopLocationAttributions": "Attributions",
+  "desktopLocationPacks": "Packs",
+  "desktopLocationUsers": "Users",
+  "desktopLocationCharacter": "Character",
+  "desktopLocationCampaign": "Campaign",
+  "desktopLocationCombatAndMap": "Combat and map",
+  "desktopLocationDmTable": "{gm} table",
+  "@desktopLocationDmTable": {
+    "placeholders": {
+      "gm": {
+        "type": "String"
+      }
+    }
+  },
+  "desktopLocationMySession": "My session",
+  "desktopLocationCombat": "Combat",
+  "desktopLocationToApprove": "To approve",
+  "desktopLocationChangeRequests": "Change requests",
+  "desktopLocationNewCharacter": "New character",
+  "desktopLocationCharacters": "Characters",
+  "desktopLocationMap": "Map",
+  "desktopLocationNewEntry": "New entry",
+  "desktopLocationEntry": "Entry",
+  "desktopLocationNewSession": "New session",
+  "desktopLocationJournal": "Journal",
+  "desktopLocationSession": "Session",
+  "desktopLocationShop": "Shop",
+  "desktopLocationTransactions": "Transactions",
+  "desktopLocationAssignCharacters": "Assign characters",
+  "desktopTabNew": "New tab (Ctrl+T)",
+  "desktopTabDuplicate": "Duplicate",
+  "desktopTabCloseOthers": "Close the others",
+  "desktopTabClose": "Close",
+  "desktopTabCloseTooltip": "Close (Ctrl+W)",
+  "desktopSidebarCampaigns": "Campaigns",
+  "desktopSidebarDmTable": "{gm} table",
+  "@desktopSidebarDmTable": {
+    "placeholders": {
+      "gm": {
+        "type": "String"
+      }
+    }
+  },
+  "desktopSidebarMySession": "My session",
+  "desktopSidebarGroupGame": "Game",
+  "desktopSidebarGroupWorld": "World",
+  "desktopSidebarGroupTrade": "Trade",
+  "desktopSidebarGroupReference": "Reference",
+  "desktopSidebarGroupCampaign": "Campaign",
+  "desktopSidebarCombatAndMap": "Combat and map",
+  "desktopSidebarCompendium": "Codex",
+  "desktopSidebarDice": "Dice",
+  "desktopSidebarLibrary": "Library",
+  "desktopSidebarProfile": "Profile",
+  "desktopSidebarFold": "Fold the sidebar",
+  "desktopSidebarFoldTooltip": "Fold the sidebar (Ctrl+B)",
+  "desktopSidebarUnfoldTooltip": "Unfold the sidebar (Ctrl+B)",
+  "desktopPickerChoose": "Pick a campaign",
+  "desktopPickerAll": "All campaigns",
+  "desktopPickerChange": "Change campaign",
+  "desktopItemOpenHere": "Open here",
+  "desktopItemOpenNewTab": "Open in a new tab",
+  "diceErrorEmpty": "Type a dice expression, for example 2d6+3.",
+  "diceErrorIncomplete": "The expression is incomplete: a value is missing next to a sign.",
+  "diceErrorTooManyParts": "The expression has too many parts (maximum 20).",
+  "diceErrorNumberTooBig": "The number \"{term}\" is too large.",
+  "@diceErrorNumberTooBig": {
+    "placeholders": {
+      "term": {
+        "type": "String"
+      }
+    }
+  },
+  "diceErrorInvalidPart": "\"{term}\" is not a valid part. Use NdM, numbers, kh, kl, r, adv or dis.",
+  "@diceErrorInvalidPart": {
+    "placeholders": {
+      "term": {
+        "type": "String"
+      }
+    }
+  },
+  "diceErrorCount": "You can roll between 1 and 100 dice per part.",
+  "diceErrorSides": "Dice must have between 2 and 1000 sides.",
+  "diceErrorUnknownModifier": "\"{term}\" has an unknown modifier: \"{rest}\".",
+  "@diceErrorUnknownModifier": {
+    "placeholders": {
+      "term": {
+        "type": "String"
+      },
+      "rest": {
+        "type": "String"
+      }
+    }
+  },
+  "diceErrorNoNumber": "\"{name}\" does not take a number.",
+  "@diceErrorNoNumber": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "diceErrorAdvantageRepeated": "You cannot combine advantage and disadvantage several times.",
+  "diceErrorNeedsNumber": "The modifier \"{name}\" needs a number, for example {name}2.",
+  "@diceErrorNeedsNumber": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "diceErrorKeepHighestTwice": "\"kh\" appears twice.",
+  "diceErrorKeepLowestTwice": "\"kl\" appears twice.",
+  "diceErrorRerollTwice": "\"r\" appears twice.",
+  "diceErrorKeepBoth": "You cannot combine \"kh\" and \"kl\" in the same part.",
+  "diceErrorKeepRange": "You can only keep between 1 and {count} dice in \"{term}\".",
+  "@diceErrorKeepRange": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "term": {
+        "type": "String"
+      }
+    }
+  },
+  "diceErrorRerollRange": "\"r{reroll}\" must be between 1 and {max} in \"{term}\".",
+  "@diceErrorRerollRange": {
+    "placeholders": {
+      "reroll": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      },
+      "term": {
+        "type": "String"
+      }
+    }
+  },
+  "diceTitle": "Dice",
+  "rollInputTooltip": "Roll {expression}",
+  "@rollInputTooltip": {
+    "placeholders": {
+      "expression": {
+        "type": "String"
+      }
+    }
+  },
+  "diceSettingsPackLoaded": "Dice \"{name}\" loaded.",
+  "@diceSettingsPackLoaded": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "diceSettingsPackReadFailed": "Could not read the dice pack.",
+  "diceSettings3dTitle": "Dice in 3D",
+  "diceSettings3dSubtitle": "When you roll, the dice fall and show the result",
+  "diceSettingsPackLoad": "Load dice pack",
+  "diceSettingsPackActive": "Dice: {name}",
+  "@diceSettingsPackActive": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "diceSettingsPackHint": "A .json file with models and texture",
+  "diceSettingsPackChange": "Tap to change it",
+  "diceSettingsPackRemove": "Back to the app dice",
+  "dicePackNotJson": "The file is not a dice pack (JSON).",
+  "dicePackMissingParts": "The pack is missing the dice or the texture.",
+  "dicePackNoDice": "The pack has no dice.",
+  "dicePackBadTexture": "The texture of the pack could not be read.",
+  "dicePackDefaultName": "Dice pack",
+  "dicePackDieIncomplete": "The d{sides} of the pack is incomplete.",
+  "@dicePackDieIncomplete": {
+    "placeholders": {
+      "sides": {
+        "type": "int"
+      }
+    }
+  },
+  "dicePackDieBadTriangles": "The d{sides} of the pack has triangles out of range.",
+  "@dicePackDieBadTriangles": {
+    "placeholders": {
+      "sides": {
+        "type": "int"
+      }
+    }
+  },
+  "dicePackDieMissingFace": "The d{sides} of the pack is missing face {value}.",
+  "@dicePackDieMissingFace": {
+    "placeholders": {
+      "sides": {
+        "type": "int"
+      },
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "diceExpressionLabel": "Expression",
+  "diceClear": "Clear",
+  "diceModeNormal": "Normal",
+  "diceModeAdvantage": "Advantage",
+  "diceModeDisadvantage": "Disadvantage",
+  "diceRoll": "Roll",
+  "diceFavoriteSave": "Save as favorite",
+  "diceFavoriteInvalid": "Enter a valid expression to save it.",
+  "diceFavorites": "Favorites",
+  "diceFavoriteRemove": "Remove from favorites",
+  "diceHistory": "History",
+  "diceHistoryClear": "Clear history",
+  "diceHistoryEmpty": "You have not rolled any dice yet.",
+  "itemsCancel": "Cancel",
+  "itemsSave": "Save",
+  "itemsRetry": "Retry",
+  "itemsEdit": "Edit",
+  "itemsDelete": "Delete",
+  "itemsRemove": "Remove",
+  "itemsQuantity": "Quantity",
+  "itemsUpdated": "Item updated.",
+  "itemsSentToDm": "Sent to the {gm} for approval",
+  "@itemsSentToDm": {
+    "placeholders": {
+      "gm": {
+        "type": "String"
+      }
+    }
+  },
+  "itemsPriceInvalid": "Invalid price",
+  "itemsPriceLabel": "Price ({unit})",
+  "@itemsPriceLabel": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "itemsStock": "Stock",
+  "itemsStockHelper": "Empty = unlimited",
+  "itemsStockInvalid": "Invalid stock",
+  "quantityDialogLess": "Less",
+  "quantityDialogMore": "More",
+  "itemSourceAll": "All",
+  "itemSourceHomebrew": "Campaign",
+  "transactionTypePurchase": "Purchase",
+  "transactionTypeSale": "Sale",
+  "transactionTypeStashAdd": "Loot added",
+  "transactionTypeStashRemove": "Loot removed",
+  "transactionTypeStashTake": "Taken from the loot",
+  "transactionTypeStashReturn": "Returned to the loot",
+  "transactionTypeStashMoneyAdd": "Party {currency}",
+  "@transactionTypeStashMoneyAdd": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      },
+      "Currency": {
+        "type": "String"
+      }
+    }
+  },
+  "transactionTypeStashMoneySplit": "{Currency} split",
+  "@transactionTypeStashMoneySplit": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      },
+      "Currency": {
+        "type": "String"
+      }
+    }
+  },
+  "transactionsTitle": "Transactions",
+  "transactionsEmpty": "No transactions yet",
+  "transactionBy": "by {name}",
+  "@transactionBy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "shopsNew": "New shop",
+  "shopsCreated": "Shop created.",
+  "shopsOpenNotice": "{name} is open.",
+  "@shopsOpenNotice": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "shopsClosedNotice": "{name} is closed.",
+  "@shopsClosedNotice": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "shopsEmptyDm": "There are no shops in this campaign yet",
+  "shopsEmptyPlayer": "There are no open shops",
+  "shopsBuyback": "Buyback {percent} %",
+  "@shopsBuyback": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "shopsOpen": "Open",
+  "shopsClosed": "Closed",
+  "addItemTitle": "Add item",
+  "addItemTabQuick": "Quick",
+  "addItemTabAdvanced": "Advanced",
+  "addItemDone": "Item added to the inventory.",
+  "addItemChoose": "Choose an item",
+  "addItemAddNamed": "Add {name}",
+  "@addItemAddNamed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "addItemSubmit": "Add",
+  "effectiveItemOverrideTooltip": "Changed from the template",
+  "effectiveItemCharges": "Charges",
+  "effectiveItemNotes": "Notes",
+  "effectiveItemCustomNote": "Custom item, without a template.",
+  "effectiveItemOverriddenNote": "Fields marked with the icon have been changed from the template.",
+  "effectiveItemEffects": "Effects",
+  "effectiveItemDescription": "Description",
+  "homebrewDeleteTitle": "Delete item",
+  "homebrewDeleteMessage": "Are you sure you want to delete \"{name}\"? This cannot be undone.",
+  "@homebrewDeleteMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "homebrewDeleted": "Item deleted.",
+  "homebrewInUse": "It is in use: an item of a character or a shop uses it.",
+  "homebrewNew": "New item",
+  "homebrewPacks": "Content packs",
+  "homebrewCreated": "Item created.",
+  "homebrewMissing": "The item no longer exists or is not from this campaign.",
+  "homebrewEditTitle": "Edit item",
+  "composerFromScratch": "From scratch",
+  "composerFillHint": "Fill in every field or choose a template.",
+  "composerOverridesHint": "The fields you change are saved as modifications.",
+  "composerClearTemplate": "Remove template",
+  "composerTemplate": "Template",
+  "composerQuantityInvalid": "Enter a valid quantity",
+  "composerFooter": "The data above starts from the chosen template; if you choose none, a custom item is created.",
+  "itemSearchHint": "Search item",
+  "itemSearchNoResults": "No items match.",
+  "itemFilterCategory": "Category",
+  "itemFilterType": "Type",
+  "itemFilterSort": "Sort",
+  "itemFilterName": "Name",
+  "itemFilterPrice": "Price",
+  "itemFilterCount": "{count, plural, =1{1 item} other{{count} items}}",
+  "@itemFilterCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "itemFilterClear": "Clear filters",
+  "itemPickerTitle": "Choose template",
+  "inventoryAdd": "Add item",
+  "inventoryMoneyEdit": "Edit money",
+  "inventoryMoneyUpdated": "Money updated.",
+  "inventoryWeight": "Weight {weight} / {capacity}",
+  "@inventoryWeight": {
+    "placeholders": {
+      "weight": {
+        "type": "String"
+      },
+      "capacity": {
+        "type": "String"
+      }
+    }
+  },
+  "inventoryWeightOnly": "Weight {weight}",
+  "@inventoryWeightOnly": {
+    "placeholders": {
+      "weight": {
+        "type": "String"
+      }
+    }
+  },
+  "inventoryEmptyTitle": "The backpack is empty",
+  "inventoryEmptyMessage": "What you buy in the campaign shops or the {gm} gives you appears here. You can also add an item yourself.",
+  "@inventoryEmptyMessage": {
+    "placeholders": {
+      "gm": {
+        "type": "String"
+      }
+    }
+  },
+  "inventoryGroupEquipped": "Equipped",
+  "inventoryGroupBackpack": "Backpack",
+  "inventoryGroupConsumables": "Consumables",
+  "inventoryUnequipped": "Item unequipped.",
+  "inventoryEquippedDone": "Item equipped.",
+  "inventoryCannotEquip": "This item cannot be equipped.",
+  "inventoryUsed": "You used {name}.",
+  "@inventoryUsed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "inventoryCannotUse": "This item cannot be used.",
+  "inventoryNotesSaved": "Notes saved.",
+  "inventoryGiveBackTitle": "Return to the party",
+  "inventoryGiveBackMessage": "Return \"{name}\" to the party loot?",
+  "@inventoryGiveBackMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "inventoryGiveBackConfirm": "Return",
+  "inventoryGivenBack": "Returned to the party loot.",
+  "inventoryRemoved": "Item removed from the inventory.",
+  "inventoryChipEquipped": "Equipped",
+  "inventoryChipCharges": "Charges {current}/{max}",
+  "@inventoryChipCharges": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "inventoryBadgeOverridden": "With changes from the template",
+  "inventoryBadgeCustom": "Custom item",
+  "inventoryMenuUnequip": "Unequip",
+  "inventoryMenuEquip": "Equip",
+  "inventoryMenuUse": "Use",
+  "inventoryMenuNotes": "Notes",
+  "inventoryMenuDetail": "View details",
+  "inventoryMenuSell": "Sell",
+  "inventoryMoneyCurrent": "Current money: {amount}",
+  "@inventoryMoneyCurrent": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "inventoryMoneyAmountInvalid": "Enter an amount in {unit}",
+  "@inventoryMoneyAmountInvalid": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "inventoryMoneyAmountLabel": "Amount ({unit})",
+  "@inventoryMoneyAmountLabel": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "inventoryMoneyAmountHelper": "Negative to subtract",
+  "inventoryMoneyReason": "Reason",
+  "inventoryMoneyReasonRequired": "Enter the reason",
+  "inventoryNotesTitle": "Item notes",
+  "inventoryRemoveTitle": "Remove item",
+  "inventoryRemoveMessage": "Remove \"{name}\" from the inventory?",
+  "@inventoryRemoveMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "sellCannotSell": "This item cannot be sold.",
+  "sellDone": "Sale completed.",
+  "sellDoneWithTotal": "Sale completed: you receive {price}.",
+  "@sellDoneWithTotal": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "sellNoShops": "There are no open shops in this campaign.",
+  "sellTitle": "Sell {name}",
+  "@sellTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "sellConfirm": "Sell",
+  "sellShop": "Shop",
+  "sellNoPayout": "The amount cannot be calculated: the shop will set it.",
+  "sellPayout": "You will receive {payout} ({percent} % of {total})",
+  "@sellPayout": {
+    "placeholders": {
+      "payout": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "int"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "shopFormNameRequired": "Enter a name",
+  "shopFormName": "Name",
+  "shopFormDescription": "Description (optional)",
+  "shopFormBuyback": "Buyback (%)",
+  "shopFormBuybackHelper": "Percentage it pays when buying items from players",
+  "shopFormBuybackRange": "Between 0 and 100",
+  "shopItemEditTitle": "Edit {name}",
+  "@shopItemEditTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "buyTitle": "Buy {name}",
+  "@buyTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "buyBy": "{name} is buying",
+  "@buyBy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "buyTotal": "Total: {price}",
+  "@buyTotal": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "buyMoney": "Available money: {amount}",
+  "@buyMoney": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "buyLeftAfter": "Left after: {amount}",
+  "@buyLeftAfter": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "buyInsufficient": "You do not have enough money.",
+  "buyConfirm": "Buy",
+  "shopMissing": "The shop is not available.",
+  "shopClosedNotice": "The shop is closed",
+  "shopNoCharacters": "You have no characters in this campaign to buy with.",
+  "buyErrorFunds": "You do not have enough money or there is not enough stock.",
+  "buyErrorNotYours": "That character is not yours.",
+  "buyDone": "Purchase completed: {item} ×{quantity} for {price}.",
+  "@buyDone": {
+    "placeholders": {
+      "item": {
+        "type": "String"
+      },
+      "quantity": {
+        "type": "int"
+      },
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "shopOpened": "Shop opened.",
+  "shopClosedDone": "Shop closed.",
+  "shopEditTitle": "Edit shop",
+  "shopUpdated": "Shop updated.",
+  "shopDeleteTitle": "Delete shop",
+  "shopDeleteMessage": "Are you sure you want to delete \"{name}\"? This cannot be undone.",
+  "@shopDeleteMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "shopDeleteConfirm": "Delete",
+  "shopDeleted": "Shop deleted.",
+  "shopItemRemoveTitle": "Remove item",
+  "shopItemRemoveMessage": "Remove \"{name}\" from the shop?",
+  "@shopItemRemoveMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "shopItemRemoved": "Item removed from the shop.",
+  "shopDefaultTitle": "Shop",
+  "shopAddFromCatalog": "Add from catalog",
+  "shopAddItem": "Add item",
+  "shopOpenSwitch": "Shop open",
+  "shopEmptyTitle": "This shop has no items",
+  "shopEmptyDm": "Add items from the catalog or create one with \"Add item\".",
+  "shopEmptyPlayer": "When the {gm} puts items up for sale, you will see them here.",
+  "@shopEmptyPlayer": {
+    "placeholders": {
+      "gm": {
+        "type": "String"
+      }
+    }
+  },
+  "shopMoneyYouHave": "You have",
+  "shopBuyerWith": "You buy with",
+  "shopItemMissing": "You are missing",
+  "shopSoldOut": "Sold out",
+  "shopStockCount": "Stock {count}",
+  "@shopStockCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "shopStockUnlimited": "Stock ∞",
+  "shopYourCharacter": "Your character",
+  "shopBuyWhy": "{who} has {have} and this costs {price}: short by {short}.",
+  "@shopBuyWhy": {
+    "placeholders": {
+      "who": {
+        "type": "String"
+      },
+      "have": {
+        "type": "String"
+      },
+      "price": {
+        "type": "String"
+      },
+      "short": {
+        "type": "String"
+      }
+    }
+  },
+  "shopAddTitle": "Add to shop",
+  "shopItemAdded": "Item added to the shop.",
+  "shopCatalogFilterAll": "All",
+  "shopCatalogPresetSelected": "{preset}: {count} items selected.",
+  "@shopCatalogPresetSelected": {
+    "placeholders": {
+      "preset": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "shopCatalogAddedMany": "{count} items added to the shop.",
+  "@shopCatalogAddedMany": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "shopCatalogPresets": "Preset shops",
+  "shopCatalogClearSelection": "Clear selection",
+  "shopCatalogSubmitNone": "Choose items",
+  "shopCatalogSubmitOne": "Add 1 item",
+  "shopCatalogSubmitMany": "Add {count} items",
+  "@shopCatalogSubmitMany": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "shopCatalogNoPrice": "No list price (0 {unit})",
+  "@shopCatalogNoPrice": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "projectorWindowTitle": "{app} · Table",
+  "@projectorWindowTitle": {
+    "placeholders": {
+      "app": {
+        "type": "String"
+      }
+    }
+  },
+  "projectorHint": "Move this window to the TV and press F11 to view it in full screen.",
+  "optionalRuleParameter": "{parameter}",
+  "@optionalRuleParameter": {
+    "placeholders": {
+      "parameter": {
+        "type": "String"
+      }
+    }
+  },
+  "optionalRuleDecrease": "Decrease",
+  "optionalRuleIncrease": "Increase",
+  "rechargeShortRest": "Short rest",
+  "rechargeLongRest": "Long rest",
+  "rechargeDawn": "Dawn",
+  "rechargeDay": "Each day",
+  "rechargeScene": "Each scene",
+  "rechargeSession": "Each session",
+  "rechargeTurnStart": "Start of turn",
+  "rechargeRoundStart": "Start of round",
+  "rechargeInitiative": "On rolling initiative",
+  "rechargeNever": "Manual",
+  "rechargeCustom": "Special",
+  "sessionsStart": "Start session",
+  "sessionsStarted": "Session started.",
+  "originalTextShow": "Show original",
+  "originalTextHide": "Hide original",
+  "alertsSecretBody": "Secret message from the DM",
+  "alertsOpenAction": "Open",
+  "alertsChannelAlerts": "Session alerts",
+  "alertsChannelStill": "Session alerts without vibration",
+  "alertsChannelQuiet": "Quiet session alerts",
+  "backgroundConnectionChannel": "Session connection",
+  "backgroundConnectionText": "Connected to {campaign}",
+  "@backgroundConnectionText": {
+    "placeholders": {
+      "campaign": {
+        "type": "String"
+      }
+    }
+  },
+  "backgroundConnectionDisconnect": "Disconnect",
+  "todoTitle": "To do",
+  "todoFold": "Fold",
+  "todoUnfold": "Show {count}",
+  "@todoUnfold": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "todoOpen": "Open",
+  "todoStep": "step {step} of {steps}",
+  "@todoStep": {
+    "placeholders": {
+      "step": {
+        "type": "int"
+      },
+      "steps": {
+        "type": "int"
+      }
+    }
+  },
+  "todoMessage": "Secret message",
+  "todoMessageUnread": "unread",
+  "listFilterAll": "All",
+  "listFilterChip": "{label} {count}",
+  "@listFilterChip": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "listSearchHint": "Search {count, plural, =1{1 entry} other{{count} entries}}",
+  "@listSearchHint": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "inventorySearchHint": "Search {count, plural, =1{1 item} other{{count} items}}",
+  "@inventorySearchHint": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "inventoryNoMatch": "No item matches the search.",
+  "sessionInboxUnread": "Unread",
+  "sessionInboxUnreadHeader": "Unread · {count}",
+  "@sessionInboxUnreadHeader": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sessionInboxReadHeader": "Read",
+  "sessionInboxSearch": "Search the messages",
+  "sessionInboxNoMatch": "No message matches the search.",
+  "sessionStashSearch": "Search the party loot",
+  "sessionStashNoMatch": "Nothing in the loot matches the search.",
+  "sessionsJournalJump": "Go to session",
+  "sessionsJournalJumpNumber": "Session number",
+  "sessionsJournalJumpCancel": "Cancel",
+  "sessionsJournalJumpGo": "Go",
+  "sessionsJournalJumpMissing": "Session {number} is not in the journal.",
+  "@sessionsJournalJumpMissing": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "shopFilterAffordable": "Affordable",
+  "@campaignShellRemoved": {
+    "placeholders": {
+      "campaign": {
+        "type": "String"
+      }
+    }
+  },
+  "campaignShellSessionStarted": "The session has started",
+  "campaignShellShopOpened": "{shop} is open",
+  "@campaignShellShopOpened": {
+    "placeholders": {
+      "shop": {
+        "type": "String"
+      }
+    }
+  },
+  "campaignShellRestApproved": "The {gm} approved the rest for {character}",
+  "@campaignShellRestApproved": {
+    "placeholders": {
+      "character": {
+        "type": "String"
+      },
+      "gm": {
+        "type": "String"
+      }
+    }
+  },
+  "campaignShellRestRejected": "The {gm} rejected the rest for {character}",
+  "@campaignShellRestRejected": {
+    "placeholders": {
+      "character": {
+        "type": "String"
+      },
+      "gm": {
+        "type": "String"
+      }
+    }
+  },
+  "campaignShellNewRequest": "{character} is waiting for your approval",
+  "@campaignShellNewRequest": {
+    "placeholders": {
+      "character": {
+        "type": "String"
+      }
+    }
+  },
+  "alertSettingsTitle": "Alerts and sounds",
+  "alertSettingsSubtitle": "What the table tells you and how it sounds",
+  "alertSettingsSectionNotifications": "Notifications",
+  "alertSettingsPermissionOn": "System notifications are allowed",
+  "alertSettingsPermissionOff": "System notifications are off",
+  "alertSettingsTurnOn": "Turn on",
+  "alertSettingsEnabled": "Table alerts",
+  "alertSettingsSectionSound": "Sound",
+  "alertSettingsSound": "Sounds",
+  "alertSettingsVolume": "App volume",
+  "alertSettingsVibration": "Vibration",
+  "alertSettingsSectionAlerts": "Alerts",
+  "alertSettingsAlertSounds": "Alert sounds",
+  "alertSettingsSectionDm": "At the table, as DM",
+  "alertSettingsSectionGame": "Game",
+  "alertSettingsGameSounds": "Game sounds",
+  "alertSettingsGameVolume": "Game volume",
+  "alertSettingsSectionPack": "Pack sounds",
+  "alertSettingsPackSounds": "Sounds from the campaign's packs",
+  "alertKindLevelGranted": "Level granted",
+  "alertKindSecretMessage": "Secret message",
+  "alertKindRequestApproved": "Request approved",
+  "alertKindRequestRejected": "Request rejected",
+  "alertKindRest": "Party rest",
+  "alertKindNewDay": "New day",
+  "alertKindShopOpened": "Shop opened",
+  "alertKindYourTurn": "Your turn",
+  "alertKindSessionStarted": "Session started",
+  "alertKindRemoved": "Removed from a campaign",
+  "alertKindDmRequest": "Player request",
+  "alertCueSpend": "Spend a resource or slot",
+  "alertCueRecover": "Resources recovered",
+  "alertCueDamage": "Damage",
+  "alertCueHeal": "Healing",
+  "alertCueDown": "Character down",
+  "alertCueConcentration": "Concentration broken",
+  "alertCueDice": "Virtual dice",
+  "alertCueActivation": "Activation",
+  "alertPermissionTitle": "Table alerts",
+  "alertPermissionBody": "We let you know when the DM levels you up, writes to you or approves what you asked for.",
+  "alertPermissionTurnOn": "Turn on alerts",
+  "alertPermissionNotNow": "Not now"
+}

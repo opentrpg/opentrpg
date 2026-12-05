@@ -1,0 +1,46 @@
+# Secrets and local data
+deploy/.env
+deploy/backups/
+deploy/data/
+
+# Private content packs (copyrighted material; see docs/content-packs.md)
+content-packs/
+
+# .NET
+server/**/bin/
+server/**/obj/
+server/**/*.user
+server/.vs/
+server/TestResults/
+server/tests/**/Fixtures/*.actual.json
+
+# Flutter / Dart (the root is the pub workspace: ADR 0014)
+/.dart_tool/
+app/.dart_tool/
+app/.packages
+/build/
+app/build/
+app/.flutter-plugins
+app/.flutter-plugins-dependencies
+app/android/.gradle/
+app/android/local.properties
+app/android/key.properties
+app/android/**/*.jks
+app/android/**/*.keystore
+app/ios/
+app/macos/
+app/windows/
+app/linux/
+app/web/
+desktop/.dart_tool/
+desktop/build/
+desktop/.flutter-plugins-dependencies
+desktop/packaging/.flatpak-builder/
+
+# IDE / OS
+.idea/
+.vscode/
+*.swp
+.DS_Store
+app/packages/*/build/
+server/src/Core/OpenTrpg.Core.Api/data/

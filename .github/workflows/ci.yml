@@ -1,0 +1,172 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [master]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  VALIDATE: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  rules:
+    name: Code rules
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the code rules
+        run: bash scripts/check-rules.sh
+      - name: Check the host versions
+        run: bash scripts/version.sh check
+
+  server:
+    name: Server (.NET)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: server
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+      - name: Restore
+        run: dotnet restore
+      - name: Build
+        run: dotnet build --no-restore --configuration Release
+      - name: Test
+        if: env.VALIDATE == 'true'
+        run: dotnet test --no-build --configuration Release --logger "trx;LogFileName=results.trx"
+
+  schema:
+    name: Database schema (PostgreSQL)
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: change-me
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      PGHOST: localhost
+      PGUSER: postgres
+      PGPASSWORD: change-me
+      PGDATABASE: postgres
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+      - name: Create an empty database
+        run: psql -c 'CREATE DATABASE schema_check'
+      - name: Compare the migrated schema with the snapshot
+        env:
+          PGDATABASE: schema_check
+        run: bash scripts/check-schema.sh
+      - name: Test the schema bootstrap
+        env:
+          OPENTRPG_TEST_POSTGRES: Host=localhost;Username=postgres;Password=change-me;Database=postgres
+        run: dotnet test server/tests/OpenTrpg.Core.Api.Tests --filter "Category=Postgres"
+
+  app:
+    name: App (Flutter)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - name: Get packages
+        run: flutter pub get
+      - name: Analyze
+        if: env.VALIDATE == 'true'
+        run: flutter analyze --no-fatal-infos
+      - name: Test
+        if: env.VALIDATE == 'true'
+        run: flutter test
+      - name: Build the debug APK
+        run: flutter build apk --debug --build-name="$(../scripts/version.sh name)" --build-number="$(../scripts/version.sh code)"
+      - name: Upload the debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: opentrpg-apk-debug
+          path: app/build/app/outputs/flutter-apk/app-debug.apk
+          if-no-files-found: error
+          retention-days: 14
+
+  desktop:
+    name: Desktop (Flutter, Linux)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: desktop
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install the Linux build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang cmake ninja-build pkg-config libgtk-3-dev liblzma-dev libsecret-1-dev libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - name: Get packages
+        run: flutter pub get
+      - name: Analyze
+        if: env.VALIDATE == 'true'
+        run: flutter analyze --no-fatal-infos
+      - name: Test
+        if: env.VALIDATE == 'true'
+        run: flutter test
+      - name: Build the Linux bundle
+        run: flutter build linux --release --build-name="$(../scripts/version.sh name)" --build-number="$(../scripts/version.sh code)"
+      - name: Install the Flatpak tooling and runtime
+        run: |
+          sudo apt-get install -y flatpak flatpak-builder
+          flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+          flatpak install --user -y --noninteractive flathub org.freedesktop.Platform//25.08 org.freedesktop.Sdk//25.08
+      - name: Build the Flatpak bundle
+        run: |
+          version="$(../scripts/version.sh name)"
+          packaging/build-flatpak.sh "$version" "$PWD/opentrpg-desktop-$version-x86_64.flatpak"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: desktop-flatpak
+          path: desktop/*.flatpak
+          if-no-files-found: error
+
+  image:
+    name: API Docker image
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read the version
+        id: version
+        run: echo "name=$(scripts/version.sh name)" >> "$GITHUB_OUTPUT"
+      - uses: docker/setup-buildx-action@v3
+      - name: Build the image
+        uses: docker/build-push-action@v6
+        with:
+          context: server
+          push: false
+          build-args: |
+            VERSION=${{ steps.version.outputs.name }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
