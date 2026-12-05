@@ -10,6 +10,7 @@ import 'package:opentrpg_core/core/ui/stat_value.dart';
 import '../../catalog/domain/catalog_format.dart';
 import '../../l10n/dnd5e_l10n.dart';
 import '../../ui/rule_icons.dart';
+import '../domain/ability_skills.dart';
 import '../domain/character_format.dart';
 import '../models.dart';
 import 'override_mark.dart';
@@ -29,10 +30,24 @@ class AbilityBlock extends StatelessWidget {
     final ability = sheet.ability(abilityKey);
     final name = abilityLabel(l, abilityKey);
     final save = sheet.savingThrows[abilityKey];
-    final skills = [
-      for (final skill in sheet.skills)
-        if (abilityKeyOf(skill.ability) == abilityKey) skill,
-    ]..sort((a, b) => skillLabel(l, a.index, a.name).compareTo(skillLabel(l, b.index, b.name)));
+    final skills = abilitySkills(sheet, abilityKey, ability.modifier)
+      ..sort(
+        (a, b) => skillLabel(
+          l,
+          a.skill.index,
+          a.skill.name,
+        ).compareTo(skillLabel(l, b.skill.index, b.skill.name)),
+      );
+    final checkBreakdown = ValueBreakdown(
+      total: ability.modifier,
+      parts: [
+        BreakdownPart(
+          source: 'ability',
+          label: l.abilitiesScorePart(name, ability.score),
+          value: ability.modifier,
+        ),
+      ],
+    );
     final rows = <Widget>[
       RollRow(
         id: 'check-$abilityKey',
@@ -41,16 +56,7 @@ class AbilityBlock extends StatelessWidget {
         rollLabel: l.sheetAbilityCheck(name),
         value: ability.modifier,
         proficiency: RollProficiency.none,
-        breakdown: ValueBreakdown(
-          total: ability.modifier,
-          parts: [
-            BreakdownPart(
-              source: 'ability',
-              label: l.abilitiesScorePart(name, ability.score),
-              value: ability.modifier,
-            ),
-          ],
-        ),
+        breakdown: checkBreakdown,
       ),
       RollRow(
         id: 'save-$abilityKey',
@@ -64,7 +70,7 @@ class AbilityBlock extends StatelessWidget {
         breakdown: sheet.breakdown('save.$abilityKey'),
         statKey: 'save.$abilityKey',
       ),
-      for (final skill in skills)
+      for (final (:skill, :listed) in skills)
         RollRow(
           id: 'skill-${skill.index}',
           character: character,
@@ -76,8 +82,8 @@ class AbilityBlock extends StatelessWidget {
               : skill.proficient
               ? RollProficiency.proficient
               : RollProficiency.none,
-          breakdown: sheet.breakdown('skill.${skill.index}'),
-          statKey: 'skill.${skill.index}',
+          breakdown: listed ? sheet.breakdown('skill.${skill.index}') : checkBreakdown,
+          statKey: listed ? 'skill.${skill.index}' : null,
         ),
     ];
     return StyledCard(
