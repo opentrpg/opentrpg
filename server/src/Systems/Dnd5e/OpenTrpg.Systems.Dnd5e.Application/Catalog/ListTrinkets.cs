@@ -1,5 +1,6 @@
 using OpenTrpg.Core.Application.Abstractions.Persistence;
 using OpenTrpg.Core.Application;
+using OpenTrpg.Core.Application.ContentPacks;
 using OpenTrpg.Systems.Dnd5e.Application;
 using OpenTrpg.Systems.Dnd5e.Application.Abstractions.Persistence;
 
@@ -7,7 +8,7 @@ namespace OpenTrpg.Systems.Dnd5e.Application.Catalog;
 
 public sealed record TrinketDto(int Roll, Guid TemplateId, string Index, string Name, string Description);
 
-public sealed class ListTrinketsHandler(ICatalogRepository catalog)
+public sealed class ListTrinketsHandler(ICatalogRepository catalog, IContentTextSource texts)
 {
     public async Task<IReadOnlyList<TrinketDto>> HandleAsync(CancellationToken cancellationToken = default)
     {
@@ -21,12 +22,14 @@ public sealed class ListTrinketsHandler(ICatalogRepository catalog)
             .GroupBy(i => i.Index!, StringComparer.Ordinal)
             .ToDictionary(g => g.Key, g => g.First(), StringComparer.Ordinal);
 
+        var resolved = await texts.GetAsync(cancellationToken);
         return entries
             .Where(e => items.ContainsKey(e.ItemIndex))
             .Select(e =>
             {
                 var item = items[e.ItemIndex];
-                return new TrinketDto(e.Roll, item.Id, e.ItemIndex, item.Name, string.Join("\n\n", item.Description));
+                var t = resolved.For(item.Source, item.LocalizedJson);
+                return new TrinketDto(e.Roll, item.Id, e.ItemIndex, t.Text("name", item.Name), string.Join("\n\n", t.Paragraphs("description", item.Description)));
             })
             .ToList();
     }

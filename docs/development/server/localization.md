@@ -152,3 +152,5 @@
   in the request language.
 - Shop items and party stash items (`ShopItemDto.effective`, `PartyStashItemDto.item`) name pack items in
   the request language the same way. Transactions keep the item name stored when they were recorded.
+- The catalog trinket table (`ListTrinketsHandler`) gives each item's name and description in the request
+  language from its `localized`.
