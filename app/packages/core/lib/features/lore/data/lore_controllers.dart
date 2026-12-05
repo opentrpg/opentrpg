@@ -51,6 +51,7 @@ class LoreController extends AsyncNotifier<List<LoreSummary>> {
 
   Future<void> delete(String id) async {
     await _repository.delete(id);
+    ref.invalidate(loreEntryControllerProvider);
     await reload();
   }
 }
