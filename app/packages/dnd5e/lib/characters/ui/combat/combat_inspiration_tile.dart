@@ -49,22 +49,21 @@ class CombatInspirationTile extends ConsumerWidget {
         valueColor: points > 0 ? context.tokens.oldGoldText : null,
         footer: !spend && !isDm
             ? null
-            : Wrap(
-                alignment: WrapAlignment.center,
-                crossAxisAlignment: WrapCrossAlignment.center,
+            : Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                mainAxisSize: MainAxisSize.min,
                 children: [
                   if (isDm)
-                    IconButton(
+                    _footerButton(
                       key: const Key('inspiration-minus'),
                       tooltip: l.combatStatusInspirationRemove,
-                      visualDensity: VisualDensity.compact,
                       onPressed: points > 0 ? () => change(points - 1) : null,
-                      icon: const Icon(Icons.remove),
+                      icon: Icons.remove,
                     ),
                   if (spend)
-                    TextButton(
+                    _footerButton(
                       key: const Key('inspiration-spend'),
-                      style: TextButton.styleFrom(visualDensity: VisualDensity.compact),
+                      tooltip: l.combatStatusInspirationSpend,
                       onPressed: () {
                         change(points - 1);
                         showAppMessage(
@@ -73,15 +72,14 @@ class CombatInspirationTile extends ConsumerWidget {
                           key: const Key('inspiration-spent'),
                         );
                       },
-                      child: Text(l.combatStatusInspirationSpend, textAlign: TextAlign.center),
+                      icon: Icons.star_half,
                     ),
                   if (isDm)
-                    IconButton(
+                    _footerButton(
                       key: const Key('inspiration-plus'),
                       tooltip: l.combatStatusInspirationGive,
-                      visualDensity: VisualDensity.compact,
                       onPressed: points < c.inspirationMax ? () => change(points + 1) : null,
-                      icon: const Icon(Icons.add),
+                      icon: Icons.add,
                     ),
                 ],
               ),
@@ -89,3 +87,18 @@ class CombatInspirationTile extends ConsumerWidget {
     );
   }
 }
+
+IconButton _footerButton({
+  required Key key,
+  required String tooltip,
+  required VoidCallback? onPressed,
+  required IconData icon,
+}) => IconButton(
+  key: key,
+  tooltip: tooltip,
+  onPressed: onPressed,
+  padding: EdgeInsets.zero,
+  style: const ButtonStyle(tapTargetSize: MaterialTapTargetSize.shrinkWrap),
+  constraints: const BoxConstraints.tightFor(width: 36, height: 44),
+  icon: Icon(icon, size: 20),
+);

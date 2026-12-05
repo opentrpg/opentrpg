@@ -31,7 +31,8 @@
   spellcasting), the class save DCs, passive Perception, proficiency, inspiration and attacks per
   action (above 1); hit points stay in the header. A tile with a breakdown opens it on tap.
 - Inspiration shows its points or "—" in `old-gold` when there are some; the player spends from the
-  tile and the DM gives or removes with − / + (`CombatInspirationTile`).
+  tile and the DM gives or removes with − / + (`CombatInspirationTile`). The footer is one row of
+  compact icon buttons with tooltips (−, spend, +) so it fits a phone tile.
 - `CombatDefensesGroup`: one chip per resistance, immunity, condition immunity and lost saving throw
   or skill proficiency, its source after a middle dot; hidden when there are none.
 
