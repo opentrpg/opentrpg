@@ -110,6 +110,12 @@ final class LoreUpdated extends CampaignEvent {
   static const type = 'lore.updated';
 }
 
+final class CampaignDeleted extends CampaignEvent {
+  const CampaignDeleted({required super.campaignId, super.characterId, super.entityId, super.at});
+
+  static const type = 'campaign.deleted';
+}
+
 final class SyncGap extends CampaignEvent {
   const SyncGap({required super.campaignId, super.characterId, super.entityId, super.at});
 

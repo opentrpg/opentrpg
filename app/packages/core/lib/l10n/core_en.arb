@@ -2784,6 +2784,14 @@
   "campaignSettingsLeaveHint": "You will lose access to the campaign.",
   "campaignSettingsDeleteHint": "This cannot be undone.",
   "campaignShellRemoved": "You are no longer part of {campaign}",
+  "campaignShellDeleted": "{campaign} was deleted",
+  "@campaignShellDeleted": {
+    "placeholders": {
+      "campaign": {
+        "type": "String"
+      }
+    }
+  },
   "campaignShellView": "View",
   "campaignShellDmMessage": "Message from the {gm}",
   "@campaignShellDmMessage": {

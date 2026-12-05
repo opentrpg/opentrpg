@@ -76,8 +76,9 @@ class CampaignRefresher {
       case RestRequestUpdated(:final characterId):
         ref.invalidate(restRequestsControllerProvider(campaignId));
         _refreshCharacters(characterId);
-      case MembershipRemoved():
+      case MembershipRemoved() || CampaignDeleted():
         ref.invalidate(campaignsControllerProvider);
+        ref.invalidate(mySessionsControllerProvider);
       case CampaignUpdated():
         unawaited(_reloadDetail());
         ref.invalidate(stashControllerProvider(campaignId));

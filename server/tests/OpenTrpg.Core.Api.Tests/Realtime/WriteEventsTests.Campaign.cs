@@ -21,4 +21,16 @@ public sealed partial class WriteEventsTests
         Assert.Equal(HttpStatusCode.Forbidden, (await s.Player.Client.PatchAsJsonAsync(s.Url, new { name = "Nada" })).StatusCode);
         Assert.Empty(Take(s.CampaignId, CampaignEventTypes.CampaignUpdated));
     }
+
+    [Fact]
+    public async Task Deleting_the_campaign_tells_every_member_and_nobody_else()
+    {
+        var s = await factory.CreateCampaignScenarioAsync();
+        factory.Notifier.Clear(s.CampaignId);
+
+        Assert.Equal(HttpStatusCode.NoContent, (await s.Owner.Client.DeleteAsync(s.Url)).StatusCode);
+
+        var events = Take(s.CampaignId, CampaignEventTypes.CampaignDeleted);
+        Assert.Equal(new[] { s.Owner.Id, s.Dm.Id, s.Player.Id }.Order(), events.Select(e => e.UserId!.Value).Order());
+    }
 }

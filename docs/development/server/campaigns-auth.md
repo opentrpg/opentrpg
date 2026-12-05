@@ -8,7 +8,9 @@
   characters cannot become DM, and a member who owns characters cannot receive the ownership (409).
 - Invitations: at least DM invites players, only the owner invites DMs; the invitee becomes a member on accept.
 - Removing or leaving a campaign stops the user's open connections from receiving its events and tells the app.
-- Deleting a campaign cascades its file rows; the bytes on disk are removed afterwards.
+- Deleting a campaign cascades its file rows; the bytes on disk are removed afterwards. Every member
+  is taken out of the campaign's hub stream and receives `campaign.deleted` (to their user, as a
+  removal does).
 - Change requests: DMs see all of a campaign's requests, players only their own. Approval applies the payload
   in the same transaction with the same logic as a direct edit; removing an equipped item makes the system
   recalculate the sheet. `Other` requests carry nothing to apply (409). `Before` holds the previous values

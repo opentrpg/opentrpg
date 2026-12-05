@@ -4065,6 +4065,11 @@ class CoreLocalizationsEn extends CoreLocalizations {
   }
 
   @override
+  String campaignShellDeleted(String campaign) {
+    return '$campaign was deleted';
+  }
+
+  @override
   String get campaignShellView => 'View';
 
   @override

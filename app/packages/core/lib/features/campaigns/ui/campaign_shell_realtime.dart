@@ -62,12 +62,14 @@ mixin CampaignShellRealtime
   }) =>
       raiseShellAlert(ref, campaignId, kind, key, body, secret: secret, once: once, screen: screen);
 
-  void _onMembershipRemoved() {
+  void _onMembershipRemoved({bool deleted = false}) {
     ref.invalidate(campaignsControllerProvider);
     final name =
         ref.read(campaignDetailControllerProvider(campaignId)).value?.name ??
         context.l10n.campaignShellDefaultName;
-    final text = context.l10n.campaignShellRemoved(name);
+    final text = deleted
+        ? context.l10n.campaignShellDeleted(name)
+        : context.l10n.campaignShellRemoved(name);
     _alert(AlertKind.removed, 'removed:$campaignId', text, once: true);
     final messenger = ScaffoldMessenger.maybeOf(context);
     final router = GoRouter.of(context);
@@ -119,8 +121,8 @@ mixin CampaignShellRealtime
   void _onRealtimeEvent(CampaignEvent received) {
     if (!mounted || !received.isFor(campaignId)) return;
     final event = received;
-    if (event is MembershipRemoved) {
-      _onMembershipRemoved();
+    if (event is MembershipRemoved || event is CampaignDeleted) {
+      _onMembershipRemoved(deleted: event is CampaignDeleted);
       return;
     }
     if (event is ChangeRequestResolved) {

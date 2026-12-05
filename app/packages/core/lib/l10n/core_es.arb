@@ -1158,6 +1158,7 @@
   "campaignSettingsLeaveHint": "Perderás el acceso a la campaña.",
   "campaignSettingsDeleteHint": "No se puede deshacer.",
   "campaignShellRemoved": "Ya no eres parte de {campaign}",
+  "campaignShellDeleted": "Se eliminó {campaign}",
   "campaignShellView": "Ver",
   "campaignShellDmMessage": "Mensaje del {gm}",
   "campaignShellActivateAccepted": "El {gm} aceptó tu personaje {character}{suffix}",

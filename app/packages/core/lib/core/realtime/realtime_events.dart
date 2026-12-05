@@ -69,6 +69,7 @@ sealed class CampaignEvent {
     MapFogUpdated.type: MapFogUpdated.new,
     ActivityLogged.type: ActivityLogged.new,
     LoreUpdated.type: LoreUpdated.new,
+    CampaignDeleted.type: CampaignDeleted.new,
     SyncGap.type: SyncGap.new,
   };
 

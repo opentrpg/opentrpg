@@ -65,7 +65,8 @@ as `?access_token=`, accepted only on the hub paths.
   (`NotifyVisibleAsync`), and a change that hides it from players still reaches them so their
   screens drop it: `lore.updated` (see maps-lore-library.md), `map.updated`. The campaign's name,
   description, settings (time zone, reminders, players taking from the stash) and enabled packs
-  publish `campaign.updated` to the campaign.
+  publish `campaign.updated` to the campaign. Deleting the campaign sends `campaign.deleted` to every
+  member's user, after taking them out of its stream.
 - `message.read` (the first read of a secret message, `entityId` the message) goes to its sender and
   its reader only (the reader's other devices clear the unread badge);
   `levelUp.seen` to the campaign's DMs and Owner only (`NotifyDmsAsync`).

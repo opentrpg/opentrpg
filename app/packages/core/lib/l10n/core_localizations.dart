@@ -7041,6 +7041,12 @@ abstract class CoreLocalizations {
   /// **'You are no longer part of {campaign}'**
   String campaignShellRemoved(String campaign);
 
+  /// No description provided for @campaignShellDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'{campaign} was deleted'**
+  String campaignShellDeleted(String campaign);
+
   /// No description provided for @campaignShellView.
   ///
   /// In en, this message translates to:

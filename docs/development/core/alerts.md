@@ -37,6 +37,7 @@ do, the "To do" tray ([session](session.md)). Nothing opens a screen by itself.
 | Your turn | `encounter.updated` whose active combatant is an own character; key `round:combatant`, once | `turn` | background only, no in-app notice | none |
 | Session started | `session.updated` whose session has `startedAt` within 10 s of the event (players) | `activation` | always | none |
 | Removed | `membership.removed` | none | always | back home with "You are no longer part of <campaign>" |
+| Campaign deleted | `campaign.deleted` | none | always | back home with "<campaign> was deleted" |
 | Player request (DM) | `changeRequest.updated` / `restRequest.updated` whose request is pending and created within 10 s of the event | `request` | background only (desktop: unfocused or minimized) | approvals badge (existing) |
 
 "Player completed level" makes no sound or notification; the DM sees it, with "seen" and a read
