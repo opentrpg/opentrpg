@@ -79,13 +79,18 @@ class _HitPointsChangeCardState extends ConsumerState<HitPointsChangeCard> {
 
   Future<void> _undo() async {
     setState(() => _busy = true);
-    String? undone;
-    await runTableAction(context, () async => undone = await _controller.undo());
+    EncounterUndoResult? result;
+    await runTableAction(context, () async => result = await _controller.undo());
     if (!mounted) return;
     setState(() => _busy = false);
-    if (undone != null) {
-      ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Text(context.l5e.hpBlockUndone(undone!))));
+    final l = context.l5e;
+    final message = switch (result) {
+      EncounterUndone(:final description) => l.hpBlockUndone(description),
+      EncounterUndoChangedSince(:final name) => l.combatUndoChangedSince(name),
+      null => null,
+    };
+    if (message != null) {
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message)));
     }
   }
 

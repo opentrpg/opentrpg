@@ -4,9 +4,12 @@ import 'package:opentrpg_core/features/characters/data/characters_controller.dar
 
 import '../l10n/dnd5e_l10n.dart';
 import '../session/party_controller.dart';
+import 'encounter_history.dart';
 import 'encounter_models.dart';
 import 'encounter_repository.dart';
 import 'hp_change.dart';
+
+export 'encounter_history.dart';
 
 Duration? _noRetry(int retryCount, Object error) => null;
 
@@ -125,25 +128,34 @@ class EncounterController extends AsyncNotifier<Encounter> {
                   entityId: entity?.id,
                 ),
             ],
+            after: [for (final c in before) hitPointValuesOf(_current.byId(c.id), entity?.id)],
           ),
         );
     return description;
   }
 
-  Future<String?> undo() async {
+  Future<EncounterUndoResult?> undo() async {
     final history = ref.read(encounterHistoryProvider(campaignId).notifier);
     final last = history.peek();
     if (last == null) return null;
-    final present = [
-      for (final change in last.changes)
-        if (_current.byId(change.combatantId) != null) change,
-    ];
+    final present = <HitPointsChange>[];
+    for (final (i, change) in last.changes.indexed) {
+      final combatant = _current.byId(change.combatantId);
+      if (combatant == null) continue;
+      final expected = i < last.after.length ? last.after[i] : null;
+      if (expected != null && hitPointValuesOf(combatant, change.entityId) != expected) {
+        history.pop();
+        final entity = change.entityId == null ? null : combatant.entity;
+        return EncounterUndoChangedSince(entity?.name ?? combatant.displayName);
+      }
+      present.add(change);
+    }
     if (present.isNotEmpty) {
       await _write(() => _repository.hitPoints(campaignId, present));
       _refreshSheets([for (final change in present) ?_current.byId(change.combatantId)]);
     }
     history.pop();
-    return last.description;
+    return EncounterUndone(last.description);
   }
 
   void _refreshSheets(List<Combatant> touched) {
@@ -162,37 +174,3 @@ String describeHpEntry(Dnd5eLocalizations l, HpEntry entry, String who) => switc
   HpChangeKind.heal => l.hpBlockDescribeHeal(entry.amount, who),
   HpChangeKind.temporary => l.hpBlockDescribeTemporary(entry.amount, who),
 };
-
-class EncounterUndo {
-  const EncounterUndo({required this.description, required this.changes});
-
-  final String description;
-  final List<HitPointsChange> changes;
-}
-
-class EncounterHistory extends Notifier<List<EncounterUndo>> {
-  EncounterHistory(this.campaignId);
-
-  final String campaignId;
-
-  static const limit = 30;
-
-  @override
-  List<EncounterUndo> build() => const [];
-
-  void push(EncounterUndo undo) {
-    final next = [...state, undo];
-    state = next.length > limit ? next.sublist(next.length - limit) : next;
-  }
-
-  EncounterUndo? peek() => state.isEmpty ? null : state.last;
-
-  void pop() {
-    if (state.isNotEmpty) state = state.sublist(0, state.length - 1);
-  }
-
-  void clear() => state = const [];
-}
-
-final encounterHistoryProvider =
-    NotifierProvider.family<EncounterHistory, List<EncounterUndo>, String>(EncounterHistory.new);

@@ -34,8 +34,14 @@
   points first and stops at 0, healing stops at the maximum and never restores temporary hit
   points, temporary hit points do not stack.
 - `EncounterController.applyHp` changes several combatants in one write and records how to
-  undo it (the exact previous values, at most 30 entries). The description of each change is
-  built with the localization catalog when it is made, so it keeps the language of that moment.
+  undo it (the exact previous values and the values the write left, at most 30 entries). The
+  description of each change is built with the localization catalog when it is made, so it keeps
+  the language of that moment.
+- Undo writes the previous values back only while every combatant it touches (or its vehicle)
+  still has the hit points and temporary hit points the change left, as the sheet's own undo
+  does. When one changed since (a player, another screen or another DM), nothing is written, the
+  entry is dropped and the DM is told who changed ("… has changed since: it cannot be undone.").
+  A combatant no longer in the fight is skipped.
 - Changing a character refreshes its sheet, the campaign list and the party.
 
 ## Frame

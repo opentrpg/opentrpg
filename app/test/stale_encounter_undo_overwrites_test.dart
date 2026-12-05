@@ -29,8 +29,11 @@ void main() {
     await container.read(provider.future);
     expect(container.read(provider).requireValue.byId('p1')!.hitPointsCurrent, 12);
 
-    await controller.undo();
+    final result = await controller.undo();
 
-    expect(container.read(provider).requireValue.byId('p1')!.hitPointsCurrent, anyOf(12, 17));
-  }, skip: 'stale-screens audit: D5E-01');
+    expect(container.read(provider).requireValue.byId('p1')!.hitPointsCurrent, 12);
+    expect((result as EncounterUndoChangedSince).name, 'Mirela');
+    expect(repository.hitPointCalls, hasLength(2));
+    expect(container.read(encounterHistoryProvider('c1')), isEmpty);
+  });
 }
