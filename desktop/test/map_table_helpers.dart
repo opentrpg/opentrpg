@@ -66,9 +66,11 @@ Future<ProviderContainer> pumpTable(
   WidgetTester tester, {
   FakeMapsRepository? maps,
   FakeProjectorOutput? output,
+  ScrollBehavior? scrollBehavior,
 }) async {
   await pumpRealApp(
     tester,
+    scrollBehavior: scrollBehavior,
     location: '/campaigns/c1/maps/m1',
     size: desktopSize,
     overrides: [

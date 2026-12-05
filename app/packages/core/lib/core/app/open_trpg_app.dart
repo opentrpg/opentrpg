@@ -5,6 +5,7 @@ import '../config/app_config.dart';
 import '../motion/motion_settings.dart';
 import '../router/app_router.dart';
 import '../theme/app_theme.dart';
+import '../ui/app_scroll_behavior.dart';
 import '../units/measure_units.dart';
 import '../update/update_gate.dart';
 import '../../features/auth/ui/session_ended_gate.dart';
@@ -42,6 +43,7 @@ class OpenTrpgApp extends ConsumerWidget {
         style: appearance.style,
       ),
       themeMode: appearance.themeMode,
+      scrollBehavior: const AppScrollBehavior(),
       supportedLocales: CoreLocalizations.supportedLocales,
       localizationsDelegates: [...coreLocalizationsDelegates, ...localizationsDelegates],
       routerConfig: router,

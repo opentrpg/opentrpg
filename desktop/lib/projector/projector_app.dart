@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:opentrpg_core/core/projector/table_projector.dart';
 import 'package:opentrpg_core/core/theme/app_theme.dart';
+import 'package:opentrpg_core/core/ui/app_scroll_behavior.dart';
 import 'package:opentrpg_core/features/maps/ui/table_scene_view.dart';
 import 'package:opentrpg_core/l10n/core_l10n.dart';
 
@@ -26,6 +27,7 @@ class ProjectorApp extends StatelessWidget {
       supportedLocales: CoreLocalizations.supportedLocales,
       debugShowCheckedModeBanner: false,
       theme: AppTheme.dark(palette: set),
+      scrollBehavior: const AppScrollBehavior(),
       home: const ProjectorScreen(),
     );
   }

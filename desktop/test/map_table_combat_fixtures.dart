@@ -51,9 +51,11 @@ Future<void> pumpCombatTable(
   FakeLibraryRepository? library,
   AppFakes? fakes,
   SharedPreferences? prefs,
+  ScrollBehavior? scrollBehavior,
 }) async {
   await pumpRealApp(
     tester,
+    scrollBehavior: scrollBehavior,
     location: '/campaigns/c1/maps/m1',
     size: size,
     desktop: desktop,

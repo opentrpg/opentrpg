@@ -80,6 +80,20 @@
   `persist` is false. The messenger variant is for code that resolved it up front (the context may be
   gone after an async gap).
 
+## Scrolling
+- Both hosts build their app with `AppScrollBehavior` (`core/ui/app_scroll_behavior.dart`): lists
+  scroll by dragging with the mouse as well as with touch, trackpad and stylus; wheel and scrollbars
+  stay as Material gives them. A screen never sets a `ScrollBehavior` of its own.
+- What owns a drag keeps it. Text selection wins inside fields, `SelectableText` and selectable
+  Markdown: their recognizer is deeper than the list and takes the drag first. A copy of the
+  behaviour with overscroll off (the inner scrollable of a text field, the tab bar, menus) drops the
+  mouse, so a mouse drag in a long field selects instead of scrolling the field. Sliders take a
+  horizontal drag and the list a vertical one.
+- The map (pan, pins, fog), floating windows and dock dividers sit in no scrollable, so they are
+  unaffected. A `GestureDetector` with `onPan*` placed inside a vertical list would lose a vertical
+  mouse drag to it (the pan slop of a mouse is larger than the drag slop): give it a direction
+  (`onHorizontalDrag*`) or keep it out of the list.
+
 ## Floating panel
 - A window floating over a page: header with icon, title, help, pin and close; dragged by the header,
   resized by the corner. Docked (`pinned`, no `onMove`/`onResize`) it neither moves, resizes nor casts

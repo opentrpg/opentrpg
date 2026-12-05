@@ -29,6 +29,7 @@ Future<GoRouter> pumpRealApp(
   bool settle = true,
   ThemeData? theme,
   bool desktop = false,
+  ScrollBehavior? scrollBehavior,
 }) async {
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
@@ -55,6 +56,7 @@ Future<GoRouter> pumpRealApp(
           return MaterialApp.router(
             theme: theme ?? AppTheme.light(),
             routerConfig: router,
+            scrollBehavior: scrollBehavior,
             localizationsDelegates: coreLocalizationsDelegates,
             supportedLocales: CoreLocalizations.supportedLocales,
             builder: (context, child) {
