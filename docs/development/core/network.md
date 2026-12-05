@@ -25,8 +25,10 @@
 
 ## Trust store (`trust_store.dart`)
 - Dart's `HttpClient` ignores the CAs the user installed on Android (Settings > Security > User
-  credentials). The app reads them over a method channel, builds a `SecurityContext` with the
-  system roots plus those certificates (invalid ones skipped, never throws) and installs it as
+  credentials), and on Android it reads its roots from `/system/etc/security/cacerts`, a copy
+  that newer Android versions no longer update, so a current public certificate (GitHub) can fail.
+  The app reads the user CAs and Android's current system roots over a method channel, builds a
+  `SecurityContext` with Dart's roots plus both lists (only the user ones are counted) (invalid ones skipped, never throws) and installs it as
   `HttpOverrides.global`, so dio, package:http, `Image.network` and pdfrx all use it. Off Android,
   or when the call fails, no user CA is added.
 

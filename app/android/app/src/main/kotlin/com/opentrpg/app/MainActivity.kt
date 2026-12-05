@@ -12,22 +12,21 @@ class MainActivity : FlutterActivity() {
         super.configureFlutterEngine(flutterEngine)
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "com.opentrpg/trust")
             .setMethodCallHandler { call, result ->
-                if (call.method == "userCertificates") {
-                    result.success(userCertificates())
-                } else {
-                    result.notImplemented()
+                when (call.method) {
+                    "userCertificates" -> result.success(certificates("user:"))
+                    "systemCertificates" -> result.success(certificates("system:"))
+                    else -> result.notImplemented()
                 }
             }
     }
 
-    /** PEM-encoded CA certificates the user installed on the device, or an empty list. */
-    private fun userCertificates(): List<String> {
+    private fun certificates(prefix: String): List<String> {
         return try {
             val store = KeyStore.getInstance("AndroidCAStore")
             store.load(null)
             val pems = mutableListOf<String>()
             for (alias in store.aliases()) {
-                if (!alias.startsWith("user:")) continue
+                if (!alias.startsWith(prefix)) continue
                 val certificate = store.getCertificate(alias) as? X509Certificate ?: continue
                 val body = Base64.encodeToString(certificate.encoded, Base64.NO_WRAP)
                     .chunked(64)

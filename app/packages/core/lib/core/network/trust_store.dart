@@ -15,31 +15,41 @@ class TrustStore {
   static const MethodChannel channel = MethodChannel('com.opentrpg/trust');
 
   static Future<TrustStore> load({@visibleForTesting bool? isAndroid}) async {
-    var pems = const <String>[];
-    if (isAndroid ?? (!kIsWeb && Platform.isAndroid)) {
-      try {
-        final raw = await channel.invokeListMethod<String>('userCertificates');
-        pems = raw ?? const [];
-      } catch (error) {
-        debugPrint('Could not read user certificates: $error');
-      }
+    if (!(isAndroid ?? (!kIsWeb && Platform.isAndroid))) return fromPem(const []);
+    final system = await _read('systemCertificates');
+    return fromPem(await _read('userCertificates'), system: system);
+  }
+
+  static Future<List<String>> _read(String method) async {
+    try {
+      return await channel.invokeListMethod<String>(method) ?? const [];
+    } catch (error) {
+      debugPrint('Could not read $method: $error');
+      return const [];
     }
-    return fromPem(pems);
   }
 
   @visibleForTesting
-  static TrustStore fromPem(List<String> certificates) {
+  static TrustStore fromPem(List<String> certificates, {List<String> system = const []}) {
     final context = SecurityContext(withTrustedRoots: true);
+    for (final pem in system) {
+      _trust(context, pem);
+    }
     var added = 0;
     for (final pem in certificates) {
-      try {
-        context.setTrustedCertificatesBytes(utf8.encode(pem));
-        added++;
-      } catch (error) {
-        debugPrint('Skipping an invalid user certificate: $error');
-      }
+      if (_trust(context, pem)) added++;
     }
     return TrustStore._(context, added);
+  }
+
+  static bool _trust(SecurityContext context, String pem) {
+    try {
+      context.setTrustedCertificatesBytes(utf8.encode(pem));
+      return true;
+    } catch (error) {
+      debugPrint('Skipping an invalid certificate: $error');
+      return false;
+    }
   }
 }
 

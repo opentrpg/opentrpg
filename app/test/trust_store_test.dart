@@ -72,10 +72,19 @@ void main() {
 
   group('TrustStore.load', () {
     test('reads the PEM list from the platform channel on Android', () async {
-      mockChannel((_) async => [_validPem, _corruptPem]);
+      mockChannel(
+        (call) async => call.method == 'userCertificates' ? [_validPem, _corruptPem] : [],
+      );
       final store = await TrustStore.load(isAndroid: true);
-      expect(calls.single.method, 'userCertificates');
+      expect(calls.map((c) => c.method), containsAll(['userCertificates', 'systemCertificates']));
       expect(store.certificateCount, 1);
+    });
+
+    test('trusts the Android system roots without counting them as user ones', () async {
+      mockChannel((call) async => call.method == 'systemCertificates' ? [_validPem] : []);
+      final store = await TrustStore.load(isAndroid: true);
+      expect(calls.map((c) => c.method), contains('systemCertificates'));
+      expect(store.certificateCount, 0);
     });
 
     test('returns an empty store when the channel fails', () async {
@@ -99,7 +108,7 @@ void main() {
 
   group('installGlobalHttpOverrides', () {
     test('installs overrides that still create working clients', () async {
-      mockChannel((_) async => [_validPem]);
+      mockChannel((call) async => call.method == 'userCertificates' ? [_validPem] : []);
       final store = await installGlobalHttpOverrides(isAndroid: true);
       expect(store.certificateCount, 1);
       expect(HttpOverrides.current, isNotNull);
