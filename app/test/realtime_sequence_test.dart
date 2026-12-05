@@ -39,66 +39,70 @@ void main() {
       expect(sequence.receive(_event(12, 11)).single, isA<PartyStashUpdated>());
       expect(sequence.receive(_event(12, 11)), isEmpty);
       expect(sequence.receive(_event(11, 10)), isEmpty);
-      expect(sequence.last, 12);
+      expect(sequence.lastOf('c1'), 12);
     });
 
     test('a hole in the chain keeps the event and asks for a full refresh', () {
       final sequence = EventSequence()
         ..follow('c1')
-        ..joined(20);
+        ..joined('c1', 20);
 
       final events = sequence.receive(_event(25, 23));
 
       expect(events.map((e) => e.runtimeType), [PartyStashUpdated, SyncGap]);
-      expect(sequence.last, 25);
+      expect(sequence.lastOf('c1'), 25);
     });
 
     test('sync.gap asks for a full refresh and moves to the current seq', () {
       final sequence = EventSequence()
         ..follow('c1')
-        ..joined(5);
+        ..joined('c1', 5);
 
       expect(sequence.receive(_event(90, null, type: 'sync.gap')).single, isA<SyncGap>());
-      expect(sequence.last, 90);
+      expect(sequence.lastOf('c1'), 90);
     });
 
     test('events outside the chain pass through without moving it', () {
       final sequence = EventSequence()
         ..follow('c1')
-        ..joined(30)
-        ..joined(28);
+        ..joined('c1', 30)
+        ..joined('c1', 28);
 
       expect(sequence.receive(_event(40, null)).single, isA<PartyStashUpdated>());
-      expect(sequence.receive({..._event(41, 7), 'campaignId': 'c2'}).single, isA<PartyStashUpdated>());
-      expect(sequence.last, 30);
+      expect(
+        sequence.receive({..._event(41, 7), 'campaignId': 'c2'}).single,
+        isA<PartyStashUpdated>(),
+      );
+      expect(sequence.lastOf('c1'), 30);
 
       sequence.follow('c2');
-      expect(sequence.last, isNull);
+      expect(sequence.lastOf('c1'), isNull);
+      expect(sequence.lastOf('c2'), isNull);
     });
 
     test('a resumed join keeps the replayed chain even when the join result arrives first', () {
       final sequence = EventSequence()
         ..follow('c1')
-        ..joined(10)
-        ..joined(13);
+        ..joined('c1', 10)
+        ..joined('c1', 13);
 
       expect(sequence.receive(_event(11, 10)), hasLength(1));
       expect(sequence.receive(_event(12, 11)), hasLength(1));
       expect(sequence.receive(_event(13, 12)), hasLength(1));
-      expect(sequence.last, 13);
+      expect(sequence.lastOf('c1'), 13);
     });
 
     test('an event seen outside the chain is not applied again when it is replayed', () {
       final sequence = EventSequence()
         ..follow('c1')
-        ..joined(50);
+        ..joined('c1', 50);
 
       expect(sequence.receive(_event(52, null)), hasLength(1));
       expect(sequence.receive(_event(52, null)), isEmpty);
       expect(sequence.receive(_event(51, 50)), hasLength(1));
       expect(sequence.receive(_event(52, 51)), isEmpty);
       expect(sequence.receive(_event(53, 52)), hasLength(1));
-      expect(sequence.last, 53);
+      expect(sequence.lastOf('c1'), 53);
     });
   });
 

@@ -17,13 +17,12 @@ import '../../app/test/realtime_fixtures.dart';
 class _JoinedHub extends FakeRealtimeHub {
   @override
   void emit(CampaignEvent event) {
-    final followed = campaignId;
-    if (followed != null && event.isFor(followed)) super.emit(event);
+    if (campaignIds.any(event.isFor)) super.emit(event);
   }
 }
 
 void main() {
-  group('stale-screens audit', () {
+  group('stale screens', () {
     testWidgets('a tab of one campaign keeps receiving its events after a tab of another opens', (
       tester,
     ) async {
@@ -55,15 +54,25 @@ void main() {
       await tester.pumpAndSettle();
       expect(characters.reads.length, greaterThan(first));
 
-      container.read(desktopWorkspaceProvider(user).notifier).open('/campaigns/c2');
+      final workspace = container.read(desktopWorkspaceProvider(user).notifier);
+      workspace.open('/campaigns/c2');
       await tester.pumpAndSettle();
-      container.read(desktopWorkspaceProvider(user).notifier).activate(0);
+
+      final behind = characters.reads.length;
+      hub.emit(characterUpdated());
       await tester.pumpAndSettle();
+      workspace.activate(0);
+      await tester.pumpAndSettle();
+      expect(characters.reads.length, greaterThan(behind));
+
+      workspace.close(container.read(desktopWorkspaceProvider(user)).tabs[1].id);
+      await tester.pumpAndSettle();
+      expect(hub.campaignIds, {'c1'});
 
       final second = characters.reads.length;
       hub.emit(characterUpdated());
       await tester.pumpAndSettle();
       expect(characters.reads.length, greaterThan(second));
     });
-  }, skip: 'stale-screens audit: SH-two-campaign-tabs');
+  });
 }

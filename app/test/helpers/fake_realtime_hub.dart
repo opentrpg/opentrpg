@@ -17,12 +17,12 @@ class FakeRealtimeHub implements RealtimeHub {
   final List<String> connects = [];
   int disconnects = 0;
 
-  final List<String?> restarts = [];
+  final List<Set<String>> restarts = [];
 
   final _events = StreamController<CampaignEvent>.broadcast();
   final _statuses = StreamController<RealtimeStatus>.broadcast();
   RealtimeStatus _status = RealtimeStatus.disconnected;
-  String? _campaignId;
+  final Set<String> _campaignIds = {};
 
   @override
   Stream<CampaignEvent> get events => _events.stream;
@@ -34,12 +34,12 @@ class FakeRealtimeHub implements RealtimeHub {
   RealtimeStatus get status => _status;
 
   @override
-  String? get campaignId => _campaignId;
+  Set<String> get campaignIds => Set.unmodifiable(_campaignIds);
 
   @override
   Future<void> connect(String campaignId) async {
     connects.add(campaignId);
-    _campaignId = campaignId;
+    _campaignIds.add(campaignId);
     if (failConnect) {
       setStatus(RealtimeStatus.disconnected);
       throw StateError('Fake connection failure');
@@ -49,9 +49,8 @@ class FakeRealtimeHub implements RealtimeHub {
 
   @override
   Future<void> restart() async {
-    restarts.add(_campaignId);
-    final campaignId = _campaignId;
-    if (campaignId == null) return;
+    restarts.add({..._campaignIds});
+    if (_campaignIds.isEmpty) return;
     setStatus(RealtimeStatus.connecting);
     if (failConnect) {
       setStatus(RealtimeStatus.disconnected);
@@ -69,9 +68,9 @@ class FakeRealtimeHub implements RealtimeHub {
   }
 
   @override
-  Future<void> disconnect() async {
+  Future<void> leave(String campaignId) async {
+    if (!_campaignIds.remove(campaignId) || _campaignIds.isNotEmpty) return;
     disconnects++;
-    _campaignId = null;
     setStatus(RealtimeStatus.disconnected);
   }
 

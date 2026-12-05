@@ -28,7 +28,7 @@ void main() {
 
       expect(find.byType(CampaignShell), findsNothing);
       expect(hub.disconnects, 1);
-      expect(hub.campaignId, isNull);
+      expect(hub.campaignIds, isEmpty);
     });
 
     testWidgets(

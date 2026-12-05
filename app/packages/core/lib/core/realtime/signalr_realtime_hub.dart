@@ -55,8 +55,8 @@ class SignalRRealtimeHub implements RealtimeHub {
 
   HubLink? _connection;
   String? _connectionUrl;
-  String? _campaignId;
-  String? _joined;
+  final Set<String> _campaigns = {};
+  final Set<String> _joined = {};
   RealtimeStatus _status = RealtimeStatus.disconnected;
   Future<void> _queue = Future.value();
 
@@ -74,7 +74,7 @@ class SignalRRealtimeHub implements RealtimeHub {
   RealtimeStatus get status => _status;
 
   @override
-  String? get campaignId => _campaignId;
+  Set<String> get campaignIds => Set.unmodifiable(_campaigns);
 
   void _setStatus(RealtimeStatus next) {
     if (_disposed || next == _status) return;
@@ -91,9 +91,9 @@ class SignalRRealtimeHub implements RealtimeHub {
 
   @override
   Future<void> connect(String campaignId) {
-    _campaignId = campaignId;
-    _sequence.follow(campaignId);
-    return _serial(() => _connect(campaignId));
+    _campaigns.add(campaignId);
+    _sequence.follow(campaignId, _campaigns);
+    return _serial(_connect);
   }
 
   @override
@@ -102,13 +102,12 @@ class SignalRRealtimeHub implements RealtimeHub {
     _epoch++;
     _queue = Future.value();
     _detach();
-    final campaignId = _campaignId;
-    if (campaignId == null) {
+    if (_campaigns.isEmpty) {
       _setStatus(RealtimeStatus.disconnected);
       return Future.value();
     }
     _setStatus(RealtimeStatus.connecting);
-    return _serial(() => _connect(campaignId));
+    return _serial(_connect);
   }
 
   static bool isUnauthorized(Object error) => error is HttpError && error.statusCode == 401;
@@ -135,7 +134,7 @@ class SignalRRealtimeHub implements RealtimeHub {
     final connection = _connection;
     _connection = null;
     _connectionUrl = null;
-    _joined = null;
+    _joined.clear();
     _cancelWatchdog();
     if (connection != null) unawaited(_stopQuietly(connection));
   }
@@ -166,14 +165,14 @@ class SignalRRealtimeHub implements RealtimeHub {
   }
 
   @override
-  Future<void> disconnect() {
-    _campaignId = null;
-    return _serial(_stop);
+  Future<void> leave(String campaignId) {
+    if (!_campaigns.remove(campaignId)) return Future.value();
+    return _serial(() => _leave(campaignId));
   }
 
   @override
   Future<void> dispose() async {
-    _campaignId = null;
+    _campaigns.clear();
     _cancelWatchdog();
     await _serial(_stop);
     _disposed = true;

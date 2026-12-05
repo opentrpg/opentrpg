@@ -1,9 +1,13 @@
 # Realtime (`core/realtime`)
 
 ## Hub
-- `RealtimeHub` is the connection to `/hubs/campaign`, one per app, following one campaign at a
-  time. `SignalRRealtimeHub` implements it; tests use a fake. `campaignId` is set synchronously by
-  `connect`, before the connection completes.
+- `RealtimeHub` is the connection to `/hubs/campaign`, one per app. It follows every campaign whose
+  shell is mounted (on desktop, every campaign open in a tab, the hidden ones included): `connect`
+  adds a campaign and joins it on the same connection, `leave` sends `LeaveCampaign` and closes the
+  connection when it was the last one. The server keeps the sequence per connection and campaign.
+  `SignalRRealtimeHub` implements it; tests use a fake. `campaignIds` changes synchronously with
+  `connect` and `leave`, before the connection completes. The status is the connection's, shared
+  by every campaign; a new connection, a restart and a reconnection join every followed campaign.
 - The JWT goes in the `access_token` query parameter. Negotiate and every reconnection take it from
   `SessionRenewal.validToken`, the same renewal the HTTP client uses, so a token about to expire is
   renewed first. A `401` from the hub (`HttpError` 401) calls `onUnauthorized`, which renews the
@@ -33,9 +37,10 @@
 ## Sequence (`event_sequence.dart`)
 - The server numbers the events of each campaign (`seq`) and sends with each the previous `seq`
   that connection got (`prev`); see the server notes (`docs/development/server/api-endpoints.md`).
-- `EventSequence` keeps the last `seq` applied for the followed campaign, in memory only: an app
-  restart joins fresh and loads as usual. `connect` to another campaign forgets it; a disconnect
-  (network loss, leaving the shell) keeps it, so the next join resumes.
+- `EventSequence` keeps the last `seq` applied per followed campaign, in memory only: an app
+  restart joins fresh and loads as usual. Following a campaign it has no chain for forgets the
+  chains of campaigns no longer followed; a disconnect (network loss, leaving the shell) keeps them,
+  so the next join resumes.
 - The join sends `JoinCampaign(campaignId, last)`. The returned current `seq` is taken only on a
   fresh join (`last` empty); on a resumed join `last` moves only with the replayed chain or
   `sync.gap`, because the join result may be handled before the replayed events. Events with `seq <= last` are dropped (replays after a reconnection, a repeated
@@ -52,6 +57,9 @@
   requests. A failed connection is retried with `retryDelays` (the last repeats) or at once with
   `retryNow`.
 - A change of `networkGeneration` restarts the connection at once.
+- On desktop every tab keeps its campaign shell mounted, so a campaign open in a hidden tab keeps
+  its link and its events invalidate as usual; the hidden screens are paused and fetch what was
+  invalidated when their tab comes back. Closing a tab leaves only that campaign.
 - A reconnection refreshes nothing by itself: the join replays what was missed. `SyncGap` runs
   `CampaignRefresher.refreshAll`, which also reloads the DM activity history and calls
   `GameSystemUi.onRealtimeRefresh` (D&D 5e reloads the encounter).

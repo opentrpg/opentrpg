@@ -9,7 +9,7 @@ abstract interface class RealtimeHub {
 
   RealtimeStatus get status;
 
-  String? get campaignId;
+  Set<String> get campaignIds;
 
   Future<void> connect(String campaignId);
 
@@ -17,7 +17,7 @@ abstract interface class RealtimeHub {
 
   Future<String> probe();
 
-  Future<void> disconnect();
+  Future<void> leave(String campaignId);
 
   Future<void> dispose();
 }

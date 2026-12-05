@@ -73,7 +73,7 @@ class CampaignRealtime extends Notifier<RealtimeState> {
       link.retry?.cancel();
       unawaited(events.cancel());
       unawaited(statuses.cancel());
-      if (link.hub.campaignId == campaignId) unawaited(link.hub.disconnect());
+      unawaited(link.hub.leave(campaignId));
     });
     ref.listen(
       connectivityProvider.select((s) => s.networkGeneration),
@@ -145,7 +145,7 @@ class CampaignRealtime extends Notifier<RealtimeState> {
   }
 
   void _onStatus(_Connection link, RealtimeStatus status) {
-    if (!link.alive || link.hub.campaignId != campaignId) return;
+    if (!link.alive || !link.hub.campaignIds.contains(campaignId)) return;
     var next = state.copyWith(status: status);
     switch (status) {
       case RealtimeStatus.connected:

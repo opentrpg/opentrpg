@@ -1,19 +1,26 @@
 import 'realtime_events.dart';
 
-class EventSequence {
-  String? campaignId;
+class _Chain {
   int? last;
-  final Set<int> _outside = {};
+  final Set<int> outside = {};
+}
 
-  void follow(String id) {
-    if (campaignId == id) return;
-    campaignId = id;
-    last = null;
-    _outside.clear();
+class EventSequence {
+  final Map<String, _Chain> _chains = {};
+
+  void follow(String id, [Iterable<String> followed = const []]) {
+    final key = id.toLowerCase();
+    if (_chains.containsKey(key)) return;
+    final keep = {for (final other in followed) other.toLowerCase()};
+    _chains.removeWhere((other, _) => !keep.contains(other));
+    _chains[key] = _Chain();
   }
 
-  void joined(Object? current) {
-    if (current is num && last == null) last = current.toInt();
+  int? lastOf(String id) => _chains[id.toLowerCase()]?.last;
+
+  void joined(String id, Object? current) {
+    final chain = _chains[id.toLowerCase()];
+    if (chain != null && current is num && chain.last == null) chain.last = current.toInt();
   }
 
   List<CampaignEvent> receive(Map<Object?, Object?> raw) {
@@ -21,18 +28,18 @@ class EventSequence {
     final fields = {for (final e in raw.entries) '${e.key}'.toLowerCase(): e.value};
     final seq = _number(fields['seq']);
     final prev = _number(fields['prev']);
-    final followed = campaignId;
-    if (seq == null || followed == null || !event.isFor(followed)) return [event];
+    final chain = _chains[event.campaignId.toLowerCase()];
+    if (seq == null || chain == null) return [event];
     if (event is SyncGap) {
-      last = seq;
+      chain.last = seq;
       return [event];
     }
-    final known = last;
+    final known = chain.last;
     if (known != null && seq <= known) return const [];
-    if (prev == null) return _outside.add(seq) ? [event] : const [];
-    last = seq;
-    final fresh = [if (!_outside.contains(seq)) event];
-    _outside.removeWhere((s) => s <= seq);
+    if (prev == null) return chain.outside.add(seq) ? [event] : const [];
+    chain.last = seq;
+    final fresh = [if (!chain.outside.contains(seq)) event];
+    chain.outside.removeWhere((s) => s <= seq);
     if (known == null || prev == known) return fresh;
     return [...fresh, SyncGap(campaignId: event.campaignId, at: event.at)];
   }

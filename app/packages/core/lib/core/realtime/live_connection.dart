@@ -44,7 +44,7 @@ class LiveConnectionTracker extends Notifier<LiveConnection> {
     final connected = hub.status == RealtimeStatus.connected;
     return LiveConnection(
       status: hub.status,
-      campaignId: hub.campaignId,
+      campaignId: hub.campaignIds.firstOrNull,
       lastConnectedAt: connected ? _now() : lastConnectedAt,
     );
   }
