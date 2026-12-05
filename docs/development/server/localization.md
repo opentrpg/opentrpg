@@ -154,3 +154,5 @@
   the request language the same way. Transactions keep the item name stored when they were recorded.
 - The catalog trinket table (`ListTrinketsHandler`) gives each item's name and description in the request
   language from its `localized`.
+- The attunement class error ("Only characters of these classes can attune…") names the classes in the
+  request language (`SheetCatalog.NameOf`), pack classes from their `localized`.

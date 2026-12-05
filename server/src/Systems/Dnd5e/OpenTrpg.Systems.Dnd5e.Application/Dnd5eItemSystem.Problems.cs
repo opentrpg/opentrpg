@@ -37,7 +37,9 @@ public sealed partial class Dnd5eItemSystem
             return null;
         }
 
-        var names = (await catalog.ListClassesByIndexAsync(allowed, cancellationToken)).ToDictionary(c => c.Index, c => c.Name, StringComparer.Ordinal);
+        var resolved = await texts.GetAsync(cancellationToken);
+        var names = (await catalog.ListClassesByIndexAsync(allowed, cancellationToken))
+            .ToDictionary(c => c.Index, c => SheetCatalog.NameOf(c, resolved), StringComparer.Ordinal);
         return string.Format(Strings.Dnd5eItemAttunementClasses, string.Join(", ", allowed.Select(i => names.GetValueOrDefault(i, i))));
     }
 

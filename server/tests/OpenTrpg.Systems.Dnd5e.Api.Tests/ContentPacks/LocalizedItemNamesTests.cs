@@ -17,6 +17,8 @@ public partial class LocalizedItemNamesTests(CatalogApiFactory factory) : IClass
 
     private const string Pack = """
         {"formatVersion":1,"system":"dnd5e","id":"example-gleam","name":"Example Gleam","version":"1.0.0",
+         "classes":[{"index":"example-gleam-seer","name":"Gleam Seer","hitDie":8,"auxiliary":true,"localized":{"es":{"name":"Vidente centelleante"}},
+           "levels":[{"level":1,"features":[{"index":"example-gleam-sight","name":"Sight","description":["You see."]}]}]}],
          "items":[
            {"index":"example-gleam-blade","name":"Gleam Blade","costCp":1500,"weightLb":3,"description":["A bright blade."],
             "localized":{"es":{"name":"Hoja centelleante","description":["Una hoja brillante."]}},
@@ -28,7 +30,9 @@ public partial class LocalizedItemNamesTests(CatalogApiFactory factory) : IClass
            {"index":"example-gleam-arm","name":"Gleam Arm","category":"MagicItem","rarity":"Uncommon","description":["An arm."],
             "localized":{"es":{"name":"Brazo centelleante"}},"effects":["Glows."],"graft":{"slot":"arms"}},
            {"index":"example-gleam-claw","name":"Gleam Claw","category":"MagicItem","rarity":"Uncommon","description":["A claw."],
-            "effects":["Cuts."],"graft":{"slot":"arms"}}]}
+            "effects":["Cuts."],"graft":{"slot":"arms"}},
+           {"index":"example-gleam-ring","name":"Gleam Ring","category":"MagicItem","rarity":"Rare","requiresAttunement":true,
+            "attunementClasses":["example-gleam-seer"],"description":["A ring."]}]}
         """;
 
     [Fact]
@@ -83,6 +87,29 @@ public partial class LocalizedItemNamesTests(CatalogApiFactory factory) : IClass
         Assert.Equal(Blade, ShopName(await GetAsync(s.Player, ItemTestHelpers.ShopUrl(shop.Id), "en")));
         Assert.Equal("Hoja centelleante", StashName(await GetAsync(s.Player, $"/api/v1/campaigns/{s.CampaignId}/stash", "es")));
         Assert.Equal(Blade, StashName(await GetAsync(s.Player, $"/api/v1/campaigns/{s.CampaignId}/stash", "en")));
+    }
+
+    [Fact]
+    public async Task The_attunement_class_error_names_pack_classes_in_the_request_language()
+    {
+        var (s, hero) = await HeroAsync();
+        var ring = await s.Dm.AddItemAsync(hero, new { templateId = await ItemIdAsync(s, "Gleam Ring"), quantity = 1 });
+
+        Assert.Contains("Vidente centelleante", await AttuneErrorAsync(s, hero, ring.Id, "es"), StringComparison.Ordinal);
+        Assert.Contains("Gleam Seer", await AttuneErrorAsync(s, hero, ring.Id, "en"), StringComparison.Ordinal);
+    }
+
+    private static async Task<string> AttuneErrorAsync(CampaignScenario s, Guid hero, Guid itemId, string language)
+    {
+        using var request = new HttpRequestMessage(HttpMethod.Patch, $"{ItemTestHelpers.InventoryUrl(hero)}/{itemId}")
+        {
+            Content = JsonContent.Create(new { system = new { attuned = true } }),
+        };
+        request.Headers.TryAddWithoutValidation("Accept-Language", language);
+        var response = await s.Player.Client.SendAsync(request);
+        var text = await response.Content.ReadAsStringAsync();
+        Assert.False(response.IsSuccessStatusCode, text);
+        return text;
     }
 
     [Fact]
