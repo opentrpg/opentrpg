@@ -101,8 +101,7 @@ Future<void> openEnhancements(WidgetTester tester, FakeCharactersRepository char
       ),
     ),
   );
-  await tester.tap(find.byKey(const Key('tab-detail')));
-  await tester.pumpAndSettle();
+  await openDetailTab(tester, 'tab-traits');
   await tester.ensureVisible(find.byKey(const Key('item-enhancements')));
   await tester.pumpAndSettle();
 }

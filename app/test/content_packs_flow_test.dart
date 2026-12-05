@@ -108,6 +108,7 @@ void main() {
         characters: characters,
       );
 
+      await openDetailTab(tester, 'tab-traits');
       expect(find.text('There are choices from a disabled pack'), findsOneWidget);
       expect(
         find.text(
@@ -124,7 +125,9 @@ void main() {
       );
     });
 
-    testWidgets('choices whose content a pack update changed or removed explain it', (tester) async {
+    testWidgets('choices whose content a pack update changed or removed explain it', (
+      tester,
+    ) async {
       final changed = invalidJson(code: 'content-changed');
       final removed = {
         ...invalidJson(code: 'content-removed'),
@@ -147,12 +150,15 @@ void main() {
         characters: characters,
       );
 
+      await openDetailTab(tester, 'tab-traits');
       expect(
         find.text('There are choices whose content was removed or changed in a pack update'),
         findsOneWidget,
       );
       expect(
-        find.text('Dote de ejemplo: A new version of its content pack changed it after you chose it.'),
+        find.text(
+          'Dote de ejemplo: A new version of its content pack changed it after you chose it.',
+        ),
         findsOneWidget,
       );
       expect(
