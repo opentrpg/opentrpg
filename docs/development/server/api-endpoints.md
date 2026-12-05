@@ -65,8 +65,9 @@ as `?access_token=`, accepted only on the hub paths.
   (`NotifyVisibleAsync`), and a change that hides it from players still reaches them so their
   screens drop it: `lore.updated` (see maps-lore-library.md), `map.updated`, `shop.updated` (items.md),
   `character.updated` for a created, deleted or portrait change (characters.md). Instance-wide content
-  (library documents) publishes to every campaign that can show it: `library.updated`
-  (maps-lore-library.md). The campaign's name,
+  (library documents, content packs) publishes to every campaign that can show it: `library.updated`
+  (maps-lore-library.md), and `campaign.updated` to every campaign of the system of a pack an admin
+  imports or deletes (its catalog and pack list change). The campaign's name,
   description, settings (time zone, reminders, players taking from the stash), enabled packs and
   homebrew items publish `campaign.updated` to the campaign. Deleting the campaign sends `campaign.deleted` to every
   member's user, after taking them out of its stream.

@@ -79,6 +79,7 @@ public static partial class DependencyInjection
         services.AddScoped<SetCampaignContentPacksHandler>();
         services.AddScoped<CatalogScopeContext>();
         services.AddScoped<IContentTextSource, ContentTextSource>();
+        services.AddScoped<ContentPackEvents>();
         services.AddScoped<ImportContentPackHandler>();
         services.AddScoped<DeleteContentPackHandler>();
 

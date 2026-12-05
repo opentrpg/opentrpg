@@ -13,23 +13,41 @@ public sealed class ListContentPacksHandler(IContentPackImporter importer)
         importer.ListAsync(cancellationToken);
 }
 
-public sealed class ImportContentPackHandler(IContentPackImporter importer)
+public sealed class ContentPackEvents(ICampaignNotifier notifier, ICampaignRepository campaigns, IDateTimeProvider clock)
 {
-    public Task<ContentPackImportResultDto> HandleAsync(Stream json, bool confirm, CancellationToken cancellationToken = default) =>
-        importer.ImportAsync(json, confirm, cancellationToken);
+    public async Task SystemChangedAsync(string systemId, CancellationToken cancellationToken)
+    {
+        foreach (var campaignId in await campaigns.ListCampaignIdsAsync(systemId, cancellationToken))
+        {
+            await notifier.CampaignUpdatedAsync(campaignId, clock.UtcNow, cancellationToken);
+        }
+    }
+}
+
+public sealed class ImportContentPackHandler(IContentPackImporter importer, ContentPackEvents events)
+{
+    public async Task<ContentPackImportResultDto> HandleAsync(Stream json, bool confirm, CancellationToken cancellationToken = default)
+    {
+        var result = await importer.ImportAsync(json, confirm, cancellationToken);
+        await events.SystemChangedAsync(result.SystemId, cancellationToken);
+        return result;
+    }
 
     public Task<ContentPackReportDto> PreviewAsync(Stream json, CancellationToken cancellationToken = default) =>
         importer.PreviewAsync(json, cancellationToken);
 }
 
-public sealed class DeleteContentPackHandler(IContentPackImporter importer)
+public sealed class DeleteContentPackHandler(IContentPackImporter importer, ContentPackEvents events)
 {
     public async Task HandleAsync(string id, CancellationToken cancellationToken = default)
     {
-        if (!await importer.DeleteAsync(id, cancellationToken))
+        var systemId = (await importer.ListAsync(cancellationToken)).FirstOrDefault(p => p.Id == id)?.SystemId;
+        if (systemId is null || !await importer.DeleteAsync(id, cancellationToken))
         {
             throw AppException.NotFound(Strings.ContentPackNotFound);
         }
+
+        await events.SystemChangedAsync(systemId, cancellationToken);
     }
 }
 

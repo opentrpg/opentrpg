@@ -1958,10 +1958,10 @@ Instance administrator only.
 | Request | Response |
 | --- | --- |
 | `GET /api/v1/admin/content-packs` | `200 [{ id, systemId, name, version, formatVersion, edition, releasedOn, isBase, importedAt, counts, requires, language, kind, translates }]` (`edition` and `releasedOn` `null` when the pack does not declare them; `kind` is `Content` or `Translation`; `translates` is empty for content packs), the base pack (`srd`) included |
-| `POST /api/v1/admin/content-packs` | `201 { id, systemId, name, version, formatVersion, requires, counts, kind, language, translates }`, `400` (errors), `409 base-pack` (base pack id), `409 import-affects-characters` (see below), `413` (> 20 MB) |
+| `POST /api/v1/admin/content-packs` | `201 { id, systemId, name, version, formatVersion, requires, counts, kind, language, translates }`, `400` (errors), `409 base-pack` (base pack id), `409 import-affects-characters` (see below), `413` (> 20 MB). A successful import emits `campaign.updated` to every campaign of the pack's system |
 | `POST /api/v1/admin/content-packs?dryRun=true` | `200` with the [reimport report](#reimport-report-and-renames); validates like the import (same `400`) and writes nothing |
 | `POST /api/v1/admin/content-packs?confirm=true` | Imports even when the report lists affected characters (`201`) |
-| `DELETE /api/v1/admin/content-packs/{id}` | `204`; `404` if it does not exist; `409 base-pack` for the base pack; `409 required-by` if another pack requires it |
+| `DELETE /api/v1/admin/content-packs/{id}` | `204`; `404` if it does not exist; `409 base-pack` for the base pack; `409 required-by` if another pack requires it. A deletion emits `campaign.updated` to every campaign of the pack's system |
 | `GET /api/v1/systems/dnd5e/catalog/sources` (any user) | `200 [{ id, name, version, isBase, enabled }]`: the SRD first and then the packs, to label the content. With `?campaignId=`, `enabled` says whether it is active in that campaign; without it, `null`. |
 
 `counts` holds the number of imported `classes`, `subclasses`, `features`, `feats`, `optionSets`, `options` (feats
