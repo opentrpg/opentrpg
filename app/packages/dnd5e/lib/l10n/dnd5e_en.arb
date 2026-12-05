@@ -860,7 +860,7 @@
   "initiativeCancel": "Cancel",
   "initiativeSave": "Save",
   "ownInitiativeTitle": "Roll for initiative",
-  "ownInitiativeHint": "{name}: type your total (d20 {bonus}).",
+  "ownInitiativeHint": "{name}: roll, or type your total (d20 {bonus}).",
   "@ownInitiativeHint": {
     "placeholders": {
       "name": {
@@ -871,6 +871,7 @@
       }
     }
   },
+  "ownInitiativeRoll": "Roll",
   "ownInitiativeSend": "Send",
   "ownInitiativeSent": "Initiative sent.",
   "combatantWaitingRoll": "Waiting for their roll",

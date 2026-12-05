@@ -117,13 +117,7 @@ class FakeEncounterRepository implements EncounterRepository {
     turnsStarted: activeId != null,
     combatants: [
       for (final c in _ordered())
-        if (ownCharacterIds.contains(c.characterId) && _underway)
-          OwnCombatant(
-            id: c.id,
-            characterId: c.characterId!,
-            name: c.name,
-            initiative: c.initiative,
-          ),
+        if (ownCharacterIds.contains(c.characterId) && _underway) ownCombatantOf(c),
     ],
   );
 

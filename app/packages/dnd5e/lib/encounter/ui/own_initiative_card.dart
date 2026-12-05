@@ -2,14 +2,18 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:opentrpg_core/core/theme/app_icon.dart';
+import 'package:opentrpg_core/core/theme/components.dart';
 import 'package:opentrpg_core/core/theme/icons.dart';
 import 'package:opentrpg_core/core/theme/reserved_gold.dart';
 import 'package:opentrpg_core/core/theme/styled_card.dart';
 import 'package:opentrpg_core/core/theme/tokens.dart';
 import 'package:opentrpg_core/core/theme/typography.dart';
 import 'package:opentrpg_core/core/ui/offline_widgets.dart';
+import 'package:opentrpg_core/features/activity/activity_scope.dart';
+import 'package:opentrpg_core/features/dice/ui/dice_sheet.dart';
 import 'package:opentrpg_core/features/session/ui/session_feedback.dart';
 
+import '../../dice/d20_rolls.dart';
 import '../../l10n/dnd5e_l10n.dart';
 import '../own_encounter.dart';
 
@@ -38,8 +42,7 @@ class _OwnInitiativeCardState extends ConsumerState<OwnInitiativeCard> {
     return value == null || value < -20 || value > 99 ? null : value;
   }
 
-  Future<void> _send(OwnCombatant combatant) async {
-    final value = _value;
+  Future<void> _send(OwnCombatant combatant, int? value) async {
     if (value == null || _sending) return;
     setState(() => _sending = true);
     final sent = await runTableAction(
@@ -54,6 +57,16 @@ class _OwnInitiativeCardState extends ConsumerState<OwnInitiativeCard> {
     if (sent) _field.clear();
   }
 
+  Future<void> _roll(BuildContext context, OwnCombatant combatant) async {
+    if (_sending) return;
+    await rollAndShow(
+      context,
+      d20Expression(combatant.initiativeBonus),
+      label: context.l5e.combatStatusInitiative,
+      onResult: (result) => _send(combatant, result.total),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final own = ref.watch(ownEncounterProvider(widget.campaignId)).value;
@@ -64,53 +77,80 @@ class _OwnInitiativeCardState extends ConsumerState<OwnInitiativeCard> {
     final bonus = combatant.initiativeBonus >= 0
         ? '+${combatant.initiativeBonus}'
         : '−${-combatant.initiativeBonus}';
-    return StyledCard(
-      key: const Key('own-initiative-card'),
-      margin: const EdgeInsets.fromLTRB(16, 8, 16, 4),
-      padding: const EdgeInsets.all(12),
-      child: Row(
-        children: [
-          ReservedGold(
-            reason: GoldReason.pending,
-            child: AppIcon(AppIcons.dice, size: 28, color: context.tokens.oldGold),
-          ),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisSize: MainAxisSize.min,
+    return ActivityScope(
+      campaignId: widget.campaignId,
+      characterId: widget.characterId,
+      child: StyledCard(
+        key: const Key('own-initiative-card'),
+        margin: const EdgeInsets.fromLTRB(16, 8, 16, 4),
+        padding: const EdgeInsets.all(12),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Row(
               children: [
-                Text(l.ownInitiativeTitle, style: theme.textTheme.titleMedium),
-                Text(l.ownInitiativeHint(combatant.name, bonus), style: theme.textTheme.bodySmall),
+                ReservedGold(
+                  reason: GoldReason.pending,
+                  child: AppIcon(AppIcons.dice, size: 28, color: context.tokens.oldGold),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(l.ownInitiativeTitle, style: theme.textTheme.titleMedium),
+                      Text(
+                        l.ownInitiativeHint(combatant.name, bonus),
+                        style: theme.textTheme.bodySmall,
+                      ),
+                    ],
+                  ),
+                ),
               ],
             ),
-          ),
-          const SizedBox(width: 8),
-          SizedBox(
-            width: 64,
-            child: TextField(
-              key: const Key('own-initiative-field'),
-              controller: _field,
-              keyboardType: const TextInputType.numberWithOptions(signed: true),
-              textAlign: TextAlign.center,
-              inputFormatters: [
-                FilteringTextInputFormatter.allow(RegExp(r'[-−0-9]')),
-                LengthLimitingTextInputFormatter(3),
-              ],
-              style: AppTypography.numeric,
-              onChanged: (_) => setState(() {}),
-              onSubmitted: (_) => _send(combatant),
+            const SizedBox(height: 12),
+            OfflineAware(
+              builder: (context, canWrite) => Row(
+                children: [
+                  FilledButton.tonalIcon(
+                    key: const Key('own-initiative-roll'),
+                    style: tonalButtonStyle(context),
+                    onPressed: canWrite && !_sending ? () => _roll(context, combatant) : null,
+                    icon: const AppIcon(AppIcons.dice),
+                    label: Text(l.ownInitiativeRoll),
+                  ),
+                  const Spacer(),
+                  SizedBox(
+                    width: 64,
+                    child: TextField(
+                      key: const Key('own-initiative-field'),
+                      controller: _field,
+                      keyboardType: const TextInputType.numberWithOptions(signed: true),
+                      textAlign: TextAlign.center,
+                      inputFormatters: [
+                        FilteringTextInputFormatter.allow(RegExp(r'[-−0-9]')),
+                        LengthLimitingTextInputFormatter(3),
+                      ],
+                      style: AppTypography.numeric,
+                      onChanged: (_) => setState(() {}),
+                      onSubmitted: (_) => _send(combatant, _value),
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  FilledButton(
+                    key: const Key('own-initiative-send'),
+                    onPressed: canWrite && _value != null && !_sending
+                        ? () => _send(combatant, _value)
+                        : null,
+                    child: Text(l.ownInitiativeSend),
+                  ),
+                ],
+              ),
             ),
-          ),
-          const SizedBox(width: 8),
-          OfflineAware(
-            builder: (context, canWrite) => FilledButton(
-              key: const Key('own-initiative-send'),
-              onPressed: canWrite && _value != null && !_sending ? () => _send(combatant) : null,
-              child: Text(l.ownInitiativeSend),
-            ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

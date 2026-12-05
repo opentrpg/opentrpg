@@ -1062,8 +1062,11 @@ class Dnd5eLocalizationsEn extends Dnd5eLocalizations {
 
   @override
   String ownInitiativeHint(String name, String bonus) {
-    return '$name: type your total (d20 $bonus).';
+    return '$name: roll, or type your total (d20 $bonus).';
   }
+
+  @override
+  String get ownInitiativeRoll => 'Roll';
 
   @override
   String get ownInitiativeSend => 'Send';

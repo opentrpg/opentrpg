@@ -1,4 +1,5 @@
 import 'package:opentrpg_dnd5e/encounter/encounter_models.dart';
+import 'package:opentrpg_dnd5e/encounter/own_encounter.dart';
 
 import 'party_fakes.dart';
 
@@ -37,6 +38,7 @@ Combatant makeCharacterCombatant({
   String name = 'Mirela',
   String? ownerUserId = 'p2',
   int? initiative,
+  int bonus = 0,
   Attitude attitude = Attitude.ally,
 }) {
   final member = makePartyMember(id: characterId, name: name, ownerUserId: ownerUserId);
@@ -46,7 +48,7 @@ Combatant makeCharacterCombatant({
     name: name,
     characterId: characterId,
     initiative: initiative,
-    initiativeBonus: 0,
+    initiativeBonus: bonus,
     attitude: attitude,
     armorClass: member.armorClass,
     hitPointsMax: member.hitPointsMax,
@@ -56,6 +58,14 @@ Combatant makeCharacterCombatant({
     character: member,
   );
 }
+
+OwnCombatant ownCombatantOf(Combatant c) => OwnCombatant(
+  id: c.id,
+  characterId: c.characterId!,
+  name: c.name,
+  initiative: c.initiative,
+  initiativeBonus: c.initiativeBonus,
+);
 
 Combatant copyCombatant(
   Combatant c, {

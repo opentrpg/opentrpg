@@ -50,7 +50,7 @@ void main() {
     );
 
     expect(find.byKey(const Key('own-initiative-card')), findsOneWidget);
-    expect(find.text('Thorin: type your total (d20 +0).'), findsOneWidget);
+    expect(find.text('Thorin: roll, or type your total (d20 +0).'), findsOneWidget);
     await tester.enterText(find.byKey(const Key('own-initiative-field')), '15');
     await tester.pump();
     await tester.tap(find.byKey(const Key('own-initiative-send')));

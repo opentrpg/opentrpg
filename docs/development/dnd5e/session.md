@@ -79,3 +79,9 @@
 - While the character is in a fight without initiative, that view starts with a card to type
   the total (d20 plus the bonus it shows, -20 to 99). It never opens a screen or plays a sound by
   itself, and it leaves as soon as the initiative is set, by the player or by the DM.
+- "Roll" on that card rolls the d20 plus the bonus it shows with `rollAndShow` (label
+  "Initiative", like the initiative row of the combat view), so the roll is thrown, plays the dice
+  cue, lands in the dice history and in the campaign roll feed as the character's (the card is its
+  own `ActivityScope`), and the result is sent as the initiative in the same step, through the
+  same request as the typed total. The sheet exposes no initiative advantage, so it is a single
+  d20.

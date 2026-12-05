@@ -1068,8 +1068,11 @@ class Dnd5eLocalizationsEs extends Dnd5eLocalizations {
 
   @override
   String ownInitiativeHint(String name, String bonus) {
-    return '$name: escribe tu total (d20 $bonus).';
+    return '$name: tira o escribe tu total (d20 $bonus).';
   }
+
+  @override
+  String get ownInitiativeRoll => 'Tirar';
 
   @override
   String get ownInitiativeSend => 'Enviar';

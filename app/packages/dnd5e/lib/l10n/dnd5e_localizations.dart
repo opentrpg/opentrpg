@@ -1764,8 +1764,14 @@ abstract class Dnd5eLocalizations {
   /// No description provided for @ownInitiativeHint.
   ///
   /// In en, this message translates to:
-  /// **'{name}: type your total (d20 {bonus}).'**
+  /// **'{name}: roll, or type your total (d20 {bonus}).'**
   String ownInitiativeHint(String name, String bonus);
+
+  /// No description provided for @ownInitiativeRoll.
+  ///
+  /// In en, this message translates to:
+  /// **'Roll'**
+  String get ownInitiativeRoll;
 
   /// No description provided for @ownInitiativeSend.
   ///
