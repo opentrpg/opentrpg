@@ -86,7 +86,7 @@ public sealed partial class Dnd5eCharacter
         return resource;
     }
 
-    public int RechargeOnInitiative(DateTimeOffset now, IDiceRoller? dice = null) => Recharge(RechargeScopes.Initiative, now, dice);
+    public int RechargeOnInitiative(DateTimeOffset now, IDiceRoller? dice = null) => Recharge(RechargeScopes.InitiativeRoll, now, dice);
 
     public int Recharge(IReadOnlySet<RechargeKind> kinds, DateTimeOffset now, IDiceRoller? dice = null)
     {

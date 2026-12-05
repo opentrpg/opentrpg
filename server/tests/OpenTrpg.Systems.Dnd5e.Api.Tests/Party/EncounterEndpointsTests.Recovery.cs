@@ -28,20 +28,23 @@ public partial class EncounterEndpointsTests
     }
 
     [Fact]
-    public async Task The_dm_setting_or_adding_with_an_initiative_recovers_but_changing_it_does_not()
+    public async Task The_dm_setting_or_adding_with_an_initiative_recovers_but_changing_it_or_round_resources_do_not()
     {
         var s = await factory.CreateCampaignScenarioAsync();
         var hero = await ItemTestHelpers.ActiveFighterAsync(s.Player, s.Dm, s.CampaignId, "Héroe");
         var other = await factory.CreateSignedInUserAsync("Other Player");
         await s.Owner.AddMemberAsync(s.CampaignId, other, CampaignScenario.PlayerRole);
         var ally = await ItemTestHelpers.ActiveFighterAsync(other, s.Dm, s.CampaignId, "Guardia");
-        var heroSurge = await SpentResourceAsync(s.Player, hero.Id, "RoundStart");
-        var allySurge = await SpentResourceAsync(other, ally.Id, "TurnStart");
+        var heroSurge = await SpentResourceAsync(s.Player, hero.Id, "Initiative");
+        var allySurge = await SpentResourceAsync(other, ally.Id, "Initiative");
+        var heroRound = await SpentResourceAsync(s.Player, hero.Id, "RoundStart");
+        var allyTurn = await SpentResourceAsync(other, ally.Id, "TurnStart");
         var fight = await AddAsync(s.Dm, s.CampaignId, new { characterId = hero.Id });
 
         await PatchAsync(s.Dm, s.CampaignId, Single(fight).Id, new { initiative = 11 });
         await AddAsync(s.Dm, s.CampaignId, new { characterId = ally.Id, initiative = 9 });
         Assert.Equal((0, 0), (await UsedAsync(s.Player, hero.Id, heroSurge), await UsedAsync(other, ally.Id, allySurge)));
+        Assert.Equal((1, 1), (await UsedAsync(s.Player, hero.Id, heroRound), await UsedAsync(other, ally.Id, allyTurn)));
 
         await SpendAsync(s.Player, hero.Id, heroSurge);
         await PatchAsync(s.Dm, s.CampaignId, Single(fight).Id, new { initiative = 12 });

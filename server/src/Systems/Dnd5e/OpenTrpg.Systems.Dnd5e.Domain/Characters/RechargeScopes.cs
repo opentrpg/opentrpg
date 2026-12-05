@@ -11,6 +11,8 @@ public static class RechargeScopes
     public static IReadOnlySet<RechargeKind> Initiative { get; } =
         new HashSet<RechargeKind> { RechargeKind.Initiative, RechargeKind.RoundStart, RechargeKind.TurnStart };
 
+    public static IReadOnlySet<RechargeKind> InitiativeRoll { get; } = new HashSet<RechargeKind> { RechargeKind.Initiative };
+
     public static IReadOnlySet<RechargeKind> Scene { get; } = new HashSet<RechargeKind>(Initiative) { RechargeKind.Scene };
 
     public static IReadOnlySet<RechargeKind> ShortRest { get; } = new HashSet<RechargeKind>(Scene) { RechargeKind.ShortRest };

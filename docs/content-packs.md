@@ -3057,9 +3057,9 @@ chips, `OutOfTurn` as **Another's turn**, `Any` without chip), with what `allows
 - `"recharge": "Initiative"`: the resource is fully recovered on rolling initiative (and on any rest). Rolling
   initiative is the moment a character's combatant gets an initiative in a fight that had none: the player types or
   rolls it (`PUT …/encounter/combatants/{id}/initiative`), the DM sets it (`PATCH …/encounter/combatants/{id}`) or
-  adds the character with one (`POST …/encounter/combatants` with `initiative`). The server then recovers all the
-  character's `Initiative` (and `RoundStart` / `TurnStart`) resources and raises `character.updated`; changing an
-  initiative already set recovers nothing.
+  adds the character with one (`POST …/encounter/combatants` with `initiative`). The server then recovers the
+  character's `Initiative` resources and raises `character.updated`; changing an initiative already set recovers
+  nothing. `RoundStart` and `TurnStart` resources wait for the fight's round or the character's turn.
 - `"rechargeRoll": { "dice": "d6", "min": 5 }` (`dice`: `d4`, `d6`, `d8`, `d10`, `d12`, `d20` or `d100`; `min` between 1 and the die's faces):
   the player rolls the physical die and enters the result with
   `POST /api/v1/systems/dnd5e/characters/{id}/resources/{resourceId}/recharge-roll` (`{ "value": 5 }`). The response
