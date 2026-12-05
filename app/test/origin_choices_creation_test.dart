@@ -101,7 +101,9 @@ void main() {
       expect(find.byKey(const Key('step-equipment')), findsOneWidget);
     });
 
-    testWidgets('a feat asks for the ability it raises when there are several', (tester) async {
+    testWidgets('an unmet feat is not listed and a feat asks for the ability it raises', (
+      tester,
+    ) async {
       final characters = await originToBackground(
         tester,
         choices: [
@@ -133,9 +135,8 @@ void main() {
       );
       await originNext(tester);
 
-      expect(find.text('Requiere Fuerza 13.'), findsOneWidget);
-      await originTap(tester, find.byKey(const Key('origin-option-race.feat-tavern-brawler')));
-      expect(find.text('0 of 1'), findsOneWidget);
+      expect(find.text('Tavern Brawler'), findsNothing);
+      expect(find.text('Requiere Fuerza 13.'), findsNothing);
 
       await originTap(tester, find.byKey(const Key('origin-option-race.feat-grappler')));
       await originNext(tester);

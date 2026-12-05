@@ -60,12 +60,15 @@ extension WizardStateOrigin on WizardState {
     return null;
   }
 
-  bool isStarterFeatOffered(OriginChoice choice, LevelUpOption option) =>
-      option.eligible || originAnswerOf(choice).feat == option.index;
+  bool isFeatOffered(OriginChoice choice, LevelUpOption option) =>
+      choice.kind != OriginChoiceKind.feat ||
+      choice.isClassChoice ||
+      option.eligible ||
+      originAnswerOf(choice).feat == option.index;
 
   bool get hasStarterFeatOffer {
     final choice = starterFeatChoice;
-    return choice != null && choice.options.any((o) => isStarterFeatOffered(choice, o));
+    return choice != null && choice.options.any((o) => isFeatOffered(choice, o));
   }
 
   OriginAnswer originAnswerOf(OriginChoice choice) =>

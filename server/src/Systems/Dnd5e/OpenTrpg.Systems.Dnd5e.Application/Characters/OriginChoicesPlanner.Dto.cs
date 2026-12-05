@@ -107,32 +107,19 @@ public sealed partial class OriginChoicesPlanner
             .Select(c => c.Selection.Feat!.Index)
             .ToHashSet(StringComparer.Ordinal);
         var picks = character.ActivePicks().Select(p => p.Item.Index).ToHashSet(StringComparer.Ordinal);
-        var starter = key == OriginChoiceKeys.StarterFeat;
         return feats
             .OrderBy(f => f.Name, StringComparer.Ordinal)
             .Select(f =>
             {
                 var reason = taken.Contains(f.Index) ? Strings.CharOriginFeatAlreadyHave
                     : sheet is null ? null
-                    : starter ? PrerequisiteEvaluator.WhyNot(f.Prerequisites, StarterFacts(character, sheet, f, key, picks, feats, size, prerequisiteName))
-                    : PrerequisiteEvaluator.WhyNot(OriginPrerequisites(f), new PrerequisiteFacts
-                    {
-                        Character = character,
-                        Sheet = sheet,
-                        CharacterLevel = character.TotalLevel,
-                        ClassLevel = character.TotalLevel,
-                        Size = size,
-                        Name = i => prerequisiteName(i) ?? i,
-                    });
+                    : PrerequisiteEvaluator.WhyNot(f.Prerequisites, FeatFacts(character, sheet, f, key, picks, feats, size, prerequisiteName));
                 return new PlannedOption(f.Index, f.Name, f.Description, f.PrerequisitesText, reason is null, reason, null, f, []);
             })
             .ToList();
     }
 
-    private static OptionPrerequisites OriginPrerequisites(OptionDefinition feat) =>
-        new(null, null, null, feat.Prerequisites.Abilities) { Races = feat.Prerequisites.Races, Sizes = feat.Prerequisites.Sizes };
-
-    private static PrerequisiteFacts StarterFacts(
+    private static PrerequisiteFacts FeatFacts(
         Dnd5eCharacter character, CharacterSheet sheet, OptionDefinition feat, string key, IReadOnlySet<string> picks, IReadOnlyList<OptionDefinition> feats, string? size, Func<string, string?> prerequisiteName) =>
         ChoiceValidity.Facts(
             character,

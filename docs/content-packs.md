@@ -921,11 +921,7 @@ others. It is answered like any origin feat (`{ "feat": "...", "ability": "..." 
 setting off, the API rejects it (400, `code: starter-feat-not-allowed`); an answer already given is kept and can
 be removed.
 
-Unlike the feats of a race or background, a starter feat's `prerequisites` count in full, evaluated exactly as
-the sheet's invalid-choice check does, with what the draft has when the choice is asked: race, class, ability
-scores, background and the earlier origin answers. An unmet feat comes with `eligible: false` and its `reason`,
-and saving it is refused (400). The spells of the first class are picked after this choice, so a `cantrip`
-prerequisite counts only spells the character already knows (a racial cantrip, for example).
+Like any origin feat ([see Prerequisites](#option)), a starter feat's `prerequisites` count in full.
 
 If the feat brings `grants.removeSavingThrows` with a choice (see [Sheet grants](#sheet-grants)), the answer also carries
 the saving throws that are lost: `{ "feat": "...", "removedSavingThrows": ["con"] }` (exactly `choose`
@@ -2236,15 +2232,19 @@ if it is chosen, also the "Oath"; at level 4, the feat appears next to Grappler.
 }
 ```
 
-Unmet options appear in the wizard as not selectable, with the reason, which says what
+Unmet options come with `eligible: false` and a reason; the level-up wizard shows them as not selectable,
+while the creation wizard hides unmet origin and starter feats. The reason says what
 is missing and what the character has ("Requires Strength 13; you have 10", "Requires being Elf or Half-Elf; you are
 Human", "Requires proficiency with heavy armor; you do not have it"). If the option has no
 `prerequisitesText`, the wizard shows one generated from these fields ("Strength 13,
 proficiency with heavy armor").
 
-In origin feats (`choices.feats` of a race, subrace or background) only `abilities`,
-`races` and `sizes` count: the rest depends on classes the character does not have yet. Starter feats are the
-exception: they count in full ([see Starter feats](#starter-feats)).
+Origin feats (`choices.feats` of a race, subrace or background, and [starter feats](#starter-feats)) count
+every field, as a feat taken later does: the sheet's invalid-choice check judges them the same way, so creation
+never offers one the sheet then flags. They are judged with what the draft has when the origin choices are
+asked: race, subrace, class, ability scores, background and the earlier origin answers. An unmet one is refused
+on saving (400). The spells of the first class are picked afterwards, so a `cantrip` prerequisite counts only
+spells already known (a racial cantrip, for example).
 
 **`choices` and `levelChoices` of an option or feat.** They use the [`levelChoices`](#levelchoices) format
 with the types `OptionSet`, `Skill`, `Expertise`, `Tool`, `Language`, `CantripsKnown`, `SpellsKnown`,

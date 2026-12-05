@@ -36,10 +36,10 @@ equipment, spells and a review). A DM can preselect the owner (`ownerUserId`).
 - Personality: each block can be rolled, picked from the table of the background or written;
   an optional table of the background becomes the background detail.
 - Origin and starter feat: the same option cards as the level up; required choices block
-  "Next". The starter feat step comes after race, class, abilities and background, so the server
-  judges every prerequisite with them (`eligible`, `reason`); the step hides the feats it marks
-  ineligible (except the one already chosen) and shows "none" when no feat is left. The app keeps
-  no copy of the rules.
+  "Next". Both steps come after race, class, abilities and background, so the server judges
+  every feat prerequisite with them (`eligible`, `reason`); the steps hide the feats it marks
+  ineligible (except the one already chosen, `isFeatOffered`) and the starter feat step shows
+  "none" when no feat is left. The app keeps no copy of the rules.
 - Spells: cantrips and level 1 spells with `n/max` counters, only when the class casts at level 1
   and has something to pick. The maximums come from the catalog: the level 1 cantrips and spells
   known, the starting spellbook (`spellbookStartingSpells`) or the prepared spells

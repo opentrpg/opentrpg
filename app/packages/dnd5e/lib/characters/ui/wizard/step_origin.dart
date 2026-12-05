@@ -78,7 +78,9 @@ class OriginStep extends ConsumerWidget {
             OriginChoiceView(
               choice: choice,
               answer: state.originAnswerOf(choice),
-              isAvailable: (option) => state.isOriginOptionVisibleIn(choice, option),
+              isAvailable: (option) =>
+                  state.isOriginOptionVisibleIn(choice, option) &&
+                  state.isFeatOffered(choice, option),
               onToggle: (index) => controller.toggleOriginOption(choice, index),
               onText: (slot, text) => controller.setOriginText(choice, slot, text),
               onFeat: (index) => controller.selectOriginFeat(choice, index),

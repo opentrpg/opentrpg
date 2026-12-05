@@ -61,7 +61,7 @@ class StarterFeatStep extends ConsumerWidget {
         else
           OriginChoiceView(
             choice: choice,
-            isAvailable: (option) => state.isStarterFeatOffered(choice, option),
+            isAvailable: (option) => state.isFeatOffered(choice, option),
             answer: state.originAnswerOf(choice),
             onToggle: (index) => controller.toggleOriginOption(choice, index),
             onText: (slot, text) => controller.setOriginText(choice, slot, text),

@@ -31,9 +31,9 @@ classes by responsibility (`LevelUpPlanner.*`, `OriginChoicesPlanner.*`, `Charac
 
 - Origin choices (race, subrace, background and the level-1 choices of the first class, source
   `class`) travel in one flow. The starter feat is offered at level 1 when the campaign enables it;
-  an answer already given stays visible. Starter feats are judged with `ChoiceValidity.Facts`, the
-  facts of the sheet's invalid-choice check (plus the race size), so the plan never offers a feat the
-  sheet then flags; race and background feats keep the reduced origin check. Every option carries a description: the catalog text or one
+  an answer already given stays visible. Origin feats (race, subrace, background and starter) are
+  judged in full with `ChoiceValidity.Facts`, the facts of the sheet's invalid-choice check (plus the
+  race size), so the plan never offers a feat the sheet then flags. Every option carries a description: the catalog text or one
   built by `OriginOptionDescriptions`.
 - A proficiency the character already has from elsewhere cannot be picked again, but the picks of the
   same choice stay valid. Feats that stop being picked lose their granted spells (`ChoiceGrants`);
