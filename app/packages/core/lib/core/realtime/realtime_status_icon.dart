@@ -8,20 +8,21 @@ import '../theme/icons.dart';
 import '../theme/tokens.dart';
 import 'realtime_hub.dart';
 import 'realtime_provider.dart';
+import 'user_realtime.dart';
 
 class RealtimeStatusIcon extends ConsumerWidget {
   const RealtimeStatusIcon({
     super.key,
-    required this.campaignId,
+    this.campaignId,
     this.size = _size,
     this.padding = _padding,
   });
 
-  const RealtimeStatusIcon.inline({super.key, required this.campaignId})
+  const RealtimeStatusIcon.inline({super.key, this.campaignId})
     : size = inlineSize,
       padding = 0;
 
-  final String campaignId;
+  final String? campaignId;
 
   final double size;
 
@@ -44,7 +45,10 @@ class RealtimeStatusIcon extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final status = ref.watch(campaignRealtimeProvider(campaignId).select((s) => s.status));
+    final id = campaignId;
+    final status = id == null
+        ? ref.watch(userRealtimeProvider)
+        : ref.watch(campaignRealtimeProvider(id).select((s) => s.status));
     final tokens = context.tokens;
     final label = tooltipFor(context.l10n, status);
     final connected = status == RealtimeStatus.connected;

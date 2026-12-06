@@ -10,7 +10,12 @@ void main() {
   testWidgets('with no campaign open the list follows a rename made elsewhere', (tester) async {
     final hub = FakeRealtimeHub();
     final campaigns = FakeCampaignsRepository(campaigns: [makeCampaign()]);
-    await pumpRealApp(tester, location: '/', realtime: hub, fakes: AppFakes(campaigns: campaigns));
+    await pumpRealApp(
+      tester,
+      location: '/',
+      realtime: hub,
+      fakes: AppFakes(campaigns: campaigns),
+    );
 
     expect(hub.followsUser, isTrue);
     expect(hub.connects, isEmpty);
@@ -26,7 +31,12 @@ void main() {
   testWidgets('an invitation and a removal appear without refreshing', (tester) async {
     final hub = FakeRealtimeHub();
     final campaigns = FakeCampaignsRepository(campaigns: [makeCampaign()]);
-    await pumpRealApp(tester, location: '/', realtime: hub, fakes: AppFakes(campaigns: campaigns));
+    await pumpRealApp(
+      tester,
+      location: '/',
+      realtime: hub,
+      fakes: AppFakes(campaigns: campaigns),
+    );
 
     campaigns.pendingInvitations.add(
       MyInvitation(
@@ -51,7 +61,12 @@ void main() {
   testWidgets('a reconnection reloads the list', (tester) async {
     final hub = FakeRealtimeHub();
     final campaigns = FakeCampaignsRepository(campaigns: [makeCampaign()]);
-    await pumpRealApp(tester, location: '/', realtime: hub, fakes: AppFakes(campaigns: campaigns));
+    await pumpRealApp(
+      tester,
+      location: '/',
+      realtime: hub,
+      fakes: AppFakes(campaigns: campaigns),
+    );
 
     hub.setStatus(RealtimeStatus.reconnecting);
     await tester.pump();

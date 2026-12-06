@@ -606,7 +606,9 @@ wide layout keeps Damage, amount and Heal under the meter.
 - **Offline.** A thin band (`StripeBand`): the raised surface with a 4 px `blood`
   stripe, a small cloud icon in `blood` and muted text that says how old the data is, plus Retry
   (or "Sign in again" when the session ended); write buttons are disabled. A reconnection shows no
-  band: the live connection state is in the Server screen and the seal in the app bar.
+  band: the live connection state is in the Server screen and the live seal sits inline next to
+  the title in the app bar: the campaign's connection beside a campaign name, the user's connection
+  beside the brand on the campaigns list (phone) and Home (desktop).
 - **Settings actions.** Editing what the screen shows is the single pencil in the app bar. A link
   to another screen is a text link row inside the card it belongs to (like "View the campaign
   compendium"). Other actions are full-width rows in a `SectionHeader` + `StyledCard` group: icon,

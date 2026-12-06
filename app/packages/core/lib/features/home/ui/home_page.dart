@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/theme/brand.dart';
 import '../../../core/theme/style_background.dart';
 import '../../../core/cache/stale_data.dart';
+import '../../../core/realtime/realtime_status_icon.dart';
 import '../../../core/ui/offline_widgets.dart';
 import '../../../l10n/core_l10n.dart';
 import '../../campaigns/data/campaigns_repository.dart';
@@ -22,7 +23,14 @@ class HomePage extends ConsumerWidget {
     return Scaffold(
       key: const Key('home-page'),
       appBar: AppBar(
-        title: const BrandLockup(size: 22),
+        title: const Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            BrandLockup(size: 22),
+            SizedBox(width: 8),
+            RealtimeStatusIcon.inline(),
+          ],
+        ),
         actions: [
           OfflineAware(
             builder: (context, canWrite) => IconButton(

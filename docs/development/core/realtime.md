@@ -150,7 +150,8 @@
 - Connection state is reported in the Server screen, never as a constant bar. A band only appears
   when writes are blocked; a reconnection, failed or not, shows no band.
 - `RealtimeStatusIcon`: rune seal in the app bar (pulsing green when connected, still grey
-  otherwise).
+  otherwise). With a `campaignId` it shows that campaign's link (inline next to the campaign name);
+  without one, the user link (`userRealtimeProvider`), inline next to the brand on Home.
 - `ConnectionBanner`: a thin `stoneRaised` band with `boneMuted` text and a `blood` stripe, never
   an accent fill, only while writes are disabled and the hub is not connected: "Offline · read
   only" with Retry, or with "Sign in again" when the session ended (it reopens the session ended

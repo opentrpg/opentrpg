@@ -28,4 +28,20 @@ void main() {
     expect(find.text('Costa de Ámbar'), findsWidgets);
     expect(find.text('La Mina Perdida'), findsNothing);
   });
+
+  testWidgets('desktop Home shows the live seal of the user connection', (tester) async {
+    await pumpRealApp(
+      tester,
+      location: '/',
+      size: const Size(1400, 900),
+      desktop: true,
+      realtime: FakeRealtimeHub(),
+    );
+
+    final home = find.byKey(const Key('home-page'));
+    expect(
+      find.descendant(of: home, matching: find.byKey(const Key('realtime-connected'))),
+      findsOneWidget,
+    );
+  });
 }
