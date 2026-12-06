@@ -10,7 +10,6 @@ import '../../../core/theme/icons.dart';
 import '../../../core/ui/empty_state.dart';
 import '../../../core/ui/offline_widgets.dart';
 import '../../../l10n/core_l10n.dart';
-import '../../sessions/data/sessions_controllers.dart';
 import '../data/campaigns_controller.dart';
 import '../domain/campaign_models.dart';
 import 'campaign_archive_ui.dart';
@@ -45,14 +44,6 @@ class CampaignsPage extends ConsumerWidget {
     if (created && createdId != null && context.mounted) {
       await GoRouter.maybeOf(context)?.push(AppRoutes.campaignContentSetup(createdId!));
     }
-  }
-
-  Future<void> _reload(WidgetRef ref) {
-    ref.invalidate(mySessionsControllerProvider);
-    return Future.wait([
-      ref.read(campaignsControllerProvider.notifier).reload(),
-      ref.read(myInvitationsControllerProvider.notifier).reload(),
-    ]);
   }
 
   @override
@@ -97,52 +88,43 @@ class CampaignsPage extends ConsumerWidget {
           final invitations =
               ref.watch(myInvitationsControllerProvider).value ?? const <MyInvitation>[];
           if (items.isEmpty && invitations.isEmpty) {
-            return RefreshIndicator(
-              onRefresh: () => _reload(ref),
-              child: ListView(
-                children: [
-                  EmptyState(
-                    key: const Key('campaigns-empty'),
-                    icon: AppIcons.castle,
-                    title: l10n.campaignsEmptyTitle,
-                    message: l10n.campaignsEmptyMessage(ref.watchGm(context)),
-                    actions: [
-                      OfflineAware(
-                        builder: (context, canWrite) => FilledButton.icon(
-                          key: const Key('campaigns-new'),
-                          onPressed: canWrite ? () => _createCampaign(context, ref) : null,
-                          icon: const Icon(Icons.add),
-                          label: Text(l10n.campaignsNew),
-                        ),
+            return ListView(
+              children: [
+                EmptyState(
+                  key: const Key('campaigns-empty'),
+                  icon: AppIcons.castle,
+                  title: l10n.campaignsEmptyTitle,
+                  message: l10n.campaignsEmptyMessage(ref.watchGm(context)),
+                  actions: [
+                    OfflineAware(
+                      builder: (context, canWrite) => FilledButton.icon(
+                        key: const Key('campaigns-new'),
+                        onPressed: canWrite ? () => _createCampaign(context, ref) : null,
+                        icon: const Icon(Icons.add),
+                        label: Text(l10n.campaignsNew),
                       ),
-                      OfflineAware(
-                        builder: (context, canWrite) => OutlinedButton.icon(
-                          key: const Key('campaigns-empty-import'),
-                          onPressed: canWrite ? () => importCampaignArchive(context, ref) : null,
-                          icon: const Icon(Icons.file_upload_outlined),
-                          label: Text(l10n.campaignsImport),
-                        ),
+                    ),
+                    OfflineAware(
+                      builder: (context, canWrite) => OutlinedButton.icon(
+                        key: const Key('campaigns-empty-import'),
+                        onPressed: canWrite ? () => importCampaignArchive(context, ref) : null,
+                        icon: const Icon(Icons.file_upload_outlined),
+                        label: Text(l10n.campaignsImport),
                       ),
-                    ],
-                  ),
-                ],
-              ),
+                    ),
+                  ],
+                ),
+              ],
             );
           }
-          return RefreshIndicator(
-            onRefresh: () => _reload(ref),
-            child: ListView(
-              padding: const EdgeInsets.fromLTRB(16, 8, 16, 88),
-              children: [
-                for (final invitation in invitations) InvitationCard(invitation: invitation),
-                if (items.isNotEmpty)
-                  SectionHeader(
-                    l10n.campaignsYours,
-                    padding: const EdgeInsets.fromLTRB(0, 12, 0, 4),
-                  ),
-                for (final campaign in items) CampaignCard(campaign: campaign),
-              ],
-            ),
+          return ListView(
+            padding: const EdgeInsets.fromLTRB(16, 8, 16, 88),
+            children: [
+              for (final invitation in invitations) InvitationCard(invitation: invitation),
+              if (items.isNotEmpty)
+                SectionHeader(l10n.campaignsYours, padding: const EdgeInsets.fromLTRB(0, 12, 0, 4)),
+              for (final campaign in items) CampaignCard(campaign: campaign),
+            ],
           );
         },
       ),

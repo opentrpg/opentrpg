@@ -120,42 +120,38 @@ class MapsTab extends ConsumerWidget {
           error: error,
           onRetry: () => ref.invalidate(mapsControllerProvider(campaign.id)),
         ),
-        data: (list) => RefreshIndicator(
-          onRefresh: () => ref.read(mapsControllerProvider(campaign.id).notifier).reload(),
-          child: list.isEmpty
-              ? ListView(
-                  physics: const AlwaysScrollableScrollPhysics(),
-                  children: [
-                    const SizedBox(height: 96),
-                    Center(
-                      child: Text(
-                        isDm
-                            ? context.l10n.mapsTabEmptyDm
-                            : context.l10n.mapsTabEmptyPlayer(ref.watchGm(context, campaign.id)),
-                        key: const Key('maps-empty'),
-                      ),
+        data: (list) => list.isEmpty
+            ? ListView(
+                children: [
+                  const SizedBox(height: 96),
+                  Center(
+                    child: Text(
+                      isDm
+                          ? context.l10n.mapsTabEmptyDm
+                          : context.l10n.mapsTabEmptyPlayer(ref.watchGm(context, campaign.id)),
+                      key: const Key('maps-empty'),
                     ),
-                  ],
-                )
-              : ListView(
-                  padding: const EdgeInsets.only(top: 8, bottom: 96),
-                  children: [
-                    for (final map in list)
-                      MapTile(
-                        map: map,
-                        isDm: isDm,
-                        selected: isListDetailSelected(context, map.id),
-                        onOpen: () => openListDetail(
-                          context,
-                          id: map.id,
-                          location: AppRoutes.map(campaign.id, map.id),
-                        ),
-                        onEdit: () => _edit(context, ref, map),
-                        onDelete: () => _delete(context, ref, map),
+                  ),
+                ],
+              )
+            : ListView(
+                padding: const EdgeInsets.only(top: 8, bottom: 96),
+                children: [
+                  for (final map in list)
+                    MapTile(
+                      map: map,
+                      isDm: isDm,
+                      selected: isListDetailSelected(context, map.id),
+                      onOpen: () => openListDetail(
+                        context,
+                        id: map.id,
+                        location: AppRoutes.map(campaign.id, map.id),
                       ),
-                  ],
-                ),
-        ),
+                      onEdit: () => _edit(context, ref, map),
+                      onDelete: () => _delete(context, ref, map),
+                    ),
+                ],
+              ),
       ),
     );
   }

@@ -145,6 +145,8 @@
   campaign link does. A `connected` after a lost connection or a failed attempt runs
   `reloadUserScope` (nothing replays the user scope); resuming the app reconnects the same way and
   `HomeRefresh` also reloads Home after a long background.
+- No screen has a manual refresh gesture (the source scan `no_manual_refresh_test.dart` enforces it):
+  every view follows these events, and an error state keeps its retry button.
 
 ## UI
 - Connection state is reported in the Server screen, never as a constant bar. A band only appears

@@ -63,64 +63,60 @@ class _LoreTabState extends ConsumerState<LoreTab> {
             applyListQuery(entries, _query, textOf: loreSearchText, filters: filters),
           );
           final titleById = {for (final e in entries) e.id: e.title};
-          return RefreshIndicator(
-            onRefresh: () => ref.read(loreControllerProvider(campaign.id).notifier).reload(),
-            child: ListView(
-              physics: const AlwaysScrollableScrollPhysics(),
-              padding: const EdgeInsets.only(bottom: 96),
-              children: [
-                SearchFilterBar<LoreSummary>(
-                  keyPrefix: 'lore',
-                  items: entries,
-                  textOf: loreSearchText,
-                  filters: filters.length > 1 ? filters : const [],
-                  query: _query,
-                  hintText: context.l10n.loreTabSearch,
-                  padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
-                  onChanged: (query) => setState(() => _query = query),
-                ),
-                if (grouped.isEmpty)
-                  Padding(
-                    padding: const EdgeInsets.only(top: 72),
-                    child: Center(
-                      child: Text(
-                        entries.isEmpty
-                            ? (isDm
-                                  ? context.l10n.loreTabEmptyDm
-                                  : context.l10n.loreTabEmptyPlayer(
-                                      ref.watchGm(context, campaign.id),
-                                    ))
-                            : context.l10n.loreTabNoMatch,
-                        key: const Key('lore-empty'),
-                        textAlign: TextAlign.center,
-                      ),
-                    ),
-                  ),
-                for (final group in grouped.entries) ...[
-                  Padding(
-                    padding: const EdgeInsets.fromLTRB(16, 16, 16, 4),
+          return ListView(
+            padding: const EdgeInsets.only(bottom: 96),
+            children: [
+              SearchFilterBar<LoreSummary>(
+                keyPrefix: 'lore',
+                items: entries,
+                textOf: loreSearchText,
+                filters: filters.length > 1 ? filters : const [],
+                query: _query,
+                hintText: context.l10n.loreTabSearch,
+                padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
+                onChanged: (query) => setState(() => _query = query),
+              ),
+              if (grouped.isEmpty)
+                Padding(
+                  padding: const EdgeInsets.only(top: 72),
+                  child: Center(
                     child: Text(
-                      group.key.labelIn(context.l10n),
-                      key: Key('lore-group-${group.key.apiValue}'),
-                      style: Theme.of(context).textTheme.titleSmall
-                          ?.copyWith(color: Theme.of(context).colorScheme.primary),
+                      entries.isEmpty
+                          ? (isDm
+                                ? context.l10n.loreTabEmptyDm
+                                : context.l10n.loreTabEmptyPlayer(
+                                    ref.watchGm(context, campaign.id),
+                                  ))
+                          : context.l10n.loreTabNoMatch,
+                      key: const Key('lore-empty'),
+                      textAlign: TextAlign.center,
                     ),
                   ),
-                  for (final entry in group.value)
-                    _LoreTile(
-                      entry: entry,
-                      parentTitle: titleById[entry.parentId],
-                      showDmBadge: isDm && entry.visibility.isDmOnly,
-                      selected: isListDetailSelected(context, entry.id),
-                      onTap: () => openListDetail(
-                        context,
-                        id: entry.id,
-                        location: AppRoutes.loreEntry(campaign.id, entry.id),
-                      ),
+                ),
+              for (final group in grouped.entries) ...[
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 16, 16, 4),
+                  child: Text(
+                    group.key.labelIn(context.l10n),
+                    key: Key('lore-group-${group.key.apiValue}'),
+                    style: Theme.of(context).textTheme.titleSmall
+                        ?.copyWith(color: Theme.of(context).colorScheme.primary),
+                  ),
+                ),
+                for (final entry in group.value)
+                  _LoreTile(
+                    entry: entry,
+                    parentTitle: titleById[entry.parentId],
+                    showDmBadge: isDm && entry.visibility.isDmOnly,
+                    selected: isListDetailSelected(context, entry.id),
+                    onTap: () => openListDetail(
+                      context,
+                      id: entry.id,
+                      location: AppRoutes.loreEntry(campaign.id, entry.id),
                     ),
-                ],
+                  ),
               ],
-            ),
+            ],
           );
         },
       ),

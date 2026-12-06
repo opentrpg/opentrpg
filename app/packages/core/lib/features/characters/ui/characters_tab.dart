@@ -92,28 +92,23 @@ class CharactersTab extends ConsumerWidget {
             ),
           ),
         ),
-        data: (list) => RefreshIndicator(
-          onRefresh: () =>
-              ref.read(campaignCharactersControllerProvider(campaign.id).notifier).reload(),
-          child: list.isEmpty
-              ? ListView(
-                  physics: const AlwaysScrollableScrollPhysics(),
-                  children: [
-                    const SizedBox(height: 64),
-                    EmptyState(
-                      key: const Key('characters-empty'),
-                      icon: AppIcons.hood,
-                      title: context.l10n.charactersTabEmptyTitle,
-                      message: context.l10n.charactersTabEmptyMessage,
-                    ),
-                  ],
-                )
-              : CharactersTabList(
-                  characters: list,
-                  myUserId: myUserId,
-                  isDm: campaign.myRole.isAtLeastDm,
-                ),
-        ),
+        data: (list) => list.isEmpty
+            ? ListView(
+                children: [
+                  const SizedBox(height: 64),
+                  EmptyState(
+                    key: const Key('characters-empty'),
+                    icon: AppIcons.hood,
+                    title: context.l10n.charactersTabEmptyTitle,
+                    message: context.l10n.charactersTabEmptyMessage,
+                  ),
+                ],
+              )
+            : CharactersTabList(
+                characters: list,
+                myUserId: myUserId,
+                isDm: campaign.myRole.isAtLeastDm,
+              ),
       ),
     );
   }

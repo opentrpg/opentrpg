@@ -50,30 +50,27 @@ class SessionPage extends ConsumerWidget {
             error: error,
             onRetry: () => ref.invalidate(sessionControllerProvider(sessionId)),
           ),
-          data: (s) => RefreshIndicator(
-            onRefresh: () async => ref.invalidate(sessionControllerProvider(sessionId)),
-            child: ListView(
-              padding: const EdgeInsets.all(16),
-              children: [
-                SessionHeader(session: s),
-                if (s.notes != null) ...[
-                  const SizedBox(height: 16),
-                  Text(strings.sessionsNotes, style: Theme.of(context).textTheme.titleMedium),
-                  const SizedBox(height: 4),
-                  MarkdownView(key: const Key('session-notes'), data: s.notes!),
-                ],
+          data: (s) => ListView(
+            padding: const EdgeInsets.all(16),
+            children: [
+              SessionHeader(session: s),
+              if (s.notes != null) ...[
                 const SizedBox(height: 16),
-                SessionRsvpSection(session: s),
-                const SizedBox(height: 16),
-                SessionResponsesSection(session: s, members: campaign?.members ?? const []),
-                if (isDm && s.reminders != null) ...[
-                  const SizedBox(height: 16),
-                  SessionRemindersSection(session: s),
-                ],
-                const SizedBox(height: 16),
-                SessionSummarySection(campaignId: campaignId, session: s, isDm: isDm),
+                Text(strings.sessionsNotes, style: Theme.of(context).textTheme.titleMedium),
+                const SizedBox(height: 4),
+                MarkdownView(key: const Key('session-notes'), data: s.notes!),
               ],
-            ),
+              const SizedBox(height: 16),
+              SessionRsvpSection(session: s),
+              const SizedBox(height: 16),
+              SessionResponsesSection(session: s, members: campaign?.members ?? const []),
+              if (isDm && s.reminders != null) ...[
+                const SizedBox(height: 16),
+                SessionRemindersSection(session: s),
+              ],
+              const SizedBox(height: 16),
+              SessionSummarySection(campaignId: campaignId, session: s, isDm: isDm),
+            ],
           ),
         ),
       ),

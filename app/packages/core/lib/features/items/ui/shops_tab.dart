@@ -70,34 +70,30 @@ class ShopsTab extends ConsumerWidget {
             error: error,
             onRetry: () => ref.invalidate(shopsControllerProvider(campaign.id)),
           ),
-          data: (list) => RefreshIndicator(
-            onRefresh: () => ref.read(shopsControllerProvider(campaign.id).notifier).reload(),
-            child: list.isEmpty
-                ? ListView(
-                    physics: const AlwaysScrollableScrollPhysics(),
-                    children: [
-                      const SizedBox(height: 96),
-                      Center(
-                        child: Text(
-                          isDm ? l.shopsEmptyDm : l.shopsEmptyPlayer,
-                          key: const Key('shops-empty'),
-                        ),
+          data: (list) => list.isEmpty
+              ? ListView(
+                  children: [
+                    const SizedBox(height: 96),
+                    Center(
+                      child: Text(
+                        isDm ? l.shopsEmptyDm : l.shopsEmptyPlayer,
+                        key: const Key('shops-empty'),
                       ),
-                    ],
-                  )
-                : ListView(
-                    padding: const EdgeInsets.only(top: 8, bottom: 96),
-                    children: [
-                      for (final shop in list)
-                        _ShopCard(
-                          shop: shop,
-                          isDm: isDm,
-                          onOpen: () => context.push(AppRoutes.shop(campaign.id, shop.id)),
-                          onToggle: (open) => _toggle(context, ref, shop, open),
-                        ),
-                    ],
-                  ),
-          ),
+                    ),
+                  ],
+                )
+              : ListView(
+                  padding: const EdgeInsets.only(top: 8, bottom: 96),
+                  children: [
+                    for (final shop in list)
+                      _ShopCard(
+                        shop: shop,
+                        isDm: isDm,
+                        onOpen: () => context.push(AppRoutes.shop(campaign.id, shop.id)),
+                        onToggle: (open) => _toggle(context, ref, shop, open),
+                      ),
+                  ],
+                ),
         ),
       ),
     );

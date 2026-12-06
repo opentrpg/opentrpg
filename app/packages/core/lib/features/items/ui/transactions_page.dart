@@ -32,32 +32,25 @@ class TransactionsPage extends ConsumerWidget {
             error: error,
             onRetry: () => ref.invalidate(transactionsControllerProvider(campaignId)),
           ),
-          data: (page) => RefreshIndicator(
-            onRefresh: () async => ref.invalidate(transactionsControllerProvider(campaignId)),
-            child: page.items.isEmpty
-                ? ListView(
-                    physics: const AlwaysScrollableScrollPhysics(),
-                    children: [
-                      const SizedBox(height: 96),
-                      Center(
-                        child: Text(l.transactionsEmpty, key: const Key('transactions-empty')),
-                      ),
-                    ],
-                  )
-                : InfiniteScrollList(
-                    listKey: const Key('transactions-list'),
-                    physics: const AlwaysScrollableScrollPhysics(),
-                    itemCount: page.items.length,
-                    hasMore: page.hasMore,
-                    onLoadMore: () =>
-                        ref.read(transactionsControllerProvider(campaignId).notifier).loadMore(),
-                    describeError: describeItemError,
-                    itemBuilder: (context, index) => TransactionTile(
-                      system: ref.watch(campaignSystemUiProvider(campaignId)),
-                      transaction: page.items[index],
-                    ),
+          data: (page) => page.items.isEmpty
+              ? ListView(
+                  children: [
+                    const SizedBox(height: 96),
+                    Center(child: Text(l.transactionsEmpty, key: const Key('transactions-empty'))),
+                  ],
+                )
+              : InfiniteScrollList(
+                  listKey: const Key('transactions-list'),
+                  itemCount: page.items.length,
+                  hasMore: page.hasMore,
+                  onLoadMore: () =>
+                      ref.read(transactionsControllerProvider(campaignId).notifier).loadMore(),
+                  describeError: describeItemError,
+                  itemBuilder: (context, index) => TransactionTile(
+                    system: ref.watch(campaignSystemUiProvider(campaignId)),
+                    transaction: page.items[index],
                   ),
-          ),
+                ),
         ),
       ),
     );

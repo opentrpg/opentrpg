@@ -52,9 +52,7 @@ class _LibraryPageState extends ConsumerState<LibraryPage> with LibraryPageActio
     final notes = {for (final d in recommended ?? const <LibraryDocument>[]) d.id: d.note};
 
     return Scaffold(
-      appBar: AppBar(
-        title: Text(strings.libraryTitle),
-      ),
+      appBar: AppBar(title: Text(strings.libraryTitle)),
       floatingActionButton: isAdmin
           ? OfflineAwareFab(
               fabKey: const Key('library-upload'),
@@ -85,103 +83,97 @@ class _LibraryPageState extends ConsumerState<LibraryPage> with LibraryPageActio
             if (_onlyRecommended) {
               documents = documents.where((d) => recommendedIds.contains(d.id)).toList();
             }
-            return RefreshIndicator(
-              onRefresh: () => ref.read(libraryControllerProvider.notifier).reload(),
-              child: ListView(
-                physics: const AlwaysScrollableScrollPhysics(),
-                padding: const EdgeInsets.only(bottom: 96),
-                children: [
-                  if (state.offline)
-                    MaterialBanner(
-                      key: const Key('library-offline'),
-                      content: Text(strings.libraryOfflineBanner),
-                      actions: const [SizedBox.shrink()],
-                    ),
-                  Padding(
-                    padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
-                    child: TextField(
-                      key: const Key('library-search'),
-                      decoration: InputDecoration(
-                        prefixIcon: const Icon(Icons.search),
-                        hintText: strings.librarySearchHint,
-                        border: const OutlineInputBorder(),
-                        isDense: true,
-                      ),
-                      onChanged: (value) => setState(() => _query = value),
-                    ),
+            return ListView(
+              padding: const EdgeInsets.only(bottom: 96),
+              children: [
+                if (state.offline)
+                  MaterialBanner(
+                    key: const Key('library-offline'),
+                    content: Text(strings.libraryOfflineBanner),
+                    actions: const [SizedBox.shrink()],
                   ),
-                  SingleChildScrollView(
-                    scrollDirection: Axis.horizontal,
-                    padding: const EdgeInsets.symmetric(horizontal: 12),
-                    child: Row(
-                      children: [
-                        if (campaignId != null)
-                          Padding(
-                            padding: const EdgeInsets.symmetric(horizontal: 4),
-                            child: FilterChip(
-                              key: const Key('library-filter-recommended'),
-                              avatar: const Icon(Icons.star_outline, size: 18),
-                              label: Text(strings.libraryFilterRecommended),
-                              selected: _onlyRecommended,
-                              onSelected: (v) => setState(() => _onlyRecommended = v),
-                            ),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
+                  child: TextField(
+                    key: const Key('library-search'),
+                    decoration: InputDecoration(
+                      prefixIcon: const Icon(Icons.search),
+                      hintText: strings.librarySearchHint,
+                      border: const OutlineInputBorder(),
+                      isDense: true,
+                    ),
+                    onChanged: (value) => setState(() => _query = value),
+                  ),
+                ),
+                SingleChildScrollView(
+                  scrollDirection: Axis.horizontal,
+                  padding: const EdgeInsets.symmetric(horizontal: 12),
+                  child: Row(
+                    children: [
+                      if (campaignId != null)
+                        Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 4),
+                          child: FilterChip(
+                            key: const Key('library-filter-recommended'),
+                            avatar: const Icon(Icons.star_outline, size: 18),
+                            label: Text(strings.libraryFilterRecommended),
+                            selected: _onlyRecommended,
+                            onSelected: (v) => setState(() => _onlyRecommended = v),
                           ),
+                        ),
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 4),
+                        child: ChoiceChip(
+                          key: const Key('library-category-all'),
+                          label: Text(strings.libraryFilterAll),
+                          selected: _category == null,
+                          onSelected: (_) => setState(() => _category = null),
+                        ),
+                      ),
+                      for (final c in LibraryCategory.values)
                         Padding(
                           padding: const EdgeInsets.symmetric(horizontal: 4),
                           child: ChoiceChip(
-                            key: const Key('library-category-all'),
-                            label: Text(strings.libraryFilterAll),
-                            selected: _category == null,
-                            onSelected: (_) => setState(() => _category = null),
+                            key: Key('library-category-${c.apiValue}'),
+                            label: Text(c.labelIn(strings)),
+                            selected: _category == c,
+                            onSelected: (_) => setState(() => _category = c),
                           ),
                         ),
-                        for (final c in LibraryCategory.values)
-                          Padding(
-                            padding: const EdgeInsets.symmetric(horizontal: 4),
-                            child: ChoiceChip(
-                              key: Key('library-category-${c.apiValue}'),
-                              label: Text(c.labelIn(strings)),
-                              selected: _category == c,
-                              onSelected: (_) => setState(() => _category = c),
-                            ),
-                          ),
-                      ],
-                    ),
+                    ],
                   ),
-                  if (documents.isEmpty)
-                    Padding(
-                      padding: const EdgeInsets.only(top: 72),
-                      child: Center(
-                        child: Text(
-                          state.documents.isEmpty
-                              ? strings.libraryEmptyLibrary
-                              : strings.libraryEmptyFilter,
-                          key: const Key('library-empty'),
-                          textAlign: TextAlign.center,
-                        ),
+                ),
+                if (documents.isEmpty)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 72),
+                    child: Center(
+                      child: Text(
+                        state.documents.isEmpty
+                            ? strings.libraryEmptyLibrary
+                            : strings.libraryEmptyFilter,
+                        key: const Key('library-empty'),
+                        textAlign: TextAlign.center,
                       ),
                     ),
-                  for (final document in documents)
-                    LibraryDocumentTile(
-                      document: document,
-                      download: downloads[document.id] ?? DocumentDownload.idle,
-                      recommended: recommendedIds.contains(document.id),
-                      note: notes[document.id],
-                      gm: ref.watchGm(context, campaignId),
-                      showRecommend: isDm && !state.offline,
-                      canDelete: isAdmin && !state.offline,
-                      onOpen: () => openDocument(document),
-                      onViewInApp: () => context.push(AppRoutes.libraryDocument(document.id)),
-                      onDownload: () => downloadDocument(document),
-                      onCancel: () =>
-                          ref.read(libraryDownloadsProvider.notifier).cancel(document.id),
-                      onRemoveDownload: () => removeDownload(document),
-                      onToggleRecommended: (value) =>
-                          toggleRecommended(campaignId!, document, value),
-                      onDelete: () => deleteDocument(document),
-                    ),
-                ],
-              ),
+                  ),
+                for (final document in documents)
+                  LibraryDocumentTile(
+                    document: document,
+                    download: downloads[document.id] ?? DocumentDownload.idle,
+                    recommended: recommendedIds.contains(document.id),
+                    note: notes[document.id],
+                    gm: ref.watchGm(context, campaignId),
+                    showRecommend: isDm && !state.offline,
+                    canDelete: isAdmin && !state.offline,
+                    onOpen: () => openDocument(document),
+                    onViewInApp: () => context.push(AppRoutes.libraryDocument(document.id)),
+                    onDownload: () => downloadDocument(document),
+                    onCancel: () => ref.read(libraryDownloadsProvider.notifier).cancel(document.id),
+                    onRemoveDownload: () => removeDownload(document),
+                    onToggleRecommended: (value) => toggleRecommended(campaignId!, document, value),
+                    onDelete: () => deleteDocument(document),
+                  ),
+              ],
             );
           },
         ),

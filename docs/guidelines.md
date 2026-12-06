@@ -26,6 +26,9 @@ Rules for anyone changing this repository. How a change reaches `master` is in
   anything else, and any version gap, is fetched again over HTTP. Every write another member can
   see publishes one event, only to who may see it (`lore.updated` reaches players only for lore they
   see or saw). Private dice with local history.
+- **Every view updates by itself**: the app keeps one hub connection while signed in and in the
+  foreground, campaign or not, and what changes a user's campaigns list or invitations reaches all
+  their connections. No screen has a manual refresh gesture; an error state keeps its Retry.
 - **Offline is read-only**: the app caches the last state; writes are disabled without network.
   The cache is per user and the app shows it only when the server cannot be reached; signing
   out drops it and every in-memory state, so the next user (or the same one) starts from the

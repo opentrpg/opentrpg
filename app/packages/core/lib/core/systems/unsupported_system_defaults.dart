@@ -1,6 +1,6 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter_riverpod/misc.dart' show ProviderListenable, ProviderOrFamily;
+import 'package:flutter_riverpod/misc.dart' show ProviderListenable;
 import 'package:go_router/go_router.dart';
 
 import '../../features/items/data/models.dart';
@@ -145,9 +145,6 @@ mixin UnsupportedSystemDefaults on GameSystemUi {
 
   @override
   ProviderListenable<List<TableCharacter>> tableCharacters(String campaignId) => _noTableCharacters;
-
-  @override
-  List<ProviderOrFamily> tableProviders(String campaignId) => const [];
 
   @override
   String rosterSubtitle(CharacterSummary summary) => '';

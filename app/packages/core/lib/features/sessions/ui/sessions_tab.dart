@@ -78,23 +78,19 @@ class _SessionsTabState extends ConsumerState<SessionsTab> {
                 error: error,
                 onRetry: () => ref.invalidate(sessionsControllerProvider(campaign.id)),
               ),
-              data: (list) => RefreshIndicator(
-                onRefresh: () =>
-                    ref.read(sessionsControllerProvider(campaign.id).notifier).reload(),
-                child: _calendar
-                    ? SessionsCalendarView(
-                        campaign: campaign,
-                        sessions: list,
-                        focused: _focused,
-                        selected: _selected,
-                        onSelected: (selected, focused) => setState(() {
-                          _selected = selected;
-                          _focused = focused;
-                        }),
-                        onPageChanged: (focused) => _focused = focused,
-                      )
-                    : SessionsListView(campaign: campaign, sessions: list),
-              ),
+              data: (list) => _calendar
+                  ? SessionsCalendarView(
+                      campaign: campaign,
+                      sessions: list,
+                      focused: _focused,
+                      selected: _selected,
+                      onSelected: (selected, focused) => setState(() {
+                        _selected = selected;
+                        _focused = focused;
+                      }),
+                      onPageChanged: (focused) => _focused = focused,
+                    )
+                  : SessionsListView(campaign: campaign, sessions: list),
             ),
           ),
         ],

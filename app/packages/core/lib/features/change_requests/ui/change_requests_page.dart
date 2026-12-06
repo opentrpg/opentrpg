@@ -98,30 +98,26 @@ class _ChangeRequestsPageState extends ConsumerState<ChangeRequestsPage> {
                       ),
                     ),
                   ),
-                  data: (list) => RefreshIndicator(
-                    onRefresh: () async => ref.invalidate(changeRequestsControllerProvider(_key)),
-                    child: list.isEmpty
-                        ? ListView(
-                            physics: const AlwaysScrollableScrollPhysics(),
-                            children: [
-                              const SizedBox(height: 96),
-                              Center(child: Text(strings.changeRequestsEmpty)),
-                            ],
-                          )
-                        : ListView(
-                            padding: const EdgeInsets.only(bottom: 24),
-                            children: [
-                              for (final request in list)
-                                ChangeRequestCard(
-                                  key: Key('change-request-${request.id}'),
-                                  request: request,
-                                  listKey: _key,
-                                  isDm: isDm,
-                                  myUserId: myUserId,
-                                ),
-                            ],
-                          ),
-                  ),
+                  data: (list) => list.isEmpty
+                      ? ListView(
+                          children: [
+                            const SizedBox(height: 96),
+                            Center(child: Text(strings.changeRequestsEmpty)),
+                          ],
+                        )
+                      : ListView(
+                          padding: const EdgeInsets.only(bottom: 24),
+                          children: [
+                            for (final request in list)
+                              ChangeRequestCard(
+                                key: Key('change-request-${request.id}'),
+                                request: request,
+                                listKey: _key,
+                                isDm: isDm,
+                                myUserId: myUserId,
+                              ),
+                          ],
+                        ),
                 ),
               ),
             ],

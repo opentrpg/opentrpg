@@ -71,75 +71,67 @@ class _JournalTabState extends ConsumerState<JournalTab> {
       data: (summaries) {
         final all = buildJournalEntries(summaries, dmSessions: dmSessions, now: now);
         final entries = filterJournal(all, _query);
-        return RefreshIndicator(
-          onRefresh: () async {
-            ref.invalidate(journalControllerProvider(campaign.id));
-            ref.invalidate(sessionsControllerProvider(campaign.id));
-            await ref.read(journalControllerProvider(campaign.id).future);
-          },
-          child: SingleChildScrollView(
-            physics: const AlwaysScrollableScrollPhysics(),
-            padding: const EdgeInsets.only(bottom: 24),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(16, 12, 8, 8),
-                  child: Row(
-                    children: [
-                      Expanded(
-                        child: TextField(
-                          key: const Key('journal-search'),
-                          controller: _search,
-                          decoration: InputDecoration(
-                            prefixIcon: const Icon(Icons.search),
-                            hintText: strings.sessionsJournalSearch,
-                            border: const OutlineInputBorder(),
-                            isDense: true,
-                          ),
-                          onChanged: (value) => setState(() => _query = value),
+        return SingleChildScrollView(
+          padding: const EdgeInsets.only(bottom: 24),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 12, 8, 8),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: TextField(
+                        key: const Key('journal-search'),
+                        controller: _search,
+                        decoration: InputDecoration(
+                          prefixIcon: const Icon(Icons.search),
+                          hintText: strings.sessionsJournalSearch,
+                          border: const OutlineInputBorder(),
+                          isDense: true,
                         ),
-                      ),
-                      if (all.length > 1)
-                        IconButton(
-                          key: const Key('journal-jump'),
-                          tooltip: strings.sessionsJournalJump,
-                          onPressed: () => _jump(all),
-                          icon: const Icon(Icons.tag),
-                        ),
-                    ],
-                  ),
-                ),
-                if (all.isEmpty)
-                  Padding(
-                    key: const Key('journal-empty'),
-                    padding: const EdgeInsets.all(24),
-                    child: Text(strings.sessionsJournalEmpty),
-                  )
-                else if (entries.isEmpty)
-                  Padding(
-                    key: const Key('journal-no-results'),
-                    padding: const EdgeInsets.all(24),
-                    child: Text(strings.sessionsJournalNoResults),
-                  )
-                else
-                  for (final entry in entries)
-                    KeyedSubtree(
-                      key: _keys.putIfAbsent(entry.id, GlobalKey.new),
-                      child: JournalEntryTile(
-                        campaignId: campaign.id,
-                        entry: entry,
-                        isDm: isDm,
-                        expanded: _expanded.contains(entry.id),
-                        onToggle: () => setState(
-                          () => _expanded.contains(entry.id)
-                              ? _expanded.remove(entry.id)
-                              : _expanded.add(entry.id),
-                        ),
+                        onChanged: (value) => setState(() => _query = value),
                       ),
                     ),
-              ],
-            ),
+                    if (all.length > 1)
+                      IconButton(
+                        key: const Key('journal-jump'),
+                        tooltip: strings.sessionsJournalJump,
+                        onPressed: () => _jump(all),
+                        icon: const Icon(Icons.tag),
+                      ),
+                  ],
+                ),
+              ),
+              if (all.isEmpty)
+                Padding(
+                  key: const Key('journal-empty'),
+                  padding: const EdgeInsets.all(24),
+                  child: Text(strings.sessionsJournalEmpty),
+                )
+              else if (entries.isEmpty)
+                Padding(
+                  key: const Key('journal-no-results'),
+                  padding: const EdgeInsets.all(24),
+                  child: Text(strings.sessionsJournalNoResults),
+                )
+              else
+                for (final entry in entries)
+                  KeyedSubtree(
+                    key: _keys.putIfAbsent(entry.id, GlobalKey.new),
+                    child: JournalEntryTile(
+                      campaignId: campaign.id,
+                      entry: entry,
+                      isDm: isDm,
+                      expanded: _expanded.contains(entry.id),
+                      onToggle: () => setState(
+                        () => _expanded.contains(entry.id)
+                            ? _expanded.remove(entry.id)
+                            : _expanded.add(entry.id),
+                      ),
+                    ),
+                  ),
+            ],
           ),
         );
       },
