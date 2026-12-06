@@ -11,7 +11,7 @@ import 'realtime_fixtures.dart';
 
 void main() {
   group('shell connection', () {
-    testWidgets('connects when the shell mounts with its campaign and disconnects on exit', (
+    testWidgets('joins when the shell mounts with its campaign and leaves it on exit, keeping the user scope', (
       tester,
     ) async {
       final (:hub, :router, characters: _, stash: _) = await pumpRealtimeShell(
@@ -27,8 +27,9 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.byType(CampaignShell), findsNothing);
-      expect(hub.disconnects, 1);
       expect(hub.campaignIds, isEmpty);
+      expect(hub.followsUser, isTrue);
+      expect(hub.disconnects, 0);
     });
 
     testWidgets(
@@ -122,7 +123,8 @@ void main() {
       await tester.pump(const Duration(seconds: 2));
       await tester.pumpAndSettle();
 
-      expect(failing.connects, ['c1', 'c1']);
+      expect(failing.status, RealtimeStatus.connected);
+      expect(failing.campaignIds, {'c1'});
       expect(find.byKey(const Key('realtime-connected')), findsOneWidget);
     });
   });

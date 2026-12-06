@@ -13,7 +13,13 @@ abstract interface class RealtimeHub {
 
   Set<String> get campaignIds;
 
+  bool get followsUser;
+
   Future<void> connect(String campaignId);
+
+  Future<void> connectUser();
+
+  Future<void> leaveUser();
 
   Future<void> restart();
 

@@ -300,7 +300,7 @@ abstract class CoreLocalizations {
   /// No description provided for @serverPageLiveIdle.
   ///
   /// In en, this message translates to:
-  /// **'It connects when you open a campaign'**
+  /// **'It connects when you sign in'**
   String get serverPageLiveIdle;
 
   /// No description provided for @serverPageLiveLastConnected.

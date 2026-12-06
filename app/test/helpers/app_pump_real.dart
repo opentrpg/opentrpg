@@ -9,6 +9,7 @@ import 'package:go_router/go_router.dart';
 import 'package:opentrpg_core/core/auth/auth_controller.dart';
 import 'package:opentrpg_core/core/auth/auth_state.dart';
 import 'package:opentrpg_core/core/auth/user_dto.dart';
+import 'package:opentrpg_core/core/realtime/user_realtime.dart';
 import 'package:opentrpg_core/core/router/app_router.dart';
 import 'package:opentrpg_core/core/theme/app_theme.dart';
 
@@ -53,6 +54,7 @@ Future<GoRouter> pumpRealApp(
       child: Consumer(
         builder: (context, ref, _) {
           router = ref.watch(routerProvider);
+          ref.listen(userRealtimeProvider, (_, _) {});
           return MaterialApp.router(
             theme: theme ?? AppTheme.light(),
             routerConfig: router,

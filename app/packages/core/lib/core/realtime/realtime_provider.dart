@@ -175,7 +175,7 @@ class CampaignRealtime extends Notifier<RealtimeState> {
 
   void _onEvent(RealtimeLink link, CampaignEvent event) {
     if (!link.alive) return;
-    if (!event.isFor(campaignId)) return refreshUserScope(ref, event);
+    if (!event.isFor(campaignId)) return;
     if ((event is MapUpdated || event is MapFogUpdated) && _mapsWait()) {
       _mapsStale = true;
       return;

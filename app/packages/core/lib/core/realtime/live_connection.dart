@@ -8,11 +8,18 @@ import 'realtime_hub_provider.dart';
 
 @immutable
 class LiveConnection {
-  const LiveConnection({required this.status, this.campaignId, this.lastConnectedAt});
+  const LiveConnection({
+    required this.status,
+    this.campaignId,
+    this.followsUser = false,
+    this.lastConnectedAt,
+  });
 
   final RealtimeStatus status;
 
   final String? campaignId;
+
+  final bool followsUser;
 
   final DateTime? lastConnectedAt;
 
@@ -21,10 +28,11 @@ class LiveConnection {
       other is LiveConnection &&
       other.status == status &&
       other.campaignId == campaignId &&
+      other.followsUser == followsUser &&
       other.lastConnectedAt == lastConnectedAt;
 
   @override
-  int get hashCode => Object.hash(status, campaignId, lastConnectedAt);
+  int get hashCode => Object.hash(status, campaignId, followsUser, lastConnectedAt);
 }
 
 class LiveConnectionTracker extends Notifier<LiveConnection> {
@@ -45,6 +53,7 @@ class LiveConnectionTracker extends Notifier<LiveConnection> {
     return LiveConnection(
       status: hub.status,
       campaignId: hub.campaignIds.firstOrNull,
+      followsUser: hub.followsUser,
       lastConnectedAt: connected ? _now() : lastConnectedAt,
     );
   }

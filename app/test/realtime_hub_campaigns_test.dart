@@ -69,5 +69,27 @@ void main() {
       expect(hub.status, RealtimeStatus.disconnected);
       expect(link.stops, greaterThan(0));
     });
+
+    test('the user scope keeps one connection with no campaign joined', () async {
+      await hub.connectUser();
+      final link = links.created.single;
+      expect(hub.status, RealtimeStatus.connected);
+      expect(link.invocations, isEmpty);
+
+      await hub.connect('c1');
+      await hub.leave('c1');
+      expect(links.created, hasLength(1));
+      expect(link.invocations, ['JoinCampaign c1,null', 'LeaveCampaign c1']);
+      expect((hub.status, link.stops), (RealtimeStatus.connected, 0));
+
+      link.drop();
+      link.reconnected();
+      await pumpEventQueue();
+      expect(hub.status, RealtimeStatus.connected);
+
+      await hub.leaveUser();
+      expect(hub.status, RealtimeStatus.disconnected);
+      expect(link.stops, greaterThan(0));
+    });
   });
 }

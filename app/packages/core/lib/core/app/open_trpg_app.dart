@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../config/app_config.dart';
 import '../motion/motion_settings.dart';
+import '../realtime/user_realtime.dart';
 import '../router/app_router.dart';
 import '../theme/app_theme.dart';
 import '../ui/app_scroll_behavior.dart';
@@ -23,6 +24,7 @@ class OpenTrpgApp extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final router = ref.watch(routerProvider);
+    ref.listen(userRealtimeProvider, (_, _) {});
     final appearance = ref.watch(appearanceProvider);
     applyMeasureUnits(appearance.units);
     ref.listen(appearanceProvider.select((a) => a.units), (_, units) {

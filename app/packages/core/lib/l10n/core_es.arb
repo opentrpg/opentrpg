@@ -34,7 +34,7 @@
   "serverPageLiveConnected": "Conectada",
   "serverPageLiveReconnecting": "Reconectando…",
   "serverPageLiveOffline": "Sin conexión",
-  "serverPageLiveIdle": "Se conecta cuando abres una campaña",
+  "serverPageLiveIdle": "Se conecta cuando inicias sesión",
   "serverPageLiveLastConnected": "Última conexión {age}",
   "serverPageConnected": "Conectado a {name} v{version}",
   "serverPageCaHint": "Si tu servidor usa una CA propia, instálala en Ajustes → Seguridad → Credenciales de usuario y vuelve a abrir la app, o confía en este certificado.",

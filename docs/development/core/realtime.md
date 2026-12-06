@@ -1,10 +1,11 @@
 # Realtime (`core/realtime`)
 
 ## Hub
-- `RealtimeHub` is the connection to `/hubs/campaign`, one per app. It follows every campaign whose
-  shell is mounted (on desktop, every campaign open in a tab, the hidden ones included): `connect`
-  adds a campaign and joins it on the same connection, `leave` sends `LeaveCampaign` and closes the
-  connection when it was the last one. The server keeps the sequence per connection and campaign.
+- `RealtimeHub` is the connection to `/hubs/campaign`, one per app. It is open while the user scope
+  follows it (`connectUser`, no campaign joined) and follows every campaign whose shell is mounted (on
+  desktop, every campaign open in a tab, the hidden ones included): `connect` adds a campaign and
+  joins it on the same connection, `leave` sends `LeaveCampaign`; the connection closes when neither
+  the user scope (`leaveUser`) nor any campaign follows it. The server keeps the sequence per connection and campaign.
   `SignalRRealtimeHub` implements it; tests use a fake. `campaignIds` changes synchronously with
   `connect` and `leave`, before the connection completes. The status is the connection's, shared
   by every campaign; a new connection, a restart and a reconnection join every followed campaign.
@@ -80,11 +81,7 @@
 - Any join also runs `refreshAll` while `staleDataProvider` holds a key under
   `/campaigns/<id>`: a screen first opened from the cache during an outage is older than what the
   join replays.
-- The server sends user-wide events (`invitation.received`, `membership.removed`,
-  `members.updated`) to every connection of the user, whatever campaign it follows. Events of
-  another campaign skip the campaign refresher; those three reach `refreshUserScope`, which
-  invalidates my invitations, my campaigns and my sessions, so the badges and Home lists follow
-  while a campaign is open.
+- Events of another campaign skip the campaign refresher; user-wide events reach the user link below.
 - `members.updated` reloads the whole campaign detail (`CampaignDetailController.reload`), not only its
   members, so `myRole` follows a role change or an ownership transfer; when the user's own role changed
   it also runs `refreshAll` (what they may see changed) and the router leaves a view of the old role.
@@ -133,6 +130,22 @@
 - Apart from deltas, events only carry ids; the app fetches again over HTTP whatever changed. `CampaignEvent.fromJson`
   matches keys ignoring case and gives `UnknownCampaignEvent` for a type the core does not know.
 
+## User link (`user_realtime.dart`)
+- `UserRealtime` (watched by the app root) keeps the hub's user scope while the user is signed in, the
+  session has not ended, there is network and the app is in the foreground (`AppForeground`: shown or
+  resumed, not hidden); otherwise it leaves the user scope, so sign-out, session end and going to the
+  background close the connection unless a campaign still follows it. Signing out also disposes the
+  whole provider scope, hub included.
+- The server sends what changes a user's campaigns list or invitations (`invitation.received`,
+  `membership.removed`, `members.updated`, `campaign.updated` of a rename, `campaign.deleted`) to every
+  connection of each affected user, joined to the campaign or not. Any of those types, of any
+  campaign, runs `refreshUserScope`: `reloadUserScope` invalidates my invitations, my campaigns and
+  my sessions, so Home, the desktop sidebar and the badges follow with or without a campaign open.
+- A failed connection is retried with `realtimeRetryDelays`; a network change restarts it when no
+  campaign link does. A `connected` after a lost connection or a failed attempt runs
+  `reloadUserScope` (nothing replays the user scope); resuming the app reconnects the same way and
+  `HomeRefresh` also reloads Home after a long background.
+
 ## UI
 - Connection state is reported in the Server screen, never as a constant bar. A band only appears
   when writes are blocked; a reconnection, failed or not, shows no band.
@@ -143,7 +156,7 @@
   only" with Retry, or with "Sign in again" when the session ended (it reopens the session ended
   sheet), shown even while connected.
 - `ServerLiveConnection` (Server screen) shows the hub's live state from `liveConnectionProvider`:
-  connected, reconnecting, no connection, or not connected until a campaign is open; when not
+  connected, reconnecting, no connection, or not connected until the user signs in; when not
   connected, how long ago it last was.
 
 ## Connection diagnostics

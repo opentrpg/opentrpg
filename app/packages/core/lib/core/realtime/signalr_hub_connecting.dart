@@ -2,7 +2,7 @@ part of 'signalr_realtime_hub.dart';
 
 extension _HubConnecting on SignalRRealtimeHub {
   Future<void> _connect({bool renewed = false}) async {
-    if (_disposed || _campaigns.isEmpty) return;
+    if (_disposed || !_wanted) return;
     final target = endpoint();
     if (target.baseUrl.isEmpty) throw StateError('No server configured');
     final url = '${target.baseUrl.replaceAll(RegExp(r'/+$'), '')}${SignalRRealtimeHub.path}';
@@ -16,7 +16,7 @@ extension _HubConnecting on SignalRRealtimeHub {
     if (connection == null) {
       final token = await accessToken();
       if (token == null || token.isEmpty) throw StateError('Signed out');
-      if (_disposed || _campaigns.isEmpty || _connection != null) return;
+      if (_disposed || !_wanted || _connection != null) return;
       connection = _build(url);
       _connection = connection;
       _connectionUrl = url;
@@ -33,7 +33,7 @@ extension _HubConnecting on SignalRRealtimeHub {
           _detach();
           if (!renewed && SignalRRealtimeHub.isUnauthorized(error)) {
             await onUnauthorized?.call();
-            if (!_disposed && _campaigns.isNotEmpty && _connection == null) {
+            if (!_disposed && _wanted && _connection == null) {
               return _connect(renewed: true);
             }
           }
@@ -58,7 +58,7 @@ extension _HubConnecting on SignalRRealtimeHub {
       rethrow;
     }
     if (!identical(_connection, connection)) return;
-    if (_campaigns.isEmpty) return _stop();
+    if (!_wanted) return _stop();
     _setStatus(RealtimeStatus.connected);
   }
 
@@ -89,7 +89,7 @@ extension _HubConnecting on SignalRRealtimeHub {
 
   Future<void> _leave(String campaignId) async {
     if (_campaigns.contains(campaignId)) return;
-    if (_campaigns.isEmpty) return _stop();
+    if (!_wanted) return _stop();
     final connection = _connection;
     if (connection == null || !_joined.remove(campaignId)) return;
     try {
@@ -125,7 +125,7 @@ extension _HubConnecting on SignalRRealtimeHub {
     connection.onReconnected(() {
       if (!identical(_connection, connection)) return;
       _cancelWatchdog();
-      if (_campaigns.isEmpty) return;
+      if (!_wanted) return;
       unawaited(
         _serial(() async {
           if (!identical(_connection, connection)) return;
@@ -147,5 +147,34 @@ extension _HubConnecting on SignalRRealtimeHub {
       _setStatus(RealtimeStatus.disconnected);
     });
     return connection;
+  }
+
+  void _cancelWatchdog() {
+    _reconnectWatchdog?.cancel();
+    _reconnectWatchdog = null;
+  }
+
+  void _detach() {
+    final connection = _connection;
+    _connection = null;
+    _connectionUrl = null;
+    _joined.clear();
+    _cancelWatchdog();
+    if (connection != null) unawaited(_stopQuietly(connection));
+  }
+
+  Future<void> _stopQuietly(HubLink connection) async {
+    try {
+      await connection.stop().timeout(stopTimeout);
+    } catch (error) {
+      debugPrint('Realtime: error while stopping: $error');
+    }
+  }
+
+  Future<void> _stop() async {
+    final connection = _connection;
+    _detach();
+    _setStatus(RealtimeStatus.disconnected);
+    if (connection != null) await _stopQuietly(connection);
   }
 }

@@ -20,9 +20,19 @@ import '../systems/system_registry.dart';
 import 'realtime_events.dart';
 
 void refreshUserScope(Ref ref, CampaignEvent event) {
-  if (event is! InvitationReceived && event is! MembershipRemoved && event is! MembersUpdated) {
-    return;
+  switch (event) {
+    case InvitationReceived() ||
+        MembershipRemoved() ||
+        MembersUpdated() ||
+        CampaignUpdated() ||
+        CampaignDeleted():
+      reloadUserScope(ref);
+    default:
+      break;
   }
+}
+
+void reloadUserScope(Ref ref) {
   ref.invalidate(myInvitationsControllerProvider);
   ref.invalidate(campaignsControllerProvider);
   ref.invalidate(mySessionsControllerProvider);

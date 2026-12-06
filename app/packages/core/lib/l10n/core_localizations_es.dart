@@ -120,7 +120,7 @@ class CoreLocalizationsEs extends CoreLocalizations {
   String get serverPageLiveOffline => 'Sin conexión';
 
   @override
-  String get serverPageLiveIdle => 'Se conecta cuando abres una campaña';
+  String get serverPageLiveIdle => 'Se conecta cuando inicias sesión';
 
   @override
   String serverPageLiveLastConnected(String age) {

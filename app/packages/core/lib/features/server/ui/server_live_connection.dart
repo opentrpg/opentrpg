@@ -21,7 +21,11 @@ class ServerLiveConnection extends ConsumerWidget {
     final live = ref.watch(liveConnectionProvider);
     final hasNetwork = ref.watch(connectivityProvider.select((s) => s.hasNetwork));
     final status = hasNetwork ? live.status : RealtimeStatus.offline;
-    final idle = hasNetwork && live.campaignId == null && status == RealtimeStatus.disconnected;
+    final idle =
+        hasNetwork &&
+        live.campaignId == null &&
+        !live.followsUser &&
+        status == RealtimeStatus.disconnected;
     final (key, icon, color, text) = switch (status) {
       RealtimeStatus.connected => (
         'connected',

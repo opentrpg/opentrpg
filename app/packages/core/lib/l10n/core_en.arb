@@ -48,7 +48,7 @@
   "serverPageLiveConnected": "Connected",
   "serverPageLiveReconnecting": "Reconnecting…",
   "serverPageLiveOffline": "No connection",
-  "serverPageLiveIdle": "It connects when you open a campaign",
+  "serverPageLiveIdle": "It connects when you sign in",
   "serverPageLiveLastConnected": "Last connected {age}",
   "@serverPageLiveLastConnected": {
     "placeholders": {

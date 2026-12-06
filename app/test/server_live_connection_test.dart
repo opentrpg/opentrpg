@@ -32,7 +32,7 @@ void main() {
     final container = await _pump(tester, hub);
 
     expect(find.textContaining(RegExp('live connection', caseSensitive: false)), findsOneWidget);
-    expect(find.text('It connects when you open a campaign'), findsOneWidget);
+    expect(find.text('It connects when you sign in'), findsOneWidget);
     expect(find.byKey(const Key('server-live-last')), findsNothing);
 
     await hub.connect('c1');

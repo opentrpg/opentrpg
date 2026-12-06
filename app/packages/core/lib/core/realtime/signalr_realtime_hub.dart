@@ -58,6 +58,7 @@ class SignalRRealtimeHub implements RealtimeHub {
   String? _connectionUrl;
   final Set<String> _campaigns = {};
   final Set<String> _joined = {};
+  bool _user = false;
   RealtimeStatus _status = RealtimeStatus.disconnected;
   Future<void> _queue = Future.value();
 
@@ -80,6 +81,11 @@ class SignalRRealtimeHub implements RealtimeHub {
   @override
   Set<String> get campaignIds => Set.unmodifiable(_campaigns);
 
+  @override
+  bool get followsUser => _user;
+
+  bool get _wanted => _user || _campaigns.isNotEmpty;
+
   void _setStatus(RealtimeStatus next) {
     if (_disposed || next == _status) return;
     _status = next;
@@ -101,12 +107,27 @@ class SignalRRealtimeHub implements RealtimeHub {
   }
 
   @override
+  Future<void> connectUser() {
+    _user = true;
+    return _serial(_connect);
+  }
+
+  @override
+  Future<void> leaveUser() {
+    if (!_user) return Future.value();
+    _user = false;
+    return _serial(() async {
+      if (!_wanted) await _stop();
+    });
+  }
+
+  @override
   Future<void> restart() {
     if (_disposed) return Future.value();
     _epoch++;
     _queue = Future.value();
     _detach();
-    if (_campaigns.isEmpty) {
+    if (!_wanted) {
       _setStatus(RealtimeStatus.disconnected);
       return Future.value();
     }
@@ -129,35 +150,6 @@ class SignalRRealtimeHub implements RealtimeHub {
     return SignalRHubLink(connection);
   }
 
-  void _cancelWatchdog() {
-    _reconnectWatchdog?.cancel();
-    _reconnectWatchdog = null;
-  }
-
-  void _detach() {
-    final connection = _connection;
-    _connection = null;
-    _connectionUrl = null;
-    _joined.clear();
-    _cancelWatchdog();
-    if (connection != null) unawaited(_stopQuietly(connection));
-  }
-
-  Future<void> _stopQuietly(HubLink connection) async {
-    try {
-      await connection.stop().timeout(stopTimeout);
-    } catch (error) {
-      debugPrint('Realtime: error while stopping: $error');
-    }
-  }
-
-  Future<void> _stop() async {
-    final connection = _connection;
-    _detach();
-    _setStatus(RealtimeStatus.disconnected);
-    if (connection != null) await _stopQuietly(connection);
-  }
-
   @override
   Future<String> probe() async {
     final target = endpoint();
@@ -177,6 +169,7 @@ class SignalRRealtimeHub implements RealtimeHub {
   @override
   Future<void> dispose() async {
     _campaigns.clear();
+    _user = false;
     _cancelWatchdog();
     await _serial(_stop);
     _disposed = true;

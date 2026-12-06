@@ -16,6 +16,8 @@ class FakeRealtimeHub implements RealtimeHub {
 
   final List<String> connects = [];
   int disconnects = 0;
+  int userConnects = 0;
+  bool _user = false;
 
   final List<Set<String>> restarts = [];
 
@@ -41,6 +43,29 @@ class FakeRealtimeHub implements RealtimeHub {
   Set<String> get campaignIds => Set.unmodifiable(_campaignIds);
 
   @override
+  bool get followsUser => _user;
+
+  @override
+  Future<void> connectUser() async {
+    userConnects++;
+    _user = true;
+    if (failConnect) {
+      setStatus(RealtimeStatus.disconnected);
+      throw StateError('Fake connection failure');
+    }
+    setStatus(RealtimeStatus.connected);
+  }
+
+  @override
+  Future<void> leaveUser() async {
+    if (!_user) return;
+    _user = false;
+    if (_campaignIds.isNotEmpty) return;
+    disconnects++;
+    setStatus(RealtimeStatus.disconnected);
+  }
+
+  @override
   Future<void> connect(String campaignId) async {
     connects.add(campaignId);
     _campaignIds.add(campaignId);
@@ -54,7 +79,7 @@ class FakeRealtimeHub implements RealtimeHub {
   @override
   Future<void> restart() async {
     restarts.add({..._campaignIds});
-    if (_campaignIds.isEmpty) return;
+    if (_campaignIds.isEmpty && !_user) return;
     setStatus(RealtimeStatus.connecting);
     if (failConnect) {
       setStatus(RealtimeStatus.disconnected);
@@ -73,7 +98,7 @@ class FakeRealtimeHub implements RealtimeHub {
 
   @override
   Future<void> leave(String campaignId) async {
-    if (!_campaignIds.remove(campaignId) || _campaignIds.isNotEmpty) return;
+    if (!_campaignIds.remove(campaignId) || _campaignIds.isNotEmpty || _user) return;
     disconnects++;
     setStatus(RealtimeStatus.disconnected);
   }
