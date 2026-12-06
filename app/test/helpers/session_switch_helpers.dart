@@ -15,6 +15,7 @@ import 'package:opentrpg_dnd5e/l10n/dnd5e_localizations.dart';
 import 'app_pump_fakes.dart';
 import 'fake_realtime_hub.dart';
 import 'fakes.dart';
+import 'motion.dart';
 import 'offline_helpers.dart';
 
 final userA = makeUser(id: 'user-a', email: 'a@example.com', displayName: 'Ana Ejemplo');
@@ -62,6 +63,7 @@ Future<SessionSwitchApp> pumpSessionSwitchApp(WidgetTester tester, {bool desktop
         fakeServerInfoOverride,
         ...AppFakes(campaigns: campaigns).overrides,
         fakeRealtimeOverride(),
+        reducedMotionOverride,
         fileDiskCacheProvider.overrideWithValue(FakeDiskCache()),
         if (desktop) desktopUiProvider.overrideWithValue(true),
       ],
