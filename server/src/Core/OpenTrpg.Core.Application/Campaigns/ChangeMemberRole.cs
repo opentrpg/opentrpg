@@ -44,7 +44,7 @@ public sealed class ChangeMemberRoleHandler(
         var user = await users.GetByIdAsync(userId, cancellationToken)
             ?? throw AppException.NotFound(Strings.UserNotFound);
         await unitOfWork.SaveChangesAsync(cancellationToken);
-        await notifier.MembersUpdatedAsync(campaignId, clock.UtcNow, cancellationToken);
+        await notifier.MembersUpdatedAsync(campaignId, campaign.Members.Select(m => m.UserId), clock.UtcNow, cancellationToken);
 
         return new MemberDto(user.Id, user.DisplayName, user.Email, member.Role.ToString(), member.JoinedAt);
     }

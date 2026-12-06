@@ -59,16 +59,23 @@ as `?access_token=`, accepted only on the hub paths.
   who may receive it: the joined members of the campaign, a list of users, or both (`CampaignAnd`, used
   by `levelUp.granted` so the owner hears it even outside the campaign and still only once). Every
   event belongs to a campaign, including `invitation.received` and `membership.removed`.
-- Every write another member can see publishes one event after it is saved. Members: an
-  invitation sent, accepted, declined or cancelled, a role change and an ownership transfer publish
+- Every write another member can see publishes one event after it is saved. What changes a
+  user's campaigns list or invitations reaches every connection of each affected user, joined to the
+  campaign or not (user-wide, `CampaignAnd`), so Home follows with no campaign open: a rename
+  (`campaign.updated` to the campaign and every member), a role change, an ownership transfer, an
+  accepted invitation, a member removed or leaving (`members.updated` to the campaign and every
+  remaining member; the one who left gets `membership.removed`), a sent invitation
+  (`invitation.received` to the invitee), a cancelled or declined one (`members.updated` to the
+  campaign and the invitee), a created or imported campaign (`members.updated` to its owner) and a
+  deleted one (`campaign.deleted`). An invitation sent publishes
   `members.updated` to the campaign. Content that players may not see publishes only to the DMs
   (`NotifyVisibleAsync`), and a change that hides it from players still reaches them so their
   screens drop it: `lore.updated` (see maps-lore-library.md), `map.updated`, `shop.updated` (items.md),
   `character.updated` for a created, deleted or portrait change (characters.md). Instance-wide content
   (library documents, content packs) publishes to every campaign that can show it: `library.updated`
   (maps-lore-library.md), and `campaign.updated` to every campaign of the system of a pack an admin
-  imports or deletes (its catalog and pack list change). The campaign's name,
-  description, settings (time zone, reminders, players taking from the stash), enabled packs and
+  imports or deletes (its catalog and pack list change). The campaign's
+  settings (time zone, reminders, players taking from the stash), enabled packs and
   homebrew items publish `campaign.updated` to the campaign. Deleting the campaign sends `campaign.deleted` to every
   member's user, after taking them out of its stream.
 - `message.received` goes to the recipient, the sender and the campaign's DMs; `message.read` (the

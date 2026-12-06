@@ -53,6 +53,7 @@ public sealed partial class ImportCampaignHandler(
     IFileStorage storage,
     ICampaignArchiveLimits limits,
     IUnitOfWork unitOfWork,
+    ICampaignNotifier notifier,
     IDateTimeProvider clock,
     FileCleanup cleanup,
     ILogger<ImportCampaignHandler> logger)
@@ -145,6 +146,7 @@ public sealed partial class ImportCampaignHandler(
             throw;
         }
 
+        await notifier.MembersUpdatedAsync(plan.Campaign.Id, [user.Id], clock.UtcNow, cancellationToken);
         logger.LogInformation(
             "User {UserId} imported campaign {CampaignId} ({Files} files, {Entities} rows).", user.Id, plan.Campaign.Id, plan.Files.Count, plan.Entities.Count);
         return new CampaignArchiveImportResultDto(plan.Campaign.Id, plan.Campaign.Name, plan.SystemId, plan.UnassignedCharacters, context.Counts, context.Warnings);

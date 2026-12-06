@@ -37,7 +37,7 @@ public sealed class UpdateCampaignHandler(
         var campaign = await campaigns.GetWithMembersAsync(campaignId, cancellationToken) ?? throw CampaignErrors.CampaignNotFound();
         campaign.UpdateDetails(currentUserId, request.Name, request.Description, clock.UtcNow);
         await unitOfWork.SaveChangesAsync(cancellationToken);
-        await notifier.CampaignUpdatedAsync(campaignId, clock.UtcNow, cancellationToken);
+        await notifier.CampaignListUpdatedAsync(campaignId, campaign.Members.Select(m => m.UserId), clock.UtcNow, cancellationToken);
 
         var members = await campaigns.ListMembersAsync(campaignId, cancellationToken);
         return CampaignDto.From(campaign, members, currentUserId);

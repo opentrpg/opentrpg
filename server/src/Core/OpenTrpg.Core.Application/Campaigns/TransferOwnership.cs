@@ -46,7 +46,7 @@ public sealed class TransferOwnershipHandler(
             clock.UtcNow);
         campaigns.AddOwnershipTransfer(transfer);
         await unitOfWork.SaveChangesAsync(cancellationToken);
-        await notifier.MembersUpdatedAsync(campaignId, clock.UtcNow, cancellationToken);
+        await notifier.MembersUpdatedAsync(campaignId, campaign.Members.Select(m => m.UserId), clock.UtcNow, cancellationToken);
 
         var members = await campaigns.ListMembersAsync(campaignId, cancellationToken);
         return CampaignDto.From(campaign, members, currentUserId);

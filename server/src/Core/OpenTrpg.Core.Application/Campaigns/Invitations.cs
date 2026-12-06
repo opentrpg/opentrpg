@@ -55,7 +55,7 @@ public sealed class InviteMemberHandler(
         campaigns.AddInvitation(invitation);
         await unitOfWork.SaveChangesAsync(cancellationToken);
         await notifier.InvitationReceivedAsync(campaignId, user.Id, invitation.Id, clock.UtcNow, cancellationToken);
-        await notifier.MembersUpdatedAsync(campaignId, clock.UtcNow, cancellationToken);
+        await notifier.MembersUpdatedAsync(campaignId, [], clock.UtcNow, cancellationToken);
 
         var inviter = await users.GetByIdAsync(currentUserId, cancellationToken);
         return new CampaignInvitationDto(
@@ -98,7 +98,7 @@ public sealed class AcceptInvitationHandler(
         var member = campaign.AcceptInvitation(invitation, clock.UtcNow);
         campaigns.RemoveInvitation(invitation);
         await unitOfWork.SaveChangesAsync(cancellationToken);
-        await notifier.MembersUpdatedAsync(campaign.Id, clock.UtcNow, cancellationToken);
+        await notifier.MembersUpdatedAsync(campaign.Id, campaign.Members.Select(m => m.UserId), clock.UtcNow, cancellationToken);
 
         return new MemberDto(user.Id, user.DisplayName, user.Email, member.Role.ToString(), member.JoinedAt);
     }
@@ -120,7 +120,7 @@ public sealed class DeclineInvitationHandler(
 
         campaigns.RemoveInvitation(invitation);
         await unitOfWork.SaveChangesAsync(cancellationToken);
-        await notifier.MembersUpdatedAsync(invitation.CampaignId, clock.UtcNow, cancellationToken);
+        await notifier.MembersUpdatedAsync(invitation.CampaignId, [currentUserId], clock.UtcNow, cancellationToken);
     }
 }
 
@@ -142,6 +142,6 @@ public sealed class CancelInvitationHandler(
 
         campaigns.RemoveInvitation(invitation);
         await unitOfWork.SaveChangesAsync(cancellationToken);
-        await notifier.MembersUpdatedAsync(campaignId, clock.UtcNow, cancellationToken);
+        await notifier.MembersUpdatedAsync(campaignId, [invitation.UserId], clock.UtcNow, cancellationToken);
     }
 }

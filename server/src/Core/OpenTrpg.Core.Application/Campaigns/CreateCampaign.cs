@@ -33,6 +33,7 @@ public sealed class CreateCampaignHandler(
     ICampaignDefaults defaults,
     IGameSystemRegistry systems,
     IUnitOfWork unitOfWork,
+    ICampaignNotifier notifier,
     IDateTimeProvider clock)
 {
     public async Task<CampaignDto> HandleAsync(Guid currentUserId, CreateCampaignRequest request, CancellationToken cancellationToken = default)
@@ -51,6 +52,7 @@ public sealed class CreateCampaignHandler(
         var campaign = Campaign.Create(request.Name, request.Description, user.Id, system.Id, clock.UtcNow, defaults.TimeZoneId);
         campaigns.Add(campaign);
         await unitOfWork.SaveChangesAsync(cancellationToken);
+        await notifier.MembersUpdatedAsync(campaign.Id, [user.Id], clock.UtcNow, cancellationToken);
 
         var owner = campaign.FindMember(user.Id)!;
         MemberDto[] members = [new(user.Id, user.DisplayName, user.Email, owner.Role.ToString(), owner.JoinedAt)];

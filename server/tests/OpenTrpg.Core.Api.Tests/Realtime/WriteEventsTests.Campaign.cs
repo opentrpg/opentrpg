@@ -7,13 +7,13 @@ namespace OpenTrpg.Core.Api.Tests.Realtime;
 public sealed partial class WriteEventsTests
 {
     [Fact]
-    public async Task A_rename_and_a_settings_change_reach_the_whole_campaign()
+    public async Task A_rename_reaches_every_member_and_a_settings_change_the_campaign()
     {
         var s = await factory.CreateCampaignScenarioAsync();
         factory.Notifier.Clear(s.CampaignId);
 
         Assert.Equal(HttpStatusCode.OK, (await s.Dm.Client.PatchAsJsonAsync(s.Url, new { name = "Costa de Ámbar" })).StatusCode);
-        Assert.Null(Assert.Single(Take(s.CampaignId, CampaignEventTypes.CampaignUpdated)).UserId);
+        AssertCampaignAndMembers(s, Take(s.CampaignId, CampaignEventTypes.CampaignUpdated));
 
         Assert.Equal(HttpStatusCode.OK, (await s.Dm.Client.PatchAsJsonAsync($"{s.Url}/settings", new { playersCanTakeFromStash = true })).StatusCode);
         Assert.Null(Assert.Single(Take(s.CampaignId, CampaignEventTypes.CampaignUpdated)).UserId);

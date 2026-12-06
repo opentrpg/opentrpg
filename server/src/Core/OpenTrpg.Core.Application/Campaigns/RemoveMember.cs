@@ -22,5 +22,6 @@ public sealed class RemoveMemberHandler(
 
         await realtime.RemoveFromCampaignAsync(userId, campaignId, cancellationToken);
         await notifier.MembershipRemovedAsync(campaignId, userId, clock.UtcNow, cancellationToken);
+        await notifier.MembersUpdatedAsync(campaignId, campaign.Members.Select(m => m.UserId), clock.UtcNow, cancellationToken);
     }
 }

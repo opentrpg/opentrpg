@@ -90,8 +90,8 @@ public static class CampaignNotifierExtensions
     public static Task InvitationReceivedAsync(this ICampaignNotifier notifier, Guid campaignId, Guid userId, Guid invitationId, DateTimeOffset at, CancellationToken cancellationToken = default) =>
         notifier.NotifyUserAsync(userId, new CampaignEvent(CampaignEventTypes.InvitationReceived, campaignId, null, invitationId, at), cancellationToken);
 
-    public static Task MembersUpdatedAsync(this ICampaignNotifier notifier, Guid campaignId, DateTimeOffset at, CancellationToken cancellationToken = default) =>
-        notifier.NotifyAsync(new CampaignEvent(CampaignEventTypes.MembersUpdated, campaignId, null, null, at), cancellationToken);
+    public static Task MembersUpdatedAsync(this ICampaignNotifier notifier, Guid campaignId, IEnumerable<Guid> userIds, DateTimeOffset at, CancellationToken cancellationToken = default) =>
+        notifier.PublishAsync(new CampaignEvent(CampaignEventTypes.MembersUpdated, campaignId, null, null, at), CampaignAudience.CampaignAnd([.. userIds.Distinct()]), cancellationToken);
 
     public static Task MapUpdatedAsync(this ICampaignNotifier notifier, Guid campaignId, Guid mapId, IReadOnlyCollection<Guid>? onlyUserIds, DateTimeOffset at, CancellationToken cancellationToken = default) =>
         notifier.MapEventAsync(CampaignEventTypes.MapUpdated, campaignId, mapId, onlyUserIds, at, cancellationToken);
@@ -101,6 +101,9 @@ public static class CampaignNotifierExtensions
 
     public static Task CampaignUpdatedAsync(this ICampaignNotifier notifier, Guid campaignId, DateTimeOffset at, CancellationToken cancellationToken = default) =>
         notifier.NotifyAsync(new CampaignEvent(CampaignEventTypes.CampaignUpdated, campaignId, null, null, at), cancellationToken);
+
+    public static Task CampaignListUpdatedAsync(this ICampaignNotifier notifier, Guid campaignId, IEnumerable<Guid> memberIds, DateTimeOffset at, CancellationToken cancellationToken = default) =>
+        notifier.PublishAsync(new CampaignEvent(CampaignEventTypes.CampaignUpdated, campaignId, null, null, at), CampaignAudience.CampaignAnd([.. memberIds.Distinct()]), cancellationToken);
 
     public static Task StashUpdatedAsync(this ICampaignNotifier notifier, Guid campaignId, DateTimeOffset at, CancellationToken cancellationToken = default) =>
         notifier.NotifyAsync(new CampaignEvent(CampaignEventTypes.PartyStashUpdated, campaignId, null, null, at), cancellationToken);
